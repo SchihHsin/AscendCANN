@@ -2140,6 +2140,42 @@ body.overview #panel,body.overview #toggle{display:none!important}
 #p11d .tcmp-kv b{font-family:'JetBrains Mono',monospace;font-size:11.2px;font-weight:800;color:var(--ink-2)}
 #p11d .tcmp-kv b.bad{font-family:inherit;color:#B3403A}
 #p11d .tcmp-kv b.good{font-family:inherit;color:#0F766E}
+
+/* ===== P11e：换源链（时间轴 + 三阶段） ===== */
+#p11e .chain{position:relative;padding-left:30px;display:flex;flex-direction:column;gap:.55vh;flex:1;min-height:0}
+#p11e .chain::before{content:"";position:absolute;left:8px;top:.4vh;bottom:.4vh;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,
+    rgba(217,139,134,0) 0%, #D98B86 5%, #D98B86 62%,
+    #E0A863 74%, #7FBEB4 88%, rgba(127,190,180,0) 100%)}
+#p11e .ch-stage{display:flex;align-items:center;gap:.6vw;margin:.9vh 0 .3vh;font-size:10.4px;font-weight:800;
+  letter-spacing:.08em;color:var(--ink-3);position:relative}
+#p11e .ch-stage::after{content:"";flex:1;height:1px;background:rgba(47,61,99,.12)}
+#p11e .ch-step{position:relative;display:grid;grid-template-columns:18px 236px minmax(0,1fr) 64px 62px;
+  gap:.9vw;align-items:center;padding:1.05vh .9vw;border-radius:10px;background:rgba(47,61,99,.03)}
+#p11e .ch-step.bad{background:rgba(179,64,58,.05)}
+#p11e .ch-step.mid{background:rgba(180,83,9,.045)}
+#p11e .ch-step.ok{background:rgba(15,118,110,.06)}
+#p11e .ch-ic .ico{width:13px;height:13px;margin:0;color:var(--ink-3)}
+#p11e .ch-step.bad .ch-ic .ico{color:#B3403A}
+#p11e .ch-step.mid .ch-ic .ico{color:#B45309}
+#p11e .ch-step.ok .ch-ic .ico{color:#0F766E}
+#p11e .ch-node{position:absolute;left:-21px;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;
+  border-radius:50%;background:#D98B86;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+#p11e .ch-step.mid .ch-node{background:#E0A863}
+#p11e .ch-step.ok .ch-node{background:#7FBEB4}
+#p11e .ch-src{font-family:'JetBrains Mono',monospace;font-size:12.2px;font-weight:700;color:var(--ink)}
+#p11e .ch-res{font-size:11.8px;color:var(--ink-2);line-height:1.4}
+#p11e .ch-res em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12.6px;font-weight:800;color:#B3403A}
+#p11e .ch-res code{font-size:.94em;color:#4338CA;background:rgba(79,70,229,.07);border-radius:4px;padding:1px 4px}
+#p11e .ch-dur{font-family:'JetBrains Mono',monospace;font-size:11.4px;color:var(--ink-3);text-align:right}
+#p11e .ch-dur em{font-style:normal;font-weight:800;color:#B3403A;font-size:12.2px}
+#p11e .ch-st{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;text-align:center}
+#p11e .ch-st.bad{background:rgba(179,64,58,.13);color:#B3403A}
+#p11e .ch-st.mid{background:rgba(180,83,9,.13);color:#B45309}
+#p11e .ch-st.ok{background:rgba(15,118,110,.13);color:#0F766E}
+
+#p11e .ch-src span{display:block;margin-top:.25vh;font-family:'HarmonyOS Sans SC','Noto Sans SC',sans-serif;
+  font-size:9.6px;font-weight:600;color:#B3403A;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -2771,24 +2807,20 @@ body.overview #panel,body.overview #toggle{display:none!important}
 </div>
   <div class="trp-card" style="gap:1.3vh">
     <div class="trp-hd"><b>ENV·Bash 自动换源与 DNS 探测全链</b><span>王鹤锦 · 会话 ed35f8a6 · 2026-11-09 · 一个环境配到 40+ 步</span></div>
-    <div class="trp-flow">
-      <div class="trp-step bad"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>权重镜像</span><b>hf-mirror.com</b><span>下载中断返回空响应（<code>53B</code>），耗时 <code>32.3s</code></span></div>
-      <div class="trp-step bad"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>切魔搭</span><b>modelscope.cn</b><span>API 路径不兼容返回 <code>404</code>，耗时 <code>9.1s</code></span></div>
-      <div class="trp-step bad"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>切三方站</span><b>aifasthub.com</b><span>同样返回 <code>404</code>，耗时 <code>23.0s</code></span></div>
-      <div class="trp-step bad"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>切清华源</span><b>pypi.tuna.tsinghua</b><span>拉包遭遇 <code>403</code> 拒绝，耗时 <code>15.5s</code></span></div>
-    </div>
-    <div class="trp-flow">
-      <div class="trp-step bad"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>切阿里源</span><b>mirrors.aliyun</b><span><code>404 / 403</code>，后续两次直接卡死 <code>61.2s</code> 超时</span></div>
-      <div class="trp-step bad"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>切交大源</span><b>mirror.sjtu</b><span>PyTorch wheel 拉取卡死 <code>61.0s</code> 运行时报错</span></div>
-      <div class="trp-step"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>自查网络</span><b>223.5.5.5/resolve</b><span>Agent 自己调阿里公共 DNS 接口排查域名解析</span></div>
-      <div class="trp-step ok"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>绕道救场</span><b>github.com/astral-sh/uv</b><span>最终拉取 <code>uv</code> 替换 pip 才完成环境装配</span></div>
-    </div>
-  </div>
-  <div class="trp-metrics">
-    <div class="trp-m"><div><b>mirrors.aliyun 失败率</b><div style="font-size:10px;color:var(--ink-3)">6 / 8 次（404 · 403 · 61s超时）</div></div><em>75%</em></div>
-    <div class="trp-m"><div><b>pypi.tuna 失败率</b><div style="font-size:10px;color:var(--ink-3)">5 / 8 次（空返 · 403）</div></div><em>62%</em></div>
-    <div class="trp-m"><div><b>hf-mirror 失败率</b><div style="font-size:10px;color:var(--ink-3)">7 / 22 次（空返 · 403）</div></div><em>32%</em></div>
-  </div>
+    <div class="chain">
+  <div class="ch-stage">阶段 1 · 硬扛镜像源：连换 6 个，全部失败</div>
+<div class="ch-step bad"><i class="ch-node"></i><span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></span><div class="ch-src">hf-mirror.com<span>22 次里挂 7 次 · 32%</span></div><div class="ch-res">下载中断，返回空响应 <em>53B</em></div><div class="ch-dur">32.3s</div><span class="ch-st bad">空响应</span></div>
+<div class="ch-step bad"><i class="ch-node"></i><span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></span><div class="ch-src">modelscope.cn</div><div class="ch-res">API 路径不兼容，返 404</div><div class="ch-dur">9.1s</div><span class="ch-st bad">404</span></div>
+<div class="ch-step bad"><i class="ch-node"></i><span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></span><div class="ch-src">aifasthub.com</div><div class="ch-res">同样返 404</div><div class="ch-dur">23.0s</div><span class="ch-st bad">404</span></div>
+<div class="ch-step bad"><i class="ch-node"></i><span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></span><div class="ch-src">pypi.tuna.tsinghua<span>8 次里挂 5 次 · 62%</span></div><div class="ch-res">拉包遭 403 拒绝</div><div class="ch-dur">15.5s</div><span class="ch-st bad">403</span></div>
+<div class="ch-step bad"><i class="ch-node"></i><span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></span><div class="ch-src">mirrors.aliyun<span>8 次里挂 6 次 · 75%</span></div><div class="ch-res">404 / 403，后续两次直接卡死</div><div class="ch-dur"><em>61.2s</em></div><span class="ch-st bad">卡死</span></div>
+<div class="ch-step bad"><i class="ch-node"></i><span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></span><div class="ch-src">mirror.sjtu</div><div class="ch-res">PyTorch wheel 拉取卡死，运行时报错</div><div class="ch-dur"><em>61.0s</em></div><span class="ch-st bad">卡死</span></div>
+  <div class="ch-stage">阶段 2 · 停手自查：先确认是不是网络 / DNS 的问题</div>
+<div class="ch-step mid"><i class="ch-node"></i><span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span><div class="ch-src">223.5.5.5 / resolve</div><div class="ch-res">自己调阿里公共 DNS 接口，查域名解析</div><div class="ch-dur">—</div><span class="ch-st mid">自查</span></div>
+  <div class="ch-stage">阶段 3 · 绕道：不换源了，换工具</div>
+<div class="ch-step ok"><i class="ch-node"></i><span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg></span><div class="ch-src">github.com/astral-sh/uv</div><div class="ch-res">拉 <code>uv</code> 替换 <code>pip</code>，环境才装配完成</div><div class="ch-dur">—</div><span class="ch-st ok">成功</span></div>
+</div></div>
+  
   
 </div></div><div class="pfoot"><span>AI Coding 用户访谈分析 · 6 位受访者 · 开发与学习双场景</span></div></section>
 
