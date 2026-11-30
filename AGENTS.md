@@ -9687,3 +9687,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（课程标题渐变跟随主线图标）
 
 - 用户纠正上一条首页多色渐变方案：`cann-learning-hub/index-v2.html` 自主学习标题背景改为随五条主线图标配色变化的浅色渐变，训练紫蓝、推理青、算子紫、应用绿、推荐橙。仅调整背景，不影响内容、页面序列及 API / Host / Application 边界；检查及发布见 Git 记录。
+
+### 2026-11-30（自主学习课程图标）
+
+- 用户指出课程卡片的圆点/播放占位图标不适合内容；`cann-learning-hub/index-v2.html` 改为根据课程主题显示统一线性图标，如 AI、NPU、训练、算子、模型、分析、转换与调优。链接箭头仍仅表示可跳转，图标不作为已上线状态。
+- 仅调整视觉语义，不影响课程、页面序列或 API / Host / Application 边界；代码检查与发布见本轮 Git 记录。

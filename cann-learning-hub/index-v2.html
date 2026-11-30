@@ -655,7 +655,8 @@
     .road-card { position: relative; display: flex; gap: 10px; align-items: flex-start; height: 70px; min-width: 0; background: #fff; border: 1px solid #e6ebf1; border-radius: 10px; padding: 11px 12px; color: var(--text); box-shadow: 0 2px 7px rgba(32,49,73,.035); }
     a.road-card:hover { border-color: var(--stage-accent); background: #fbfcff; }
     a.road-card:focus-visible { outline: 2px solid var(--stage-accent); outline-offset: 2px; }
-    .road-card-icon { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; background: var(--stage-label); color: var(--stage-accent); display: grid; place-items: center; font-size: 9px; line-height: 1; }
+    .road-card-icon { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 0; border-radius: 7px; background: var(--stage-label); color: var(--stage-accent); display: grid; place-items: center; }
+    .road-card-icon svg { width: 15px; height: 15px; display: block; }
     .road-card-copy { flex: 1; min-width: 0; }
     .road-card strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.5; }
     .road-card p { margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9099a7; font-size: 11px; line-height: 1.5; }
@@ -5767,6 +5768,36 @@
 
     // Render Paths (with cursor-adjacent hover preview)
     const coursePreviewMap = {};
+    const COURSE_ICONS = {
+      brain: '<path d="M12 18V5a3 3 0 0 0-5.8-1.1A3.5 3.5 0 0 0 4 10a3.5 3.5 0 0 0 1.2 6.2A3 3 0 0 0 12 18Z"/><path d="M12 18V5a3 3 0 0 1 5.8-1.1A3.5 3.5 0 0 1 20 10a3.5 3.5 0 0 1-1.2 6.2A3 3 0 0 1 12 18Z"/><path d="M8 8h1M15 11h1"/>',
+      chip: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+      layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+      code: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/>',
+      train: '<circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="m8 11 8-4M8 13l8 4"/>',
+      chart: '<path d="M4 19h16M6 16v-4m4 4V8m4 8v-6m4 6V5"/>',
+      search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      model: '<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4 8.5 8 4.5 8-4.5M12 13v7"/>',
+      convert: '<path d="M4 8h14m-3-3 3 3-3 3M20 16H6m3-3-3 3 3 3"/>',
+      book: '<path d="M12 7v13M4 5a2 2 0 0 1 2-2h1a5 5 0 0 1 5 4 5 5 0 0 1 5-4h1a2 2 0 0 1 2 2v13h-3a5 5 0 0 0-5 2 5 5 0 0 0-5-2H4V5Z"/>',
+      experiment: '<path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.5 4h9A3 3 0 0 0 19 17l-5-8V3M8 15h8"/>'
+    };
+    function courseIcon(course) {
+      const title = course.title;
+      let type = 'book';
+      if (/AI 基础/i.test(title)) type = 'brain';
+      else if (/^NPU$|^NPU 实践|控核|显存/i.test(title)) type = 'chip';
+      else if (/profiling|评估|基线|追踪|对比/i.test(title)) type = 'chart';
+      else if (/瓶颈|定位/i.test(title)) type = 'search';
+      else if (/训练|微调|SFT|GRPO|学习|策略|并行/i.test(title)) type = 'train';
+      else if (/算子|Kernel|SIMD|Vector|Cube|Attention|RMSNorm/i.test(title)) type = 'code';
+      else if (/转换|编译|导出|量化|ONNX|ATC/i.test(title)) type = 'convert';
+      else if (/调优|优化|图模式|后端|预取|多流/i.test(title)) type = 'settings';
+      else if (/模型|推理|YOLO|CTR|DIN|DSSM|MMOE|Wordle/i.test(title)) type = 'model';
+      else if (/实践|体验|实验/i.test(title)) type = 'experiment';
+      else if (/CANN|框架|工程|课程/i.test(title)) type = 'layers';
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${COURSE_ICONS[type]}</svg>`;
+    }
     function renderPaths() {
       document.getElementById("trackPills").innerHTML = TRACKS.map(t => `<button class="pill-btn ${t.id===activeTrackId?'active':''}" onclick="selectTrack('${t.id}')"><span style="color:${t.color};display:inline-flex;">${ICONS[t.id]}</span>${t.label}</button>`).join("");
       const tr = TRACKS.find(t => t.id === activeTrackId);
@@ -5787,7 +5818,7 @@
         return `<svg class="road-connectors" viewBox="0 0 42 ${height}" preserveAspectRatio="none" aria-hidden="true">${paths}${points.map(y => `<circle cx="0" cy="${y}" r="3"/>`).join("")}<circle cx="42" cy="${middle}" r="3"/></svg>`;
       };
       const branch = (side, group) => `<div class="road-branch ${side}" aria-label="${group.name}">${connectors(group.cards.length)}<div class="road-cards">${group.cards.map(c => {
-        const content = `<span class="road-card-icon" aria-hidden="true">${c.url ? "▶" : "·"}</span><span class="road-card-copy"><strong>${c.title}</strong><p>${c.desc || c.status || "课程规划"}</p></span><span class="road-card-end" aria-hidden="true">${c.url ? "›" : ""}</span>`;
+        const content = `<span class="road-card-icon" aria-hidden="true">${courseIcon(c)}</span><span class="road-card-copy"><strong>${c.title}</strong><p>${c.desc || c.status || "课程规划"}</p></span><span class="road-card-end" aria-hidden="true">${c.url ? "›" : ""}</span>`;
         return c.url ? `<a class="road-card" href="${c.url}" target="_blank" rel="noopener noreferrer" title="${c.title}：${c.desc}">${content}</a>` : `<div class="road-card" title="${c.title}：${c.desc}">${content}</div>`;
       }).join("")}</div></div>`;
       document.getElementById("stageList").innerHTML = `<div class="roadmap">${path.stages.map((stage, i) => `<section class="road-stage"><div class="road-stage-head"><div class="road-stage-pill">${String(i+1).padStart(2,"0")} · ${stage.title}</div></div><div class="road-stage-grid">${branch("left", stage.left)}<div class="road-stage-main"><div class="road-stage-kicker">阶段 ${String(i+1).padStart(2,"0")} <span>${stage.time}</span></div><h3>${stage.title}</h3><p>阶段目标：${stage.outcome}</p></div>${branch("right", stage.right)}</div></section>`).join("")}</div>`;
