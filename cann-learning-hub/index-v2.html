@@ -658,7 +658,7 @@
     .road-stage:nth-child(5n + 4) { --stage-fill-base: #fffaf5; --stage-border-base: #ebd2bc; --stage-accent-base: #b98c68; --stage-label-base: #fff0df; --stage-next: #e8d9b9; }
     .road-stage:nth-child(5n + 5) { --stage-fill-base: #fffbf4; --stage-border-base: #e8d9b9; --stage-accent-base: #aa935d; --stage-label-base: #fcf3de; --stage-next: #bad0ec; }
     @supports (color: color-mix(in srgb, red, white)) {
-      .roadmap[data-track] .road-stage { --stage-fill:color-mix(in srgb,var(--stage-fill-base) 86%,var(--track-tint)); --stage-border:color-mix(in srgb,var(--stage-border-base) 74%,var(--track-accent)); --stage-accent:color-mix(in srgb,var(--stage-accent-base) 72%,var(--track-accent)); --stage-label:color-mix(in srgb,var(--stage-label-base) 82%,var(--track-tint)); }
+      .roadmap[data-track] .road-stage { --stage-fill:color-mix(in srgb,var(--stage-fill-base) 95%,var(--track-tint)); --stage-border:color-mix(in srgb,var(--stage-border-base) 94%,var(--track-accent)); --stage-accent:color-mix(in srgb,var(--stage-accent-base) 90%,var(--track-accent)); --stage-label:color-mix(in srgb,var(--stage-label-base) 94%,var(--track-tint)); }
     }
     .road-stage:before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(to bottom, var(--stage-border) 0%, var(--stage-border) 65%, var(--stage-next) 100%); }
     .road-stage:last-child:before { bottom: 34px; background: var(--stage-border); }
