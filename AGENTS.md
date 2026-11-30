@@ -9739,4 +9739,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - `cann-learning-hub/index-v2.html` 的 `#blogs` 将行业文章默认收敛为 12 篇并支持展开、最新 / 最热排序、分类筛选、技术关键词检索；补齐两张置顶精选卡、整行跳转文章行、紧凑的右侧示例作者与热度榜。`2026-9` 日期渲染统一为 `2026-09`，Qwen 标签保留实际型号（不把 Qwen2.5 错标成 Qwen3）。
 - 科研案例区显示 4 个明确标注为「选题示例 · 非已发布」的卡片，不虚构文章 URL；作者数、点赞数、阅读量均明确标作演示示例。54 篇行业文章沿用现有 `BLOGS` 仓库清单及 GitCode 直达链接（H：既有仓库快照），选题文字为界面示例（L：待真实投稿替换）。小尺寸校徽与一课多校渲染沿用前一轮已推送实现。未改变页面序列或 API / Host / Application 边界。
-- `node --check /tmp/cann-learning-hub-inline.js` 与 `git diff --check -- cann-learning-hub/index-v2.html` 通过。浏览器对本地 `file://` 页面预览被安全策略拒绝，因此本轮没有视觉浏览器核验；提交、推送与 Pages 状态待完成。
+- `node --check /tmp/cann-learning-hub-inline.js` 与 `git diff --check` 通过。浏览器对本地 `file://` 页面预览被安全策略拒绝，因此没有本地视觉浏览器核验；提交 `9fc1a0a0` 已推送到 `origin/main`。Pages 于 2026-11-30 15:00 UTC 返回 HTTP 200，远端 HTML 已核对包含排序、科研选题、作者榜与 12 篇分页代码。无未决事项。
