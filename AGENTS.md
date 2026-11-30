@@ -9701,3 +9701,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户所选双栏布局更新 `cann-learning-hub/index-v2.html` 技术博客 Tab：行业 / 科研二级分类、算子 / 推理 / 训练即时筛选、全字段搜索、新建 / 投稿入口、优质博主与热度榜待数据接入状态、近期编辑精选。
 - 行业文章 54 条从 `reference/gitcode-production-2026-11-26/README.repo.md` 的可复核清单生成并链接至对应 GitCode 文件（H：仓库快照）；科研案例依该快照当前空列表，展示征集空状态并链接投稿模板。作者和阅读热度暂缺真实字段，因此未编造榜单。没有改变其他 Tab 或 API / Host / Application 边界。差异检查、提交推送及 Pages 发布见本轮记录。
+
+### 2026-11-30（高校教学专区结构）
+
+- 按用户定义将高校教学 Tab 的教学方案组织为 00–04 五个课程分区，后续接三档排课卡：2 天、1–4 周（卡内切换 1/2/4 周）、16 周，呈现课程组合、实验和考核；其下独立「课程共建专区」展示高校自建的 13 门课程。
+- 排课来源为现有 `PERIOD_COURSES` 页面方案；标识为参考安排，不扩展未经确认的具体课表事实。共建课程来源 `reference/gitcode-production-2026-11-26/README.repo.md`（H：仓库快照），列出 13 校 / 课程及状态。未改其他 Tab 或 API / Host / Application 边界。差异检查、提交推送、Pages 发布见本轮记录。
