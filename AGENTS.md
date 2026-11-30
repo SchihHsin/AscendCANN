@@ -9728,3 +9728,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户新一轮 UI 建议，`cann-learning-hub/index-v2.html` 高校教学区增加浅冷灰蓝专题头区及 135 / 6 / 13 三组计数；五枚分区卡加强选中层级；课程表格调整为无竖线清单样式，并为排课 / 初稿 / 规划加入语义状态胶囊。
 - 三档排课卡移除 3px 粗色顶条，改用 1px 边线与轻淡角落渐色，保留 Flex 等高及底部考核对齐。13 门高校共建课程加入方向筛选、编号、学科与学校信息、右侧直达链接；保持双列独立专区。此前静态顶栏角标已删除。课程计数取自当前页 00 / 03 分区和 `UNIVERSITY_COBUILDS` 13 项（H：页面现有数据），没有新增课程事实；不影响页面序列或 API / Host / Application 边界。
 - 浏览器预览验证头区、表格、三卡等高、13 项双列、方向筛选（AI 与应用显示 4 项）及无控制台错误；`node --check` 与 `git diff --check` 通过。提交 `beeb790b` 已推送至 `origin/main`，Pages 返回 HTTP 200，已核实头区、状态胶囊、浅色排课卡、13 门共建课程及无歧义角标。方向筛选由客户端脚本渲染，已在本地浏览器交互验证。无未决事项。
+
+### 2026-11-30（课程共建学校关系与校徽）
+
+- `cann-learning-hub/index-v2.html` 的共建课程数据改用 `schools: []`，卡片渲染支持一门课程关联多所学校；当前仓库课程清单每项仅列一所贡献学校，因此没有擅自增加学校关系。头图区计数明确为「13 门共建课程」，避免被读成 13 所学校。
+- 学校标识缩至 17px 并改为完整 contain 呈现，弱化边框；使用可辨认的官方校徽资源，浅色背景不适用的反白源改用学校简称回退。来源记录在 `cann-learning-hub/assets/university-logos/sources.json`；课程事实依据 `reference/gitcode-production-2026-11-26/README.repo.md`（H：仓库快照）。不影响页面序列或 API / Host / Application 边界。
+- 本地浏览器检查了 13 门卡片、各校名称及缩小后的标识，`node --check` 与 `git diff --check` 通过。提交、推送及 Pages 发布状态见本轮记录；无未决事项。
