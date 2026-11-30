@@ -9679,3 +9679,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求将 `cann-learning-hub/index-v2.html` 路径分支调整为圆角直角虚线，端点使用白描边实心圆，中央阶段卡使用上深下浅的浅色渐变；保留课程内容和导航。窄屏沿用线性布局。
 - 依据用户明确视觉要求；不影响 API / Host / Application 边界。脚本及差异检查、提交和 Pages 发布见本轮 Git 记录。
+
+### 2026-11-30（课程标题背景）
+
+- 按用户要求，`cann-learning-hub/index-v2.html` 自主学习课程标题区使用与首页 Hero 一致的浅色渐变；五条方向共用该标题样式。仅调整背景，不影响内容、页面序列及 API / Host / Application 边界。差异检查、提交与发布见本轮 Git 记录。
