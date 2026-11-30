@@ -9732,5 +9732,5 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（课程共建学校关系与校徽）
 
 - `cann-learning-hub/index-v2.html` 的共建课程数据改用 `schools: []`，卡片渲染支持一门课程关联多所学校；当前仓库课程清单每项仅列一所贡献学校，因此没有擅自增加学校关系。头图区计数明确为「13 门共建课程」，避免被读成 13 所学校。
-- 学校标识缩至 17px 并改为完整 contain 呈现，弱化边框；使用可辨认的官方校徽资源，浅色背景不适用的反白源改用学校简称回退。来源记录在 `cann-learning-hub/assets/university-logos/sources.json`；课程事实依据 `reference/gitcode-production-2026-11-26/README.repo.md`（H：仓库快照）。不影响页面序列或 API / Host / Application 边界。
-- 本地与线上浏览器检查了 13 门卡片、各校名称及缩小后的标识；`node --check` 与 `git diff --check` 通过。代码提交 `24c8131a` 已推送至 `origin/main`；Pages 页面及 8 个校徽资源均返回 HTTP 200，线上内容已核对更新。无未决事项。
+- 学校标识缩至 17px 并改为完整校徽展示，弱化边框；13 所学校均有独立官方 Logo 资源，6 个白色反白版在浅色卡片上转换为深色单色显示。Logo 来源记录在 `cann-learning-hub/assets/university-logos/sources.json`；课程事实依据 `reference/gitcode-production-2026-11-26/README.repo.md`（H：仓库快照）。不影响页面序列或 API / Host / Application 边界。
+- 本地浏览器检查了 13 门卡片、各校名称及缩小后的 Logo；`node --check` 与 `git diff --check` 通过。最新校徽资源修订的提交及 Pages 发布状态见本轮 Git 记录。

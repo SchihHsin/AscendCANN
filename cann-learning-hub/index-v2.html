@@ -770,7 +770,8 @@
     .cobuild-school-list { min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
     .cobuild-school-chip { min-width:0; display:inline-flex; align-items:center; gap:5px; color:#657286; }
     .cobuild-school-logo-frame { position:relative; width:17px; height:17px; flex:0 0 17px; display:grid; place-items:center; overflow:hidden; border-radius:50%; background:#f3f5f8; }
-    .cobuild-school-logo { display:block; width:15px; height:15px; object-fit:contain; object-position:center; }
+    .cobuild-school-logo { display:block; width:15px; height:15px; object-fit:cover; object-position:left center; }
+    .cobuild-school-logo-mono { filter:brightness(0) saturate(100%); }
     .cobuild-school-mark { position:absolute; inset:0; display:grid; place-items:center; border-radius:50%; background:#edf1f6; color:#63738a; font-size:7px; font-weight:700; letter-spacing:-.2px; }
     .cobuild-school-mark[hidden] { display:none; }
     .cobuild-school-name { max-width:130px; overflow:hidden; color:#6d798a; font-size:9.5px; text-overflow:ellipsis; white-space:nowrap; }
@@ -4350,10 +4351,12 @@
     ];
 
     const UNIVERSITY_SCHOOL_LOGOS = {
-      "上海交通大学":"sjtu.png", "北京航空航天大学":"buaa.jpg", "华南理工大学":"scut.jpg",
-      "北京师范大学":"bnu.png", "深圳职业技术大学":"szpu.png", "哈尔滨工业大学":"hit.png",
-      "哈尔滨工业大学（威海）":"hit.png", "中国科学技术大学":"ustc.ico"
+      "华中科技大学":"hust.png", "东南大学":"seu.png", "哈尔滨工业大学（威海）":"hitwh.png",
+      "南京信息工程大学":"nuist.png", "上海交通大学":"sjtu.png", "北京航空航天大学":"buaa.jpg",
+      "华南理工大学":"scut.jpg", "华东师范大学":"ecnu.svg", "北京师范大学":"bnu.png",
+      "深圳职业技术大学":"szpu.png", "哈尔滨工业大学":"hit.png", "中国科学技术大学":"ustc.ico", "北京林业大学":"bjfu.svg"
     };
+    const UNIVERSITY_SCHOOL_MONO_LOGOS = new Set(["华中科技大学","东南大学","哈尔滨工业大学（威海）","南京信息工程大学","华东师范大学","北京林业大学"]);
     const UNIVERSITY_SCHOOL_MARKS = {
       "华中科技大学":"华科", "东南大学":"东大", "哈尔滨工业大学（威海）":"哈工威",
       "南京信息工程大学":"南信", "华东师范大学":"华师", "北京林业大学":"北林"
@@ -4392,7 +4395,8 @@
         const schoolMarkup = c.schools.map(name => {
           const logo = UNIVERSITY_SCHOOL_LOGOS[name];
           const mark = UNIVERSITY_SCHOOL_MARKS[name] || name.replace(/大学|技术|职业/g, "").slice(0,2);
-          const logoMarkup = logo ? `<img class="cobuild-school-logo" src="assets/university-logos/${logo}" alt="${name}校徽" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cobuild-school-mark" hidden>${mark}</span>` : `<span class="cobuild-school-mark">${mark}</span>`;
+          const monoClass = UNIVERSITY_SCHOOL_MONO_LOGOS.has(name) ? " cobuild-school-logo-mono" : "";
+          const logoMarkup = logo ? `<img class="cobuild-school-logo${monoClass}" src="assets/university-logos/${logo}" alt="${name}校徽" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cobuild-school-mark" hidden>${mark}</span>` : `<span class="cobuild-school-mark">${mark}</span>`;
           return `<span class="cobuild-school-chip" title="${name}"><span class="cobuild-school-logo-frame">${logoMarkup}</span><span class="cobuild-school-name">${name}</span></span>`;
         }).join("");
         return `<a class="cobuild-course-card" href="https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/${c.path}" target="_blank" rel="noopener noreferrer"><span class="cobuild-index">${index}</span><span class="cobuild-course-main"><span class="cobuild-course-meta"><span class="cobuild-course-discipline">${c.discipline}</span><span class="cobuild-school-list">${schoolMarkup}</span></span><h3>${c.title}</h3></span><span class="cobuild-course-go"><span class="cobuild-course-status">${c.status}</span><span>查看课程 ↗</span></span></a>`;
