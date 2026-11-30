@@ -9696,3 +9696,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（自主学习路径中轴配色）
 
 - 按用户反馈，`cann-learning-hub/index-v2.html` 的课程路径中轴按阶段色块分段并向下一阶段平滑过渡，替换统一蓝色；窄屏沿左侧路径保持相同规则。仅调整视觉，不影响课程、页面序列或 API / Host / Application 边界。差异检查及发布见 Git 记录。
+
+### 2026-11-30（技术博客社区阵地）
+
+- 按用户所选双栏布局更新 `cann-learning-hub/index-v2.html` 技术博客 Tab：行业 / 科研二级分类、算子 / 推理 / 训练即时筛选、全字段搜索、新建 / 投稿入口、优质博主与热度榜待数据接入状态、近期编辑精选。
+- 行业文章 54 条从 `reference/gitcode-production-2026-11-26/README.repo.md` 的可复核清单生成并链接至对应 GitCode 文件（H：仓库快照）；科研案例依该快照当前空列表，展示征集空状态并链接投稿模板。作者和阅读热度暂缺真实字段，因此未编造榜单。没有改变其他 Tab 或 API / Host / Application 边界。差异检查、提交推送及 Pages 发布见本轮记录。
