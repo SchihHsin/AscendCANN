@@ -647,18 +647,25 @@
     .roadmap-intro[data-track="recsys"] { background: linear-gradient(115deg, #fff1e3, #fffaf5); }
     .roadmap-intro h2 { font-size: 18px; line-height: 1.45; }
     .roadmap-intro p { color: var(--text-secondary); margin-top: 5px; }
+    .roadmap-intro .roadmap-meta span { border-color: color-mix(in srgb, var(--track-accent, #6176bd) 15%, #e9edf4); }
+    .roadmap-intro .roadmap-meta span:last-child { color: var(--track-accent, #6176bd); background: color-mix(in srgb, var(--track-tint, #eef2ff) 78%, #fff); }
     .roadmap-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .roadmap-meta span { background: white; color: #697488; border: 1px solid #e9edf4; border-radius: 5px; padding: 3px 8px; font-size: 12px; }
     .roadmap { position: relative; padding: 4px 0 32px; }
-    .road-stage { --stage-fill: #f5f9ff; --stage-border: #bad0ec; --stage-accent: #548ac0; --stage-label: #e8f2ff; --stage-next: #b8dfca; position: relative; padding-bottom: 34px; }
-    .road-stage:nth-child(5n + 2) { --stage-fill: #f5fcf8; --stage-border: #b8dfca; --stage-accent: #549b77; --stage-label: #e5f7ed; --stage-next: #d1c4e8; }
-    .road-stage:nth-child(5n + 3) { --stage-fill: #faf8ff; --stage-border: #d1c4e8; --stage-accent: #8972ad; --stage-label: #f0eafa; --stage-next: #ebd2bc; }
-    .road-stage:nth-child(5n + 4) { --stage-fill: #fffaf5; --stage-border: #ebd2bc; --stage-accent: #b98c68; --stage-label: #fff0df; --stage-next: #e8d9b9; }
-    .road-stage:nth-child(5n + 5) { --stage-fill: #fffbf4; --stage-border: #e8d9b9; --stage-accent: #aa935d; --stage-label: #fcf3de; --stage-next: #bad0ec; }
+    .road-stage { --stage-fill-base: #f5f9ff; --stage-border-base: #bad0ec; --stage-accent-base: #548ac0; --stage-label-base: #e8f2ff; --stage-next: #b8dfca; --stage-fill:var(--stage-fill-base); --stage-border:var(--stage-border-base); --stage-accent:var(--stage-accent-base); --stage-label:var(--stage-label-base); position: relative; padding-bottom: 34px; }
+    .road-stage:nth-child(5n + 2) { --stage-fill-base: #f5fcf8; --stage-border-base: #b8dfca; --stage-accent-base: #549b77; --stage-label-base: #e5f7ed; --stage-next: #d1c4e8; }
+    .road-stage:nth-child(5n + 3) { --stage-fill-base: #faf8ff; --stage-border-base: #d1c4e8; --stage-accent-base: #8972ad; --stage-label-base: #f0eafa; --stage-next: #ebd2bc; }
+    .road-stage:nth-child(5n + 4) { --stage-fill-base: #fffaf5; --stage-border-base: #ebd2bc; --stage-accent-base: #b98c68; --stage-label-base: #fff0df; --stage-next: #e8d9b9; }
+    .road-stage:nth-child(5n + 5) { --stage-fill-base: #fffbf4; --stage-border-base: #e8d9b9; --stage-accent-base: #aa935d; --stage-label-base: #fcf3de; --stage-next: #bad0ec; }
+    @supports (color: color-mix(in srgb, red, white)) {
+      .roadmap[data-track] .road-stage { --stage-fill:color-mix(in srgb,var(--stage-fill-base) 86%,var(--track-tint)); --stage-border:color-mix(in srgb,var(--stage-border-base) 74%,var(--track-accent)); --stage-accent:color-mix(in srgb,var(--stage-accent-base) 72%,var(--track-accent)); --stage-label:color-mix(in srgb,var(--stage-label-base) 82%,var(--track-tint)); }
+    }
     .road-stage:before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(to bottom, var(--stage-border) 0%, var(--stage-border) 65%, var(--stage-next) 100%); }
     .road-stage:last-child:before { bottom: 34px; background: var(--stage-border); }
     .road-stage-head { position: relative; z-index: 2; text-align: center; margin-bottom: 22px; }
     .road-stage-pill { display: inline-block; background: var(--stage-label); color: var(--stage-accent); border-radius: 99px; font-size: 12px; font-weight: 600; padding: 5px 13px; }
+    #trackPills .pill-btn.active { color:var(--track-accent); background:var(--track-tint); box-shadow:inset 0 -2px 0 var(--track-accent); }
+    #trackPills .pill-btn.active .ico { color:var(--track-accent)!important; }
     .road-stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px) minmax(0, 1fr); gap: 42px; align-items: center; }
     .road-stage-main { position: relative; z-index: 1; min-width: 0; padding: 16px 18px; background: linear-gradient(180deg, var(--stage-label), var(--stage-fill)); border: 1px solid var(--stage-border); border-radius: 12px; box-shadow: 0 4px 12px rgba(65,84,112,.04); }
     .road-stage-kicker { display: flex; align-items: center; gap: 8px; color: var(--stage-accent); font-size: 11px; }
@@ -3491,7 +3498,7 @@
 
     const TRACKS = [
       {
-        id: "train", label: "大模型训练", color: "#4f46e5",
+        id: "train", label: "大模型训练", color: "#4f46e5", bg: "#eef2ff",
         audience: "大模型算法 / 训练平台开发者", duration: "约 12~16 小时", difficulty: "中级 → 高级", output: "千亿并行训练 & SwanLab 微调",
         stages: [
           {
@@ -3515,7 +3522,7 @@
         ]
       },
       {
-        id: "infer", label: "大模型推理", color: "#0891b2",
+        id: "infer", label: "大模型推理", color: "#0891b2", bg: "#ecfeff",
         audience: "推理引擎 / 服务部署工程师", duration: "约 10~14 小时", difficulty: "中级 → 高级", output: "高吞吐 vLLM-Ascend 服务",
         stages: [
           {
@@ -3539,7 +3546,7 @@
         ]
       },
       {
-        id: "operator", label: "算子开发", color: "#7c3aed",
+        id: "operator", label: "算子开发", color: "#7c3aed", bg: "#f5f3ff",
         audience: "HPC / Ascend C 算子工程师", duration: "约 18~24 小时", difficulty: "中级 → 专家", output: "融合算子编写与性能调优",
         stages: [
           {
@@ -3563,7 +3570,7 @@
         ]
       },
       {
-        id: "app", label: "应用开发", color: "#059669",
+        id: "app", label: "应用开发", color: "#059669", bg: "#ecfdf5",
         audience: "CV / 端云应用开发工程师", duration: "约 8~10 小时", difficulty: "初级 → 中级", output: "ACL + DVPP 离线推理流水线",
         stages: [
           {
@@ -3578,7 +3585,7 @@
         ]
       },
       {
-        id: "recsys", label: "推荐系统", color: "#ea580c",
+        id: "recsys", label: "推荐系统", color: "#ea580c", bg: "#fff7ed",
         audience: "搜广推算法 / AI 应用开发者", duration: "约 10~12 小时", difficulty: "中级", output: "CTR 排序 + 召回 & RAG 问答",
         stages: [
           {
@@ -6724,11 +6731,13 @@
       return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${COURSE_ICONS[type]}</svg>`;
     }
     function renderPaths() {
-      document.getElementById("trackPills").innerHTML = TRACKS.map(t => `<button class="pill-btn ${t.id===activeTrackId?'active':''}" onclick="selectTrack('${t.id}')"><span style="color:${t.color};display:inline-flex;">${ICONS[t.id]}</span>${t.label}</button>`).join("");
+      document.getElementById("trackPills").innerHTML = TRACKS.map(t => `<button class="pill-btn ${t.id===activeTrackId?'active':''}" data-track-pill="${t.id}" style="--track-accent:${t.color};--track-tint:${t.bg};" onclick="selectTrack('${t.id}')"><span style="color:${t.color};display:inline-flex;">${ICONS[t.id]}</span>${t.label}</button>`).join("");
       const tr = TRACKS.find(t => t.id === activeTrackId);
       const path = ROADMAPS[activeTrackId];
       document.getElementById("trackMetaStrip").className = "roadmap-intro";
       document.getElementById("trackMetaStrip").dataset.track = tr.id;
+      document.getElementById("trackMetaStrip").style.setProperty("--track-accent", tr.color);
+      document.getElementById("trackMetaStrip").style.setProperty("--track-tint", tr.bg);
       document.getElementById("trackMetaStrip").innerHTML = `<h2>${path.title}</h2><p>${tr.label} · 从基础认知到任务实践与进阶优化</p><div class="roadmap-meta">${path.meta.map(m => `<span>${m}</span>`).join("")}<span>课程规划</span></div>`;
       const connectors = count => {
         const height = count * 70 + (count - 1) * 8;
@@ -6746,7 +6755,7 @@
         const content = `<span class="road-card-icon" aria-hidden="true">${courseIcon(c)}</span><span class="road-card-copy"><strong>${c.title}</strong><p>${c.desc || c.status || "课程规划"}</p></span><span class="road-card-end" aria-hidden="true">${c.url ? "›" : ""}</span>`;
         return c.url ? `<a class="road-card" href="${c.url}" target="_blank" rel="noopener noreferrer" title="${c.title}：${c.desc}">${content}</a>` : `<div class="road-card" title="${c.title}：${c.desc}">${content}</div>`;
       }).join("")}</div></div>`;
-      document.getElementById("stageList").innerHTML = `<div class="roadmap">${path.stages.map((stage, i) => `<section class="road-stage"><div class="road-stage-head"><div class="road-stage-pill">${String(i+1).padStart(2,"0")} · ${stage.title}</div></div><div class="road-stage-grid">${branch("left", stage.left)}<div class="road-stage-main"><div class="road-stage-kicker">阶段 ${String(i+1).padStart(2,"0")} <span>${stage.time}</span></div><h3>${stage.title}</h3><p>阶段目标：${stage.outcome}</p></div>${branch("right", stage.right)}</div></section>`).join("")}</div>`;
+      document.getElementById("stageList").innerHTML = `<div class="roadmap" data-track="${tr.id}" style="--track-accent:${tr.color};--track-tint:${tr.bg};">${path.stages.map((stage, i) => `<section class="road-stage"><div class="road-stage-head"><div class="road-stage-pill">${String(i+1).padStart(2,"0")} · ${stage.title}</div></div><div class="road-stage-grid">${branch("left", stage.left)}<div class="road-stage-main"><div class="road-stage-kicker">阶段 ${String(i+1).padStart(2,"0")} <span>${stage.time}</span></div><h3>${stage.title}</h3><p>阶段目标：${stage.outcome}</p></div>${branch("right", stage.right)}</div></section>`).join("")}</div>`;
     }
 
     function selectTrack(id) { activeTrackId = id; renderPaths(); }
