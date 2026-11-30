@@ -2176,6 +2176,18 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
 #p11e .ch-src span{display:block;margin-top:.25vh;font-family:'HarmonyOS Sans SC','Noto Sans SC',sans-serif;
   font-size:9.6px;font-weight:600;color:#B3403A;letter-spacing:0}
+
+/* P11f 防挤压：表格不允许被 flex 压扁（否则行会溢出到下面那张卡上） */
+#p11f .trp-tbl2{flex:0 0 auto}
+/* 矮窗口（如 125% 缩放 / 笔记本小窗）收紧行高与间距，保证整块仍能放下 */
+@media (max-height: 850px){
+  #p11f .trp-wrap{gap:1.3vh}
+  #p11f .t2-row{padding:1.15vh 0}
+  #p11f .t2-row.hd{padding:.7vh 0 .8vh}
+  #p11f .t2-row.res{padding:1.5vh 1vw}
+  #p11f .t2-big{font-size:15px}
+  #p11f .t2-av{width:36px;height:36px}
+}
 </style>
 </head>
 <body>
