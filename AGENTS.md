@@ -9769,3 +9769,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户反馈，移除 `#blogs` 右侧栏的 `position: sticky`、视口最大高度与 `overflow: auto`，使左右栏随页面统一滚动、不再形成嵌套滚动区。未改文章内容、排序或筛选逻辑。
 - 页面结构来源为现有 HTML（H：页面本身）。`git diff --check` 与内联脚本 `node --check` 通过。提交 `ed1f9286` 已推送，Pages build `1418275306` 状态 built；线上已确认 `.blog-sidebar` 无 sticky / 独立 overflow。无未决事项。
+
+### 2026-12-01（自主学习新增全局拓扑 Tab）
+
+- 在「自主学习」内新增「全局拓扑」视图，与「场景化主线」「周期精品课」通过同一组 Tab 切换；按截图中的节点连线和浅色主题呈现主线 → 递进阶段 → 课程，选中课程后在右侧展示已有 `.ipynb` 课时与资料直达。跨主线复用的基础课程按现有路线数据显示；没有 Notebook 的节点不伪造课时链接。
+- 数据来自页面现有 `TRACKS`、`ROADMAPS` 与 `SKILL_JOURNEYS`（H：可复核页面数据和已存 GitCode 课时链接），未改变主页面 Tab 序列、课程来源或 API / Host / Application 层边界。
+- 内联脚本 `node --check` 与 `git diff --check` 通过。尝试本地浏览器预览时，浏览器安全策略拒绝 `file://`，因此未完成本地视觉浏览器核验；发布状态待推送后核对。
