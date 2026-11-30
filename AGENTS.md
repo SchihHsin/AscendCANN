@@ -9710,3 +9710,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（主导航 Tab 地址同步）
 
 - 按用户要求，`cann-learning-hub/index-v2.html` 的总览、自主学习、高校教学、技术博客 Tab 使用 `#overview` / `#paths` / `#map` / `#blogs` 更新 URL；加载时按 hash 恢复，浏览器前进 / 后退同步切页。兼容所有现有 `switchTab` 调用，未改变其他页面和 API / Host / Application 边界。差异检查与推送发布见本轮 Git 记录。
+
+### 2026-11-30（修复主导航 Tab 点击失效）
+
+- 线上复现发现，主导航首次初始化调用 `switchTab()` 时，悬浮卡片 `hoverCard` 尚处于 `const` 暂时性死区；`hideHoverCard()` 抛出 ReferenceError，导致脚本后续的点击监听未注册。将首次 Tab 初始化移至悬浮卡片初始化之后，保留 URL hash 恢复与点击监听。
+- 依据线上控制台错误及 DOM 行为（H：直接运行观察）；不影响页面序列或 API / Host / Application 边界。将检查线上版本及本地修复后的点击、地址变化与前进/后退行为，并推送 Pages。

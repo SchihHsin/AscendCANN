@@ -4957,7 +4957,6 @@
       if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
     }
     window.addEventListener("popstate", () => switchTab(tabFromLocation(), { updateUrl: false }));
-    switchTab(tabFromLocation(), { updateUrl: false, scroll: false });
 
     document.getElementById("mainTabs").addEventListener("click", e => {
       const btn = e.target.closest("[data-tab]");
@@ -4989,6 +4988,7 @@
       hoverCard.style.top = `${y}px`;
     }
     function hideHoverCard() { hoverCard.classList.remove("visible"); }
+    switchTab(tabFromLocation(), { updateUrl: false, scroll: false });
 
     // Render Overview & Conversational AI Matcher
     let aiHistory = [];
