@@ -619,6 +619,35 @@
     @media (max-width: 960px) { .university-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .university-overview { grid-template-columns: 1fr; } .university-overview button { min-height: 0; } }
 
+    /* 按阶段展开的场景化学习路径 */
+    .roadmap-intro { margin: 20px 0 28px; padding: 22px 26px; border-radius: 14px; background: linear-gradient(112deg,#f2f6ff,#f9f5ff 70%,#fff7f7); }
+    .roadmap-intro h2 { font-size: 19px; line-height: 1.45; }
+    .roadmap-intro p { color: var(--text-secondary); margin-top: 6px; }
+    .roadmap-intro .roadmap-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .roadmap-intro .roadmap-meta span { background: rgba(255,255,255,.75); color: #5a6275; border-radius: 6px; padding: 4px 9px; }
+    .roadmap { position: relative; padding: 0 0 18px; }
+    .roadmap:before { content: ''; position: absolute; top: 32px; bottom: 32px; left: 50%; width: 7px; transform: translateX(-50%); border-radius: 8px; background: linear-gradient(180deg,#596fd0,#a68bbd 55%,#e0e5ef); }
+    .road-stage { position: relative; padding: 0 0 38px; }
+    .road-stage-head { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; margin-bottom: 18px; }
+    .road-stage-pill { background: linear-gradient(100deg,#3865c1,#7060b5); color: #fff; font-weight: 600; padding: 6px 16px; border-radius: 99px; box-shadow: 0 2px 6px #7688bf38; }
+    .road-stage-time { background: white; color: var(--text-muted); padding: 1px 8px; border-radius: 99px; font-size: 11px; }
+    .road-stage-grid { display: grid; grid-template-columns: minmax(0,1fr) 88px minmax(0,1fr); align-items: start; gap: 0; }
+    .road-branch { position: relative; background: #f8f9fc; border: 1px solid #e7eaf1; border-radius: 12px; padding: 14px; min-width: 0; }
+    .road-branch:after { content: ''; position: absolute; top: 27px; width: 44px; height: 1px; background: #8297c6; }
+    .road-branch.left:after { right: -44px; } .road-branch.right:after { left: -44px; }
+    .road-branch-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 11px; }
+    .road-branch-head strong { font-size: 14px; } .road-branch-head span { color: #848d9b; font-size: 11px; }
+    .road-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+    .road-card { display: flex; flex-direction: column; min-height: 102px; background: white; border: 1px solid #e2e7f0; border-radius: 9px; padding: 12px 13px; color: var(--text); }
+    a.road-card:hover { border-color: #8195d2; box-shadow: 0 5px 16px #35528c12; }
+    a.road-card:focus-visible { outline: 2px solid #5575cb; outline-offset: 2px; }
+    .road-card strong { font-size: 13px; line-height: 1.5; } .road-card p { margin-top: 5px; color: var(--text-secondary); font-size: 12px; line-height: 1.55; }
+    .road-card small { margin-top: auto; padding-top: 9px; color: #6479b8; font-size: 11px; }
+    .road-axis { position: relative; min-height: 50px; } .road-axis:after { content: ''; display: block; position: absolute; top: 22px; left: 50%; width: 12px; height: 12px; border: 3px solid white; background: #647ac1; border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 0 1px #8b9ac5; }
+    .road-outcome { position: relative; z-index: 1; margin: 16px auto 0; width: fit-content; max-width: 80%; text-align: center; background: #fff; border: 1px solid #e5e9f1; border-radius: 99px; padding: 6px 14px; color: #68738b; font-size: 12px; }
+    @media(max-width: 850px) { .roadmap:before { left: 11px; } .road-stage { padding-left: 30px; } .road-stage-head { align-items: flex-start; } .road-stage-grid { grid-template-columns: 1fr; gap: 10px; } .road-axis { display:none; } .road-branch:after { display:none; } .road-outcome { margin-left: 0; max-width:100%; border-radius:10px; } }
+    @media(max-width: 500px) { .road-cards { grid-template-columns: 1fr; } .roadmap-intro { padding: 18px; } }
+
     /* Overview Block 4: Explore Other Tabs Entry Cards */
     .explore-grid {
       display: grid;
@@ -3115,11 +3144,11 @@
     };
 
     const DIRECTIONS = [
-      { id: "train", trackId: "train", name: "大模型训练", tag: "主线一", color: "#4f46e5", bg: "#eef2ff", desc: "覆盖 PyTorch 迁移、SwanLab LoRA 微调、多卡混合精度、MindSpeed 3D 并行与 HCCL 通信优化。", meta: "约 12~16 小时 · 中级→高级", go: "进入训练主线 →" },
-      { id: "infer", trackId: "infer", name: "大模型推理", tag: "主线二", color: "#0891b2", bg: "#ecfeff", desc: "掌握 vLLM-Ascend 高并发部署、KV Cache 显存优化、ModelSlim W8A8 量化与 PD 分离架构。", meta: "约 10~14 小时 · 中级→高级", go: "进入推理主线 →" },
-      { id: "operator", trackId: "operator", name: "Ascend C 算子开发", tag: "主线三", color: "#7c3aed", bg: "#f5f3ff", desc: "深入 AI Core 架构、Vector/Cube 三级流水线、动态 Tiling 切分、融合算子与 msProf 剖析调优。", meta: "约 18~24 小时 · 中级→专家", go: "进入算子主线 →" },
-      { id: "app", trackId: "app", name: "离线推理应用", tag: "主线四", color: "#059669", bg: "#ecfdf5", desc: "系统学习 ATC 模型编译转换、ACL 同步/异步多流推理、DVPP 硬件媒体加速与 YOLO 端到端检测实践。", meta: "约 8~10 小时 · 初级→中级", go: "进入应用主线 →" },
-      { id: "recsys", trackId: "recsys", name: "推荐系统与 RAG 应用", tag: "主线五", color: "#ea580c", bg: "#fff7ed", desc: "跑通 RecSDK 稀疏特征 Embedding 加速、CTR 精排 + 双塔向量召回全链路，以及大模型 RAG 知识库问答。", meta: "约 10~12 小时 · 中级", go: "进入推荐主线 →" }
+      { id: "train", trackId: "train", name: "大模型训练", tag: "主线一", color: "#4f46e5", bg: "#eef2ff", desc: "围绕 Qwen3 Wordle 任务，从 SFT、RL 到算子、通信与训练性能优化。", meta: "约 12~16 小时 · 中级→高级", go: "进入训练主线 →" },
+      { id: "infer", trackId: "infer", name: "大模型推理", tag: "主线二", color: "#0891b2", bg: "#ecfeff", desc: "以 Qwen3-8B 为主线，依次跑通推理、融合、量化与图模式调优。", meta: "约 10 小时 · 分阶段学习", go: "进入推理主线 →" },
+      { id: "operator", trackId: "operator", name: "Ascend C 算子开发", tag: "主线三", color: "#7c3aed", bg: "#f5f3ff", desc: "深入 AI Core 架构、Vector/Cube 三级流水线、动态 Tiling 切分、融合算子与 msProf 剖析调优。", meta: "约 20 小时 · 分阶段学习", go: "进入算子主线 →" },
+      { id: "app", trackId: "app", name: "离线推理应用", tag: "主线四", color: "#059669", bg: "#ecfdf5", desc: "以 YOLOv13 为例，完成 ONNX 转换、ACL 离线推理和多流调优。", meta: "约 6 小时 · 分阶段学习", go: "进入应用主线 →" },
+      { id: "recsys", trackId: "recsys", name: "推荐系统", tag: "主线五", color: "#ea580c", bg: "#fff7ed", desc: "从 CTR 排序到召回、多任务建模、工程化和 NPU 推理优化。", meta: "约 8 小时 · 分阶段学习", go: "进入推荐主线 →" }
     ];
 
     const PERIOD_COURSES = [
@@ -3293,6 +3322,782 @@
         ]
       }
     ];
+
+    const ROADMAPS = {
+  "train": {
+    "title": "Qwen3-1.7B / 8B 玩 Wordle：从会格式到会赢，再到训得快",
+    "meta": [
+      "Qwen3-1.7B / 8B",
+      "5 阶段",
+      "SFT → RL → 性能优化"
+    ],
+    "stages": [
+      {
+        "title": "通识 · CANN 基础",
+        "time": "约 2h",
+        "left": {
+          "name": "认识基础",
+          "cards": [
+            {
+              "title": "AI 基础",
+              "desc": "算子概念 · Tensor · shape",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU",
+              "desc": "DaVinci · AI Core / Vector / Cube",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "动手实践",
+          "cards": [
+            {
+              "title": "CANN",
+              "desc": "软件栈 · torch_npu",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU 实践",
+              "desc": "张量运算 · 矩阵乘 · 高斯模糊",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "跑通第一个算子"
+      },
+      {
+        "title": "微调实战案例",
+        "time": "半天 · 可选",
+        "left": {
+          "name": "领域模型微调",
+          "cards": [
+            {
+              "title": "Qwen3-1.7B 全参 SFT",
+              "desc": "使用 transformers 完成医学模型微调",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "效果验证",
+          "cards": [
+            {
+              "title": "接入 NPU 推理框架",
+              "desc": "验证微调效果",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "一个可用领域模型"
+      },
+      {
+        "title": "系统学习 · 初阶",
+        "time": "2–3 周",
+        "left": {
+          "name": "SFT 学格式",
+          "cards": [
+            {
+              "title": "Wordle 协议与基线训练",
+              "desc": "TorchTitan-FSDP",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/sft_training_pipeline/README.md",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "RL 学策略",
+          "cards": [
+            {
+              "title": "GRPO 强化学习",
+              "desc": "verl + vLLM · 8 rollout · KL 稳定",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/rl_training_pipeline/README.md",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "从格式学习到策略学习"
+      },
+      {
+        "title": "性能优化 · 中阶",
+        "time": "2–3 周",
+        "left": {
+          "name": "算子与通信",
+          "cards": [
+            {
+              "title": "Attention 算子",
+              "desc": "SDPA → VarLen · Sequence Packing",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/sft_training_pipeline/README.md",
+              "status": null
+            },
+            {
+              "title": "变长与并行",
+              "desc": "TND · FSDP · TP · CP",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/sft_training_pipeline/README.md",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "RL 后端",
+          "cards": [
+            {
+              "title": "TorchTitan-NPU FSDP2",
+              "desc": "后端切换 · offload",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/rl_training_pipeline/README.md",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "精度不变，训练效率提升"
+      },
+      {
+        "title": "深度优化 · 高阶",
+        "time": "建设中",
+        "left": {
+          "name": "图与显存",
+          "cards": [
+            {
+              "title": "图与融合",
+              "desc": "图静态化 · AutoFuse",
+              "url": null,
+              "status": "建设中"
+            },
+            {
+              "title": "显存优化",
+              "desc": "selective AC 重算",
+              "url": null,
+              "status": "建设中"
+            }
+          ]
+        },
+        "right": {
+          "name": "并行调优",
+          "cards": [
+            {
+              "title": "并行策略",
+              "desc": "FSDP2 / TP / CP / PP",
+              "url": null,
+              "status": "建设中"
+            }
+          ]
+        },
+        "outcome": "显存下降，吞吐提升"
+      }
+    ]
+  },
+  "infer": {
+    "title": "Qwen3-8B：跑通 → 融合 → 量化 → 图模式调优",
+    "meta": [
+      "Qwen3-8B",
+      "4 阶段",
+      "约 10h"
+    ],
+    "stages": [
+      {
+        "title": "通识 · CANN 基础",
+        "time": "约 2h",
+        "left": {
+          "name": "认识基础",
+          "cards": [
+            {
+              "title": "AI 基础",
+              "desc": "算子概念 · Tensor · shape",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU",
+              "desc": "DaVinci · AI Core / Vector / Cube",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "动手实践",
+          "cards": [
+            {
+              "title": "CANN",
+              "desc": "软件栈 · torch_npu",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU 实践",
+              "desc": "张量运算 · 矩阵乘 · 高斯模糊",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "跑通第一个算子"
+      },
+      {
+        "title": "初阶 · 跑通推理",
+        "time": "约 3–4h",
+        "left": {
+          "name": "建立基线",
+          "cards": [
+            {
+              "title": "BF16 推理",
+              "desc": "Qwen3-8B · 建立 Baseline",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/02_baseline_inference.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "定位瓶颈",
+          "cards": [
+            {
+              "title": "Profiling 分析",
+              "desc": "定位 RMSNorm 等小算子瓶颈",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/03_profiling_analysis.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "Baseline + 首份 Profiling"
+      },
+      {
+        "title": "中阶 · 融合与量化",
+        "time": "约 4–6h",
+        "left": {
+          "name": "融合优化",
+          "cards": [
+            {
+              "title": "Dense RMSNorm 融合",
+              "desc": "承接 Profiling · A/B 验证收益",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/04_npu_optimization.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "量化实践",
+          "cards": [
+            {
+              "title": "W8A8 量化",
+              "desc": "AMCT 导出 · 定位 QBM 瓶颈",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "自定义量化算子",
+              "desc": "Ascend C 实现 QmmCustom 替换",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "精度对齐，推理提速"
+      },
+      {
+        "title": "高阶 · 图模式调优",
+        "time": "可选",
+        "left": {
+          "name": "图模式",
+          "cards": [
+            {
+              "title": "GE Graph / NPU Graph EX",
+              "desc": "eager / ge_graph / npugraph_ex 三模式对比",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "权重预取",
+          "cards": [
+            {
+              "title": "o_proj 权重预取",
+              "desc": "关闭 / 16MiB / 32MiB 三组对比",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/llm_inference/qwen3_8b/08_ge_o_proj_prefetch.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "形成图后端选择建议"
+      }
+    ]
+  },
+  "operator": {
+    "title": "自己写 Ascend C 算子，并做到算子级调优",
+    "meta": [
+      "Ascend C",
+      "5 阶段",
+      "约 20h"
+    ],
+    "stages": [
+      {
+        "title": "通识 · CANN 基础",
+        "time": "约 2h",
+        "left": {
+          "name": "认识基础",
+          "cards": [
+            {
+              "title": "AI 基础",
+              "desc": "算子概念 · Tensor · shape",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU",
+              "desc": "DaVinci · AI Core / Vector / Cube",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "动手实践",
+          "cards": [
+            {
+              "title": "CANN",
+              "desc": "软件栈 · torch_npu",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU 实践",
+              "desc": "张量运算 · 矩阵乘 · 高斯模糊",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "跑通第一个算子"
+      },
+      {
+        "title": "体验算子",
+        "time": "约 2h",
+        "left": {
+          "name": "体验开发",
+          "cards": [
+            {
+              "title": "10 分钟体验自定义算子",
+              "desc": "Ascend C 编写与编译全流程",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "体验调用",
+          "cards": [
+            {
+              "title": "10 分钟体验算子 API",
+              "desc": "第一次算子调用，感知价值",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "跑通并调用第一个算子"
+      },
+      {
+        "title": "系统学习",
+        "time": "约 12h",
+        "left": {
+          "name": "编程范式",
+          "cards": [
+            {
+              "title": "Ascend C（Kernel 直调版）",
+              "desc": "Vector / Cube 编程范式",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/ascendc_operator_development_light",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "融合与调试",
+          "cards": [
+            {
+              "title": "融合算子与调试",
+              "desc": "调试方法与调优入门",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/tutorials/ascendc_operator_development_light",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "能独立编写 Ascend C 算子"
+      },
+      {
+        "title": "算子开发实战",
+        "time": "工程化",
+        "left": {
+          "name": "工程实践",
+          "cards": [
+            {
+              "title": "工程版系列",
+              "desc": "工程化流程 · 社区贡献规范",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "Vector / Conv 算子",
+              "desc": "算子开发实践",
+              "url": null,
+              "status": "建设中"
+            }
+          ]
+        },
+        "right": {
+          "name": "融合算子",
+          "cards": [
+            {
+              "title": "MC2 融合算子",
+              "desc": "Matmul / Conv / 通算融合实战",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "自定义算子开发与集成"
+      },
+      {
+        "title": "算子性能优化",
+        "time": "进阶",
+        "left": {
+          "name": "计算优化",
+          "cards": [
+            {
+              "title": "Vector / Cube 类",
+              "desc": "逐元素 · 归约 · Matmul Tiling",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "CV 融合 / 通算融合",
+              "desc": "FA · FIA · MoE Dispatch",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "专题优化",
+          "cards": [
+            {
+              "title": "SIMD / SIMT / Scalar",
+              "desc": "专题优化（cann-samples）",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "算子级性能调优"
+      }
+    ]
+  },
+  "app": {
+    "title": "YOLOv13 从 ONNX 到 NPU 离线推理",
+    "meta": [
+      "YOLOv13",
+      "3 个主要阶段",
+      "约 6h"
+    ],
+    "stages": [
+      {
+        "title": "通识 · CANN 基础",
+        "time": "约 2h",
+        "left": {
+          "name": "认识基础",
+          "cards": [
+            {
+              "title": "AI 基础",
+              "desc": "算子概念 · Tensor · shape",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU",
+              "desc": "DaVinci · AI Core / Vector / Cube",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "动手实践",
+          "cards": [
+            {
+              "title": "CANN",
+              "desc": "软件栈 · torch_npu",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU 实践",
+              "desc": "张量运算 · 矩阵乘 · 高斯模糊",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "跑通第一个算子"
+      },
+      {
+        "title": "环境与模型转换",
+        "time": "约 1–2h",
+        "left": {
+          "name": "准备环境",
+          "cards": [
+            {
+              "title": "准备 YOLOv13",
+              "desc": "模型与环境准备",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/02_model_prepare.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "模型转换",
+          "cards": [
+            {
+              "title": "导出 ONNX · ATC 编译",
+              "desc": "生成可在 NPU 运行的 OM",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/02_model_prepare.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "可部署的 .om 模型"
+      },
+      {
+        "title": "ACL 推理与调优",
+        "time": "约 2–3h",
+        "left": {
+          "name": "端到端推理",
+          "cards": [
+            {
+              "title": "ACL C++ 推理",
+              "desc": "编译并运行离线推理程序",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/03_acl_offline_inference.ipynb",
+              "status": null
+            },
+            {
+              "title": "后处理与可视化",
+              "desc": "结果解析与画框",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/04_result_and_tuning.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "性能调优",
+          "cards": [
+            {
+              "title": "多流参数调优",
+              "desc": "并发与吞吐调优",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/yolov13_offline_inference/04_result_and_tuning.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "端到端推理 + 性能基线"
+      },
+      {
+        "title": "持续建设",
+        "time": "扩展中",
+        "left": {
+          "name": "更多课程",
+          "cards": [
+            {
+              "title": "GE / ATC / 模型转换全流程",
+              "desc": "应用开发系列更多课程持续建设",
+              "url": null,
+              "status": "建设中"
+            }
+          ]
+        },
+        "right": {
+          "name": "后续拓展",
+          "cards": [
+            {
+              "title": "应用开发课程",
+              "desc": "面向更多模型与场景",
+              "url": null,
+              "status": "建设中"
+            }
+          ]
+        },
+        "outcome": "更多应用开发课程"
+      }
+    ]
+  },
+  "recsys": {
+    "title": "从 CTR 排序到召回的完整落地链路",
+    "meta": [
+      "Torch-RecHub",
+      "5 阶段",
+      "约 8h"
+    ],
+    "stages": [
+      {
+        "title": "通识 · CANN 基础",
+        "time": "约 2h",
+        "left": {
+          "name": "认识基础",
+          "cards": [
+            {
+              "title": "AI 基础",
+              "desc": "算子概念 · Tensor · shape",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU",
+              "desc": "DaVinci · AI Core / Vector / Cube",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "动手实践",
+          "cards": [
+            {
+              "title": "CANN",
+              "desc": "软件栈 · torch_npu",
+              "url": null,
+              "status": null
+            },
+            {
+              "title": "NPU 实践",
+              "desc": "张量运算 · 矩阵乘 · 高斯模糊",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "跑通第一个算子"
+      },
+      {
+        "title": "跑通 CTR",
+        "time": "约 2h",
+        "left": {
+          "name": "快速上手",
+          "cards": [
+            {
+              "title": "QuickStart：CTR 预测",
+              "desc": "DataFrame → Feature → DeepFM",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/00_QuickStart_CTR_DeepFM.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "训练与评估",
+          "cards": [
+            {
+              "title": "CTRTrainer → AUC",
+              "desc": "完成首个 CTR 模型训练与评估",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/00_QuickStart_CTR_DeepFM.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "首个 CTR 模型 + AUC"
+      },
+      {
+        "title": "进阶建模",
+        "time": "约 4h",
+        "left": {
+          "name": "排序与召回",
+          "cards": [
+            {
+              "title": "DIN 序列兴趣",
+              "desc": "行为序列 · DIN attention",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/01_Ranking_DIN.ipynb",
+              "status": null
+            },
+            {
+              "title": "DSSM + Annoy",
+              "desc": "双塔召回 · 向量 Top-K",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/02_Matching_DSSM.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "多任务学习",
+          "cards": [
+            {
+              "title": "MMOE 多任务",
+              "desc": "多目标 · expert / gate / tower",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/03_MultiTask_MMOE.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "outcome": "排序 + 召回 + 多任务模型"
+      },
+      {
+        "title": "工程化",
+        "time": "约 2h",
+        "left": {
+          "name": "实验跟踪",
+          "cards": [
+            {
+              "title": "实验追踪",
+              "desc": "WandB / SwanLab / TensorBoardX",
+              "url": "https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/torch-rechub/04_Experiment_Tracking_Light.ipynb",
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "模型导出",
+          "cards": [
+            {
+              "title": "模型导出与验证",
+              "desc": "ONNX 导出 · ONNXRuntime 推理",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "可交付模型与实验记录"
+      },
+      {
+        "title": "NPU 推理优化",
+        "time": "约 1h",
+        "left": {
+          "name": "并发推理",
+          "cards": [
+            {
+              "title": "DIN 多进程控核推理",
+              "desc": "spawn Pool · 1000 请求基准",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "right": {
+          "name": "图模式",
+          "cards": [
+            {
+              "title": "TorchAir 整图控核",
+              "desc": "ge.aicoreNum 控制核数",
+              "url": null,
+              "status": null
+            }
+          ]
+        },
+        "outcome": "latency 与吞吐基线"
+      }
+    ]
+  }
+};
 
     const ARCH_LAYERS = [
       {
@@ -4947,50 +5752,16 @@
     // Render Paths (with cursor-adjacent hover preview)
     const coursePreviewMap = {};
     function renderPaths() {
-      document.getElementById("trackPills").innerHTML = TRACKS.map(t => `
-        <button class="pill-btn ${t.id===activeTrackId?'active':''}" onclick="selectTrack('${t.id}')">
-          <span style="color:${t.color}; display:inline-flex;">${ICONS[t.id]}</span>${t.label}
-        </button>
-      `).join("");
-
+      document.getElementById("trackPills").innerHTML = TRACKS.map(t => `<button class="pill-btn ${t.id===activeTrackId?'active':''}" onclick="selectTrack('${t.id}')"><span style="color:${t.color};display:inline-flex;">${ICONS[t.id]}</span>${t.label}</button>`).join("");
       const tr = TRACKS.find(t => t.id === activeTrackId);
-      document.getElementById("trackMetaStrip").innerHTML = `
-        <div><div class="meta-k">适合人群</div><div class="meta-v">${tr.audience}</div></div>
-        <div><div class="meta-k">预计总时长</div><div class="meta-v">${tr.duration}</div></div>
-        <div><div class="meta-k">难度跨度</div><div class="meta-v">${tr.difficulty}</div></div>
-        <div><div class="meta-k">核心产出</div><div class="meta-v">${tr.output}</div></div>
-      `;
-
-      document.getElementById("stageList").innerHTML = tr.stages.map(st => `
-        <div class="stage-section">
-          <div class="stage-rail">
-            <div class="stage-num">${st.num}</div>
-            <div class="stage-label">${st.title}</div>
-          </div>
-          <div class="stage-cards">
-            ${st.courses.map(c => {
-              coursePreviewMap[c.id] = { kicker: `${tr.label} · ${st.num}`, title: c.title, ...c.preview };
-              return `
-                <div class="course-card" data-preview="${c.id}" onclick="window.open('https://gitcode.com/cann/cann-learning-hub', '_blank', 'noopener')">
-                  <div>
-                    <div class="course-head">
-                      <div class="course-name">${c.title}</div>
-                      <span class="role-tag">${c.preview.time}</span>
-                    </div>
-                    <p class="course-desc">${c.desc}</p>
-                  </div>
-                  <div class="course-foot">
-                    <span class="hint-hover">点击进入课程 · 悬停预览大纲</span>
-                    <div style="display:flex; gap:6px;" onclick="event.stopPropagation()">
-                      ${c.modes.map(m => `<a class="mini-link ${m==='CANNLab'?'blue':''}" href="https://gitcode.com/cann/cann-learning-hub" target="_blank" rel="noopener">${m==='CANNLab'?'open in CANNLab':'在线体验'}</a>`).join("")}
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `).join("");
+      const path = ROADMAPS[activeTrackId];
+      document.getElementById("trackMetaStrip").className = "roadmap-intro";
+      document.getElementById("trackMetaStrip").innerHTML = `<h2>${path.title}</h2><p>${tr.label} · 从基础认知到任务实践与进阶优化</p><div class="roadmap-meta">${path.meta.map(m => `<span>${m}</span>`).join("")}<span>课程规划</span></div>`;
+      const branch = (side, group) => `<div class="road-branch ${side}"><div class="road-branch-head"><strong>${group.name}</strong></div><div class="road-cards">${group.cards.map(c => {
+        const content = `<strong>${c.title}</strong>${c.desc ? `<p>${c.desc}</p>` : ""}<small>${c.url ? "查看课程 ↗" : (c.status || "课程规划")}</small>`;
+        return c.url ? `<a class="road-card" href="${c.url}" target="_blank" rel="noopener noreferrer">${content}</a>` : `<div class="road-card">${content}</div>`;
+      }).join("")}</div></div>`;
+      document.getElementById("stageList").innerHTML = `<div class="roadmap">${path.stages.map((stage, i) => `<section class="road-stage"><div class="road-stage-head"><div class="road-stage-pill">第 ${i+1} 阶段 · ${stage.title}</div><div class="road-stage-time">${stage.time}</div></div><div class="road-stage-grid">${branch("left", stage.left)}<div class="road-axis" aria-hidden="true"></div>${branch("right", stage.right)}</div><div class="road-outcome">阶段产出：${stage.outcome}</div></section>`).join("")}</div>`;
     }
 
     function selectTrack(id) { activeTrackId = id; renderPaths(); }
@@ -5288,9 +6059,9 @@
     function renderGlobalSearch() {
       const q = document.getElementById("globalSearchInput").value.trim().toLowerCase();
       const all = [];
-      TRACKS.forEach(t => t.stages.forEach(s => s.courses.forEach(c => all.push({
-        tag: t.label, title: c.title, fn: () => { selectTrack(t.id); closeSearchModal(); switchTab("paths"); }
-      }))));
+      TRACKS.forEach(t => ROADMAPS[t.id].stages.forEach(stage => [stage.left, stage.right].forEach(group => group.cards.forEach(c => all.push({
+        tag: t.label, title: c.title, fn: () => { activePathView = "track"; syncPathView(); selectTrack(t.id); closeSearchModal(); switchTab("paths"); }
+      })))));
       BLOGS.forEach(b => all.push({
         tag: `博客·${b.cat}`, title: b.title, fn: () => { activeBlogCat = b.cat; renderBlogs(); closeSearchModal(); switchTab("blogs"); }
       }));
