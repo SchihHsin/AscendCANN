@@ -9745,3 +9745,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户确认的方向，`cann-learning-hub/index-v2.html` 中主线选择按钮、`#trackMetaStrip.roadmap-intro` 与路径阶段共享主线主题色值：顶部保留各主线浅色渐变，选中按钮使用相同强调色 / 浅底，阶段卡保留原有蓝、绿、紫、暖色的阶段区分，并以低比例混合主线浅色系。未改变路径顺序、课程内容、页面序列或 API / Host / Application 边界。主题色取自当前 `TRACKS` 与既有主线配色（H：页面已有数据）。
 - `node --check /tmp/cann-learning-hub-inline.js`、`git diff --check` 通过。Pages build `1418183480` 状态 built；线上 HTML 已核对主题变量、阶段混色与选择按钮变量。浏览器本地 `file://` 预览受策略阻止，未做本地视觉浏览器核验。代码提交 `52d94f20` 已推送；AGENTS 记录提交待推送。
+
+### 2026-11-30（技术博客栏目更名为资料案例）
+
+- 按用户要求，将学习 Hub 导航、Tab 标题、搜索入口及助手推荐中面向用户的“技术博客”名称统一改为“资料案例”；保留 `#blogs` 锚点、BLOGS 数据结构和“博客”搜索同义词，保证已有深链与搜索习惯兼容。不影响课程页面序列或 API / Host / Application 边界。
+- 文章仍为原 54 篇仓库资料，未改变链接或内容来源。脚本语法和差异检查、Pages 发布状态待记录。
