@@ -9654,3 +9654,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户所选「课程总览＋分区详情」，将 `cann-learning-hub/index-v2.html` 高校教学 Tab 更新为五分区总览和可展开详情；保留原子课、启航营、传统学科、新增课程与教材的规模、建设状态及大纲链接。
 - 内容依据 `cann-learning-hub/reference/gitcode-production-2026-11-26/README.repo.md` 中高校教学方案专区（H：仓库参考快照），页面视觉沿用现有卡片与浅灰容器；替换原 Tab 架构地图，不影响其他 Tab 或 API / Host / Application 边界。数据为快照，后续应按原仓更新。验证、提交和 Pages 发布见本轮 Git 记录。
+
+### 2026-11-30（五条场景化课程参考图）
+
+- 保存用户提供的五张课程规划原图至 `cann-learning-hub/reference/course-roadmap-2026-11-30/`：大模型训练、大模型推理、算子开发、应用开发、推荐系统。图片为用户提供的未来课程规划资料，阶段及建设状态以原图为准，不能当作已上线或已验证成果。
+- 信息架构建议：以自主学习作为五条按任务与技术方向组织的学习主入口；高校教学聚焦教师选课、学时、教学方案与开课，未来可按需要引用同一课程资源。该建议尚待用户确认，本轮未修改网页，不影响页面序列及 API / Host / Application 边界。原图文件完整性以 SHA-256 校验，提交推送见 Git 记录。
