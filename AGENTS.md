@@ -9767,4 +9767,5 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 ### 2026-11-30（资料案例改为页面统一滚动）
 
-- 按用户反馈，移除 `#blogs` 右侧栏的 `position: sticky`、视口最大高度与 `overflow: auto`，使左右栏随页面统一滚动、不再形成嵌套滚动区。未改文章内容、排序或筛选逻辑。检查和发布状态待完成。
+- 按用户反馈，移除 `#blogs` 右侧栏的 `position: sticky`、视口最大高度与 `overflow: auto`，使左右栏随页面统一滚动、不再形成嵌套滚动区。未改文章内容、排序或筛选逻辑。
+- 页面结构来源为现有 HTML（H：页面本身）。`git diff --check` 与内联脚本 `node --check` 通过。提交 `ed1f9286` 已推送，Pages build `1418275306` 状态 built；线上已确认 `.blog-sidebar` 无 sticky / 独立 overflow。无未决事项。
