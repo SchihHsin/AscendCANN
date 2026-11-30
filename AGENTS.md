@@ -9740,3 +9740,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - `cann-learning-hub/index-v2.html` 的 `#blogs` 将行业文章默认收敛为 12 篇并支持展开、最新 / 最热排序、分类筛选、技术关键词检索；补齐两张置顶精选卡、整行跳转文章行、紧凑的右侧示例作者与热度榜。`2026-9` 日期渲染统一为 `2026-09`，Qwen 标签保留实际型号（不把 Qwen2.5 错标成 Qwen3）。
 - 科研案例区显示 4 个明确标注为「选题示例 · 非已发布」的卡片，不虚构文章 URL；作者数、点赞数、阅读量均明确标作演示示例。54 篇行业文章沿用现有 `BLOGS` 仓库清单及 GitCode 直达链接（H：既有仓库快照），选题文字为界面示例（L：待真实投稿替换）。小尺寸校徽与一课多校渲染沿用前一轮已推送实现。未改变页面序列或 API / Host / Application 边界。
 - `node --check /tmp/cann-learning-hub-inline.js` 与 `git diff --check` 通过。浏览器对本地 `file://` 页面预览被安全策略拒绝，因此没有本地视觉浏览器核验；提交 `9fc1a0a0` 已推送到 `origin/main`。Pages 于 2026-11-30 15:00 UTC 返回 HTTP 200，远端 HTML 已核对包含排序、科研选题、作者榜与 12 篇分页代码。无未决事项。
+
+### 2026-11-30（自主学习主线色彩协调）
+
+- 按用户确认的方向，`cann-learning-hub/index-v2.html` 中主线选择按钮、`#trackMetaStrip.roadmap-intro` 与路径阶段共享主线主题色值：顶部保留各主线浅色渐变，选中按钮使用相同强调色 / 浅底，阶段卡保留原有蓝、绿、紫、暖色的阶段区分，并以低比例混合主线浅色系。未改变路径顺序、课程内容、页面序列或 API / Host / Application 边界。主题色取自当前 `TRACKS` 与既有主线配色（H：页面已有数据）。
+- `node --check /tmp/cann-learning-hub-inline.js`、`git diff --check` 通过。Pages build `1418183480` 状态 built；线上 HTML 已核对主题变量、阶段混色与选择按钮变量。浏览器本地 `file://` 预览受策略阻止，未做本地视觉浏览器核验。代码提交 `52d94f20` 已推送；AGENTS 记录提交待推送。
