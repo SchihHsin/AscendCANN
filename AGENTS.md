@@ -9641,3 +9641,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户选择，在 `cann-learning-hub/index-v2.html` 总览末尾新增「配套生态」四卡楼层，沿用原有卡片视觉，包含学习仓、CANNJudge、CANNLab 和大赛专区；窄屏自动换行。
 - 信息和链接依据用户截图及 `cann-learning-hub/reference/gitcode-production-2026-11-26/README.repo.md`（H：仓库参考材料），未改变导航序列或 API / Host / Application 边界。验证与提交推送见本轮 Git 记录；未决事项为外部平台的实时可用性及权益变化。
+
+### 2026-11-30（移除专题资源楼层）
+
+- 按用户要求，从 `cann-learning-hub/index-v2.html` 总览删除「更多专题与资源入口」楼层；保留导航与「配套生态」四卡。依据为用户明确指令，不影响 API / Host / Application 边界或其他页面序列。验证采用 `git diff --check` 和结构检查；提交及 Pages 发布见 Git 记录。无新增未决事项。
