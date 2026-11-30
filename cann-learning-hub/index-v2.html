@@ -558,88 +558,108 @@
     .notice-text { font-size: 12.5px; color: var(--text); line-height: 1.55; }
     .notice-time { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
 
-    /* Ecosystem table */
-    .eco-table {
+    /* Ecosystem flow */
+    .eco-flow {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr 1fr;
       background: #ffffff;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
-    .eco-head,
-    .eco-row {
-      display: grid;
-      grid-template-columns: 64px 230px 1fr 18px;
-      gap: 16px;
-      align-items: center;
-      padding: 12px 20px;
-    }
-    .eco-head {
-      background: var(--bg-tray);
-      padding-top: 9px;
-      padding-bottom: 9px;
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: .02em;
-    }
-    .eco-row {
-      border-top: 1px solid #f2f4f7;
-      transition: background .15s ease;
-    }
-    .eco-row:hover { background: #fafbfc; }
-    .eco-type {
-      display: inline-flex;
+    .eco-col {
+      position: relative;
+      padding: 22px 26px 24px;
+      border-left: 1px solid #eef0f4;
+      display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 3px;
+      gap: 8px;
+      min-width: 0;
+    }
+    .eco-col:first-child { border-left: 0; }
+    .eco-col::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--tone);
+      opacity: .5;
+    }
+    .eco-col-head {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      margin-bottom: 2px;
+    }
+    .eco-index {
       font-size: 11px;
-      font-weight: 600;
-      line-height: 1;
+      letter-spacing: .14em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
-    .eco-ico {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-    }
-    .eco-ico .ico { width: 13px; height: 13px; }
-    .eco-type-learn { color: #2563eb; }
-    .eco-type-learn .eco-ico { background: #eff6ff; }
-    .eco-type-judge { color: #d97706; }
-    .eco-type-judge .eco-ico { background: #fffbeb; }
-    .eco-type-lab { color: #0d9488; }
-    .eco-type-lab .eco-ico { background: #f0fdfa; }
-    .eco-type-race { color: #e11d48; }
-    .eco-type-race .eco-ico { background: #fff1f2; }
-    .eco-platform {
-      font-size: 13px;
+    .eco-role {
+      position: relative;
+      padding-bottom: 6px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--tone);
+    }
+    .eco-role::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 18px;
+      height: 2px;
+      background: var(--tone);
+      opacity: .55;
+    }
+    .eco-name {
       display: flex;
       align-items: center;
       gap: 6px;
-      min-width: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      width: fit-content;
     }
-    .eco-platform em {
-      font-style: normal;
-      font-size: 10.5px;
+    .eco-name:hover { color: var(--tone); }
+    .eco-name .eco-arrow {
+      font-size: 12px;
+      opacity: 0;
+      transform: translateX(-3px);
+      transition: opacity .15s ease, transform .15s ease;
+    }
+    .eco-name:hover .eco-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .eco-badge {
+      font-size: 10px;
       font-weight: 500;
       color: var(--text-muted);
       background: var(--bg-tray);
-      padding: 1px 6px;
-      border-radius: 4px;
+      padding: 1px 5px;
+      border-radius: 3px;
       white-space: nowrap;
     }
     .eco-desc {
       font-size: 12.5px;
       color: var(--text-secondary);
-      line-height: 1.55;
+      line-height: 1.6;
+      max-width: 34ch;
     }
-    .eco-arrow {
-      color: var(--text-muted);
-      text-align: right;
-      font-size: 14px;
+    .eco-divider {
+      height: 1px;
+      background: #eef0f4;
+      margin: 10px 0 4px;
     }
+    .eco-col-learn { --tone: #2563eb; }
+    .eco-col-practice { --tone: #d97706; }
+    .eco-col-race { --tone: #e11d48; }
 
     .pptx-card {
       margin-top: 16px;
@@ -1920,16 +1940,10 @@
     @media (max-width: 960px) {
       .role-grid, .arch-grid, .flow-steps { grid-template-columns: repeat(2, 1fr); }
       .overview-split, .honor-grid, .explore-grid, .news-grid { grid-template-columns: 1fr; }
-      .eco-head { display: none; }
-      .eco-row {
-        grid-template-columns: 54px 1fr 18px;
-        row-gap: 6px;
-        padding: 14px 16px;
-      }
-      .eco-type { grid-row: 1 / span 2; }
-      .eco-platform { grid-column: 2; grid-row: 1; }
-      .eco-desc { grid-column: 2 / 4; grid-row: 2; }
-      .eco-arrow { grid-column: 3; grid-row: 1; }
+      .eco-flow { grid-template-columns: 1fr; }
+      .eco-col { border-left: 0; border-top: 1px solid #eef0f4; }
+      .eco-col:first-child { border-top: 0; }
+      .eco-desc { max-width: none; }
       .stage-section { grid-template-columns: 1fr; gap: 10px; }
     }
     @media (max-width: 720px) {
@@ -3037,49 +3051,28 @@
         <div class="block-head">
           <div>
             <h2 class="block-title">配套生态</h2>
-            <p class="block-sub">学习、练习与竞赛平台一站直达</p>
+            <p class="block-sub">从学到练，再到赛场，一站直达</p>
           </div>
         </div>
-        <div class="eco-table">
-          <div class="eco-head">
-            <span>类型</span><span>平台</span><span>说明</span><span></span>
+        <div class="eco-flow">
+          <div class="eco-col eco-col-learn">
+            <div class="eco-col-head"><span class="eco-index">01</span><span class="eco-role">学</span></div>
+            <a class="eco-name" href="https://gitcode.com/cann/cann-learning-hub" target="_blank" rel="noopener">cann-learning-hub <span class="eco-badge">本仓</span><span class="eco-arrow">↗</span></a>
+            <p class="eco-desc">系列教程 + 快速上手 + 参考实践 + 技术博客</p>
           </div>
-          <a class="eco-row" href="https://gitcode.com/cann/cann-learning-hub" target="_blank" rel="noopener">
-            <span class="eco-type eco-type-learn">
-              <span class="eco-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-              <b>学</b>
-            </span>
-            <span class="eco-platform">cann-learning-hub <em>本仓</em></span>
-            <span class="eco-desc">系列教程 + 快速上手 + 参考实践 + 技术博客</span>
-            <span class="eco-arrow">↗</span>
-          </a>
-          <a class="eco-row" href="https://cannjudge.cn" target="_blank" rel="noopener">
-            <span class="eco-type eco-type-judge">
-              <span class="eco-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-              <b>练</b>
-            </span>
-            <span class="eco-platform">CANNJudge</span>
-            <span class="eco-desc">开放题库，Ascend C 算子编程在线刷题，实时评测</span>
-            <span class="eco-arrow">↗</span>
-          </a>
-          <a class="eco-row" href="https://gitcode.com/org/cann/cannlab" target="_blank" rel="noopener">
-            <span class="eco-type eco-type-lab">
-              <span class="eco-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7 15h10"/></svg></span>
-              <b>练</b>
-            </span>
-            <span class="eco-platform">CANNLab</span>
-            <span class="eco-desc">任意 CANN 代码仓一键启动 NPU 环境（初始 100 小时，积分可兑换时长）</span>
-            <span class="eco-arrow">↗</span>
-          </a>
-          <a class="eco-row" href="https://competition.gitcode.com/competition?type=cann" target="_blank" rel="noopener">
-            <span class="eco-type eco-type-race">
-              <span class="eco-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 3"/><path d="M17 6h3a3 3 0 0 1-3 3"/></svg></span>
-              <b>赛</b>
-            </span>
-            <span class="eco-platform">CANN 大赛专区</span>
-            <span class="eco-desc">官方 / 社区大赛报名入口</span>
-            <span class="eco-arrow">↗</span>
-          </a>
+          <div class="eco-col eco-col-practice">
+            <div class="eco-col-head"><span class="eco-index">02</span><span class="eco-role">练</span></div>
+            <a class="eco-name" href="https://cannjudge.cn" target="_blank" rel="noopener">CANNJudge <span class="eco-arrow">↗</span></a>
+            <p class="eco-desc">开放题库，Ascend C 算子编程在线刷题，实时评测</p>
+            <div class="eco-divider"></div>
+            <a class="eco-name" href="https://gitcode.com/org/cann/cannlab" target="_blank" rel="noopener">CANNLab <span class="eco-arrow">↗</span></a>
+            <p class="eco-desc">任意 CANN 代码仓一键启动 NPU 环境（初始 100 小时，积分可兑换时长）</p>
+          </div>
+          <div class="eco-col eco-col-race">
+            <div class="eco-col-head"><span class="eco-index">03</span><span class="eco-role">赛</span></div>
+            <a class="eco-name" href="https://competition.gitcode.com/competition?type=cann" target="_blank" rel="noopener">CANN 大赛专区 <span class="eco-arrow">↗</span></a>
+            <p class="eco-desc">官方 / 社区大赛报名入口</p>
+          </div>
         </div>
       </div>
     </div>
