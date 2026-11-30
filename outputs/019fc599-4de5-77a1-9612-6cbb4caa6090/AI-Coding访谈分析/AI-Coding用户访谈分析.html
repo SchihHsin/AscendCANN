@@ -2591,18 +2591,18 @@ body.overview #panel,body.overview #toggle{display:none!important}
   
 </div></div><div class="pfoot"><span>AI Coding 用户访谈分析 · 6 位受访者 · 开发与学习双场景</span></div></section>
 
-<section id="p11f" class="slide s-gray"><div class="head"><div class="head-l"><div class="brand"><span class="ttl">实证发现 04｜执行态两极：离线沙箱“0 检索” vs 20+ 轮 31s/20s 机械轮询</span></div><div class="subttl">日志实证 · 三位学生跨工具行为对比与长任务等待黑盒（直指 P49 工具侧 Task Dock）</div></div><div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-jump="p1">01 过程</span><span data-jump="p11b" class="active">02 日志实证</span><span data-jump="p12">03 发现</span><span data-jump="p42">04 归因</span><span data-jump="p46">05 设计</span></div><div class="stage-subtabs tr-sub" aria-label="实证发现"><span data-jump="p11b">总览</span><span data-jump="p11c">通道断点</span><span data-jump="p11d">官网 vs MCP</span><span data-jump="p11e">40 步换源</span><span data-jump="p11f" class="active">长任务黑盒</span></div></div></div><div class="trp-concl">
-  <div><p class="trp-concl-main">当工具处于离线沙箱或跑长程实验时，人既不知道它在没在查资料，也不知道 <b>31s/20s 轮询</b> 跑到了哪一步</p>
-    <p class="trp-concl-sub">这正是 <b>P49 工具侧 Task Dock 多任务状态坞与远端可观测</b> 要解决的核心体验缺口。</p></div>
-  <div class="trp-concl-num"><em>0 次</em><span>离线沙箱下的官网 / 搜索</span></div>
-  <div class="trp-concl-num"><em>31s×20</em><span>单任务机械轮询</span></div>
+<section id="p11f" class="slide s-gray"><div class="head"><div class="head-l"><div class="brand"><span class="ttl">实证发现 04｜时间不是花在算，是花在等：3.5 小时、233 步</span></div><div class="subttl">日志实证 · 三位学生的耗时对比与长任务等待（直指 P49 工具侧 Task Dock）</div></div><div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-jump="p1">01 过程</span><span data-jump="p11b" class="active">02 日志实证</span><span data-jump="p12">03 发现</span><span data-jump="p42">04 归因</span><span data-jump="p46">05 设计</span></div><div class="stage-subtabs tr-sub" aria-label="实证发现"><span data-jump="p11b">总览</span><span data-jump="p11c">通道断点</span><span data-jump="p11d">官网 vs MCP</span><span data-jump="p11e">40 步换源</span><span data-jump="p11f" class="active">长任务黑盒</span></div></div></div><div class="trp-concl">
+  <div><p class="trp-concl-main">一个任务跑 <b>3.5 小时、233 步</b>：平均每步 54 秒，人一直在等</p>
+    <p class="trp-concl-sub"><code>exec</code> <b>31 秒超时</b> → 等 <b>17~22 秒</b> → 再超时，连续交替 <b>20+ 轮</b>，没有进度条也没有中间指标；同一批人接入官方 MCP 后，查一次文档只要 <b>0.4~1.2 秒</b>。</p></div>
+  <div class="trp-concl-num"><em>3.5 小时</em><span>单个长任务 / 233 步</span></div>
+  <div class="trp-concl-num"><em>160 秒</em><span>单步最长阻塞</span></div>
 </div><div class="body-area"><div class="trp-wrap">
   <div class="trp-3col">
     <div class="trp-card">
       <div class="trp-hd"><b>徐立桂 · Codex 沙箱/自建 Harness</b><span>4 会话 · 422 次</span></div>
       <div style="font-size:11.3px;color:var(--ink-2);line-height:1.55">
         <p style="margin:0 0 .7vh">• <b>官网 0 次 · 搜索 0 次</b>，外部仅 <code>8 次</code> <code>ftp.gnu.org</code>。</p>
-        <p style="margin:0 0 .7vh">• <b>98.1%（414 次）全在本地 <code>exec/wait</code></b>，证明离线沙箱下时序图右侧空白是真实常态。</p>
+        <p style="margin:0 0 .7vh">• <b>98.1%（414 次）全在本地 <code>exec/wait</code></b>——离线沙箱里它根本不去查资料，只在本机反复试。</p>
         <p style="margin:0">• 长任务下陷入 <b>31s 超时 + 20s 轮询</b> 黑盒。</p>
       </div>
     </div>
