@@ -9692,3 +9692,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户指出课程卡片的圆点/播放占位图标不适合内容；`cann-learning-hub/index-v2.html` 改为根据课程主题显示统一线性图标，如 AI、NPU、训练、算子、模型、分析、转换与调优。链接箭头仍仅表示可跳转，图标不作为已上线状态。
 - 仅调整视觉语义，不影响课程、页面序列或 API / Host / Application 边界；代码检查与发布见本轮 Git 记录。
+
+### 2026-11-30（自主学习路径中轴配色）
+
+- 按用户反馈，`cann-learning-hub/index-v2.html` 的课程路径中轴按阶段色块分段并向下一阶段平滑过渡，替换统一蓝色；窄屏沿左侧路径保持相同规则。仅调整视觉，不影响课程、页面序列或 API / Host / Application 边界。差异检查及发布见 Git 记录。

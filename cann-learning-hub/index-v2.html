@@ -631,12 +631,13 @@
     .roadmap-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .roadmap-meta span { background: white; color: #697488; border: 1px solid #e9edf4; border-radius: 5px; padding: 3px 8px; font-size: 12px; }
     .roadmap { position: relative; padding: 4px 0 32px; }
-    .roadmap:before { content: ''; position: absolute; top: 14px; bottom: 48px; left: 50%; width: 2px; background: #8ab9e1; transform: translateX(-50%); }
-    .road-stage { --stage-fill: #f5f9ff; --stage-border: #bad0ec; --stage-accent: #548ac0; --stage-label: #e8f2ff; position: relative; padding-bottom: 34px; }
-    .road-stage:nth-child(5n + 2) { --stage-fill: #f5fcf8; --stage-border: #b8dfca; --stage-accent: #549b77; --stage-label: #e5f7ed; }
-    .road-stage:nth-child(5n + 3) { --stage-fill: #faf8ff; --stage-border: #d1c4e8; --stage-accent: #8972ad; --stage-label: #f0eafa; }
-    .road-stage:nth-child(5n + 4) { --stage-fill: #fffaf5; --stage-border: #ebd2bc; --stage-accent: #b98c68; --stage-label: #fff0df; }
-    .road-stage:nth-child(5n + 5) { --stage-fill: #fffbf4; --stage-border: #e8d9b9; --stage-accent: #aa935d; --stage-label: #fcf3de; }
+    .road-stage { --stage-fill: #f5f9ff; --stage-border: #bad0ec; --stage-accent: #548ac0; --stage-label: #e8f2ff; --stage-next: #b8dfca; position: relative; padding-bottom: 34px; }
+    .road-stage:nth-child(5n + 2) { --stage-fill: #f5fcf8; --stage-border: #b8dfca; --stage-accent: #549b77; --stage-label: #e5f7ed; --stage-next: #d1c4e8; }
+    .road-stage:nth-child(5n + 3) { --stage-fill: #faf8ff; --stage-border: #d1c4e8; --stage-accent: #8972ad; --stage-label: #f0eafa; --stage-next: #ebd2bc; }
+    .road-stage:nth-child(5n + 4) { --stage-fill: #fffaf5; --stage-border: #ebd2bc; --stage-accent: #b98c68; --stage-label: #fff0df; --stage-next: #e8d9b9; }
+    .road-stage:nth-child(5n + 5) { --stage-fill: #fffbf4; --stage-border: #e8d9b9; --stage-accent: #aa935d; --stage-label: #fcf3de; --stage-next: #bad0ec; }
+    .road-stage:before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(to bottom, var(--stage-border) 0%, var(--stage-border) 65%, var(--stage-next) 100%); }
+    .road-stage:last-child:before { bottom: 34px; background: var(--stage-border); }
     .road-stage-head { position: relative; z-index: 2; text-align: center; margin-bottom: 22px; }
     .road-stage-pill { display: inline-block; background: var(--stage-label); color: var(--stage-accent); border-radius: 99px; font-size: 12px; font-weight: 600; padding: 5px 13px; }
     .road-stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px) minmax(0, 1fr); gap: 42px; align-items: center; }
@@ -662,7 +663,7 @@
     .road-card p { margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9099a7; font-size: 11px; line-height: 1.5; }
     .road-card-end { color: #aab4c1; font-size: 14px; line-height: 16px; }
     @media(max-width: 900px) { .road-stage-grid { grid-template-columns: minmax(0,1fr) minmax(200px,260px) minmax(0,1fr); gap: 22px; } .road-connectors { width: 22px; } .road-branch.left .road-connectors { right: -22px; } .road-branch.right .road-connectors { left: -22px; } }
-    @media(max-width: 700px) { .roadmap:before { left: 10px; } .road-stage { padding: 0 0 30px 28px; } .road-stage-head { text-align: left; margin-bottom: 12px; } .road-stage-grid { grid-template-columns: 1fr; gap: 8px; } .road-stage-main { grid-row: 1; } .road-connectors { display: none; } .road-card { height: auto; min-height: 62px; } .road-card strong, .road-card p { white-space: normal; } }
+    @media(max-width: 700px) { .road-stage:before { left: 10px; } .road-stage { padding: 0 0 30px 28px; } .road-stage-head { text-align: left; margin-bottom: 12px; } .road-stage-grid { grid-template-columns: 1fr; gap: 8px; } .road-stage-main { grid-row: 1; } .road-connectors { display: none; } .road-card { height: auto; min-height: 62px; } .road-card strong, .road-card p { white-space: normal; } }
 
 
     /* Overview Block 4: Explore Other Tabs Entry Cards */
