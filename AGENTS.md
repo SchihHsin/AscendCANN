@@ -9755,3 +9755,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户说明，首页最后的「配套生态」楼层删除重复的 `cann-learning-hub` 卡片，因为当前页本身就是该 Hub；保留 CANNJudge、CANNLab 和赛事入口。桌面网格从四列调整为三列，让剩余三张卡均匀铺满。未改变其他楼层、Tab 或 API / Host / Application 边界。
 - 页面结构来源为现有 HTML（H：页面本身）。`git diff --check` 与内联脚本 `node --check` 通过。提交 `833fb657` 已推送，Pages build `1418243099` 状态 built；线上已确认本站卡片移除且三个生态入口保留。无未决事项。
+
+### 2026-11-30（主线选中态改为黑底白字）
+
+- 按用户反馈，`#trackPills` 当前选中的路径主线按钮改回站点黑底白字，清除主题色底、强调描边和阴影；未选中状态与主线介绍 / 阶段配色保持不变。未影响路径内容、顺序或 API / Host / Application 边界。
+- 来源为用户提供的界面截图与明确要求。静态检查和 Pages 状态待完成。
