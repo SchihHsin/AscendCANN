@@ -9635,3 +9635,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-25（确认 VitePress 最终工作位置）
 
 - 通过两仓主题文件与提交记录确认：后续视觉改造工作位于独立仓 `/Users/hsin/Documents/Coding/ascend-doc`，其远端为 `SchihHsin/ascend-doc`；本仓 `cann-dashboard/ascend-doc/vitepress` 保留较早版本。独立仓当前蓝青主题文件存在本地未提交改动，不能把该本地状态等同于 GitHub 已提交版本。未改页面序列或 Agent 分层边界。
+
+
+### 2026-11-30（学习中心配套生态）
+
+- 按用户选择，在 `cann-learning-hub/index-v2.html` 总览末尾新增「配套生态」四卡楼层，沿用原有卡片视觉，包含学习仓、CANNJudge、CANNLab 和大赛专区；窄屏自动换行。
+- 信息和链接依据用户截图及 `cann-learning-hub/reference/gitcode-production-2026-11-26/README.repo.md`（H：仓库参考材料），未改变导航序列或 API / Host / Application 边界。验证与提交推送见本轮 Git 记录；未决事项为外部平台的实时可用性及权益变化。
