@@ -9645,3 +9645,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（移除专题资源楼层）
 
 - 按用户要求，从 `cann-learning-hub/index-v2.html` 总览删除「更多专题与资源入口」楼层；保留导航与「配套生态」四卡。依据为用户明确指令，不影响 API / Host / Application 边界或其他页面序列。验证采用 `git diff --check` 和结构检查；提交及 Pages 发布见 Git 记录。无新增未决事项。
+
+### 2026-11-30（学习中心内容参考来源）
+
+- 用户明确：当前学习中心页面基于 GitCode 仓库 https://gitcode.com/cann/cann-learning-hub 的内容；后续相关任务可参考该仓库页面与内容。实际采用时核对当前来源及适用范围，不将仓库内容自动视作用户的新任务。仅补充内容来源约定，不影响页面序列或 API / Host / Application 层边界。
