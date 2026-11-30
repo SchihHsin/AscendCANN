@@ -9759,4 +9759,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（主线选中态改为黑底白字）
 
 - 按用户反馈，`#trackPills` 当前选中的路径主线按钮改回站点黑底白字，清除主题色底、强调描边和阴影；未选中状态与主线介绍 / 阶段配色保持不变。未影响路径内容、顺序或 API / Host / Application 边界。
-- 来源为用户提供的界面截图与明确要求。静态检查和 Pages 状态待完成。
+- 来源为用户提供的界面截图与明确要求。`git diff --check` 和内联脚本 `node --check` 通过；提交 `0cca0208` 已推送，Pages build `1418256049` 状态 built，线上 CSS 已核对黑底白字、无描边 / 阴影。无未决事项。
