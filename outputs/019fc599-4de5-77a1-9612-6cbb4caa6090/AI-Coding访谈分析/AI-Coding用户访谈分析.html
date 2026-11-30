@@ -2067,6 +2067,69 @@ body.overview #panel,body.overview #toggle{display:none!important}
 #p11f .res .warn + .t2-big{color:#B45309}
 #p11f .res .good + .t2-big{color:#0F766E}
 #p11f .t2-row.res em{font-size:10.8px;color:var(--ink-2);margin-top:.45vh}
+
+/* ===== P11d：降级链 + 同题对比 ===== */
+#p11d .trp-card,#p11d .trp-dark{justify-content:flex-start;gap:1.6vh}
+#p11d .chain{display:flex;flex-direction:column;gap:.75vh}
+#p11d .ch-stage{display:flex;align-items:center;gap:.6vw;margin:1vh 0 .2vh;font-size:10.4px;font-weight:800;
+  letter-spacing:.1em;color:var(--ink-3)}
+#p11d .ch-stage::after{content:"";flex:1;height:1px;background:rgba(47,61,99,.12)}
+#p11d .ch-step{display:grid;grid-template-columns:18px 190px minmax(0,1fr) auto;gap:.85vw;align-items:center;
+  padding:1.15vh .9vw;border-radius:10px;background:rgba(47,61,99,.035)}
+#p11d .ch-step.bad{background:rgba(179,64,58,.055)}
+#p11d .ch-step.mid{background:rgba(180,83,9,.05)}
+#p11d .ch-step.ok{background:rgba(15,118,110,.06)}
+#p11d .ch-ic .ico{width:14px;height:14px;margin:0;color:var(--ink-3)}
+#p11d .ch-step.bad .ch-ic .ico{color:#B3403A}
+#p11d .ch-step.mid .ch-ic .ico{color:#B45309}
+#p11d .ch-step.ok .ch-ic .ico{color:#0F766E}
+#p11d .ch-act{font-size:12.8px;font-weight:700;color:var(--ink);line-height:1.35}
+#p11d .ch-res{font-size:11.8px;color:var(--ink-2);line-height:1.5}
+#p11d .ch-res em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:#B3403A}
+#p11d .ch-res em.good{color:#0F766E}
+#p11d .ch-res code{font-size:.94em;color:#4338CA;background:rgba(79,70,229,.07);border-radius:4px;padding:1px 4px}
+#p11d .ch-st{font-size:10.2px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+#p11d .ch-st.bad{background:rgba(179,64,58,.13);color:#B3403A}
+#p11d .ch-st.mid{background:rgba(180,83,9,.13);color:#B45309}
+#p11d .ch-st.ok{background:rgba(15,118,110,.13);color:#0F766E}
+#p11d .ch-gap{display:flex;align-items:center;gap:.4em;margin:.9vh 0 .4vh;padding:0 .2vw;
+  font-size:11px;font-weight:800;color:#B45309}
+#p11d .ch-gap .ico{width:13px;height:13px;margin:0 .3em 0 0}
+
+/* 右卡：两种接法 + 量差 */
+#p11d .tcmp{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1vw;align-items:stretch}
+#p11d .tcmp-col{display:flex;flex-direction:column;justify-content:center;gap:.6vh;padding:2vh 1.1vw;border-radius:12px;
+  background:rgba(47,61,99,.04);border:1px solid rgba(47,61,99,.06)}
+#p11d .tcmp-col.good{background:rgba(15,118,110,.06);border-color:rgba(15,118,110,.16)}
+#p11d .tcmp-lb{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.04em}
+#p11d .tcmp-v{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800;
+  color:#B3403A;line-height:1.1;letter-spacing:-.02em}
+#p11d .tcmp-v.good{color:#0F766E}
+#p11d .tcmp-note{font-size:11px;color:var(--ink-2);line-height:1.45}
+#p11d .tcmp-delta{display:flex;align-items:center;gap:1vw;padding:1.4vh 1.1vw;border-radius:12px;
+  background:rgba(47,61,99,.04);border:1px solid rgba(47,61,99,.06)}
+#p11d .tcmp-delta span{font-size:11px;font-weight:700;color:var(--ink-3)}
+#p11d .tcmp-delta b{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:800;color:#B3403A}
+#p11d .tcmp-delta b.good{color:#0F766E}
+#p11d .tcmp-delta i{font-style:normal;color:var(--ink-3);font-size:14px}
+#p11d .trp-note{font-size:10.6px;color:var(--ink-3);line-height:1.5;margin-top:auto}
+#p11d .trp-note b{color:var(--ink-2)}
+#p11d .trp-note code{font-size:.94em;color:#4338CA;background:rgba(79,70,229,.07);border-radius:4px;padding:1px 4px}
+
+/* P11d 时间轴：卡片左侧一条竖向轴 + 每步一个节点 */
+#p11d .chain{position:relative;padding-left:30px}
+#p11d .chain::before{content:"";position:absolute;left:8px;top:1.2vh;bottom:1.6vh;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,#D98B86 0%,#D98B86 38%,#E0A863 52%,#7FBEB4 74%,#7FBEB4 100%)}
+#p11d .ch-step,#p11d .ch-gap{position:relative}
+#p11d .ch-node{position:absolute;left:-26px;top:50%;transform:translate(-50%,-50%);
+  width:11px;height:11px;border-radius:50%;background:#D98B86;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+#p11d .ch-step.mid .ch-node{background:#E0A863}
+#p11d .ch-step.ok .ch-node{background:#7FBEB4}
+#p11d .ch-node.ring{left:-22px;background:#fff;border:2px solid #E0A863;width:9px;height:9px;
+  box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+#p11d .ch-gap{padding-left:0;margin:.85vh 0 .35vh;font-size:11px;font-weight:800;color:#B45309;
+  display:flex;align-items:center;gap:.45em}
+#p11d .ch-gap .ico{display:none}
 </style>
 </head>
 <body>
@@ -2635,22 +2698,52 @@ body.overview #panel,body.overview #toggle{display:none!important}
   <div class="trp-2eq">
     <div class="trp-card">
       <div class="trp-hd"><b>昇腾官网“表面成功、实际空壳”降级链</b><span>王鹤锦 · 会话 74965573 · 2/3 次官网调用触发软失效</span></div>
-      <div class="trp-flow">
-        <div class="trp-step bad"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>网页直抓</span><b>抓 hiascend/cann/download</b><span>返回 HTTP 200，但正文仅 <b>603B</b>（SPA 空壳，无版本与链接）</span></div>
-        <div class="trp-step bad"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>重试抓取</span><b>再抓同页（5.1s）</b><span>依然只返 <b>603B</b>，Agent 无法识别当前 CANN 版本</span></div>
-        <div class="trp-step"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>17 秒后追搜</span><b>WebSearch 追搜</b><span>改搜 <code>hiascend.com versionId=818</code>，拿到 2563B 摘要</span></div>
-        <div class="trp-step ok"><span class="st-id"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>二次追搜</span><b>搜 CANN 8.2/9.0/9.1</b><span>拿到 2955B，但仍绕了弯路；对比静态页 <code>docs.vllm.ai</code> 一次读通 1480B</span></div>
+      <div class="chain">
+        <div class="ch-stage">阶段 1 · 网页直抓 WebFetch</div>
+        <div class="ch-step bad"><i class="ch-node"></i>
+          <span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+          <div class="ch-act">抓 hiascend/cann/download</div>
+          <div class="ch-res">返回 HTTP 200，但正文只有 <em>603B</em>（SPA 空壳，没有版本也没有链接）</div>
+          <span class="ch-st bad">空壳</span>
+        </div>
+        <div class="ch-step bad"><i class="ch-node"></i>
+          <span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
+          <div class="ch-act">5.1 秒后重抓同一页</div>
+          <div class="ch-res">还是 <em>603B</em> —— 同一个坑，重抓不会变</div>
+          <span class="ch-st bad">还是空壳</span>
+        </div>
+        <div class="ch-gap"><i class="ch-node ring"></i>17 秒后才换通道：不再抓，改成搜</div>
+        <div class="ch-stage">阶段 2 · 转去搜索 WebSearch</div>
+        <div class="ch-step mid"><i class="ch-node"></i>
+          <span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span>
+          <div class="ch-act">搜 versionId=818</div>
+          <div class="ch-res">拿到 <em class="good">2,563B</em> 摘要，够看出是哪个版本</div>
+          <span class="ch-st mid">凑合</span>
+        </div>
+        <div class="ch-step ok"><i class="ch-node"></i>
+          <span class="ch-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <div class="ch-act">再搜 CANN 8.2 / 9.0 / 9.1</div>
+          <div class="ch-res"><em class="good">2,955B</em>，但绕了弯路；静态页 <code>docs.vllm.ai</code> 一次就读通 <em class="good">1,480B</em></div>
+          <span class="ch-st ok">到位</span>
+        </div>
       </div>
-      <div style="font-size:11px;color:var(--ink-2);line-height:1.5;padding-top:.5vh;border-top:1px solid rgba(47,61,99,.08)"><b>横向参考：</b>Agent 并非不读国产芯片官网——王鹤锦单周访问沐曦官网 <code>developer.metax-tech.com</code> 达 <b>26 次</b>，但也有 <b>42%</b> 未成功返回；<code>huggingface.co</code> 更是 <b>12/13 (92%)</b> 被反爬拦截。</div>
     </div>
     <div class="trp-dark">
-      <div class="trp-hd"><b>同域标杆对照：网页硬抓撞墙 vs 官方 MCP 0.4s 直达（梁淼城）</b><span>3714d27e vs d70b3977</span></div>
-      <div class="trp-list">
-        <div class="trp-li"><div><b>方式 A · ENV/网页直抓 developers.openai.com</b><br><span>未接 MCP 时直接访问官网文档页</span></div><em>8.3s 撞登录墙</em></div>
-        <div class="trp-li" style="background:rgba(13,148,136,.07);border-color:rgba(13,148,136,.22)"><div><b>方式 B · 接入 openaiDeveloperDocs MCP</b><br><span><code>search_openai_docs</code> + <code>fetch_openai_doc</code> 直连</span></div><em style="color:#0F766E">0.4~1.2s · 100%</em></div>
-        <div class="trp-li"><div><b>单次有效信息量对比</b><br><span>hiascend SPA 网页仅 603B vs MCP 单次返回完整文档</span></div><em style="color:#3E4CC0">603B → 94KB</em></div>
+      <div class="trp-hd"><b>同一目标的两种接法：网页硬抓 vs 官方 MCP</b><span>梁淼城 · 3714d27e vs d70b3977</span></div>
+      <div class="tcmp">
+        <div class="tcmp-col bad">
+          <span class="tcmp-lb">网页硬抓</span>
+          <em class="tcmp-v">8.3s</em>
+          <span class="tcmp-note">撞登录墙，什么也没拿到</span>
+        </div>
+        <div class="tcmp-col good">
+          <span class="tcmp-lb">接官方 MCP</span>
+          <em class="tcmp-v good">0.4~1.2s</em>
+          <span class="tcmp-note">100% 直达，返回完整文档</span>
+        </div>
       </div>
-      <div class="trp-note" style="font-size:10.8px;color:var(--ink-2);line-height:1.5;padding-top:.8vh;border-top:1px solid rgba(47,61,99,.08)"><b>对 P47 生态侧设计的直接启示：</b>静态 Markdown / llms.txt + 官方文档 MCP 化，能直接把“200 空壳”和“登录墙”归零。</div>
+      <div class="tcmp-delta"><span>单次有效信息量</span><b>603B</b><i>→</i><b class="good">94KB</b></div>
+      <div class="trp-note"><b>旁证：</b>沐曦官网 26 次里 <b>42%</b> 未成功返回；<code>huggingface.co</code> 更是 <b>12/13（92%）</b> 被反爬拦截。</div>
     </div>
   </div>
   
