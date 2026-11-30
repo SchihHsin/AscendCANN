@@ -593,6 +593,32 @@
     @media (max-width: 960px) { .ecosystem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .ecosystem-grid { grid-template-columns: 1fr; } }
 
+    /* 高校教学方案 */
+    .university-intro { margin-bottom: 24px; }
+    .university-intro p { max-width: 850px; margin-top: 8px; color: var(--text-secondary); line-height: 1.75; }
+    .university-overview { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .university-overview button { text-align: left; min-height: 140px; }
+    .university-overview .role-name { margin: 10px 0 4px; }
+    .university-overview .role-desc { line-height: 1.55; }
+    .university-number { color: var(--link-blue); font-weight: 600; font-size: 12px; }
+    .university-details { display: grid; gap: 12px; }
+    .university-details details { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); scroll-margin-top: 75px; }
+    .university-details summary { cursor: pointer; padding: 18px 22px; font-size: 15px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 12px; }
+    .university-details summary::-webkit-details-marker { display: none; }
+    .university-details summary::after { content: '+'; margin-left: auto; font-size: 20px; color: var(--text-muted); font-weight: 400; }
+    .university-details details[open] summary::after { content: '−'; }
+    .university-body { padding: 0 22px 22px; color: var(--text-secondary); }
+    .university-body p { margin-bottom: 14px; line-height: 1.7; }
+    .university-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .university-table { width: 100%; border-collapse: collapse; min-width: 620px; text-align: left; }
+    .university-table th, .university-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .university-table th { background: var(--bg-bar); color: var(--text); font-weight: 600; }
+    .university-table tr:last-child td { border-bottom: 0; }
+    .university-body a { color: var(--link-blue); }
+    .university-source { display: inline-block; margin-top: 14px; }
+    @media (max-width: 960px) { .university-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .university-overview { grid-template-columns: 1fr; } .university-overview button { min-height: 0; } }
+
     /* Overview Block 4: Explore Other Tabs Entry Cards */
     .explore-grid {
       display: grid;
@@ -2938,19 +2964,9 @@
 
     <!-- ==================== TAB 3: FULLSTACK MAP (Architecture -> Docs & Atomic & Cases) ==================== -->
     <div class="tab-pane" id="pane-map">
-      <div class="filter-bar">
-        <div>
-          <h2 class="block-title">AI 软件 / CANN 架构 · 资料、原子课与实践案例</h2>
-          <p class="block-sub">按架构分层查阅参考资料、原子课程体系与实践案例，鼠标悬停即可预览要点</p>
-        </div>
-        <div class="pill-group" id="resTypeFilter">
-          <button class="pill-btn active" data-rtype="all">全部类型</button>
-          <button class="pill-btn" data-rtype="原子课">原子课程</button>
-          <button class="pill-btn" data-rtype="资料">参考资料</button>
-          <button class="pill-btn" data-rtype="案例">实践案例</button>
-        </div>
-      </div>
-      <div id="archMap"></div>
+      <div class="university-intro"><h2 class="block-title">高校教学方案专区 <span class="role-tag">建设中</span></h2><p>以原子课程为基础积木，支撑启航营、传统学科课程、CANN 新增课程和教材，覆盖短期集训到高校学分课。 <a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/README.md" target="_blank" rel="noopener noreferrer">课程体系总体规划 ↗</a></p></div>
+      <div class="block"><div class="block-head"><h2 class="block-title">CANN 课程架构总览</h2></div><div class="role-tray"><div class="university-overview"><button class="role-card" type="button" onclick="openUniversitySection('00')"><span class="university-number">00</span><span><span class="role-name" style="display:block">原子课程</span><span class="role-desc">体系基础 · 135 门<br>技术栈四层 × 难度三级</span></span><span class="role-go">查看详情 →</span></button><button class="role-card" type="button" onclick="openUniversitySection('01')"><span class="university-number">01</span><span><span class="role-name" style="display:block">启航营</span><span class="role-desc">短期集训 · 两天 / 两周<br>原子课程节选</span></span><span class="role-go">查看详情 →</span></button><button class="role-card" type="button" onclick="openUniversitySection('02')"><span class="university-number">02</span><span><span class="role-name" style="display:block">传统学科课程</span><span class="role-desc">学科融入 · 换芯不换课<br>原子课程教学化</span></span><span class="role-go">查看详情 →</span></button><button class="role-card" type="button" onclick="openUniversitySection('03')"><span class="university-number">03</span><span><span class="role-name" style="display:block">CANN 新增课程</span><span class="role-desc">高校学分课 · 六门课程<br>原子课程拼装</span></span><span class="role-go">查看详情 →</span></button><button class="role-card" type="button" onclick="openUniversitySection('04')"><span class="university-number">04</span><span><span class="role-name" style="display:block">教材区</span><span class="role-desc">双教材支撑<br>原子课程系统化</span></span><span class="role-go">查看详情 →</span></button></div></div></div>
+      <div class="block"><div class="block-head"><h2 class="block-title">分区详情</h2></div><div class="university-details"><details id="university-00"><summary><span class="university-number">00</span>原子课程——体系基础（135 门）</summary><div class="university-body"><p>按技术栈四层 × 难度三级组织，每门原子课可单独支撑一节课（45–90 分钟），为四种课程形态提供内容基础。</p><div class="university-table-wrap"><table class="university-table"><thead><tr><th scope="col">技术栈层</th><th scope="col">初级</th><th scope="col">中级</th><th scope="col">高级</th><th scope="col">小计</th><th scope="col">涵盖方向</th></tr></thead><tbody><tr><td>L1 应用层</td><td>8</td><td>17</td><td>19</td><td>44</td><td>深度学习 / 计算机视觉 / 生成式 AI / 大语言模型 / 科学计算 / 推荐系统</td></tr><tr><td>L2 框架层</td><td>7</td><td>11</td><td>11</td><td>29</td><td>框架基础 / 训练 / 推理 / 图框架 / 进阶主题</td></tr><tr><td>L3 加速库</td><td>3</td><td>8</td><td>2</td><td>13</td><td>Aclnn / GE / 通信库 / C++ 并行算法 / Python 加速库</td></tr><tr><td>L4 编程·编译·NPU 架构</td><td>5</td><td>30</td><td>14</td><td>49</td><td>Ascend C / PyPTO / TileLang / PyAsc / CANNBot / NPU 架构</td></tr><tr><td>合计</td><td>23</td><td>66</td><td>46</td><td>135</td><td>—</td></tr></tbody></table></div><div class="university-source"><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/00_atomic_courses/README.md" target="_blank" rel="noopener noreferrer">查看完整大纲 ↗</a></div></div></details><details id="university-01"><summary><span class="university-number">01</span>启航营——短期集训</summary><div class="university-body"><p>面向 CANN 算子开发入门者，以真实算子开发为主线，两营递进。</p><div class="university-table-wrap"><table class="university-table"><thead><tr><th scope="col">维度</th><th scope="col">两天营</th><th scope="col">两周营</th></tr></thead><tbody><tr><td>总学时</td><td>2 天 ≈ 14h（理论 7 + 实践 7）</td><td>10 个工作日 ≈ 60h（理论 20 + 实践 40）</td></tr><tr><td>结业算子</td><td>add_rms_norm（矢量单算子）</td><td>add_rms_norm + quant_matmul（双算子）+ PyTorch 集成</td></tr><tr><td>讲数</td><td>7 讲</td><td>13 讲</td></tr><tr><td>课程大纲</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/syllabus_two_days_bootcamp.md" target="_blank" rel="noopener noreferrer">两天营大纲 ↗</a></td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/syllabus_two_weeks_bootcamp.md" target="_blank" rel="noopener noreferrer">两周营大纲 ↗</a></td></tr><tr><td>讲义目录</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/two_days_course/" target="_blank" rel="noopener noreferrer">两天营讲义 ↗</a></td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/two_weeks_course/" target="_blank" rel="noopener noreferrer">两周营讲义 ↗</a></td></tr></tbody></table></div><div class="university-source"><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/01_bootcamp/README.md" target="_blank" rel="noopener noreferrer">查看完整大纲 ↗</a></div></div></details><details id="university-02"><summary><span class="university-number">02</span>传统学科课程——换芯不换课</summary><div class="university-body"><p>将 CANN 知识以单元包、对照案例和实验替换方式融入传统课程。其他规划涉及并行计算、深度学习系统、编译、操作系统、数据科学、高性能计算等。</p><div class="university-table-wrap"><table class="university-table"><thead><tr><th scope="col">传统课程</th><th scope="col">融入模式</th><th scope="col">交付形态</th><th scope="col">文件</th></tr></thead><tbody><tr><td>计算机组成原理（本科大二必修）</td><td>M2/M5 轻量融入</td><td>外挂式 6–8 学时</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/computer_organization.md" target="_blank" rel="noopener noreferrer">查看文件 ↗</a></td></tr><tr><td>计算机体系结构（本科高年级 / 研究生）</td><td>M2/M5 主讲融入</td><td>AI 时代的体系结构挑战：3 次主讲课 × 135 分钟</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/computer_architecture.md" target="_blank" rel="noopener noreferrer">查看文件 ↗</a></td></tr><tr><td>其他 12 学科 15 门课</td><td>M2–M4</td><td>方向性规划</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/traditional_course_integration_plan.md" target="_blank" rel="noopener noreferrer">融入计划 ↗</a></td></tr></tbody></table></div><div class="university-source"><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/02_traditional_courses/README.md" target="_blank" rel="noopener noreferrer">查看完整大纲 ↗</a></div></div></details><details id="university-03"><summary><span class="university-number">03</span>新增课程——六门高校学分课</summary><div class="university-body"><p>由原子课程拼装，覆盖 AI 计算架构到行业应用。两门已排课，四门规划中。</p><div class="university-table-wrap"><table class="university-table"><thead><tr><th scope="col">课程</th><th scope="col">学时</th><th scope="col">状态</th><th scope="col">课程大纲</th></tr></thead><tbody><tr><td>AI 计算与神经网络计算架构实践</td><td>64（16 周）</td><td>已排课</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/03-cann-signature-courses/ai_computing_and_neural_network_architecture_practice/syllabus.md" target="_blank" rel="noopener noreferrer">课程大纲 ↗</a></td></tr><tr><td>昇腾 AI 与复杂系统数据智能</td><td>≈32（16 周）</td><td>已排课</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/03-cann-signature-courses/ascend_ai_and_complex_system_data_intelligence/syllabus.md" target="_blank" rel="noopener noreferrer">课程大纲 ↗</a></td></tr><tr><td>加速计算</td><td>32–48</td><td>规划</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/03-cann-signature-courses/accelerated_computing.md" target="_blank" rel="noopener noreferrer">课程大纲 ↗</a></td></tr><tr><td>数据科学</td><td>24–32</td><td>规划</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/03-cann-signature-courses/data_science.md" target="_blank" rel="noopener noreferrer">课程大纲 ↗</a></td></tr><tr><td>深度学习</td><td>32–48</td><td>规划</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/03-cann-signature-courses/deep_learning.md" target="_blank" rel="noopener noreferrer">课程大纲 ↗</a></td></tr><tr><td>生成式 AI</td><td>32</td><td>规划</td><td><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/03-cann-signature-courses/generative_ai.md" target="_blank" rel="noopener noreferrer">课程大纲 ↗</a></td></tr></tbody></table></div><div class="university-source"><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/03-cann-signature-courses/README.md" target="_blank" rel="noopener noreferrer">查看完整大纲 ↗</a></div></div></details><details id="university-04"><summary><span class="university-number">04</span>教材区——双教材支撑</summary><div class="university-body"><p>双教材与课程形成相互支撑的教学载体，将原子课程内容按教材体例系统化组织。</p><div class="university-table-wrap"><table class="university-table"><thead><tr><th scope="col">教材</th><th scope="col">定位</th><th scope="col">状态</th><th scope="col">对应课程</th></tr></thead><tbody><tr><td>《Ascend C 并行程序设计》</td><td>昇腾算子开发教材</td><td>已完成初稿</td><td>加速计算、启航营算子部分</td></tr><tr><td>《人工智能芯片与系统》</td><td>NPU 架构与系统教材</td><td>规划</td><td>体系结构三幕剧、AI 计算架构课程</td></tr></tbody></table></div><div class="university-source"><a href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/04_new_books/README.md" target="_blank" rel="noopener noreferrer">查看完整大纲 ↗</a></div></div></details></div></div>
     </div>
 
     <!-- ==================== TAB 4: ACADEMIA & EVENTS ==================== -->
@@ -5297,19 +5313,18 @@
       hideHoverCard();
     }
 
+    function openUniversitySection(id) {
+      const section = document.getElementById(`university-${id}`);
+      section.open = true;
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     // Bind filters
     document.getElementById("pathViewSwitch").addEventListener("click", e => {
       const btn = e.target.closest("[data-view]");
       if (!btn) return;
       activePathView = btn.dataset.view;
       syncPathView();
-    });
-    document.getElementById("resTypeFilter").addEventListener("click", e => {
-      const btn = e.target.closest("[data-rtype]");
-      if (!btn) return;
-      activeResType = btn.dataset.rtype;
-      document.querySelectorAll("#resTypeFilter .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.rtype === activeResType));
-      renderArchMap();
     });
     document.getElementById("hubTabs").addEventListener("click", e => {
       const btn = e.target.closest("[data-hub]");
@@ -5334,7 +5349,6 @@
     renderOverview();
     renderPaths();
     renderPeriodCourses();
-    renderArchMap();
     renderHub();
     renderBlogs();
     renderPrereqs();

@@ -9649,3 +9649,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（学习中心内容参考来源）
 
 - 用户明确：当前学习中心页面基于 GitCode 仓库 https://gitcode.com/cann/cann-learning-hub 的内容；后续相关任务可参考该仓库页面与内容。实际采用时核对当前来源及适用范围，不将仓库内容自动视作用户的新任务。仅补充内容来源约定，不影响页面序列或 API / Host / Application 层边界。
+
+### 2026-11-30（高校教学方案专区）
+
+- 按用户所选「课程总览＋分区详情」，将 `cann-learning-hub/index-v2.html` 高校教学 Tab 更新为五分区总览和可展开详情；保留原子课、启航营、传统学科、新增课程与教材的规模、建设状态及大纲链接。
+- 内容依据 `cann-learning-hub/reference/gitcode-production-2026-11-26/README.repo.md` 中高校教学方案专区（H：仓库参考快照），页面视觉沿用现有卡片与浅灰容器；替换原 Tab 架构地图，不影响其他 Tab 或 API / Host / Application 边界。数据为快照，后续应按原仓更新。验证、提交和 Pages 发布见本轮 Git 记录。
