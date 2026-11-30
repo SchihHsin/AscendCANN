@@ -9734,3 +9734,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - `cann-learning-hub/index-v2.html` 的共建课程数据改用 `schools: []`，卡片渲染支持一门课程关联多所学校；当前仓库课程清单每项仅列一所贡献学校，因此没有擅自增加学校关系。头图区计数明确为「13 门共建课程」，避免被读成 13 所学校。
 - 学校标识缩至 17px 并改为完整校徽展示，弱化边框；13 所学校均有独立官方 Logo 资源，6 个白色反白版在浅色卡片上转换为深色单色显示。Logo 来源记录在 `cann-learning-hub/assets/university-logos/sources.json`；课程事实依据 `reference/gitcode-production-2026-11-26/README.repo.md`（H：仓库快照）。不影响页面序列或 API / Host / Application 边界。
 - 本地与线上浏览器检查了 13 门卡片、各校名称及缩小后的 Logo；`node --check` 与 `git diff --check` 通过。校徽修订提交 `0f9bc6cb` 已推送至 `origin/main`；Pages 页面与 13 个学校 Logo 资源均返回 HTTP 200，线上内容已核对更新。无未决事项。
+
+### 2026-11-30（技术博客内容与列表交互完善）
+
+- `cann-learning-hub/index-v2.html` 的 `#blogs` 将行业文章默认收敛为 12 篇并支持展开、最新 / 最热排序、分类筛选、技术关键词检索；补齐两张置顶精选卡、整行跳转文章行、紧凑的右侧示例作者与热度榜。`2026-9` 日期渲染统一为 `2026-09`，Qwen 标签保留实际型号（不把 Qwen2.5 错标成 Qwen3）。
+- 科研案例区显示 4 个明确标注为「选题示例 · 非已发布」的卡片，不虚构文章 URL；作者数、点赞数、阅读量均明确标作演示示例。54 篇行业文章沿用现有 `BLOGS` 仓库清单及 GitCode 直达链接（H：既有仓库快照），选题文字为界面示例（L：待真实投稿替换）。小尺寸校徽与一课多校渲染沿用前一轮已推送实现。未改变页面序列或 API / Host / Application 边界。
+- `node --check /tmp/cann-learning-hub-inline.js` 与 `git diff --check -- cann-learning-hub/index-v2.html` 通过。浏览器对本地 `file://` 页面预览被安全策略拒绝，因此本轮没有视觉浏览器核验；提交、推送与 Pages 状态待完成。
