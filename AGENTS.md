@@ -9754,4 +9754,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（首页配套生态去除本站入口）
 
 - 按用户说明，首页最后的「配套生态」楼层删除重复的 `cann-learning-hub` 卡片，因为当前页本身就是该 Hub；保留 CANNJudge、CANNLab 和赛事入口。桌面网格从四列调整为三列，让剩余三张卡均匀铺满。未改变其他楼层、Tab 或 API / Host / Application 边界。
-- 页面结构来源为现有 HTML（H：页面本身）。`git diff --check`、内联脚本语法及 Pages 发布结果待完成。
+- 页面结构来源为现有 HTML（H：页面本身）。`git diff --check` 与内联脚本 `node --check` 通过。提交 `833fb657` 已推送，Pages build `1418243099` 状态 built；线上已确认本站卡片移除且三个生态入口保留。无未决事项。
