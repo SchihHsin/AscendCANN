@@ -9664,3 +9664,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户确认五条未来课程放在自主学习；在 `cann-learning-hub/index-v2.html` 的方向主线视图接入训练、推理、算子、应用、推荐五条路径，采用参考图所示中轴、分阶段、左右分支及课程卡片。保留周期精品课与其他 Tab；同步更新总览方向摘要和搜索索引。
 - 课程阶段与状态源于 `cann-learning-hub/reference/course-roadmap-2026-11-30/` 用户提供的五张课程规划图（规划资料，不等同已上线或真实验收）；布局依据 `06-path-layout-reference.jpg`。仅为参考仓库快照中可匹配的具体课程配置链接，其他保留课程规划或建设中，不虚构跳转。未改变 API / Host / Application 边界。验证、推送与 Pages 发布见本轮 Git 记录。
+
+### 2026-11-30（自主学习路径视觉修正）
+
+- 按用户反馈修改 `cann-learning-hub/index-v2.html`：阶段使用不同浅马卡龙主题色，弱化中轴与深色渐变；单数卡片填满分支，减少空白；节点与横线采用同一个连接坐标，修正偏移。保留五条课程内容和导航，不影响 API / Host / Application 边界。
+- 依据用户截图及明确视觉反馈；检查、提交和 Pages 发布见本轮 Git 记录。后续仍需桌面与窄屏实机视觉复核。
