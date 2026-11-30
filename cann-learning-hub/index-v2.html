@@ -635,20 +635,19 @@
     .road-stage-head { position: relative; z-index: 2; text-align: center; margin-bottom: 22px; }
     .road-stage-pill { display: inline-block; background: var(--stage-label); color: var(--stage-accent); border-radius: 99px; font-size: 12px; font-weight: 600; padding: 5px 13px; }
     .road-stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px) minmax(0, 1fr); gap: 42px; align-items: center; }
-    .road-stage-main { position: relative; z-index: 1; min-width: 0; padding: 16px 18px; background: var(--stage-fill); border: 1px solid var(--stage-border); border-radius: 12px; box-shadow: 0 4px 12px rgba(65,84,112,.04); }
+    .road-stage-main { position: relative; z-index: 1; min-width: 0; padding: 16px 18px; background: linear-gradient(180deg, var(--stage-label), var(--stage-fill)); border: 1px solid var(--stage-border); border-radius: 12px; box-shadow: 0 4px 12px rgba(65,84,112,.04); }
     .road-stage-kicker { display: flex; align-items: center; gap: 8px; color: var(--stage-accent); font-size: 11px; }
     .road-stage-kicker span { color: #8a95a3; }
     .road-stage-main h3 { font-size: 14px; line-height: 1.5; margin-top: 7px; }
     .road-stage-main p { font-size: 12px; color: #778293; margin-top: 6px; line-height: 1.5; }
     .road-branch { position: relative; min-width: 0; }
     .road-cards { display: grid; gap: 8px; position: relative; }
-    .road-cards:before { content: ''; position: absolute; top: 35px; bottom: 35px; border-left: 1px dashed #b4c1d1; }
-    .road-branch.left .road-cards:before { right: -20px; } .road-branch.right .road-cards:before { left: -20px; }
-    .road-cards:after { content: ''; position: absolute; top: 50%; width: 42px; border-top: 1px dashed #aebfd1; }
-    .road-branch.left .road-cards:after { right: -42px; } .road-branch.right .road-cards:after { left: -42px; }
+    .road-connectors { position: absolute; z-index: 3; top: 0; width: 42px; height: 100%; overflow: visible; pointer-events: none; }
+    .road-branch.left .road-connectors { right: -42px; }
+    .road-branch.right .road-connectors { left: -42px; transform: scaleX(-1); }
+    .road-connectors path { fill: none; stroke: var(--stage-accent); stroke-width: 1; stroke-dasharray: 2 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .road-connectors circle { fill: var(--stage-accent); stroke: white; stroke-width: 2; vector-effect: non-scaling-stroke; }
     .road-card { position: relative; display: flex; gap: 10px; align-items: flex-start; height: 70px; min-width: 0; background: #fff; border: 1px solid #e6ebf1; border-radius: 10px; padding: 11px 12px; color: var(--text); box-shadow: 0 2px 7px rgba(32,49,73,.035); }
-    .road-card:after { content: ''; position: absolute; top: 50%; width: 20px; border-top: 1px dashed #b4c1d1; }
-    .road-branch.left .road-card:after { right: -20px; } .road-branch.right .road-card:after { left: -20px; }
     a.road-card:hover { border-color: var(--stage-accent); background: #fbfcff; }
     a.road-card:focus-visible { outline: 2px solid var(--stage-accent); outline-offset: 2px; }
     .road-card-icon { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; background: var(--stage-label); color: var(--stage-accent); display: grid; place-items: center; font-size: 9px; line-height: 1; }
@@ -656,8 +655,9 @@
     .road-card strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.5; }
     .road-card p { margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9099a7; font-size: 11px; line-height: 1.5; }
     .road-card-end { color: #aab4c1; font-size: 14px; line-height: 16px; }
-    @media(max-width: 900px) { .road-stage-grid { grid-template-columns: minmax(0,1fr) minmax(200px,260px) minmax(0,1fr); gap: 22px; } .road-cards:after { width: 22px; } .road-branch.left .road-cards:after { right: -22px; } .road-branch.right .road-cards:after { left: -22px; } .road-branch.left .road-cards:before { right: -10px; } .road-branch.right .road-cards:before { left: -10px; } .road-card:after { width: 10px; } .road-branch.left .road-card:after { right: -10px; } .road-branch.right .road-card:after { left: -10px; } }
-    @media(max-width: 700px) { .roadmap:before { left: 10px; } .road-stage { padding: 0 0 30px 28px; } .road-stage-head { text-align: left; margin-bottom: 12px; } .road-stage-grid { grid-template-columns: 1fr; gap: 8px; } .road-stage-main { grid-row: 1; } .road-cards:before, .road-cards:after, .road-card:after { display: none; } .road-card { height: auto; min-height: 62px; } .road-card strong, .road-card p { white-space: normal; } }
+    @media(max-width: 900px) { .road-stage-grid { grid-template-columns: minmax(0,1fr) minmax(200px,260px) minmax(0,1fr); gap: 22px; } .road-connectors { width: 22px; } .road-branch.left .road-connectors { right: -22px; } .road-branch.right .road-connectors { left: -22px; } }
+    @media(max-width: 700px) { .roadmap:before { left: 10px; } .road-stage { padding: 0 0 30px 28px; } .road-stage-head { text-align: left; margin-bottom: 12px; } .road-stage-grid { grid-template-columns: 1fr; gap: 8px; } .road-stage-main { grid-row: 1; } .road-connectors { display: none; } .road-card { height: auto; min-height: 62px; } .road-card strong, .road-card p { white-space: normal; } }
+
 
     /* Overview Block 4: Explore Other Tabs Entry Cards */
     .explore-grid {
@@ -5768,7 +5768,19 @@
       const path = ROADMAPS[activeTrackId];
       document.getElementById("trackMetaStrip").className = "roadmap-intro";
       document.getElementById("trackMetaStrip").innerHTML = `<h2>${path.title}</h2><p>${tr.label} · 从基础认知到任务实践与进阶优化</p><div class="roadmap-meta">${path.meta.map(m => `<span>${m}</span>`).join("")}<span>课程规划</span></div>`;
-      const branch = (side, group) => `<div class="road-branch ${side}" aria-label="${group.name}"><div class="road-cards">${group.cards.map(c => {
+      const connectors = count => {
+        const height = count * 70 + (count - 1) * 8;
+        const middle = height / 2;
+        const points = Array.from({length: count}, (_, i) => i * 78 + 35);
+        const paths = points.map(y => {
+          if (y === middle) return `<path d="M 0 ${y} H 42"/>`;
+          const sign = y < middle ? 1 : -1;
+          const radius = Math.min(7, Math.abs(middle - y) / 2);
+          return `<path d="M 0 ${y} H 13 Q 20 ${y} 20 ${y + sign * radius} V ${middle - sign * radius} Q 20 ${middle} 27 ${middle} H 42"/>`;
+        }).join("");
+        return `<svg class="road-connectors" viewBox="0 0 42 ${height}" preserveAspectRatio="none" aria-hidden="true">${paths}${points.map(y => `<circle cx="0" cy="${y}" r="3"/>`).join("")}<circle cx="42" cy="${middle}" r="3"/></svg>`;
+      };
+      const branch = (side, group) => `<div class="road-branch ${side}" aria-label="${group.name}">${connectors(group.cards.length)}<div class="road-cards">${group.cards.map(c => {
         const content = `<span class="road-card-icon" aria-hidden="true">${c.url ? "▶" : "·"}</span><span class="road-card-copy"><strong>${c.title}</strong><p>${c.desc || c.status || "课程规划"}</p></span><span class="road-card-end" aria-hidden="true">${c.url ? "›" : ""}</span>`;
         return c.url ? `<a class="road-card" href="${c.url}" target="_blank" rel="noopener noreferrer" title="${c.title}：${c.desc}">${content}</a>` : `<div class="road-card" title="${c.title}：${c.desc}">${content}</div>`;
       }).join("")}</div></div>`;

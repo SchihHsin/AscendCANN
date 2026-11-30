@@ -9674,3 +9674,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 应用户要求重画 `cann-learning-hub/index-v2.html` 自主学习方向路径：中央纵向主线与章节卡、两侧紧凑课程列表和细虚线树形连线；采用克制浅色阶段标签，删除原大面积分支底框，窄屏线性排列。保留五条路径的阶段、课程及既有链接；未影响其他 Tab 或 API / Host / Application 边界。
 - 布局依据用户本轮图片，课程规划依据既存五张参考图；未虚构考试或证书节点。验证、提交及 Pages 发布见本轮 Git 记录。
+
+### 2026-11-30（课程路径连线与渐变）
+
+- 按用户要求将 `cann-learning-hub/index-v2.html` 路径分支调整为圆角直角虚线，端点使用白描边实心圆，中央阶段卡使用上深下浅的浅色渐变；保留课程内容和导航。窄屏沿用线性布局。
+- 依据用户明确视觉要求；不影响 API / Host / Application 边界。脚本及差异检查、提交和 Pages 发布见本轮 Git 记录。
