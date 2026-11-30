@@ -9706,3 +9706,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户定义将高校教学 Tab 的教学方案组织为 00–04 五个课程分区，后续接三档排课卡：2 天、1–4 周（卡内切换 1/2/4 周）、16 周，呈现课程组合、实验和考核；其下独立「课程共建专区」展示高校自建的 13 门课程。
 - 排课来源为现有 `PERIOD_COURSES` 页面方案；标识为参考安排，不扩展未经确认的具体课表事实。共建课程来源 `reference/gitcode-production-2026-11-26/README.repo.md`（H：仓库快照），列出 13 校 / 课程及状态。未改其他 Tab 或 API / Host / Application 边界。差异检查、提交推送、Pages 发布见本轮记录。
+
+### 2026-11-30（主导航 Tab 地址同步）
+
+- 按用户要求，`cann-learning-hub/index-v2.html` 的总览、自主学习、高校教学、技术博客 Tab 使用 `#overview` / `#paths` / `#map` / `#blogs` 更新 URL；加载时按 hash 恢复，浏览器前进 / 后退同步切页。兼容所有现有 `switchTab` 调用，未改变其他页面和 API / Host / Application 边界。差异检查与推送发布见本轮 Git 记录。

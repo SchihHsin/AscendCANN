@@ -4932,8 +4932,15 @@
     let activeBlogCat = "all";
     let completed = JSON.parse(localStorage.getItem("cann_hub_done_v3") || "{}");
 
-    // True Multi-Tab Switching
-    function switchTab(tabId) {
+    // Main tabs use URL hashes so each view can be refreshed and shared.
+    const MAIN_TABS = new Set(["overview", "paths", "map", "blogs"]);
+    function tabFromLocation() {
+      const tabId = window.location.hash.replace(/^#/, "");
+      return MAIN_TABS.has(tabId) ? tabId : "overview";
+    }
+    function switchTab(tabId, options = {}) {
+      if (!MAIN_TABS.has(tabId)) tabId = "overview";
+      const { updateUrl = true, scroll = true } = options;
       activeTab = tabId;
       document.querySelectorAll("#mainTabs .nav-tab").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tabId);
@@ -4943,9 +4950,14 @@
       });
       const heroEl = document.querySelector(".org-hero");
       if (heroEl) heroEl.style.display = tabId === "overview" ? "" : "none";
+      if (updateUrl && window.location.hash !== `#${tabId}`) {
+        window.history.pushState({ tabId }, "", `#${tabId}`);
+      }
       hideHoverCard();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
     }
+    window.addEventListener("popstate", () => switchTab(tabFromLocation(), { updateUrl: false }));
+    switchTab(tabFromLocation(), { updateUrl: false, scroll: false });
 
     document.getElementById("mainTabs").addEventListener("click", e => {
       const btn = e.target.closest("[data-tab]");
