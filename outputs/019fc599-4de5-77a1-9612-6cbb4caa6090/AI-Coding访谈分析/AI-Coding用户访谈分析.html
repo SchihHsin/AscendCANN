@@ -2118,14 +2118,16 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
 /* P11d 时间轴：卡片左侧一条竖向轴 + 每步一个节点 */
 #p11d .chain{position:relative;padding-left:30px}
-#p11d .chain::before{content:"";position:absolute;left:8px;top:1.2vh;bottom:1.6vh;width:2px;border-radius:2px;
-  background:linear-gradient(180deg,#D98B86 0%,#D98B86 38%,#E0A863 52%,#7FBEB4 74%,#7FBEB4 100%)}
+#p11d .chain::before{content:"";position:absolute;left:8px;top:.4vh;bottom:.4vh;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,
+    rgba(217,139,134,0) 0%, #D98B86 7%, #D98B86 37%,
+    #E0A863 52%, #7FBEB4 73%, #7FBEB4 93%, rgba(127,190,180,0) 100%)}
 #p11d .ch-step,#p11d .ch-gap{position:relative}
-#p11d .ch-node{position:absolute;left:-26px;top:50%;transform:translate(-50%,-50%);
+#p11d .ch-node{position:absolute;left:-21px;top:50%;transform:translate(-50%,-50%);
   width:11px;height:11px;border-radius:50%;background:#D98B86;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 #p11d .ch-step.mid .ch-node{background:#E0A863}
 #p11d .ch-step.ok .ch-node{background:#7FBEB4}
-#p11d .ch-node.ring{left:-22px;background:#fff;border:2px solid #E0A863;width:9px;height:9px;
+#p11d .ch-node.ring{left:-21px;background:#fff;border:2px solid #E0A863;width:9px;height:9px;
   box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 #p11d .ch-gap{padding-left:0;margin:.85vh 0 .35vh;font-size:11px;font-weight:800;color:#B45309;
   display:flex;align-items:center;gap:.45em}
