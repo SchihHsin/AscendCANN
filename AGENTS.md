@@ -9683,3 +9683,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-11-30（课程标题背景）
 
 - 按用户要求，`cann-learning-hub/index-v2.html` 自主学习课程标题区使用与首页 Hero 一致的浅色渐变；五条方向共用该标题样式。仅调整背景，不影响内容、页面序列及 API / Host / Application 边界。差异检查、提交与发布见本轮 Git 记录。
+
+### 2026-11-30（课程标题渐变跟随主线图标）
+
+- 用户纠正上一条首页多色渐变方案：`cann-learning-hub/index-v2.html` 自主学习标题背景改为随五条主线图标配色变化的浅色渐变，训练紫蓝、推理青、算子紫、应用绿、推荐橙。仅调整背景，不影响内容、页面序列及 API / Host / Application 边界；检查及发布见 Git 记录。
