@@ -9750,3 +9750,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，将学习 Hub 导航、Tab 标题、搜索入口及助手推荐中面向用户的“技术博客”名称统一改为“资料案例”；保留 `#blogs` 锚点、BLOGS 数据结构和“博客”搜索同义词，保证已有深链与搜索习惯兼容。不影响课程页面序列或 API / Host / Application 边界。
 - 文章仍为原 54 篇仓库资料，未改变链接或内容来源。内联脚本 `node --check` 与 `git diff --check` 通过。提交 `fa611e12` 已推送，Pages build `1418216120` 为 built；线上已核实导航 / 页面标题更名且 `#blogs` 锚点仍在。无未决事项。
+
+### 2026-11-30（首页配套生态去除本站入口）
+
+- 按用户说明，首页最后的「配套生态」楼层删除重复的 `cann-learning-hub` 卡片，因为当前页本身就是该 Hub；保留 CANNJudge、CANNLab 和赛事入口。桌面网格从四列调整为三列，让剩余三张卡均匀铺满。未改变其他楼层、Tab 或 API / Host / Application 边界。
+- 页面结构来源为现有 HTML（H：页面本身）。`git diff --check`、内联脚本语法及 Pages 发布结果待完成。
