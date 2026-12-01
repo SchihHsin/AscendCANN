@@ -9811,4 +9811,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户再次明确要求以五张课程截图为准，排除图片中没有的 CATLASS、Triton 等概念。拓扑第二层已显式限定为五条主线：大模型训练、大模型推理、算子开发、应用开发、推荐系统；不再跟随其他自主学习分类动态扩展。第一层仍为「CANN 课程」，第三层为各主线章节，第四层为截图中的章节课程，章节和课程详情继续来自 `ROADMAPS`。
 - 来源为用户提供的五张课程图（H：直接提供）及本页现有路线数据（H：可复核）。不改课程主 Tab / API / Host / Application 边界。
-- 验证：内联脚本 `node --check` 与 `git diff --check`；仅暂存本次页面和本文件，待提交推送。无其他未决项。
+- 验证：内联脚本 `node --check`、`git diff --check` 通过；提交 `d714def8` 已推送 `origin/main`，Pages run `46562294354` 成功，线上 HTML 已核实 CANN 根层级、四层标注与五条主线白名单。交接记录本身随后单独提交。无其他未决项。
