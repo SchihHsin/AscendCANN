@@ -310,6 +310,18 @@
       height: 236px;
       pointer-events: none;
     }
+    .path-skill-floor { margin-bottom:30px; }
+    .path-skill-card { display:flex; align-items:center; justify-content:space-between; gap:22px; padding:15px 18px; border:1px solid #e7ebf1; border-radius:14px; background:linear-gradient(108deg,rgba(248,244,239,.86) 0%,rgba(245,245,251,.96) 48%,rgba(239,247,250,.92) 100%); box-shadow:0 4px 18px rgba(38,55,78,.035); }
+    .path-skill-copy { display:flex; min-width:0; align-items:center; gap:13px; }
+    .path-skill-mark { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.9); border-radius:12px; background:rgba(255,255,255,.8); color:#617da4; box-shadow:0 3px 10px rgba(56,74,102,.06); }
+    .path-skill-mark svg { width:21px; height:21px; }
+    .path-skill-copy h2 { color:var(--text); font-size:14px; font-weight:600; line-height:1.4; }
+    .path-skill-copy p { margin-top:3px; color:var(--text-secondary); font-size:11.5px; line-height:1.5; }
+    .path-skill-actions { display:flex; flex:0 0 auto; align-items:center; gap:12px; }
+    .path-skill-size { color:var(--text-muted); font-size:10.5px; white-space:nowrap; }
+    .path-skill-download { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; }
+    .path-skill-download svg { width:14px; height:14px; }
+    @media(max-width:700px) { .path-skill-card { align-items:flex-start; flex-direction:column; gap:13px; padding:14px; } .path-skill-actions { width:100%; justify-content:space-between; } .path-skill-copy p { font-size:11px; } }
     @media (max-width: 820px) {
       .org-hero::before { display: none; }
       .hero-inner { grid-template-columns: 1fr; padding-top: 26px; padding-bottom: 24px; }
@@ -3122,6 +3134,16 @@
 
     <!-- ==================== TAB 1: OVERVIEW (Role-Driven) ==================== -->
     <div class="tab-pane active" id="pane-overview">
+
+      <section class="block path-skill-floor" aria-labelledby="pathSkillTitle">
+        <div class="path-skill-card">
+          <div class="path-skill-copy">
+            <span class="path-skill-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="7" r="2.3"/><circle cx="12" cy="18" r="2.3"/><path d="m8.2 6.2 7.5.6M7.4 8l3.3 8M16.7 9l-3.3 7"/></svg></span>
+            <div><h2 id="pathSkillTitle">下载路径 Skill</h2><p>输入学习方向，生成分阶段 CANN 学习路径图 · 含 Skill 指令、目录抓取脚本与配套资源</p></div>
+          </div>
+          <div class="path-skill-actions"><span class="path-skill-size">ZIP · 3.0 MB</span><a class="btn btn-dark path-skill-download" href="downloads/cann-learning-journey-gitcode.zip" download="cann-learning-journey-gitcode.zip" aria-label="下载 CANN 学习路径 Skill ZIP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>下载 Skill</a></div>
+        </div>
+      </section>
 
       <!-- Block 3 (Floor 2): Five Core Tech Mainlines (Standalone Section) -->
       <div class="block" id="mainlinesBlock">
