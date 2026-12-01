@@ -859,6 +859,22 @@
     .cobuild-filter:hover { border-color:#cbd6e4; color:#34445a; }
     .cobuild-filter.active { border-color:#d3deec; background:#eff4fa; color:#375c87; }
     .cobuild-filter-count { color:#98a2b1; font-size:9.5px; }
+
+    .plan-schools { margin-top:12px; padding-top:10px; border-top:1px solid #edf0f4; }
+    .plan-schools-head { display:flex; align-items:center; gap:7px; margin-bottom:7px; color:#536176; font-size:10.5px; font-weight:600; }
+    .plan-schools-head span { padding:2px 6px; border-radius:999px; background:#f2f4f7; color:#8994a3; font-size:9px; font-weight:500; }
+    .plan-school-list { display:flex; flex-wrap:wrap; gap:5px 9px; }
+    .plan-school-chip { max-width:100%; display:inline-flex; align-items:center; gap:5px; color:#68768a; font-size:9.5px; }
+    .plan-school-chip .cobuild-school-logo-frame { width:17px; height:17px; flex-basis:17px; }
+    .plan-school-chip .cobuild-school-name { max-width:105px; }
+    .teaching-application-flow { margin:12px 0 0; }
+    .teaching-application-flow .flow-head { align-items:center; }
+    .teaching-application-flow .flow-steps { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .teaching-application-flow .flow-step { min-height:112px; }
+    .cobuild-guide-card { background:linear-gradient(110deg,#f7f9fc 0%,#fff 74%); border-color:#dfe6ef; }
+    .cobuild-guide-card .cobuild-index { background:#e7edf5; color:#526d91; font-size:9px; }
+    @media(max-width:960px) { .teaching-application-flow .flow-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:620px) { .teaching-application-flow .flow-steps { grid-template-columns:1fr; } .teaching-application-flow .flow-step { min-height:0; } }
     @media(max-width:960px) { .teaching-plan-grid { grid-template-columns:1fr 1fr; } .teaching-plan-term { grid-column:1/-1; } .cobuild-course-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:620px) { .teaching-plan-grid,.cobuild-course-grid { grid-template-columns:1fr; } .teaching-plan-term { grid-column:auto; } .cobuild-course-card:last-child:nth-child(odd) { grid-column:auto; width:auto; } }
 
@@ -3377,6 +3393,7 @@
             <div class="teaching-plan-top"><span class="plan-kicker">短期集中</span><span class="plan-duration">2 天</span></div>
             <h3>启航营</h3><p class="plan-audience">适合零基础入门、企业快速导入与短期工作坊</p>
             <div class="plan-outline" id="planOutline2d"></div>
+            <div class="plan-schools" id="planSchools2d"></div>
             <div class="plan-assessment"><strong>实验与考核</strong><span>分日实操 · CANNLab 随堂实验 · Add 算子验收</span></div>
           </article>
           <article class="teaching-plan-card teaching-plan-medium">
@@ -3386,19 +3403,39 @@
               <button type="button" class="active" data-plan-schedule="1w">1 周</button><button type="button" data-plan-schedule="2w">2 周</button><button type="button" data-plan-schedule="4w">4 周</button>
             </div>
             <div class="plan-outline" id="planOutlineMedium"></div>
+            <div class="plan-schools" id="planSchoolsMedium"></div>
             <div class="plan-assessment"><strong>实验与考核</strong><span id="planAssessmentMedium"></span></div>
           </article>
           <article class="teaching-plan-card teaching-plan-term">
             <div class="teaching-plan-top"><span class="plan-kicker">学期课程</span><span class="plan-duration">16 周</span></div>
             <h3>常态学分课</h3><p class="plan-audience">适合高校计算机与 AI 专业本科生、研究生</p>
             <div class="plan-outline" id="planOutlineTerm"></div>
+            <div class="plan-schools" id="planSchoolsTerm"></div>
             <div class="plan-assessment"><strong>实验与考核</strong><span>平时实验 · CANNJudge 机考 · 综合大作业</span></div>
           </article>
         </div>
       </section>
 
+      <section class="university-floor" id="courseApplyFloor" aria-labelledby="courseApplyTitle">
+        <div class="flow-tray teaching-application-flow">
+          <div class="flow-head">
+            <div>
+              <h2 class="block-title" id="courseApplyTitle">高校开课与班级算力配置</h2>
+              <p class="block-sub">从选定方案到实验考核，按班级规模完成开课对接</p>
+            </div>
+            <a class="btn btn-dark" href="https://gitcode.com/cann/cann-learning-hub/issues" target="_blank" rel="noopener noreferrer">提交开课申请</a>
+          </div>
+          <div class="flow-steps">
+            <div class="flow-step"><div class="flow-num">STEP 01</div><div class="flow-title">提交开课需求</div><p class="flow-desc">说明学校、课程周期、预计班级人数与计划开课时间。</p></div>
+            <div class="flow-step"><div class="flow-num">STEP 02</div><div class="flow-title">确认课程组合</div><p class="flow-desc">从 2 天启航营、1–4 周专题课或 16 周学分课中选定方案。</p></div>
+            <div class="flow-step"><div class="flow-num">STEP 03</div><div class="flow-title">配置班级算力</div><p class="flow-desc">结合班级人数与实验安排，协调 CANNLab 云端环境和上机时段。</p></div>
+            <div class="flow-step"><div class="flow-num">STEP 04</div><div class="flow-title">安排实验与考核</div><p class="flow-desc">对齐实验手册、课程进度及 CANNJudge 考核方式。</p></div>
+          </div>
+        </div>
+      </section>
+
       <section class="university-floor" id="courseCobuildFloor">
-        <div class="block-head"><div><h2 class="block-title">课程共建专区</h2><p class="block-sub">高校自建课 · 高校教师与 CANN 社区共同建设的实践课程</p></div><a class="btn btn-outline" href="https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&amp;__biz=MjM5OTkzMjM1Mw==&amp;scene=2&amp;album_id=4693832807398162433&amp;count=3#wechat_redirect" target="_blank" rel="noopener noreferrer">查看理论课程 ↗</a></div>
+        <div class="block-head"><div><h2 class="block-title">课程共建专区</h2><p class="block-sub">13 门高校共建课程与 1 张课程接入指南 · 含新课提交与 SIG 评审流程</p></div><a class="btn btn-outline" href="https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&amp;__biz=MjM5OTkzMjM1Mw==&amp;scene=2&amp;album_id=4693832807398162433&amp;count=3#wechat_redirect" target="_blank" rel="noopener noreferrer">查看理论课程 ↗</a></div>
         <div class="cobuild-filter-row" id="cobuildFilters" role="group" aria-label="按课程方向筛选"></div>
         <div class="cobuild-course-grid" id="cobuildCourseGrid"></div>
       </section>
@@ -4590,6 +4627,22 @@
       "深圳职业技术大学":"szpu.png", "哈尔滨工业大学":"hit.png", "中国科学技术大学":"ustc.ico", "北京林业大学":"bjfu.svg"
     };
     const UNIVERSITY_SCHOOL_MONO_LOGOS = new Set(["华中科技大学","东南大学","哈尔滨工业大学（威海）","南京信息工程大学","华东师范大学","北京林业大学"]);
+    const TEACHING_PLAN_SCHOOL_EXAMPLES = {
+      "2d": ["华中科技大学", "东南大学", "上海交通大学"],
+      "medium": ["哈尔滨工业大学（威海）", "华南理工大学", "北京师范大学"],
+      "term": ["北京航空航天大学", "南京信息工程大学", "中国科学技术大学"]
+    };
+    function renderTeachingPlanSchools(planId) {
+      const names = TEACHING_PLAN_SCHOOL_EXAMPLES[planId] || [];
+      const chips = names.map(name => {
+        const logo = UNIVERSITY_SCHOOL_LOGOS[name];
+        const mark = UNIVERSITY_SCHOOL_MARKS[name] || name.replace(/大学|技术|职业/g, "").slice(0,2);
+        const monoClass = UNIVERSITY_SCHOOL_MONO_LOGOS.has(name) ? " cobuild-school-logo-mono" : "";
+        const logoMarkup = logo ? `<img class="cobuild-school-logo${monoClass}" src="assets/university-logos/${logo}" alt="${name}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cobuild-school-mark" hidden>${mark}</span>` : `<span class="cobuild-school-mark">${mark}</span>`;
+        return `<span class="plan-school-chip"><span class="cobuild-school-logo-frame">${logoMarkup}</span><span class="cobuild-school-name">${name}</span></span>`;
+      }).join("");
+      return `<div class="plan-schools-head"><strong>已开课高校</strong><span>示例</span></div><div class="plan-school-list">${chips}</div>`;
+    }
     const UNIVERSITY_SCHOOL_MARKS = {
       "华中科技大学":"华科", "东南大学":"东大", "哈尔滨工业大学（威海）":"哈工威",
       "南京信息工程大学":"南信", "华东师范大学":"华师", "北京林业大学":"北林"
@@ -4620,10 +4673,10 @@
       const currentFilter = COBUILD_FILTERS.find(f => f.id === activeCobuildFilter) || COBUILD_FILTERS[0];
       const filteredCourses = currentFilter.id === "all" ? UNIVERSITY_COBUILDS : UNIVERSITY_COBUILDS.filter(c => currentFilter.disciplines.includes(c.discipline));
       document.getElementById("cobuildFilters").innerHTML = COBUILD_FILTERS.map(f => {
-        const count = f.id === "all" ? UNIVERSITY_COBUILDS.length : UNIVERSITY_COBUILDS.filter(c => f.disciplines.includes(c.discipline)).length;
+        const count = f.id === "all" ? UNIVERSITY_COBUILDS.length + 1 : UNIVERSITY_COBUILDS.filter(c => f.disciplines.includes(c.discipline)).length;
         return `<button class="cobuild-filter ${f.id === activeCobuildFilter ? "active" : ""}" type="button" data-cobuild-filter="${f.id}" aria-pressed="${f.id === activeCobuildFilter}">${f.label}<span class="cobuild-filter-count">${count}</span></button>`;
       }).join("");
-      document.getElementById("cobuildCourseGrid").innerHTML = filteredCourses.map(c => {
+      const courseMarkup = filteredCourses.map(c => {
         const index = String(UNIVERSITY_COBUILDS.indexOf(c) + 1).padStart(2,"0");
         const schoolMarkup = c.schools.map(name => {
           const logo = UNIVERSITY_SCHOOL_LOGOS[name];
@@ -4634,6 +4687,8 @@
         }).join("");
         return `<a class="cobuild-course-card" href="https://gitcode.com/cann/cann-learning-hub/blob/master/contrib/tutorials/${c.path}" target="_blank" rel="noopener noreferrer"><span class="cobuild-index">${index}</span><span class="cobuild-course-main"><span class="cobuild-course-meta"><span class="cobuild-course-discipline">${c.discipline}</span><span class="cobuild-school-list">${schoolMarkup}</span></span><h3>${c.title}</h3></span><span class="cobuild-course-go"><span class="cobuild-course-status">${c.status}</span><span>查看课程 ↗</span></span></a>`;
       }).join("");
+      const guideMarkup = `<a class="cobuild-course-card cobuild-guide-card" href="https://gitcode.com/cann/cann-learning-hub/issues" target="_blank" rel="noopener noreferrer"><span class="cobuild-index">14</span><span class="cobuild-course-main"><span class="cobuild-course-meta"><span class="cobuild-course-discipline">课程共建</span><span class="cobuild-school-list"><span class="cobuild-course-school">SIG 评审</span></span></span><h3>共建课程接入指南 · 提交新课</h3></span><span class="cobuild-course-go"><span class="cobuild-course-status">提交 / 评审</span><span>查看流程 ↗</span></span></a>`;
+      document.getElementById("cobuildCourseGrid").innerHTML = courseMarkup + guideMarkup;
     }
     document.getElementById("cobuildFilters").addEventListener("click", e => {
       const filter = e.target.closest("[data-cobuild-filter]");
@@ -4648,6 +4703,9 @@
       const termPlan = PERIOD_COURSES.find(p => p.id === "term");
       document.getElementById("planOutline2d").innerHTML = stageMarkup(shortPlan);
       document.getElementById("planOutlineTerm").innerHTML = stageMarkup(termPlan);
+      document.getElementById("planSchools2d").innerHTML = renderTeachingPlanSchools("2d");
+      document.getElementById("planSchoolsMedium").innerHTML = renderTeachingPlanSchools("medium");
+      document.getElementById("planSchoolsTerm").innerHTML = renderTeachingPlanSchools("term");
       const renderMedium = id => {
         const plan = PERIOD_COURSES.find(p => p.id === id);
         document.getElementById("planOutlineMedium").innerHTML = stageMarkup(plan);
