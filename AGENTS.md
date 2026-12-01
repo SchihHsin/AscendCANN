@@ -9798,4 +9798,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-01（主线视图切换移至选择栏右侧）
 
 - 按用户反馈，将「有序路径 / 全局拓扑」切换器与主线选择 pills 合并为同一工具栏，视图切换右对齐，主线项留在左侧；空间不足时自动换行并保持视图切换器靠右。沿用现有交互及选中样式，不改变自主学习主 Tab 序列、路径内容或 API / Host / Application 边界。
-- 来源为用户明确的布局要求及既有页面 CSS / 交互（H：可复核）。内联脚本 `node --check` 与 `git diff --check` 待本轮提交前检查；commit / push 与 Pages 发布待完成。
+- 来源为用户明确的布局要求及既有页面 CSS / 交互（H：可复核）。提交 `02b7dc0a` 已推送，GitHub Pages 构建成功。
+
+### 2026-12-01（全局拓扑改为四层 CANN 课程结构）
+
+- 根据用户对五张场景化课程图的校正，移除此前误带入的 CATLASS、Triton 等节点。拓扑现在是「CANN 课程 → 五条场景化课程主线 → 各主线章节 → 图中课程卡片」；二级节点使用图中的五条主线名称，章节和第四层课程来自现有 `ROADMAPS`。选择主线与章节后，地图及侧栏同步展开对应课程；已有的真实 `.ipynb` 直达继续保留，包括通识基础课与首个 Ascend C 自定义算子课。
+- 来源：用户提供的五张课程图（H：直接提供）及页面现有 `ROADMAPS` / `SKILL_JOURNEYS` 与 GitCode 链接（H：可复核）；不为图片未提供的课程伪造 Notebook URL。未改变页面主 Tab 序列或 API / Host / Application 边界。
+- 验证：内联脚本 `node --check`、`git diff --check` 与本地 HTTP 200；桌面浏览器实测五条主线节点、章节展开、第四层选择、右侧目录与 Notebook 链接。提交、推送及 GitHub Pages 发布待记录。

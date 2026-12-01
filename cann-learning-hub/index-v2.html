@@ -1439,7 +1439,7 @@
     .topology-map-head strong { color:#344257; font-size:12.5px; }
     .topology-map-head span { color:#98a2b0; font-size:10px; }
     .topology-map-viewport { width:100%; overflow:auto; border-radius:12px; scrollbar-width:thin; scrollbar-color:#d7dfea transparent; }
-    .topology-stage-map { position:relative; width:100%; min-width:700px; aspect-ratio:1000 / 700; overflow:hidden; border:1px solid #edf0f4; border-radius:12px; background-color:#f8fafc; background-image:radial-gradient(circle,#dce2ea .7px,transparent .9px); background-size:15px 15px; }
+    .topology-stage-map { position:relative; width:100%; min-width:900px; aspect-ratio:1000 / 700; overflow:hidden; border:1px solid #edf0f4; border-radius:12px; background-color:#f8fafc; background-image:radial-gradient(circle,#dce2ea .7px,transparent .9px); background-size:15px 15px; }
     .topology-edge-layer { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
     .topology-orbit { fill:none; stroke:#ccd3dc; stroke-width:1; opacity:.35; }
     .topology-edge { fill:none; stroke:#aeb8c5; stroke-width:1.2; stroke-linecap:round; opacity:.42; transition:stroke .18s,opacity .18s,stroke-width .18s; }
@@ -1452,6 +1452,14 @@
     .topology-mainline-art img { width:76px; height:68px; object-fit:contain; }
     .topology-mainline-label { max-width:148px; margin-top:7px; padding:4px 11px; border-radius:999px; background:rgba(255,255,255,.92); color:#425168; font-size:10.5px; font-weight:650; line-height:1.35; box-shadow:0 2px 8px rgba(49,68,93,.07); }
     .topology-mainline-kicker { margin-top:5px; color:#96a1b0; font-size:8.5px; letter-spacing:.04em; }
+    .topology-map-mainline { width:138px; z-index:3; color:#647287; cursor:pointer; transition:opacity .18s,transform .18s; }
+    .topology-map-mainline:hover { z-index:5; opacity:1; transform:translate(-50%,-50%) scale(1.05); }
+    .topology-mainline-node-art { width:42px; height:42px; display:grid; place-items:center; border:1px solid #dce2ea; border-radius:50%; background:rgba(255,255,255,.92); color:var(--topology-node-color,#8195b1); box-shadow:0 4px 12px rgba(47,66,91,.07); transition:.18s; }
+    .topology-mainline-node-art svg { width:19px; height:19px; }
+    .topology-mainline-node-label { display:block; max-width:138px; margin-top:6px; color:#738197; font-size:9px; font-weight:550; line-height:1.35; }
+    .topology-map-mainline.is-active .topology-mainline-node-art { border:2px solid #3475c9; background:linear-gradient(145deg,#fff,#eaf2ff); color:#2d6ec2; box-shadow:0 0 0 6px rgba(83,134,204,.1),0 5px 12px rgba(46,96,159,.12); }
+    .topology-map-mainline.is-active .topology-mainline-node-label { color:#2d6ec2; font-weight:700; }
+    .topology-map-mainline.is-muted { opacity:.58; }
     .topology-map-stage { width:128px; z-index:3; color:#647287; cursor:pointer; transition:opacity .18s,transform .18s; }
     .topology-map-stage:hover { z-index:5; opacity:1; transform:translate(-50%,-50%) scale(1.05); }
     .topology-stage-art { width:42px; height:42px; display:grid; place-items:center; border:1px solid #dce2ea; border-radius:50%; background:rgba(255,255,255,.91); color:#8493a5; box-shadow:0 4px 12px rgba(47,66,91,.07); transition:.18s; }
@@ -1480,7 +1488,11 @@
     .topology-chapter-head { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0 8px; border-top:1px solid #edf0f4; color:#66758a; font-size:10px; }
     .topology-chapter-head small { color:#9aa4b1; font-size:9px; }
     .topology-chapters { display:grid; gap:6px; }
-    .topology-chapter { display:grid; grid-template-columns:23px minmax(0,1fr) 12px; align-items:center; gap:7px; padding:8px; border:1px solid #edf0f4; border-radius:8px; color:#526177; background:#fff; text-decoration:none; transition:background .15s,border-color .15s; }
+    .topology-chapter-row { display:grid; grid-template-columns:minmax(0,1fr) 25px; align-items:stretch; gap:4px; }
+    .topology-chapter { display:grid; width:100%; grid-template-columns:23px minmax(0,1fr); align-items:center; gap:7px; padding:8px; border:1px solid #edf0f4; border-radius:8px; color:#526177; background:#fff; text-align:left; cursor:pointer; transition:background .15s,border-color .15s; }
+    .topology-chapter.is-active { border-color:#b8cbea; background:#f6f9ff; }
+    .topology-chapter-link { display:grid; place-items:center; border:1px solid #edf0f4; border-radius:8px; color:#97a5b8; text-decoration:none; }
+    .topology-chapter-link:hover { border-color:#ced9e8; background:#f9fbfe; }
     .topology-chapter:hover { border-color:#ced9e8; background:#f9fbfe; }
     .topology-chapter b { color:#a0aaba; font-size:9px; font-weight:600; }
     .topology-chapter span { min-width:0; }
@@ -1491,7 +1503,8 @@
     .topology-directory-link { display:inline-flex; margin-top:10px; padding:7px 10px; border:1px solid #e8edf3; border-radius:8px; color:#637da1; font-size:10px; text-decoration:none; }
     .topology-directory-link:hover { border-color:#cbd8e8; background:#f8faff; }
     @media(max-width:900px) { .topology-workbench { grid-template-columns:1fr; } .topology-course-panel { min-height:220px; } }
-    @media(max-width:620px) { .topology-intro { align-items:flex-start; flex-direction:column; } .topology-levels { width:100%; justify-content:center; box-sizing:border-box; } .topology-stage-map { min-width:700px; } .topology-course-panel { padding:14px; } }
+    @media(max-width:620px) { .topology-intro { align-items:flex-start; flex-direction:column; } .topology-levels { width:100%; justify-content:center; box-sizing:border-box; } .topology-stage-map { min-width:900px; } .topology-course-panel { padding:14px; } }
+    .track-toolbar.is-topology #trackPills { display:none; }
 
     /* Architecture Node Resource Links */
     .arch-res-line {
@@ -3271,16 +3284,16 @@
         </div>
         <div id="topologyViewWrap" style="display:none;">
           <div class="topology-intro">
-            <div><span class="topology-kicker">CANN LEARNING MAP</span><h2>从全局找到当前这门课</h2><p>沿主线、递进阶段与课程节点探索；跨领域课程可在相关主线中复用。</p></div>
-            <div class="topology-levels" aria-label="拓扑图层级"><span><b>01</b> 主线</span><i>›</i><span><b>02</b> 阶段 / 子域</span><i>›</i><span><b>03</b> 课程</span></div>
+            <div><span class="topology-kicker">CANN LEARNING MAP</span><h2>从 CANN 课程找到每一节课</h2><p>先选场景化课程主线，再沿章节进入图中的具体课程。</p></div>
+            <div class="topology-levels" aria-label="拓扑图层级"><span><b>01</b> CANN 课程</span><i>›</i><span><b>02</b> 场景化课程</span><i>›</i><span><b>03</b> 章节</span><i>›</i><span><b>04</b> 课程</span></div>
           </div>
           <div class="topology-workbench">
             <section class="topology-map-panel" aria-label="全局课程拓扑图">
-              <div class="topology-map-head"><strong id="topologyTrackLabel">场景主线拓扑</strong><span>主线 → 阶段 → 课程</span></div>
+              <div class="topology-map-head"><strong id="topologyTrackLabel">CANN 课程拓扑</strong><span>CANN 课程 → 场景化课程 → 章节 → 课程</span></div>
               <div class="topology-map-viewport" aria-label="可缩放的课程关系图">
-                <div class="topology-stage-map" id="topologyStageMap" aria-label="主线、阶段与课程关系图"></div>
+                <div class="topology-stage-map" id="topologyStageMap" aria-label="CANN课程、场景化课程、章节与课程关系图"></div>
               </div>
-              <div class="topology-map-foot"><span class="topology-shared-dot"></span>同一课程节点可挂载在多条主线中</div>
+              <div class="topology-map-foot"><span class="topology-shared-dot"></span>点击主线展开章节，再选择章节查看课程</div>
             </section>
             <aside class="topology-course-panel" id="topologyCoursePanel" aria-live="polite" aria-label="课程章节目录"></aside>
           </div>
@@ -6864,120 +6877,136 @@
       document.getElementById("stageList").innerHTML = `<div class="roadmap" data-track="${tr.id}" style="--track-accent:${tr.color};--track-tint:${tr.bg};">${path.stages.map((stage, i) => `<section class="road-stage"><div class="road-stage-head"><div class="road-stage-pill">${String(i+1).padStart(2,"0")} · ${stage.title}</div></div><div class="road-stage-grid">${branch("left", stage.left)}<div class="road-stage-main"><div class="road-stage-kicker">阶段 ${String(i+1).padStart(2,"0")} <span>${stage.time}</span></div><h3>${stage.title}</h3><p>阶段目标：${stage.outcome}</p></div>${branch("right", stage.right)}</div></section>`).join("")}</div>`;
     }
 
-    const TOPOLOGY_TOPIC_BY_TRACK = { train:"training", infer:"inference", operator:"operator", app:"ai_app", recsys:"recommend" };
-    const TOPOLOGY_SHARED_TITLES = new Set(["AI 基础","NPU","CANN","NPU 实践"]);
     let activeTrackMode = "ordered";
+    let activeTopologyTrackId = "train";
+    let activeTopologyStageIndex = 0;
     let activeTopologyCourseId = "";
-    function topologyNodes(trackId) {
-      const path = ROADMAPS[trackId];
-      if (!path) return [];
-      return path.stages.flatMap((stage, stageIndex) => ["left","right"].flatMap(side => {
-        const group = stage[side] || { name:"课程", cards:[] };
-        return (group.cards || []).map((course, courseIndex) => ({
-          ...course, id:`${trackId}-${stageIndex}-${side}-${courseIndex}`, trackId, stage, stageIndex,
-          section:group.name || (side === "left" ? "课程基础" : "实践应用")
-        }));
+    const TOPOLOGY_TRACK_TITLES = {
+      train:"主线一 · 大模型训练：Qwen3-1.7B/8B 玩 Wordle，从会格式到会赢、再到训得快",
+      infer:"主线二 · 大模型推理：Qwen3-8B 跑通 → 融合 → 量化 → 图模式调优",
+      operator:"主线三 · 算子开发：自己写 Ascend C 算子，并做到算子级调优",
+      app:"主线四 · 应用开发：YOLOv13 从 ONNX 到 NPU 离线推理",
+      recsys:"主线五 · 推荐系统：从 CTR 排序到召回的完整落地链路"
+    };
+    const TOPOLOGY_TRACK_LABELS = {
+      train:"主线一 · 大模型训练",
+      infer:"主线二 · 大模型推理",
+      operator:"主线三 · 算子开发",
+      app:"主线四 · 应用开发",
+      recsys:"主线五 · 推荐系统"
+    };
+    const TOPOLOGY_DIRECT_LESSONS = {
+      "10 分钟体验自定义算子": SKILL_JOURNEYS.topics.operator.stages[0].courses[0]
+    };
+    const topologyCourseId = (trackId, stageIndex, courseIndex) => `${trackId}-stage-${stageIndex}-course-${courseIndex}`;
+    function topologyPath(trackId) { return ROADMAPS[trackId] || ROADMAPS.train; }
+    function topologyStageCourses(trackId, stageIndex) {
+      const stage = topologyPath(trackId).stages[stageIndex];
+      if (!stage) return [];
+      const basicsLessonTitles = { "AI 基础":"人工智能基础", "NPU":"什么是 NPU", "CANN":"什么是 CANN", "NPU 实践":"NPU 实践" };
+      const basicsLessons = (SKILL_JOURNEYS.basics_stage?.courses || []);
+      return ["left","right"].flatMap(side => (stage[side]?.cards || []).map((course, courseIndex) => {
+        const basicsLesson = stageIndex === 0 && /通识.*CANN 基础/.test(stage.title)
+          ? basicsLessons.find(lesson => lesson.title === basicsLessonTitles[course.title])
+          : null;
+        const directLesson = TOPOLOGY_DIRECT_LESSONS[course.title];
+        return {
+          ...course, url:course.url || basicsLesson?.link || directLesson?.link || null,
+          id:topologyCourseId(trackId, stageIndex, `${side}-${courseIndex}`), trackId, stage, stageIndex,
+          section:stage[side]?.name || (side === "left" ? "课程基础" : "实践应用")
+        };
       }));
     }
-    function topologyCourseFor(id, trackId = activeTrackId) {
-      return topologyNodes(trackId).find(course => course.id === id) || null;
-    }
-    function topologySharedTracks(course) {
-      if (TOPOLOGY_SHARED_TITLES.has(course.title)) return TRACKS.map(track => track.id);
-      if (!course.url) return [course.trackId];
-      const matches = TRACKS.filter(track => topologyNodes(track.id).some(item => item.url === course.url));
-      return matches.length > 1 ? matches.map(track => track.id) : [course.trackId];
-    }
-    function topologyLessons(trackId, stageIndex, selectedCourse) {
-      const journey = SKILL_JOURNEYS.topics[TOPOLOGY_TOPIC_BY_TRACK[trackId]] || (trackId === "recsys" ? SKILL_JOURNEYS.topics.ai_app : null);
-      const stages = (journey && journey.stages || []).filter(stage => stage.courses && stage.courses.length);
-      const stage = stages[Math.min(stageIndex, Math.max(0, stages.length - 1))];
-      const lessons = (stage && stage.courses || []).filter(lesson => lesson.link && /\.ipynb(?:$|[?#])/i.test(lesson.link));
-      if (selectedCourse?.url && /\.ipynb(?:$|[?#])/i.test(selectedCourse.url)) {
-        const direct = { title:selectedCourse.title, file:selectedCourse.url.split("/").pop(), link:selectedCourse.url };
-        return [direct, ...lessons.filter(lesson => lesson.link !== direct.link)].slice(0,6);
-      }
-      return lessons.slice(0,6);
+    function topologyCourseFor(id) {
+      return TRACKS.flatMap(track => topologyPath(track.id).stages.flatMap((_,stageIndex) => topologyStageCourses(track.id,stageIndex))).find(course => course.id === id) || null;
     }
     function renderTopology() {
       const map = document.getElementById("topologyStageMap");
       const panel = document.getElementById("topologyCoursePanel");
       if (!map || !panel) return;
-      const track = TRACKS.find(item => item.id === activeTrackId) || TRACKS[0];
-      const path = ROADMAPS[track.id];
-      const allNodes = topologyNodes(track.id);
-      if (!allNodes.some(course => course.id === activeTopologyCourseId)) activeTopologyCourseId = allNodes[0]?.id || "";
-      map.style.setProperty("--topo-accent", track.color);
-      map.style.setProperty("--topo-tint", track.bg);
-      document.getElementById("topologyTrackLabel").textContent = `${track.label} · 全局拓扑`;
-      const selected = topologyCourseFor(activeTopologyCourseId, track.id) || allNodes[0];
-      if (!selected) {
-        map.innerHTML = `<div class="topology-panel-empty">这条主线暂时没有可展示的课程节点。</div>`;
-        panel.innerHTML = `<div class="topology-panel-empty">这条主线暂时没有可展示的课程节点。</div>`;
-        return;
-      }
-
+      const track = TRACKS.find(item => item.id === activeTopologyTrackId) || TRACKS[0];
+      const path = topologyPath(track.id);
+      const stages = path.stages;
+      if (activeTopologyStageIndex >= stages.length) activeTopologyStageIndex = 0;
+      const stageCourses = topologyStageCourses(track.id, activeTopologyStageIndex);
+      if (!stageCourses.some(course => course.id === activeTopologyCourseId)) activeTopologyCourseId = stageCourses[0]?.id || "";
+      const selected = topologyCourseFor(activeTopologyCourseId);
       const width = 1000, height = 700, center = {x:500,y:350};
-      const stageCount = path.stages.length;
-      const stagePoints = path.stages.map((stage, index) => {
-        const angle = -Math.PI / 2 + (Math.PI * 2 * index / stageCount);
-        return { x:center.x + Math.cos(angle) * 158, y:center.y + Math.sin(angle) * 118, angle };
+      const trackNodes = TRACKS.map((item,index) => {
+        const angle = -Math.PI/2 + index * (Math.PI*2/TRACKS.length);
+        return {track:item, path:topologyPath(item.id), angle, point:{x:center.x + Math.cos(angle)*160,y:center.y + Math.sin(angle)*116}};
       });
-      const stageNodes = path.stages.map((stage, stageIndex) => ({
-        stage, stageIndex, point:stagePoints[stageIndex], angle:stagePoints[stageIndex].angle,
-        courses:allNodes.filter(course => course.stageIndex === stageIndex)
-      }));
-      const courseEntries = stageNodes.flatMap(({stage,stageIndex,point,angle,courses}) => {
-        const span = Math.min(25, Math.max(8, courses.length * 5));
-        return courses.map((course, courseIndex) => {
-          const offset = courses.length <= 1 ? 0 : -span + (span * 2 * courseIndex / (courses.length - 1));
-          const courseAngle = angle + offset * Math.PI / 180;
-          return {course, stage, stageIndex, point:{x:center.x + Math.cos(courseAngle) * 414, y:center.y + Math.sin(courseAngle) * 286}, courseAngle};
-        });
+      const activeTrackNode = trackNodes.find(item => item.track.id === track.id);
+      const spread = 58;
+      const stageNodes = stages.map((stage,stageIndex) => {
+        const offset = stages.length <= 1 ? 0 : -spread + spread*2*stageIndex/(stages.length-1);
+        const angle = activeTrackNode.angle + offset*Math.PI/180;
+        return {stage,stageIndex,angle,point:{x:center.x + Math.cos(angle)*285,y:center.y + Math.sin(angle)*202},courses:topologyStageCourses(track.id,stageIndex)};
+      });
+      const selectedStage = stageNodes[activeTopologyStageIndex];
+      const courseSpan = Math.min(22, Math.max(0, (stageCourses.length-1)*7));
+      const courseEntries = stageCourses.map((course,courseIndex) => {
+        const offset = stageCourses.length <= 1 ? 0 : -courseSpan + courseSpan*2*courseIndex/(stageCourses.length-1);
+        const angle = selectedStage.angle + offset*Math.PI/180;
+        return {course,point:{x:center.x + Math.cos(angle)*395,y:center.y + Math.sin(angle)*275},angle};
       });
       const curve = (from,to,bend=0) => {
         const mx = (from.x + to.x) / 2 + bend;
         const my = (from.y + to.y) / 2;
         return `M ${from.x} ${from.y} Q ${mx} ${my} ${to.x} ${to.y}`;
       };
-      const edges = stageNodes.map(({point,stageIndex}) => {
-        const active = selected.stageIndex === stageIndex;
-        return `<path class="topology-edge ${active ? "is-active" : ""}" d="${curve(center,point)}"/>`;
-      }).join("") + courseEntries.map(({course,point,stageIndex}) => {
-        const stagePoint = stagePoints[stageIndex];
-        const active = course.id === selected.id;
-        const bend = (point.y - stagePoint.y) * .12;
-        return `<path class="topology-edge ${active ? "is-active" : ""}" d="${curve(stagePoint,point,bend)}"/>`;
+      const edges = trackNodes.map(({point,track:item}) => `<path class="topology-edge ${item.id===track.id?"is-active":""}" d="${curve(center,point)}"/>`).join("") + stageNodes.map(({point}) => `<path class="topology-edge is-active" d="${curve(activeTrackNode.point,point)}"/>`).join("") + courseEntries.map(({course,point}) => `<path class="topology-edge ${course.id===selected?.id?"is-active":""}" d="${curve(selectedStage.point,point)}"/>`).join("");
+      const dots = trackNodes.map(({point,track:item}) => `<circle class="topology-edge-dot ${item.id===track.id?"is-active":""}" cx="${point.x}" cy="${point.y}" r="4"/>`).join("") + stageNodes.map(({point,stageIndex}) => `<circle class="topology-edge-dot ${stageIndex===activeTopologyStageIndex?"is-active":""}" cx="${point.x}" cy="${point.y}" r="4"/>`).join("") + courseEntries.map(({course,point}) => `<circle class="topology-edge-dot ${course.id===selected?.id?"is-active":""}" cx="${point.x}" cy="${point.y}" r="4"/>`).join("");
+      const trackMarkup = trackNodes.map(({track:item,path:itemPath,point,index}) => {
+        const active = item.id === track.id;
+        const title = itemPath.title;
+        return `<button type="button" class="topology-mainline-node topology-map-mainline ${active?"is-active":"is-muted"}" data-topology-track="${item.id}" aria-pressed="${active}" aria-label="场景化课程：${title}" title="${title}" style="left:${point.x/width*100}%;top:${point.y/height*100}%;--topology-node-color:${item.color}"><span class="topology-mainline-node-art">${ICONS[item.id]}</span><span class="topology-mainline-node-label">${TOPOLOGY_TRACK_LABELS[item.id] || item.label}</span></button>`;
       }).join("");
-      const dots = stageNodes.map(({point,stageIndex}) => `<circle class="topology-edge-dot ${selected.stageIndex === stageIndex ? "is-active" : ""}" cx="${point.x}" cy="${point.y}" r="4"/>`).join("") + courseEntries.map(({course,point}) => `<circle class="topology-edge-dot ${course.id === selected.id ? "is-active" : ""}" cx="${point.x}" cy="${point.y}" r="4"/>`).join("");
       const stageMarkup = stageNodes.map(({stage,stageIndex,point,courses}) => {
-        const active = selected.stageIndex === stageIndex;
-        const firstCourse = courses[0];
-        return `<button type="button" class="topology-map-stage ${active ? "is-active" : "is-muted"}" data-topology-stage="${stageIndex}" aria-label="阶段 ${String(stageIndex+1).padStart(2,"0")}：${stage.title}，${courses.length} 门课程" style="left:${point.x/width*100}%;top:${point.y/height*100}%"><span class="topology-stage-art">${ICONS[track.id]}</span><span class="topology-stage-caption">${String(stageIndex+1).padStart(2,"0")} · ${stage.title}</span><span class="topology-stage-caption">${stage.time || "递进阶段"}</span></button>`;
+        const active = activeTopologyStageIndex === stageIndex;
+        return `<button type="button" class="topology-map-stage ${active?"is-active":"is-muted"}" data-topology-stage="${stageIndex}" aria-pressed="${active}" aria-label="章节 ${String(stageIndex+1).padStart(2,"0")}：${stage.title}，${courses.length} 门课程" style="left:${point.x/width*100}%;top:${point.y/height*100}%;--topology-node-color:${track.color}"><span class="topology-stage-art">${ICONS[track.id]}</span><span class="topology-stage-caption">${String(stageIndex+1).padStart(2,"0")} · ${stage.title}</span><span class="topology-stage-caption">${stage.time || "课程章节"}</span></button>`;
       }).join("");
-      const courseMarkup = courseEntries.map(({course,stage,stageIndex,point}) => {
-        const active = course.id === selected.id;
-        const shared = topologySharedTracks(course);
-        const title = `${course.title} · ${stage.title}${shared.length > 1 ? ` · 多主线共用：${shared.map(id => TRACKS.find(item => item.id === id)?.label).filter(Boolean).join(" / ")}` : ""}`;
-        return `<button type="button" class="topology-map-course ${active ? "is-active" : "is-muted"}" data-topology-course="${course.id}" aria-pressed="${active}" aria-label="${title}" title="${title}" style="left:${point.x/width*100}%;top:${point.y/height*100}%;--topology-node-color:${track.color}"><span class="topology-course-art">${courseIcon(course)}</span><span class="topology-course-caption">${course.title}</span></button>`;
+      const courseMarkup = courseEntries.map(({course,point}) => {
+        const active = course.id === selected?.id;
+        return `<button type="button" class="topology-map-course ${active?"is-active":"is-muted"}" data-topology-course="${course.id}" aria-pressed="${active}" aria-label="课程：${course.title}" title="${course.title}${course.desc?` · ${course.desc}`:""}" style="left:${point.x/width*100}%;top:${point.y/height*100}%;--topology-node-color:${track.color}"><span class="topology-course-art">${courseIcon(course)}</span><span class="topology-course-caption">${course.title}</span></button>`;
       }).join("");
-      map.innerHTML = `<svg class="topology-edge-layer" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true"><ellipse class="topology-orbit" cx="${center.x}" cy="${center.y}" rx="158" ry="118"/>${edges}${dots}</svg><div class="topology-map-center" aria-hidden="true"><span class="topology-mainline-art"><img src="assets/hero-cann-cube.png" alt=""></span><span class="topology-mainline-label">${track.label}</span><span class="topology-mainline-kicker">01 · 主线 / 领域</span></div>${stageMarkup}${courseMarkup}`;
+      map.innerHTML = `<svg class="topology-edge-layer" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true"><ellipse class="topology-orbit" cx="${center.x}" cy="${center.y}" rx="160" ry="116"/>${edges}${dots}</svg><div class="topology-map-center" aria-hidden="true"><span class="topology-mainline-art"><img src="assets/hero-cann-cube.png" alt=""></span><span class="topology-mainline-label">CANN 课程</span><span class="topology-mainline-kicker">01 · 学习内容总入口</span></div>${trackMarkup}${stageMarkup}${courseMarkup}`;
 
-      const lessons = topologyLessons(track.id, selected.stageIndex, selected);
-      const shared = topologySharedTracks(selected);
-      panel.innerHTML = `<div class="topology-panel-kicker">课程 · ${track.label}</div><h3 class="topology-panel-title">${selected.title}</h3><div class="topology-panel-meta"><span>${selected.stage.title}</span><span>${selected.section}</span>${shared.length > 1 ? `<span>跨 ${shared.length} 条主线</span>` : ""}</div><div class="topology-chapter-head"><strong>相关章节 · GitCode .ipynb</strong><small>${lessons.length ? `精选 ${lessons.length} 节` : "目录待补充"}</small></div>${lessons.length ? `<div class="topology-chapters">${lessons.map((lesson,index) => `<a class="topology-chapter" href="${lesson.link}" target="_blank" rel="noopener noreferrer"><b>${String(index+1).padStart(2,"0")}</b><span><strong>${lesson.title}</strong><small>${lesson.file || lesson.link.split("/").pop()}</small></span><em aria-hidden="true">↗</em></a>`).join("")}</div>` : `<div class="topology-panel-empty">现有资料暂未为这个节点关联可直达的 Notebook 课时。已有关联的章节会列在这里。</div>`}${selected.url && !/\.ipynb(?:$|[?#])/i.test(selected.url) ? `<a class="topology-directory-link" href="${selected.url}" target="_blank" rel="noopener noreferrer">查看课程资料 ↗</a>` : ""}`;
+      const stage = stages[activeTopologyStageIndex];
+      const listMarkup = stageCourses.map((course,index) => `<div class="topology-chapter-row"><button type="button" class="topology-chapter ${course.id===selected?.id?"is-active":""}" data-topology-course="${course.id}" aria-pressed="${course.id===selected?.id}"><b>${String(index+1).padStart(2,"0")}</b><span><strong>${course.title}</strong><small>${course.desc || course.section}</small></span></button>${course.url?`<a class="topology-chapter-link" href="${course.url}" target="_blank" rel="noopener noreferrer" aria-label="打开${course.title}${/\.ipynb(?:$|[?#])/i.test(course.url)?" Notebook 课时":"资料"}">↗</a>`:""}</div>`).join("");
+      const selectedMarkup = selected ? [
+        `<div class="topology-chapter-head"><strong>当前课程</strong><small>${selected.section}</small></div>`,
+        `<h3 class="topology-panel-title">${selected.title}</h3>`,
+        `<div class="topology-panel-empty">${selected.desc || "课程条目来自你提供的场景化课程图。"}</div>`,
+        selected.url ? `<a class="topology-directory-link" href="${selected.url}" target="_blank" rel="noopener noreferrer">${/\.ipynb(?:$|[?#])/i.test(selected.url)?"打开 Notebook 课时":"查看课程资料"}</a>` : `<div class="topology-panel-empty">该课程图暂未提供单独的 Notebook 链接。</div>`
+      ].join("") : "";
+      panel.innerHTML = `<div class="topology-panel-kicker">02 · ${TOPOLOGY_TRACK_TITLES[track.id] || path.title}</div><h3 class="topology-panel-title">03 · ${String(activeTopologyStageIndex+1).padStart(2,"0")} ${stage.title}</h3><div class="topology-panel-meta"><span>${stage.time || "课程章节"}</span><span>${stage.outcome || "章节目标见课程内容"}</span></div><div class="topology-chapter-head"><strong>04 · 本章课程</strong><small>${stageCourses.length} 门</small></div><div class="topology-chapters">${listMarkup}</div>${selectedMarkup}`;
+    }
+    function selectTopologyTrack(id) {
+      if (!ROADMAPS[id]) return;
+      activeTopologyTrackId = id;
+      activeTopologyStageIndex = 0;
+      activeTopologyCourseId = topologyStageCourses(id,0)[0]?.id || "";
+      renderTopology();
+    }
+    function selectTopologyStage(index) {
+      const stages = topologyPath(activeTopologyTrackId).stages;
+      if (index < 0 || index >= stages.length) return;
+      activeTopologyStageIndex = index;
+      activeTopologyCourseId = topologyStageCourses(activeTopologyTrackId,index)[0]?.id || "";
+      renderTopology();
     }
     function selectTopologyCourse(id) {
       if (!topologyCourseFor(id)) return;
+      activeTopologyTrackId = topologyCourseFor(id).trackId;
+      activeTopologyStageIndex = topologyCourseFor(id).stageIndex;
       activeTopologyCourseId = id;
       renderTopology();
     }
 
     function selectTrack(id) {
       activeTrackId = id;
-      activeTopologyCourseId = topologyNodes(id)[0]?.id || "";
       renderPaths();
-      if (activeTrackMode === "topology") renderTopology();
     }
     function selectPeriod(id) { activePeriodId = id; renderPeriodCourses(); }
 
@@ -7333,6 +7362,7 @@
         button.classList.toggle("active", selected);
         button.setAttribute("aria-selected", String(selected));
       });
+      document.querySelector(".track-toolbar")?.classList.toggle("is-topology", activeTrackMode === "topology");
       document.getElementById("orderedPathWrap").style.display = activeTrackMode === "ordered" ? "block" : "none";
       document.getElementById("topologyViewWrap").style.display = activeTrackMode === "topology" ? "block" : "none";
       if (activeTrackMode === "topology") renderTopology();
@@ -7371,13 +7401,18 @@
 
     // Bind filters
     document.getElementById("topologyStageMap").addEventListener("click", e => {
-      const button = e.target.closest("[data-topology-course]");
-      if (button) { selectTopologyCourse(button.dataset.topologyCourse); return; }
+      const track = e.target.closest("[data-topology-track]");
+      if (track) { selectTopologyTrack(track.dataset.topologyTrack); return; }
+      const course = e.target.closest("[data-topology-course]");
+      if (course) { selectTopologyCourse(course.dataset.topologyCourse); return; }
       const stage = e.target.closest("[data-topology-stage]");
       if (stage) {
-        const firstCourse = topologyNodes(activeTrackId).find(course => course.stageIndex === Number(stage.dataset.topologyStage));
-        if (firstCourse) selectTopologyCourse(firstCourse.id);
+        selectTopologyStage(Number(stage.dataset.topologyStage));
       }
+    });
+    document.getElementById("topologyCoursePanel").addEventListener("click", e => {
+      const course = e.target.closest("[data-topology-course]");
+      if (course) selectTopologyCourse(course.dataset.topologyCourse);
     });
     document.getElementById("pathViewSwitch").addEventListener("click", e => {
       const btn = e.target.closest("[data-view]");
