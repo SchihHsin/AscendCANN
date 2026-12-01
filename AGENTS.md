@@ -9839,4 +9839,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户反馈移除「高校开课与班级算力配置」楼层中自行归纳的四张 STEP 流程卡，取消申请提交型 CTA，保留单一「高校开课指南」入口并指向 GitCode `standard_course/README.md`；不再把 CANNLab 协调与 CANNJudge 考核写成已确认的开课步骤。
 - 来源：用户本轮明确要求；链接指向本页已引用的 GitCode 高校标准课程目录（H：页面现有链接可复核）。未改变高校教学 Tab 的其他课程内容或页面层级。
-- 验证：内联脚本 `node --check` 与 `git diff --check`；推送及 Pages 发布状态待补记。
+- 验证：内联脚本 `node --check`、`git diff --check` 通过；页面提交 `7bf77842` 已推送 `origin/main`，GitHub Pages run `46597399788` 成功。线上 HTML 返回 HTTP 200，已核实该楼层不再含 STEP 卡片或申请提交按钮，指南按钮指向 `standard_course/README.md`。
