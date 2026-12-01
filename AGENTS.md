@@ -9832,4 +9832,11 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 依用户要求参考 `ascend-course-graph--1228.zip` 的径向图谱节点、同心环层级、路径高亮、缩放与拖动画布交互，适配到自主学习 Tab 现有「全局拓扑」工作台。继续使用本页四层数据：CANN 课程 → 五条场景化主线 → 章节 → 课程；课程数据仍来自 `ROADMAPS`，右侧目录和现有 Notebook / 资料链接保持关联。未将附件中的算子示例（含 CATLASS、Triton）并入五条主线，也未执行压缩包代码。
 - 来源：附件压缩包内的 `README.md`、`index.html`、`css/style.css`、`js/app.js`、`js/data.js`（H：用户直接提供的设计参考；SHA-256 `fab541304c09e6bac1fc96d4c75e621ef50889aaf5701a882c87bf63f363b809`）；业务层级与课程仍依据此前用户确认的五张课程图及页面数据（H：直接提供 / 可复核）。不改变页面主 Tab 序列或 API / Host / Application 边界。
-- 验证：页面内联 JavaScript `node --check`、`git diff --check` 通过；浏览器本地预览被 CUA 浏览器的 URL 安全策略拦截，未完成视觉实测。页面改动与本记录初始提交 `6f9eeaf2` 已推送 `origin/main`；GitHub Pages run `46572719613` 成功，线上 HTML 返回 HTTP 200，已核实画布容器、缩放控件与拖动提示发布。由于 CUA 浏览器安全策略拒绝本地预览 URL，未完成截图级视觉核验后补记。
+- 验证：页面内联 JavaScript `node --check`、`git diff --check` 通过；浏览器本地预览被 CUA 浏览器的 URL 安全策略拦截，未完成视觉实测。页面改动与本记录初始提交 `6f9eeaf2` 已推送 `origin/main`；GitHub Pages run `46572719613` 成功，线上 HTML 返回 HTTP 200，已核实画布容器、缩放控件与拖动提示发布。由于 CUA 浏览器安全策略拒绝本地预览 URL，未完成截图级视觉核验。
+
+
+### 2026-12-01（高校开课楼层收敛为指南入口）
+
+- 按用户反馈移除「高校开课与班级算力配置」楼层中自行归纳的四张 STEP 流程卡，取消申请提交型 CTA，保留单一「高校开课指南」入口并指向 GitCode `standard_course/README.md`；不再把 CANNLab 协调与 CANNJudge 考核写成已确认的开课步骤。
+- 来源：用户本轮明确要求；链接指向本页已引用的 GitCode 高校标准课程目录（H：页面现有链接可复核）。未改变高校教学 Tab 的其他课程内容或页面层级。
+- 验证：内联脚本 `node --check` 与 `git diff --check`；推送及 Pages 发布状态待补记。

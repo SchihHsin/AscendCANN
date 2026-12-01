@@ -868,13 +868,9 @@
     .plan-school-chip .cobuild-school-logo-frame { width:17px; height:17px; flex-basis:17px; }
     .plan-school-chip .cobuild-school-name { max-width:105px; }
     .teaching-application-flow { margin:12px 0 0; }
-    .teaching-application-flow .flow-head { align-items:center; }
-    .teaching-application-flow .flow-steps { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .teaching-application-flow .flow-step { min-height:112px; }
+    .teaching-application-flow .flow-head { align-items:center; margin-bottom:0; }
     .cobuild-guide-card { background:linear-gradient(110deg,#f7f9fc 0%,#fff 74%); border-color:#dfe6ef; }
     .cobuild-guide-card .cobuild-index { background:#e7edf5; color:#526d91; font-size:9px; }
-    @media(max-width:960px) { .teaching-application-flow .flow-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:620px) { .teaching-application-flow .flow-steps { grid-template-columns:1fr; } .teaching-application-flow .flow-step { min-height:0; } }
     @media(max-width:960px) { .teaching-plan-grid { grid-template-columns:1fr 1fr; } .teaching-plan-term { grid-column:1/-1; } .cobuild-course-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:620px) { .teaching-plan-grid,.cobuild-course-grid { grid-template-columns:1fr; } .teaching-plan-term { grid-column:auto; } .cobuild-course-card:last-child:nth-child(odd) { grid-column:auto; width:auto; } }
 
@@ -3430,16 +3426,10 @@
         <div class="flow-tray teaching-application-flow">
           <div class="flow-head">
             <div>
-              <h2 class="block-title" id="courseApplyTitle">高校开课与班级算力配置</h2>
-              <p class="block-sub">从选定方案到实验考核，按班级规模完成开课对接</p>
+              <h2 class="block-title" id="courseApplyTitle">高校开课指南</h2>
+              <p class="block-sub">查看课程体系、教学方案与配套资源</p>
             </div>
-            <a class="btn btn-dark" href="https://gitcode.com/cann/cann-learning-hub/issues" target="_blank" rel="noopener noreferrer">提交开课申请</a>
-          </div>
-          <div class="flow-steps">
-            <div class="flow-step"><div class="flow-num">STEP 01</div><div class="flow-title">提交开课需求</div><p class="flow-desc">说明学校、课程周期、预计班级人数与计划开课时间。</p></div>
-            <div class="flow-step"><div class="flow-num">STEP 02</div><div class="flow-title">确认课程组合</div><p class="flow-desc">从 2 天启航营、1–4 周专题课或 16 周学分课中选定方案。</p></div>
-            <div class="flow-step"><div class="flow-num">STEP 03</div><div class="flow-title">配置班级算力</div><p class="flow-desc">结合班级人数与实验安排，协调 CANNLab 云端环境和上机时段。</p></div>
-            <div class="flow-step"><div class="flow-num">STEP 04</div><div class="flow-title">安排实验与考核</div><p class="flow-desc">对齐实验手册、课程进度及 CANNJudge 考核方式。</p></div>
+            <a class="btn btn-dark" href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/README.md" target="_blank" rel="noopener noreferrer">查看开课指南 ↗</a>
           </div>
         </div>
       </section>
