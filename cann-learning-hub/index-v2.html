@@ -605,6 +605,15 @@
     @media (max-width: 960px) { .ecosystem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .ecosystem-grid { grid-template-columns: 1fr; } }
 
+    .tab-entry-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .tab-entry-card { width:100%; min-height:184px; text-align:left; font:inherit; color:inherit; cursor:pointer; }
+    .tab-entry-card:focus-visible { outline:2px solid var(--link-blue); outline-offset:3px; }
+    .tab-entry-card:hover { border-color:#d9e1ec; }
+    .tab-entry-card .role-name { margin-top:13px; }
+    @media(max-width:960px) { .tab-entry-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:560px) { .tab-entry-grid { grid-template-columns:1fr; } .tab-entry-card { min-height:160px; } }
+
+
     /* 高校教学方案工作台 */
     .university-hero { min-height:112px; display:flex; align-items:center; justify-content:space-between; gap:28px; margin-bottom:22px; padding:20px 24px; border:1px solid #e6ebf2; border-radius:14px; background:linear-gradient(112deg,#f3f6fb 0%,#eef3f9 56%,#f6f8fb 100%); }
     .university-hero-copy { min-width:0; }
@@ -3258,6 +3267,42 @@
           </div>
         </div>
       </div>
+
+      <!-- 跳转到其他一级 Tab -->
+      <section class="block" id="tabEntryBlock" aria-labelledby="tabEntryTitle">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title" id="tabEntryTitle">继续探索</h2>
+            <p class="block-sub">按学习、教学或实践案例，进入对应板块</p>
+          </div>
+        </div>
+        <div class="tab-entry-grid">
+          <button class="role-card tab-entry-card" type="button" onclick="switchTab('paths')">
+            <div>
+              <div class="role-top"><span class="role-icon-box" style="background:#eef2ff;color:#4f46e5;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/></svg></span><span class="role-tag">自主学习</span></div>
+              <div class="role-name">场景化主线与精品课</div>
+              <p class="role-desc">浏览五条学习主线、周期课程与全局课程拓扑。</p>
+            </div>
+            <div class="role-foot"><span>按目标继续学习</span><span class="role-go">进入板块</span></div>
+          </button>
+          <button class="role-card tab-entry-card" type="button" onclick="switchTab('map')">
+            <div>
+              <div class="role-top"><span class="role-icon-box" style="background:#f5f3ff;color:#7c3aed;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 7-4 6 4 7-4v14l-7 4-6-4-7 4V7Z"/><path d="M9 3v14m6-10v14"/></svg></span><span class="role-tag">高校教学</span></div>
+              <div class="role-name">高校教学方案</div>
+              <p class="role-desc">查看课程分区、长短期排课方案与高校共建课程。</p>
+            </div>
+            <div class="role-foot"><span>面向高校教师</span><span class="role-go">进入板块</span></div>
+          </button>
+          <button class="role-card tab-entry-card" type="button" onclick="switchTab('blogs')">
+            <div>
+              <div class="role-top"><span class="role-icon-box" style="background:#ecfdf5;color:#059669;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></svg></span><span class="role-tag">资料案例</span></div>
+              <div class="role-name">行业与科研实践</div>
+              <p class="role-desc">按分类与关键词查找 CANN 技术资料和实践案例。</p>
+            </div>
+            <div class="role-foot"><span>54 篇资料案例</span><span class="role-go">进入板块</span></div>
+          </button>
+        </div>
+      </section>
 
     </div>
 
