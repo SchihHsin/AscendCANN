@@ -1558,6 +1558,9 @@
       flex-wrap: wrap;
       margin-bottom: 20px;
     }
+    .track-toolbar { margin-bottom:14px; }
+    .track-toolbar #trackPills { flex:1 1 540px; min-width:0; }
+    .track-toolbar #trackModeSwitch { flex:0 0 auto; margin-left:auto; }
     .pill-group {
       display: flex;
       align-items: center;
@@ -3255,14 +3258,12 @@
       </div>
 
       <div id="trackViewWrap">
-        <div class="filter-bar" style="margin-bottom:14px;">
+        <div class="filter-bar track-toolbar">
+          <div class="pill-group" id="trackPills"></div>
           <div class="view-switch" id="trackModeSwitch" role="tablist" aria-label="场景化主线视图">
             <button class="vs-btn active" type="button" role="tab" aria-selected="true" data-track-mode="ordered">有序路径</button>
             <button class="vs-btn" type="button" role="tab" aria-selected="false" data-track-mode="topology">全局拓扑</button>
           </div>
-        </div>
-        <div class="filter-bar">
-          <div class="pill-group" id="trackPills"></div>
         </div>
         <div id="orderedPathWrap">
           <div class="meta-strip" id="trackMetaStrip"></div>
