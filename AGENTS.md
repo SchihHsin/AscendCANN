@@ -9780,4 +9780,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户校正，将自主学习上层 Tab 设为「场景化主线 / 周期精品课」；「全局拓扑」移入场景化主线下，与「有序路径」作为二级视图切换。两种视图共用当前选中的五条场景主线，切换视图时保留主线，拓扑节点和右侧章节随主线联动。
 - 保留现有路径和拓扑数据、课程链接与截图要求的节点连线视觉，不改变课程内容或页面主 Tab 序列及 API / Host / Application 边界。来源为用户本轮明确的 IA 修正及页面已有路线数据（H：可复核）。
-- 内联脚本 `node --check` 与 `git diff --check` 通过；本轮提交和 Pages 发布状态待核对。
+- 内联脚本 `node --check` 与 `git diff --check` 通过；代码提交 `febe41b1` 已推送；GitHub Pages build `46554309286` 状态 `success`。
