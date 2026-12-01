@@ -9818,4 +9818,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户选择，在首页现有楼层末尾增加「继续探索」，使用三张同高入口卡直达「自主学习」「高校教学」「资料案例」。卡片以用户选定的三卡布局呈现，延续首页白卡、浅灰描边、主题色图标；点击调用现有 `switchTab()`，因此更新主 Tab URL hash 并回到页面顶部。
 - 来源为用户对首页导航楼层的明确要求与布局选择，以及页面已有一级 Tab 名称、能力简介和 `switchTab()` 行为（H：页面可复核）。未改其他 Tab 内容、课程数据或 API / Host / Application 边界。
-- 内联脚本 `node --check`、`git diff --check` 通过；本地首页预览确认新楼层和三个按钮均可见。页面与本文件已提交，待记录 push 与 Pages 状态。
+- 内联脚本 `node --check`、`git diff --check` 通过；本地首页预览确认新楼层和三个按钮均可见。页面与本文件提交 `b908e001` 已推送 `origin/main`，Pages run `46567620443` 成功；线上 HTML 返回 200，已核对三张卡分别调用 `switchTab('paths')`、`switchTab('map')`、`switchTab('blogs')`。本条交接状态修订随后单独提交。
