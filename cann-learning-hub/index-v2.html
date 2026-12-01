@@ -6881,6 +6881,9 @@
     let activeTopologyTrackId = "train";
     let activeTopologyStageIndex = 0;
     let activeTopologyCourseId = "";
+    // 拓扑第二层严格对应用户提供的五张场景化主线图；不要把其他方向并入此图。
+    const TOPOLOGY_TRACK_IDS = ["train", "infer", "operator", "app", "recsys"];
+    const TOPOLOGY_TRACKS = TOPOLOGY_TRACK_IDS.map(id => TRACKS.find(track => track.id === id)).filter(Boolean);
     const TOPOLOGY_TRACK_TITLES = {
       train:"主线一 · 大模型训练：Qwen3-1.7B/8B 玩 Wordle，从会格式到会赢、再到训得快",
       infer:"主线二 · 大模型推理：Qwen3-8B 跑通 → 融合 → 量化 → 图模式调优",
@@ -6918,13 +6921,13 @@
       }));
     }
     function topologyCourseFor(id) {
-      return TRACKS.flatMap(track => topologyPath(track.id).stages.flatMap((_,stageIndex) => topologyStageCourses(track.id,stageIndex))).find(course => course.id === id) || null;
+      return TOPOLOGY_TRACKS.flatMap(track => topologyPath(track.id).stages.flatMap((_,stageIndex) => topologyStageCourses(track.id,stageIndex))).find(course => course.id === id) || null;
     }
     function renderTopology() {
       const map = document.getElementById("topologyStageMap");
       const panel = document.getElementById("topologyCoursePanel");
       if (!map || !panel) return;
-      const track = TRACKS.find(item => item.id === activeTopologyTrackId) || TRACKS[0];
+      const track = TOPOLOGY_TRACKS.find(item => item.id === activeTopologyTrackId) || TOPOLOGY_TRACKS[0];
       const path = topologyPath(track.id);
       const stages = path.stages;
       if (activeTopologyStageIndex >= stages.length) activeTopologyStageIndex = 0;
@@ -6932,8 +6935,8 @@
       if (!stageCourses.some(course => course.id === activeTopologyCourseId)) activeTopologyCourseId = stageCourses[0]?.id || "";
       const selected = topologyCourseFor(activeTopologyCourseId);
       const width = 1000, height = 700, center = {x:500,y:350};
-      const trackNodes = TRACKS.map((item,index) => {
-        const angle = -Math.PI/2 + index * (Math.PI*2/TRACKS.length);
+      const trackNodes = TOPOLOGY_TRACKS.map((item,index) => {
+        const angle = -Math.PI/2 + index * (Math.PI*2/TOPOLOGY_TRACKS.length);
         return {track:item, path:topologyPath(item.id), angle, point:{x:center.x + Math.cos(angle)*160,y:center.y + Math.sin(angle)*116}};
       });
       const activeTrackNode = trackNodes.find(item => item.track.id === track.id);
@@ -6983,7 +6986,7 @@
       panel.innerHTML = `<div class="topology-panel-kicker">02 · ${TOPOLOGY_TRACK_TITLES[track.id] || path.title}</div><h3 class="topology-panel-title">03 · ${String(activeTopologyStageIndex+1).padStart(2,"0")} ${stage.title}</h3><div class="topology-panel-meta"><span>${stage.time || "课程章节"}</span><span>${stage.outcome || "章节目标见课程内容"}</span></div><div class="topology-chapter-head"><strong>04 · 本章课程</strong><small>${stageCourses.length} 门</small></div><div class="topology-chapters">${listMarkup}</div>${selectedMarkup}`;
     }
     function selectTopologyTrack(id) {
-      if (!ROADMAPS[id]) return;
+      if (!TOPOLOGY_TRACK_IDS.includes(id) || !ROADMAPS[id]) return;
       activeTopologyTrackId = id;
       activeTopologyStageIndex = 0;
       activeTopologyCourseId = topologyStageCourses(id,0)[0]?.id || "";
