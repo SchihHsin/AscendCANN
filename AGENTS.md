@@ -9827,3 +9827,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 在教学方案后新增「高校开课与班级算力配置」流程楼层：需求提交、课程组合、CANNLab 班级算力协调、实验与考核；「提交开课申请」沿用 GitCode Issues 入口。课程共建区补上第 14 张「共建课程接入指南 · 提交新课 / SIG 评审」卡，保留 13 门课程与方向筛选，所有课程筛选状态下指南入口均可见。
 - 布局与卡片延续高校教学 Tab 现有浅色风格。结构来源为当前页面、参考版中的开课流程和 GitCode Issue 入口；高校名称与校徽来自本页已有共建高校名录（H：本地可复核），不声称这些学校已真实开设三档方案。未改变页面主 Tab、课程体系或 API / Host / Application 边界。
 - 内联脚本 `node --check`、`git diff --check` 通过；本地高校教学 Tab 预览确认三档学校展示、开课申请流程及 14 张共建卡和筛选区均呈现。页面与本文件提交 `c225cc6c` 已推送 `origin/main`，Pages run `46568801541` 成功；线上 HTML 返回 200，已核对三组高校示例、开课算力配置楼层、Issues 申请入口、14 张计数和 SIG 接入指南卡。本条状态记录随后单独提交。
+
+### 2026-12-01（全局拓扑复用附件图谱视觉与画布交互）
+
+- 依用户要求参考 `ascend-course-graph--1228.zip` 的径向图谱节点、同心环层级、路径高亮、缩放与拖动画布交互，适配到自主学习 Tab 现有「全局拓扑」工作台。继续使用本页四层数据：CANN 课程 → 五条场景化主线 → 章节 → 课程；课程数据仍来自 `ROADMAPS`，右侧目录和现有 Notebook / 资料链接保持关联。未将附件中的算子示例（含 CATLASS、Triton）并入五条主线，也未执行压缩包代码。
+- 来源：附件压缩包内的 `README.md`、`index.html`、`css/style.css`、`js/app.js`、`js/data.js`（H：用户直接提供的设计参考；SHA-256 `fab541304c09e6bac1fc96d4c75e621ef50889aaf5701a882c87bf63f363b809`）；业务层级与课程仍依据此前用户确认的五张课程图及页面数据（H：直接提供 / 可复核）。不改变页面主 Tab 序列或 API / Host / Application 边界。
+- 验证：页面内联 JavaScript `node --check`、`git diff --check` 通过；浏览器本地预览被 CUA 浏览器的 URL 安全策略拦截，未完成视觉实测。提交 / 推送及 GitHub Pages 发布状态待完成后补记。
