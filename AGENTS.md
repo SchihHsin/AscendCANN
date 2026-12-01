@@ -9804,4 +9804,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 根据用户对五张场景化课程图的校正，移除此前误带入的 CATLASS、Triton 等节点。拓扑现在是「CANN 课程 → 五条场景化课程主线 → 各主线章节 → 图中课程卡片」；二级节点使用图中的五条主线名称，章节和第四层课程来自现有 `ROADMAPS`。选择主线与章节后，地图及侧栏同步展开对应课程；已有的真实 `.ipynb` 直达继续保留，包括通识基础课与首个 Ascend C 自定义算子课。
 - 来源：用户提供的五张课程图（H：直接提供）及页面现有 `ROADMAPS` / `SKILL_JOURNEYS` 与 GitCode 链接（H：可复核）；不为图片未提供的课程伪造 Notebook URL。未改变页面主 Tab 序列或 API / Host / Application 边界。
-- 验证：内联脚本 `node --check`、`git diff --check` 与本地 HTTP 200；桌面浏览器实测五条主线节点、章节展开、第四层选择、右侧目录与 Notebook 链接。提交、推送及 GitHub Pages 发布待记录。
+- 验证：内联脚本 `node --check`、`git diff --check` 与本地 HTTP 200；桌面浏览器实测五条主线节点、章节展开、第四层选择、右侧目录与 Notebook 链接。页面提交 `07acb1b8` 已推送 `origin/main`；GitHub Pages run `46561473123` 成功，线上已核实四层文案及 CATLASS / Triton 节点移除。本条交接记录将随后的文档提交一并推送。
