@@ -6901,7 +6901,7 @@
         return { x:center.x + Math.cos(angle) * 158, y:center.y + Math.sin(angle) * 118, angle };
       });
       const stageNodes = path.stages.map((stage, stageIndex) => ({
-        stage, stageIndex, point:stagePoints[stageIndex],
+        stage, stageIndex, point:stagePoints[stageIndex], angle:stagePoints[stageIndex].angle,
         courses:allNodes.filter(course => course.stageIndex === stageIndex)
       }));
       const courseEntries = stageNodes.flatMap(({stage,stageIndex,point,angle,courses}) => {
