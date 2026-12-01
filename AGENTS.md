@@ -9793,4 +9793,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 在 `cann-learning-hub/index-v2.html` 首页 Hero 后、五大主线前新增紧凑的「下载路径 Skill」楼层，延续原站浅色卡片与黑色主按钮风格；提供 Skill 用途说明、压缩包大小和下载链接，移动端调整为竖排。
 - 将用户给出的 `cann-learning-journey-gitcode.zip` 原样放入 `cann-learning-hub/downloads/` 供 Pages 发布。包内含 `SKILL.md`、主题映射、目录抓取脚本及配套素材；SHA-256 与用户源文件一致，压缩包完整性校验通过。未执行包内 Skill 或脚本，仅作为下载内容提供。
-- 本次不影响课程主线、页面序列或 API / Host / Application 边界。内联脚本 `node --check`、`git diff --check` 与 `unzip -t` 待本轮提交前检查；commit / push 与 Pages 发布状态待完成。
+- 本次不影响课程主线、页面序列或 API / Host / Application 边界。内联脚本 `node --check`、`git diff --check` 与 `unzip -t` 均通过；ZIP 与用户源文件 SHA-256 一致。提交 `70ef68c5` 已推送，Pages run `46557370947` 成功；线上页面已核实楼层显示、下载 URL 返回 HTTP 200，桌面与 390px 手机视口布局正常且无横向溢出。无未决事项。
