@@ -3221,34 +3221,39 @@
     <!-- ==================== TAB 2: LEARNING PATHS ==================== -->
     <div class="tab-pane" id="pane-paths">
       <div class="filter-bar" style="margin-bottom:16px;">
-        <div class="view-switch" id="pathViewSwitch" role="tablist" aria-label="自主学习视图">
+        <div class="view-switch" id="pathViewSwitch" role="tablist" aria-label="自主学习内容">
           <button class="vs-btn active" type="button" role="tab" aria-selected="true" data-view="track">场景化主线</button>
-          <button class="vs-btn" type="button" role="tab" aria-selected="false" data-view="topology">全局拓扑</button>
           <button class="vs-btn" type="button" role="tab" aria-selected="false" data-view="period">周期精品课</button>
         </div>
       </div>
 
       <div id="trackViewWrap">
+        <div class="filter-bar" style="margin-bottom:14px;">
+          <div class="view-switch" id="trackModeSwitch" role="tablist" aria-label="场景化主线视图">
+            <button class="vs-btn active" type="button" role="tab" aria-selected="true" data-track-mode="ordered">有序路径</button>
+            <button class="vs-btn" type="button" role="tab" aria-selected="false" data-track-mode="topology">全局拓扑</button>
+          </div>
+        </div>
         <div class="filter-bar">
           <div class="pill-group" id="trackPills"></div>
         </div>
-        <div class="meta-strip" id="trackMetaStrip"></div>
-        <div class="stage-list" id="stageList"></div>
-      </div>
-
-      <div id="topologyViewWrap" style="display:none;">
-        <div class="topology-intro">
-          <div><span class="topology-kicker">CANN LEARNING MAP</span><h2>从全局找到当前这门课</h2><p>选一条场景主线，沿递进阶段定位课程；同一基础课可以在多条主线中复用。</p></div>
-          <div class="topology-levels" aria-label="拓扑图层级"><span><b>01</b> 主线</span><i>›</i><span><b>02</b> 阶段 / 子域</span><i>›</i><span><b>03</b> 课程</span></div>
+        <div id="orderedPathWrap">
+          <div class="meta-strip" id="trackMetaStrip"></div>
+          <div class="stage-list" id="stageList"></div>
         </div>
-        <div class="topology-workbench">
-          <section class="topology-map-panel" aria-label="全局课程拓扑图">
-            <div class="topology-map-head"><strong>选择一条场景主线</strong><span>共 5 条</span></div>
-            <div class="topology-track-tabs" id="topologyTrackTabs" role="tablist" aria-label="场景主线"></div>
-            <div class="topology-stage-map" id="topologyStageMap" aria-label="阶段与课程拓扑"></div>
-            <div class="topology-map-foot"><span class="topology-shared-dot"></span>同一课程节点可挂载在多条主线中</div>
-          </section>
-          <aside class="topology-course-panel" id="topologyCoursePanel" aria-live="polite" aria-label="课程章节目录"></aside>
+        <div id="topologyViewWrap" style="display:none;">
+          <div class="topology-intro">
+            <div><span class="topology-kicker">CANN LEARNING MAP</span><h2>从全局找到当前这门课</h2><p>沿主线、递进阶段与课程节点探索；跨领域课程可在相关主线中复用。</p></div>
+            <div class="topology-levels" aria-label="拓扑图层级"><span><b>01</b> 主线</span><i>›</i><span><b>02</b> 阶段 / 子域</span><i>›</i><span><b>03</b> 课程</span></div>
+          </div>
+          <div class="topology-workbench">
+            <section class="topology-map-panel" aria-label="全局课程拓扑图">
+              <div class="topology-map-head"><strong id="topologyTrackLabel">场景主线拓扑</strong><span>主线 → 阶段 → 课程</span></div>
+              <div class="topology-stage-map" id="topologyStageMap" aria-label="阶段与课程拓扑"></div>
+              <div class="topology-map-foot"><span class="topology-shared-dot"></span>同一课程节点可挂载在多条主线中</div>
+            </section>
+            <aside class="topology-course-panel" id="topologyCoursePanel" aria-live="polite" aria-label="课程章节目录"></aside>
+          </div>
         </div>
       </div>
 
@@ -5554,13 +5559,6 @@
       };
     }
 
-    function syncPathView() {
-      document.querySelectorAll("#pathViewSwitch .vs-btn").forEach(b => b.classList.toggle("active", b.dataset.view === activePathView));
-      document.getElementById("trackViewWrap").style.display = activePathView === "track" ? "block" : "none";
-      document.getElementById("periodViewWrap").style.display = activePathView === "period" ? "block" : "none";
-      renderPeriodCourses();
-    }
-
     // ================= Project Rules Upload & Parser =================
     const SAMPLE_PROJECT_RULES = {
       inference_migration: {
@@ -6838,7 +6836,7 @@
 
     const TOPOLOGY_TOPIC_BY_TRACK = { train:"training", infer:"inference", operator:"operator", app:"ai_app", recsys:"recommend" };
     const TOPOLOGY_SHARED_TITLES = new Set(["AI 基础","NPU","CANN","NPU 实践"]);
-    let activeTopologyTrackId = "train";
+    let activeTrackMode = "ordered";
     let activeTopologyCourseId = "";
     function topologyNodes(trackId) {
       const path = ROADMAPS[trackId];
@@ -6851,7 +6849,7 @@
         }));
       }));
     }
-    function topologyCourseFor(id, trackId = activeTopologyTrackId) {
+    function topologyCourseFor(id, trackId = activeTrackId) {
       return topologyNodes(trackId).find(course => course.id === id) || null;
     }
     function topologySharedTracks(course) {
@@ -6872,17 +6870,16 @@
       return lessons.slice(0,6);
     }
     function renderTopology() {
-      const tabs = document.getElementById("topologyTrackTabs");
       const map = document.getElementById("topologyStageMap");
       const panel = document.getElementById("topologyCoursePanel");
-      if (!tabs || !map || !panel) return;
-      tabs.innerHTML = TRACKS.map(track => `<button type="button" role="tab" aria-selected="${track.id === activeTopologyTrackId}" class="topology-track-tab ${track.id === activeTopologyTrackId ? "active" : ""}" data-topology-track="${track.id}" style="--topo-accent:${track.color};--topo-tint:${track.bg};"><i aria-hidden="true"></i>${track.label}</button>`).join("");
-      const track = TRACKS.find(item => item.id === activeTopologyTrackId) || TRACKS[0];
+      if (!map || !panel) return;
+      const track = TRACKS.find(item => item.id === activeTrackId) || TRACKS[0];
       const path = ROADMAPS[track.id];
       const palette = `--topo-accent:${track.color};--topo-tint:${track.bg};`;
       const allNodes = topologyNodes(track.id);
       if (!allNodes.some(course => course.id === activeTopologyCourseId)) activeTopologyCourseId = allNodes[0]?.id || "";
       map.style.cssText = palette;
+      document.getElementById("topologyTrackLabel").textContent = `${track.label} · 全局拓扑`;
       const mainlineRoot = `<div class="topology-mainline-root"><span class="topology-root-glyph">${ICONS[track.id]}</span><span><small>01 · 主线</small><strong>${track.label}</strong></span></div>`;
       map.innerHTML = mainlineRoot + path.stages.map((stage, stageIndex) => {
         const nodes = allNodes.filter(course => course.stageIndex === stageIndex);
@@ -6901,19 +6898,18 @@
       const shared = topologySharedTracks(selected);
       panel.innerHTML = `<div class="topology-panel-kicker">课程 · ${track.label}</div><h3 class="topology-panel-title">${selected.title}</h3><div class="topology-panel-meta"><span>${selected.stage.title}</span><span>${selected.section}</span>${shared.length > 1 ? `<span>跨 ${shared.length} 条主线</span>` : ""}</div><div class="topology-chapter-head"><strong>相关章节 · GitCode .ipynb</strong><small>${lessons.length ? `精选 ${lessons.length} 节` : "目录待补充"}</small></div>${lessons.length ? `<div class="topology-chapters">${lessons.map((lesson,index) => `<a class="topology-chapter" href="${lesson.link}" target="_blank" rel="noopener noreferrer"><b>${String(index+1).padStart(2,"0")}</b><span><strong>${lesson.title}</strong><small>${lesson.file || lesson.link.split("/").pop()}</small></span><em aria-hidden="true">↗</em></a>`).join("")}</div>` : `<div class="topology-panel-empty">现有资料暂未为这个节点关联可直达的 Notebook 课时。已有关联的章节会列在这里。</div>`}${selected.url && !/\.ipynb(?:$|[?#])/i.test(selected.url) ? `<a class="topology-directory-link" href="${selected.url}" target="_blank" rel="noopener noreferrer">查看课程资料 ↗</a>` : ""}`;
     }
-    function selectTopologyTrack(id) {
-      if (!TRACKS.some(track => track.id === id)) return;
-      activeTopologyTrackId = id;
-      activeTopologyCourseId = topologyNodes(id)[0]?.id || "";
-      renderTopology();
-    }
     function selectTopologyCourse(id) {
       if (!topologyCourseFor(id)) return;
       activeTopologyCourseId = id;
       renderTopology();
     }
 
-    function selectTrack(id) { activeTrackId = id; renderPaths(); }
+    function selectTrack(id) {
+      activeTrackId = id;
+      activeTopologyCourseId = topologyNodes(id)[0]?.id || "";
+      renderPaths();
+      if (activeTrackMode === "topology") renderTopology();
+    }
     function selectPeriod(id) { activePeriodId = id; renderPeriodCourses(); }
 
     function renderPeriodCourses() {
@@ -7258,10 +7254,19 @@
         b.setAttribute("aria-selected", String(selected));
       });
       document.getElementById("trackViewWrap").style.display = activePathView === "track" ? "block" : "none";
-      document.getElementById("topologyViewWrap").style.display = activePathView === "topology" ? "block" : "none";
       document.getElementById("periodViewWrap").style.display = activePathView === "period" ? "block" : "none";
-      if (activePathView === "topology") renderTopology();
+      if (activePathView === "track") syncTrackMode();
       hideHoverCard();
+    }
+    function syncTrackMode() {
+      document.querySelectorAll("#trackModeSwitch .vs-btn").forEach(button => {
+        const selected = button.dataset.trackMode === activeTrackMode;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-selected", String(selected));
+      });
+      document.getElementById("orderedPathWrap").style.display = activeTrackMode === "ordered" ? "block" : "none";
+      document.getElementById("topologyViewWrap").style.display = activeTrackMode === "topology" ? "block" : "none";
+      if (activeTrackMode === "topology") renderTopology();
     }
 
     function selectUniversitySection(id, moveFocus = false) {
@@ -7296,20 +7301,6 @@
     });
 
     // Bind filters
-    document.getElementById("topologyTrackTabs").addEventListener("click", e => {
-      const button = e.target.closest("[data-topology-track]");
-      if (button) selectTopologyTrack(button.dataset.topologyTrack);
-    });
-    document.getElementById("topologyTrackTabs").addEventListener("keydown", e => {
-      const tabs = [...document.querySelectorAll("#topologyTrackTabs [data-topology-track]")];
-      const current = tabs.indexOf(e.target.closest("[data-topology-track]"));
-      const delta = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-      if (current < 0 || !delta) return;
-      e.preventDefault();
-      const next = tabs[(current + delta + tabs.length) % tabs.length];
-      selectTopologyTrack(next.dataset.topologyTrack);
-      document.querySelector(`#topologyTrackTabs [data-topology-track="${next.dataset.topologyTrack}"]`)?.focus();
-    });
     document.getElementById("topologyStageMap").addEventListener("click", e => {
       const button = e.target.closest("[data-topology-course]");
       if (button) selectTopologyCourse(button.dataset.topologyCourse);
@@ -7319,6 +7310,23 @@
       if (!btn) return;
       activePathView = btn.dataset.view;
       syncPathView();
+    });
+    document.getElementById("trackModeSwitch").addEventListener("click", e => {
+      const button = e.target.closest("[data-track-mode]");
+      if (!button) return;
+      activeTrackMode = button.dataset.trackMode;
+      syncTrackMode();
+    });
+    document.getElementById("trackModeSwitch").addEventListener("keydown", e => {
+      const tabs = [...document.querySelectorAll("#trackModeSwitch [data-track-mode]")];
+      const current = tabs.indexOf(e.target.closest("[data-track-mode]"));
+      const delta = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (current < 0 || !delta) return;
+      e.preventDefault();
+      const next = tabs[(current + delta + tabs.length) % tabs.length];
+      activeTrackMode = next.dataset.trackMode;
+      syncTrackMode();
+      next.focus();
     });
     document.getElementById("pathViewSwitch").addEventListener("keydown", e => {
       const tabs = [...document.querySelectorAll("#pathViewSwitch [data-view]")];
