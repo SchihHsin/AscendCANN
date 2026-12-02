@@ -908,3 +908,15 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 原头部右侧「全部资讯 >」链接删除，避免与磁贴重复
 - `NEWS` 数据本身只有 7 条，要再加条目需补 `NEWS` 数组（现成格式 `{date,text}`）
 - commit `82d1fe62` 已 push
+
+#### 01 楼层改为「整卡切换」并与最新资讯并排（同日追加）
+
+- 参考图形式：一整张卡片，顶部一排可切换胶囊，底部左下页码、右下操作按钮；卡内切换不改变卡片高度
+- 布局：`.split-band` 两栏 `minmax(0,1.6fr) / minmax(280px,1fr)`，左「01 零基础起步」整卡（736px），右「最新资讯」窄栏（460px，日期 50px + 正文单列）
+- 卡内结构：`.sh-tabs`（5 个环节胶囊，序号 + 箭头 `›`）→ `.sh-title/.sh-desc` → `.sh-stats`（5 个环节 / ≈40 分钟 / 无需安装·浏览器直跑）→ `.sh-code`（深色代码卡，语言标签随环节变 python / shell / cpp）→ `.sh-foot`（`.sh-dots` 页码 + 前置基础自查 / 开始第一课）
+- `FIRST_LESSONS` 增加 `lang` 字段；新增 `selectStarterStep(i)` / `applyStarterStep(animate)`，胶囊与页码双向联动，切换有 0.26s 淡入位移
+- 深色代码卡随卡片高度 flex 伸展，吸掉与右栏的高度差；`.sh-body/.sh-code/.sh-code-body` 均 `flex:1`
+- 页尾资讯块删除，资讯并入本楼层右栏（7 条 + 「查看全部资讯与版本动态」）；`.notice-*` / `.news-grid` 旧样式一并清理
+- 断点：≤1080 两栏堆叠（先卡后资讯）；≤520 底部行换行
+- CDP 实测：切 04 环节 → lang=shell；点第 5 个页码 → cpp；胶囊与页码同步；01/03/04 楼层的跳转仍正常
+- commit `c9e6dc72` 已 push
