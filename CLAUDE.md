@@ -900,3 +900,11 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 总览 DOM 顺序：`下载 Skill → floorStarter → mainlinesBlock → floorUniversity → floorResource → floorNews`
 - CDP 复核：`#pane-overview` 直接子级顺序与上表一致，`floorNews` 为最后一个子元素，04 胶囊仍正确跳 `#blogs`
 - commit `ec5be26b` 已 push
+
+#### 最新资讯内容恢复（同日追加）
+
+- 撤掉上一步的 `NEWS.slice(0,4)`，恢复 `NEWS.map` 全部 7 条；页尾 2 列栅格补一张虚线「查看全部资讯与版本动态」磁贴，凑满 2×4
+- 磁贴复用 `.notice-card` + 新增 `.notice-more`（虚线描边、`#fafbfd` 底、hover 变蓝）；`.notice-card` 新增 1 张 `<a>` 变体
+- 原头部右侧「全部资讯 >」链接删除，避免与磁贴重复
+- `NEWS` 数据本身只有 7 条，要再加条目需补 `NEWS` 数组（现成格式 `{date,text}`）
+- commit `82d1fe62` 已 push
