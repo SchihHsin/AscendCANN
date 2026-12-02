@@ -969,3 +969,11 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 两个坑：① 中心标签被下环节点的白色圆盘盖住 → 给 `.gnode` 设 z-index，中心标签加白色底板并拆两行；② 1024 宽下标签互相压 → ≤1120 阶段标签只留一行、字号降到 10px
 - 术语与首页对齐：主线显示名走 `GRAPH_TRACK_NAMES`（Ascend C 算子开发 / 离线推理应用），不用 TRACKS 里的短名
 - commit `cc834271` 已 push；course-graph 保留为独立沙箱，README 已标注「数据以 index-v2 为准」
+
+#### 修复「高校教学」整页空白（同日）
+
+- 现象：切到 `#map` 只剩页头页脚，pane 内容全空
+- 原因：移植知识图谱时用「从 `#topologyViewWrap` 到 `#periodViewWrap`」整段替换，把中间的 `</div>`（`#trackViewWrap` 的收尾）一起删了，导致 `pane-map` 被嵌进 `pane-paths`；切到高校教学时父级 `display:none`，子级自然不显示
+- 修复：在 `#topologyViewWrap` 之后补回 `</div>`；复核 DOM：五个 `.tab-pane` 均为 `.page-wrap` 直接子级，`#pane-paths` 子级为 `filter-bar / trackViewWrap / periodViewWrap`
+- 教训：整段替换 HTML 后必须用 DOM 校验 pane 父子关系（静态正则数 div 不可靠，`<script>` 里的模板字符串会干扰）；同类事故已发生两次（2026-12-03 上午同一位置）
+- commit `12ebcfe9` 已 push，线上已验证（`#map` 高度 1986、hero 存在）
