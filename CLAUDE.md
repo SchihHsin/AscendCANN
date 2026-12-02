@@ -957,3 +957,15 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 术语统一：hero 文案「五大核心技术主线」→「五条技术主线」；`核心技术主线` 全站 0 处
 - 01/02 仍保持两层（用户选定），都指向自主学习 Tab
 - commit `49141a86` 已 push
+
+#### 全局拓扑正式移植进 index-v2（同日追加）
+
+- 「自主学习 → 全局拓扑」下线旧的四层平铺图（`renderTopology` 原来的 canvas/百分比定位/缩放拖拽代码整段删除），换成三环知识图谱：
+  - 中心「通识 · CANN 基础」→ 中环 5 条主线 → 外环 18 个阶段（合计 19 个阶段），右侧 `.topology-course-panel` 保留
+  - 节点用 course-graph 的 3D 图标：钻石（中心）/ 立方体（主线）/ 三棱锥（阶段），蓝/绿/灰三态
+- 图标以 `GRAPH_ICON_DEFS` + `GRAPH_ICON_SHAPES` + `graphIcon()` 内联进 index-v2（约 34KB，无外部依赖），运行时注入 `#graphDefs`
+- 布局按容器实时计算：`W/H` 取 `#graphViewport` 尺寸，中环 `max(118, 0.205*min)`、外环 `0.435*min`，同主线阶段按 ±18° 分扇区；`resize` 防抖 160ms 重排
+- 交互：点主线切外环高亮、点阶段亮「中心→主线→阶段」路径并出课程、点空白回总览；面板行同样可点（`data-gnode`）
+- 两个坑：① 中心标签被下环节点的白色圆盘盖住 → 给 `.gnode` 设 z-index，中心标签加白色底板并拆两行；② 1024 宽下标签互相压 → ≤1120 阶段标签只留一行、字号降到 10px
+- 术语与首页对齐：主线显示名走 `GRAPH_TRACK_NAMES`（Ascend C 算子开发 / 离线推理应用），不用 TRACKS 里的短名
+- commit `cc834271` 已 push；course-graph 保留为独立沙箱，README 已标注「数据以 index-v2 为准」
