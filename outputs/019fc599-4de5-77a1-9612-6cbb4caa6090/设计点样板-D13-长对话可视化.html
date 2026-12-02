@@ -8,7 +8,7 @@
 :root{
   --bg:#EDEFF3; --ink:#181C24; --ink2:#4C5563; --ink3:#8A93A3;
   --line:rgba(30,40,65,.10); --line2:rgba(30,40,65,.06);
-  --indigo:#4B4BA8; --teal:#0E7C86; --red:#B3403A;
+  --indigo:#4B4BA8; --teal:#0E7C86;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -41,83 +41,9 @@ body{
 .step .t{font-size:clamp(13.5px,1vw,15.5px);line-height:1.55;color:var(--ink2)}
 .step .t b{color:var(--ink);font-weight:700;display:block;margin-bottom:3px;font-size:15.5px}
 .step .t i{font-style:normal;color:var(--ink3);font-size:12.5px;display:block;margin-top:4px}
-.stage{position:relative;border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(30,40,65,.09);
-  box-shadow:0 40px 90px -56px rgba(18,26,48,.75),0 2px 10px -6px rgba(18,26,48,.25);
-  display:flex;flex-direction:column;min-height:0}
-.tbar{display:flex;align-items:center;gap:10px;padding:0 16px;height:48px;
-  background:linear-gradient(180deg,#FCFCFD,#F6F7F9);border-bottom:1px solid var(--line2)}
-.dots{display:flex;gap:6px;margin-right:4px}
-.dots i{width:9px;height:9px;border-radius:50%;display:block}
-.dots i:nth-child(1){background:#E8B4AF}
-.dots i:nth-child(2){background:#E9D3A8}
-.dots i:nth-child(3){background:#B9D6C2}
-.tbar .nm{font-size:13px;font-weight:650;color:var(--ink2)}
-.pill{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink3);
-  background:#fff;border:1px solid var(--line);border-radius:100px;padding:4px 11px}
-.pill b{color:var(--teal);font-weight:700}
-.panes{flex:1;display:grid;grid-template-columns:280px 1fr 254px;min-height:0}
-.rail{display:flex;flex-direction:column;min-height:0;background:#FAFBFC;border-right:1px solid var(--line2)}
-.rail-h{padding:14px 14px 10px}
-.searchwrap{position:relative}
-.searchwrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;
-  stroke:#9AA3B2;fill:none;stroke-width:2}
-.search{width:100%;font:inherit;font-size:12.5px;padding:9px 12px 9px 32px;border-radius:9px;
-  border:1px solid var(--line);background:#fff;color:var(--ink);outline:none;transition:.15s}
-.search::placeholder{color:#A6AEBC}
-.search:focus{border-color:rgba(75,75,168,.45);box-shadow:0 0 0 3px rgba(75,75,168,.09)}
-.rail-list{flex:1;overflow:auto;padding:2px 8px 16px}
-.rail-list::-webkit-scrollbar{width:5px}
-.rail-list::-webkit-scrollbar-thumb{background:rgba(30,40,65,.14);border-radius:3px}
-.bi{display:grid;grid-template-columns:3px 1fr auto;gap:10px;align-items:center;
-  padding:9px;border-radius:8px;cursor:pointer;transition:.14s}
-.bi:hover{background:rgba(30,40,65,.035)}
-.bi.on{background:rgba(75,75,168,.085)}
-.bi .ln{width:3px;height:26px;border-radius:2px;background:#C9D0DC}
-.bi[data-k="任务"] .ln{background:#8A93A3}
-.bi[data-k="方案"] .ln{background:#5B7FD4}
-.bi[data-k="报错"] .ln{background:#B3403A}
-.bi[data-k="修复"] .ln{background:#B98A3E}
-.bi[data-k="验证"] .ln{background:#0E7C86}
-.bi .bt{display:block;font-size:12.5px;font-weight:650;color:var(--ink);line-height:1.35;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bi .bs{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px}
-.bi .rn{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink3)}
-.bi.hide{display:none}
-.chat{overflow:auto;padding:20px 26px 40px;min-height:0;scroll-behavior:smooth;background:#fff}
-.chat::-webkit-scrollbar{width:6px}
-.chat::-webkit-scrollbar-thumb{background:rgba(30,40,65,.13);border-radius:3px}
-.turn{display:grid;grid-template-columns:32px 1fr;gap:13px;padding:10px;border-radius:10px;margin-bottom:4px;transition:.18s}
-.turn .av{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:11.5px;
-  font-weight:700;color:#fff}
-.turn.me .av{background:linear-gradient(160deg,#5B5BD0,#43439C)}
-.turn.ag .av{background:linear-gradient(160deg,#8E93A8,#6C7288)}
-.turn.sys .av{background:linear-gradient(160deg,#C25A52,#A03D36)}
-.turn .msg{font-size:13.5px;line-height:1.75;color:var(--ink2)}
-.turn.me .msg{color:var(--ink);font-weight:600}
-.turn.sys .msg{color:#8E332D;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;
-  background:rgba(179,64,58,.055);border-radius:8px;padding:9px 12px}
-.turn.hl{background:rgba(75,75,168,.07);box-shadow:inset 0 0 0 1px rgba(75,75,168,.22)}
-.turn.hl2{background:rgba(14,124,134,.065);box-shadow:inset 0 0 0 1px rgba(14,124,134,.22)}
-mark{background:rgba(210,160,60,.28);color:inherit;border-radius:2px;padding:0 2px}
-.cards{background:#FAFBFC;border-left:1px solid var(--line2);display:flex;flex-direction:column;min-height:0}
-.cards-h{padding:16px 16px 9px;font-size:11px;letter-spacing:.12em;color:var(--ink3);
-  font-family:"JetBrains Mono",monospace}
-.cards-b{flex:1;overflow:auto;padding:0 12px 16px;display:flex;flex-direction:column;gap:10px}
-.cards-b::-webkit-scrollbar{width:5px}
-.cards-b::-webkit-scrollbar-thumb{background:rgba(30,40,65,.13);border-radius:3px}
-.cd{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;cursor:pointer;
-  transition:.15s;box-shadow:0 2px 6px -4px rgba(18,26,48,.2)}
-.cd:hover{border-color:rgba(14,124,134,.4);box-shadow:0 6px 16px -12px rgba(14,124,134,.6)}
-.cd.on{border-color:rgba(14,124,134,.55);box-shadow:0 0 0 3px rgba(14,124,134,.1)}
-.cd .ct{font-size:10.5px;font-family:"JetBrains Mono",monospace;color:var(--teal);letter-spacing:.1em;font-weight:700}
-.cd .cc{font-size:12.5px;line-height:1.6;color:var(--ink);margin-top:5px}
-.cd .cs{font-size:10.5px;color:var(--ink3);margin-top:6px}
-.cd .go{margin-top:9px;font-size:11px;color:var(--teal);border:1px solid rgba(14,124,134,.28);
-  border-radius:100px;padding:3px 10px;display:inline-block;background:rgba(14,124,134,.05)}
-.toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;
-  background:#1B2029;color:#fff;font-size:12.5px;padding:10px 18px;border-radius:100px;transition:.22s;
-  pointer-events:none;white-space:nowrap;box-shadow:0 14px 30px -18px rgba(0,0,0,.8)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#F6F8FB;border:1px solid rgba(30,40,65,.09);
+  box-shadow:0 40px 90px -56px rgba(18,26,48,.75),0 2px 10px -6px rgba(18,26,48,.25);min-height:0}
+.stage iframe{width:100%;height:100%;border:0;display:block;background:#F6F8FB}
 </style>
 </head>
 <body>
@@ -145,157 +71,20 @@ mark{background:rgba(210,160,60,.28);color:inherit;border-radius:2px;padding:0 2
       <div>
         <div class="k">怎么做</div>
         <div class="steps">
-          <div class="step"><span class="n">A</span><div class="t"><b>目录</b>按事件切成任务 / 方案 / 报错 / 修复 / 验证
-            <i>点哪跳哪，右侧同步定位到那一轮</i></div></div>
-          <div class="step"><span class="n">B</span><div class="t"><b>检索</b>输关键词，直接跳到那一轮并高亮
-            <i>不是给一列结果，是把你送到现场</i></div></div>
-          <div class="step"><span class="n">C</span><div class="t"><b>结论卡</b>把散落的判断抽成卡，可落回 .md
-            <i>“当时为什么这么改”变成一条能带走的东西</i></div></div>
+          <div class="step"><span class="n">A</span><div class="t"><b>拆开</b>173 轮按技术领域拆成 74 个知识点
+            <i>对话不再是一条线，而是一张能浏览的图</i></div></div>
+          <div class="step"><span class="n">B</span><div class="t"><b>检索</b>搜知识点，直接定位到讲它的那几轮
+            <i>不给结果列表，把你送到原文那一段</i></div></div>
+          <div class="step"><span class="n">C</span><div class="t"><b>溯源</b>点节点看结论与原话，知道当时为什么这么改
+            <i>结论和出处绑在一起，不用再往上翻</i></div></div>
         </div>
       </div>
     </div>
 
     <div class="stage">
-      <div class="tbar">
-        <div class="dots"><i></i><i></i><i></i></div>
-        <span class="nm">算子 · DataCopyPad 非对齐搬运</span>
-        <span class="pill">15 轮 · <b>4.1k tok</b></span>
-      </div>
-      <div class="panes">
-        <div class="rail">
-          <div class="rail-h">
-            <div class="searchwrap">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-              <input id="q" class="search" placeholder="搜索：tiling / 精度 / padding" autocomplete="off">
-            </div>
-          </div>
-          <div class="rail-list" id="rail"></div>
-        </div>
-        <div class="chat" id="chat"></div>
-        <div class="cards">
-          <div class="cards-h">结论卡 · 3</div>
-          <div class="cards-b" id="cards"></div>
-        </div>
-      </div>
-      <div class="toast" id="toast"></div>
+      <iframe src="../../cann-dashboard/算子知识工作台.html" title="算子开发知识工作台"></iframe>
     </div>
   </div>
 </div>
-<script>
-const TURNS = [
-  {id:1, who:'我',  cls:'me',  text:'目标：DataCopyPad 支持非 32B 对齐搬运，验收标准 golden err < 1e-4，性能不低于 baseline。'},
-  {id:2, who:'A',   cls:'ag',  text:'方案：用 DataCopyPad 替代 DataCopy，tiling 按 32B 补齐，b 侧尾部单独处理。'},
-  {id:3, who:'SYS', cls:'sys', text:'编译错误：tiling_helper.h:88 unit mismatch — 期望 byte，实际传入 element 数。'},
-  {id:4, who:'A',   cls:'ag',  text:'已修正：统一按字节计算 length，重新编译。'},
-  {id:5, who:'SYS', cls:'sys', text:'运行结果：精度失败 max_err = 3.1e-2（阈值 1e-4）。'},
-  {id:6, who:'A',   cls:'ag',  text:'怀疑 padding 区域未清零导致脏数据参与计算，建议检查 b 侧尾部初始化。'},
-  {id:7, who:'我',  cls:'me',  text:'先别改。把 kernel 里 padding 那段贴出来，我看一眼。'},
-  {id:8, who:'A',   cls:'ag',  text:'（贴出 12 行）确认为 b 侧尾部区域未初始化，直接 DataCopyPad 会带出脏数据。'},
-  {id:9, who:'我',  cls:'me',  text:'改成先 memset 清零再搬运，别的地方不要动。'},
-  {id:10,who:'A',   cls:'ag',  text:'已改为 memset + DataCopyPad，重跑精度：max_err = 1.2e-5 ✓ 通过。'},
-  {id:11,who:'我',  cls:'me',  text:'性能呢？跑一下 msOpProf，看搬运占比。'},
-  {id:12,who:'A',   cls:'ag',  text:'msOpProf：MTE2 占比 38%，建议把 DataCopyPad 提前到 shared buffer 再做对齐。'},
-  {id:13,who:'我',  cls:'me',  text:'按你说的提到 shared buffer，但别动对外接口。'},
-  {id:14,who:'A',   cls:'ag',  text:'已调整，重跑：MTE2 占比 34%，端到端 -6%，精度不变。'},
-  {id:15,who:'我',  cls:'me',  text:'行。把这次的两个结论写出来，我存到 notes 里。'}
-];
-const BLOCKS = [
-  {k:'任务', t:'目标与验收标准', s:'第 1 轮', from:1, to:1},
-  {k:'方案', t:'tiling 32B 补齐', s:'第 2 轮', from:2, to:2},
-  {k:'报错', t:'单位不匹配 byte / element', s:'第 3 轮', from:3, to:3},
-  {k:'修复', t:'统一按字节计算', s:'第 4 轮', from:4, to:4},
-  {k:'验证', t:'精度失败 3.1e-2', s:'第 5 轮', from:5, to:5},
-  {k:'报错', t:'排查：padding 未清零', s:'第 6–8 轮', from:6, to:8},
-  {k:'修复', t:'memset 后再搬运', s:'第 9–10 轮', from:9, to:10},
-  {k:'性能', t:'搬运占比 38% → 34%', s:'第 11–15 轮', from:11, to:15}
-];
-const CARDS = [
-  {t:'决策', c:'tiling 长度统一按字节计算，不混用 element 数。', s:'第 3–4 轮', from:3, to:4},
-  {t:'决策', c:'b 侧尾部必须 memset 清零，再 DataCopyPad。', s:'第 8–9 轮', from:8, to:9},
-  {t:'待办', c:'DataCopyPad 提前到 shared buffer，再跑性能对比。', s:'第 12 轮', from:12, to:12}
-];
-const chat=document.getElementById('chat'), rail=document.getElementById('rail'),
-      cardsEl=document.getElementById('cards'), toast=document.getElementById('toast');
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-
-chat.innerHTML = TURNS.map(t=>`
-  <div class="turn ${t.cls}" data-id="${t.id}">
-    <div class="av">${t.who}</div>
-    <div class="msg" data-text="${esc(t.text)}">${esc(t.text)}</div>
-  </div>`).join('');
-
-rail.innerHTML = BLOCKS.map((b,i)=>`
-  <div class="bi" data-i="${i}" data-k="${b.k}" data-from="${b.from}" data-to="${b.to}">
-    <span class="ln"></span>
-    <span><span class="bt">${b.t}</span><span class="bs">${b.k} · ${b.s}</span></span>
-    <span class="rn">${b.from===b.to?b.from:b.from+'-'+b.to}</span>
-  </div>`).join('');
-
-cardsEl.innerHTML = CARDS.map((c,i)=>`
-  <div class="cd" data-i="${i}" data-from="${c.from}" data-to="${c.to}">
-    <div class="ct">${c.t}</div>
-    <div class="cc">${c.c}</div>
-    <div class="cs">来自${c.s}</div>
-    <div class="go">⭳ 落回 .md</div>
-  </div>`).join('');
-
-function clearHL(){
-  chat.querySelectorAll('.turn').forEach(e=>e.classList.remove('hl','hl2'));
-  rail.querySelectorAll('.bi').forEach(e=>e.classList.remove('on'));
-  cardsEl.querySelectorAll('.cd').forEach(e=>e.classList.remove('on'));
-}
-function jump(from,to,cls){
-  clearHL();
-  for(let i=from;i<=to;i++){
-    const el=chat.querySelector('.turn[data-id="'+i+'"]');
-    if(el) el.classList.add(cls||'hl');
-  }
-  const f=chat.querySelector('.turn[data-id="'+from+'"]');
-  if(f) f.scrollIntoView({block:'center',behavior:'smooth'});
-}
-rail.addEventListener('click',e=>{
-  const it=e.target.closest('.bi'); if(!it) return;
-  it.classList.add('on'); jump(+it.dataset.from,+it.dataset.to);
-});
-cardsEl.addEventListener('click',e=>{
-  const c=e.target.closest('.cd'); if(!c) return;
-  if(e.target.classList.contains('go')){ showToast('已写入 notes/operator.md'); return; }
-  c.classList.add('on'); jump(+c.dataset.from,+c.dataset.to,'hl2');
-});
-function showToast(msg){
-  toast.textContent=msg; toast.classList.add('on');
-  clearTimeout(showToast._t);
-  showToast._t=setTimeout(()=>toast.classList.remove('on'),1600);
-}
-const q=document.getElementById('q');
-q.addEventListener('input',()=>{
-  const kw=q.value.trim().toLowerCase();
-  chat.querySelectorAll('.msg').forEach(m=>{m.innerHTML=esc(m.dataset.text)});
-  if(!kw){ clearHL(); rail.querySelectorAll('.bi').forEach(e=>e.classList.remove('hide')); return; }
-  let first=null;
-  rail.querySelectorAll('.bi').forEach(it=>{
-    const b=BLOCKS[+it.dataset.i];
-    const hit=(b.t+b.k).toLowerCase().includes(kw) ||
-      TURNS.slice(b.from-1,b.to).some(t=>t.text.toLowerCase().includes(kw));
-    it.classList.toggle('hide',!hit);
-    if(hit && !first) first=it;
-  });
-  const matched=[];
-  chat.querySelectorAll('.msg').forEach(m=>{
-    if(m.dataset.text.toLowerCase().includes(kw)){
-      matched.push(m.closest('.turn'));
-      const re=new RegExp('('+kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
-      m.innerHTML=esc(m.dataset.text).replace(re,'<mark>$1</mark>');
-    }
-  });
-  clearHL();
-  if(matched.length){
-    matched.forEach(t=>t.classList.add('hl'));
-    matched[0].scrollIntoView({block:'center',behavior:'smooth'});
-    if(first) first.classList.add('on');
-  } else { showToast('没有匹配「'+q.value+'」的轮次'); }
-});
-setTimeout(()=>{const f=rail.querySelector('.bi'); if(f) f.click();},350);
-</script>
 </body>
 </html>
