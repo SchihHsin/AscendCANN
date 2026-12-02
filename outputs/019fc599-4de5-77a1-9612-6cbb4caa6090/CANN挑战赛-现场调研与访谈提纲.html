@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CANN 挑战赛 · 现场调研规划与访谈手册</title>
+<style>
+:root{
+  --bg:#F3F4F7; --sheet:#FFFFFF; --ink:#1C2128; --ink2:#4A5361; --ink3:#7C8698;
+  --line:rgba(47,61,99,.12); --line2:rgba(47,61,99,.07);
+  --indigo:#4B4BA8; --indigo-soft:rgba(75,75,168,.09);
+  --teal:#0E7C86; --red:#B3403A; --amber:#8A5F1E;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"HarmonyOS Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.78; -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* ===== 顶栏 ===== */
+.top{
+  position:sticky; top:0; z-index:20; background:rgba(243,244,247,.86);
+  backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--line2);
+}
+.top-in{max-width:980px; margin:0 auto; padding:16px 28px 0; display:flex; align-items:center; gap:16px}
+.top-t{font-size:14px; font-weight:700; letter-spacing:.01em}
+.top-s{font-size:11.5px; color:var(--ink3); margin-left:2px}
+.top-actions{margin-left:auto; display:flex; gap:8px}
+.btn{
+  font:inherit; font-size:12px; padding:6px 14px; border-radius:100px; cursor:pointer;
+  border:1px solid var(--line); background:#fff; color:var(--ink2); transition:.16s;
+}
+.btn:hover{border-color:rgba(75,75,168,.45); color:var(--indigo)}
+.btn.primary{background:var(--ink); border-color:var(--ink); color:#fff}
+.btn.primary:hover{background:#000; color:#fff}
+
+/* ===== Tabs ===== */
+.tabs{max-width:980px; margin:0 auto; padding:12px 28px 0; display:flex; gap:6px}
+.tab{
+  font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+  padding:10px 18px 12px; border:0; background:transparent; color:var(--ink3);
+  border-bottom:2px solid transparent; transition:.16s; letter-spacing:.01em;
+}
+.tab:hover{color:var(--ink2)}
+.tab.on{color:var(--ink); border-bottom-color:var(--indigo)}
+.tab .n{font-family:"JetBrains Mono",monospace; font-size:11px; margin-right:8px; color:var(--ink3)}
+.tab.on .n{color:var(--indigo)}
+
+/* ===== 文档 ===== */
+.wrap{max-width:980px; margin:0 auto; padding:22px 28px 90px}
+.doc{display:none}
+.doc.on{display:block}
+.sheet{
+  background:var(--sheet); border:1px solid var(--line2); border-radius:16px;
+  padding:38px 46px 44px; box-shadow:0 18px 50px -40px rgba(20,28,48,.5);
+}
+.doc h1{
+  font-size:26px; line-height:1.35; margin:0 0 6px; letter-spacing:-.01em; font-weight:800;
+}
+.doc h1 + blockquote{margin-top:14px}
+.doc h2{
+  font-size:17px; font-weight:800; margin:38px 0 12px; padding-top:20px;
+  border-top:1px solid var(--line2); letter-spacing:-.005em;
+}
+.doc h2:first-of-type{border-top:0; padding-top:6px}
+.doc h3{font-size:14.5px; font-weight:700; margin:22px 0 8px; color:var(--ink)}
+.doc h4{font-size:13.5px; font-weight:700; margin:16px 0 6px; color:var(--ink2)}
+.doc p{margin:9px 0; color:var(--ink2)}
+.doc b{color:var(--ink); font-weight:700}
+.doc code{
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace; font-size:12.5px;
+  background:rgba(75,75,168,.07); color:#3B3B85; padding:1.5px 5px; border-radius:4px;
+}
+.doc blockquote{
+  margin:14px 0; padding:14px 18px; border-radius:10px;
+  background:linear-gradient(180deg, rgba(75,75,168,.055), rgba(75,75,168,.03));
+  color:var(--ink2); font-size:13px; line-height:1.7;
+}
+.doc blockquote br{display:block; content:""; margin-top:4px}
+.doc hr{border:0; border-top:1px dashed var(--line); margin:26px 0}
+.doc ul{margin:8px 0 8px; padding-left:20px}
+.doc li{margin:5px 0; color:var(--ink2)}
+.doc li::marker{color:var(--ink3)}
+.doc ol{margin:8px 0 8px; padding-left:22px}
+.doc ol li{margin:5px 0}
+.doc i{font-style:normal; color:var(--ink3); font-size:12.5px}
+.doc li.chk{list-style:none; margin-left:-20px; display:flex; gap:9px; align-items:flex-start}
+.doc li.chk .box{color:var(--indigo); font-size:14px; line-height:1.55}
+.doc pre.code{
+  background:#1E2330; color:#D7DCE8; border-radius:10px; padding:18px 20px;
+  font-family:"JetBrains Mono",ui-monospace,Menlo,monospace; font-size:12px; line-height:1.75;
+  overflow-x:auto; margin:14px 0;
+}
+.doc table{
+  width:100%; border-collapse:separate; border-spacing:0; margin:14px 0; font-size:12.5px;
+  border:1px solid var(--line); border-radius:10px; overflow:hidden;
+}
+.doc th{
+  background:#F7F8FA; text-align:left; font-weight:700; color:var(--ink);
+  padding:10px 12px; border-bottom:1px solid var(--line); font-size:12px;
+}
+.doc td{padding:10px 12px; border-bottom:1px solid var(--line2); color:var(--ink2); vertical-align:top}
+.doc tr:last-child td{border-bottom:0}
+.doc td:first-child{color:var(--ink); font-weight:600}
+
+/* ===== 页脚 ===== */
+.foot{max-width:980px; margin:0 auto; padding:0 28px 40px; color:var(--ink3); font-size:11.5px; display:flex; gap:14px}
+.foot span{opacity:.8}
+
+/* ===== 打印 ===== */
+@media print{
+  body{background:#fff}
+  .top,.tabs,.foot,.btn{display:none!important}
+  .wrap{padding:0; max-width:none}
+  .sheet{border:0; box-shadow:none; padding:0; border-radius:0}
+  .doc{display:none!important}
+  body.print-active .doc.on{display:block!important}
+  .doc h2{page-break-after:avoid}
+  .doc table, .doc pre.code, .doc blockquote{page-break-inside:avoid}
+  .doc{font-size:11.5pt}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <div>
+      <div class="top-t">CANN 挑战赛 · 现场调研</div>
+      <div class="top-s">2026-12-03 · 规划与访谈手册</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="window.print()">打印当前文档</button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" role="tab" onclick="sw(0)"><span class="n">01</span>整体规划</button>
+    <button class="tab" role="tab" onclick="sw(1)"><span class="n">02</span>访谈提纲与执行手册</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="doc on" id="d0"><div class="sheet"><h1 class="h1">CANN 挑战赛 · 现场用户调研规划</h1>
+<blockquote>版本：v1（2026-12-03）<br>场景：周六一天，CANN 挑战赛现场，拦截式访谈<br>配套文档：《CANN挑战赛-访谈提纲与执行手册.md》</blockquote>
+<hr>
+<h2 class="h2">一、这轮调研的定位</h2>
+<p>上一轮 6 人访谈的报告已通过领导评审。报告里已经覆盖：</p>
+<ul><li>6 位受访者的完整过程还原（开发 3 种形态 + 学习 1 种形态）</li><li>22 条发现、7 阶段 × 3 层级归因、生态侧与工具侧的设计方案</li><li><b>P11b–P11f 日志实证</b>：18,558 次真实 CLI 调用，回答了领导关心的"环境与工具 ↔ 资源载体"回传问题</li><li>AI 直连 65% vs ENV·Bash 35%，ENV 通道成功率低 14–27 个百分点</li><li>纯外网回传受阻 20.6%</li><li>昇腾官网 200 空壳 603B vs OpenAI 文档 MCP 1.2s / 94KB</li><li>配一个环境 40+ 步换源；一个任务 3.5 小时 / 233 步</li><li>知识相关：P28（知识流转）、P33（错误样例）、P34（Skill 形态）、P35（学习窗口）、P36（学会标准）</li></ul>
+<p><b>所以这轮不再重复"大家怎么用 AI"和"知识怎么流动"，那部分已经饱和。</b></p>
+<h2 class="h2">二、仍然缺的三件事</h2>
+<table><thead><tr><th>#</th><th>缺口</th><th>为什么重要</th><th>这轮能不能补</th></tr></thead><tbody><tr><td>1</td><td><b>日志有"发生了什么"，没有"他当时在想什么"</b></td><td>日志证明卡了 160 秒，但证明不了他在等、在放弃、还是在干别的</td><td>✅ 能（后访现场问）</td></tr><tr><td>2</td><td><b>团队协作与知识传递几乎空白</b></td><td>P41 说"团队理解在变薄"，但只有自述，没有观察</td><td>✅ 能（赛场多为组队）</td></tr><tr><td>3</td><td><b>失败/放弃样本缺失</b></td><td>上轮 6 人全是有结果的人，幸存者偏差</td><td>✅ 部分能（抓没做完的队）</td></tr><tr><td>4</td><td>企业侧 0 条日志、IDE 侧无观测</td><td>ENV·Bash 断点在黄区是否更严重，未知</td><td>❌ 不能（赛场是学生）</td></tr><tr><td>5</td><td>设计页全是"预期杠杆"，无人验证</td><td>P47–P52 没有真实使用反馈</td><td>❌ 不能（时间不够）</td></tr></tbody></table>
+<p><b>这轮的边界</b>：只补 1、2、3，并对 P11e / P11f 做<b>现场复现验证</b>，不做原型测试、不做企业侧。</p>
+<h2 class="h2">三、为什么赛场是比办公室更好的场景</h2>
+<table><thead><tr><th>赛场特性</th><th>对我们的价值</th></tr></thead><tbody><tr><td>同一道题、同一时限、同一算力</td><td>天然对照组，看得到"做法差异"而不是"说法差异"</td></tr><tr><td>硬时限</td><td>等待的成本被放大，卡的痛更真实</td></tr><tr><td>公开失败</td><td>有人跑不通、有人超时，失败样本密度高</td></tr><tr><td>多人组队</td><td>能现场看知识怎么在队内传递</td></tr><tr><td>刚打完仗</td><td>记忆最新鲜，时间线还原质量高</td></tr></tbody></table>
+<h2 class="h2">四、调研目标（可验收）</h2>
+<ol><li><b>8–10 条当场原话</b>，每条都能对应到一个具体卡点（谁、哪一步、多久）</li><li><b>30 份问卷</b>，能出一张"赛场卡点分布"图</li><li><b>5–8 位赛后 30 分钟深访</b>，每人有一条完整时间线</li><li><b>对 P11e / P11f 的现场判定</b>：像 / 不像 / 更像另一种，各拿到 3 个以上人的判断</li><li><b>3–5 个后续深访预约</b>（含至少 1 个没做完的）</li></ol>
+<h2 class="h2">五、方法组合（一天内可执行）</h2>
+<pre class="code">开场前观察  →  巡场拦截（5–10 分钟）  →  午饭窗口（10 分钟）
+            →  卡住瞬间（即时问）      →  赛后 30 分钟（核心）</pre>
+<h3 class="h3">四个工具</h3>
+<table><thead><tr><th>工具</th><th>时长</th><th>目标量</th><th>产出</th></tr></thead><tbody><tr><td>观察记录表</td><td>每 15 分钟一行</td><td>全天 20+ 行</td><td>赛场行为分布</td></tr><tr><td>2 分钟问卷</td><td>2 分钟</td><td>30 份</td><td>卡点分布、工具分布</td></tr><tr><td>10 分钟拦截</td><td>5–10 分钟</td><td>8–10 人</td><td>当场原话</td></tr><tr><td>30 分钟赛后深访</td><td>30 分钟</td><td>5–8 人</td><td>完整时间线 + 内心过程</td></tr><tr><td>（附加）失败样本专项</td><td>15 分钟</td><td>2–3 人</td><td>放弃/放弃边缘的过程</td></tr></tbody></table>
+<h2 class="h2">六、样本与偏差（必须在报告里写清）</h2>
+<ul><li><b>幸存者偏差</b>：来参赛的都是已投入的人，拿不到"从不参加/试用后放弃"的用户</li><li><b>人群偏差</b>：以学生为主，企业侧仍然空白</li><li><b>时间偏差</b>：赛后受访者疲劳，回答会偏短</li><li><b>自选择偏差</b>：愿意接受访谈的人，通常表达意愿更强、体验更极端</li><li><b>样本量</b>：不追求统计显著，只做定性还原</li></ul>
+<h2 class="h2">七、执行分工（两人）</h2>
+<table><thead><tr><th>角色</th><th>职责</th></tr></thead><tbody><tr><td>A（主聊）</td><td>开口、提问、追问、控时间</td></tr><tr><td>B（记录）</td><td>手记、拍照（征得同意）、加微信、发问卷二维码</td></tr></tbody></table>
+<blockquote>单人也能跑，但会丢一半细节：手记和追问没法同时做。</blockquote>
+<h2 class="h2">八、时间表</h2>
+<table><thead><tr><th>时间</th><th>动作</th></tr></thead><tbody><tr><td>09:00–10:00</td><td>布场观察，记录工具与屏幕分布，不打扰</td></tr><tr><td>10:00–12:00</td><td>巡场拦截；遇到在等编译/下载的人优先</td></tr><tr><td>12:00–13:00</td><td>午饭窗口，约 10 分钟深聊</td></tr><tr><td>14:00–16:00</td><td>抓"正在卡住"的瞬间，即时问</td></tr><tr><td>16:00–17:00</td><td>赛后 30 分钟深访（核心产出）</td></tr><tr><td>17:00–18:00</td><td>补记原话，把卡点耗时与日志步数对一遍</td></tr><tr><td>当晚</td><td>输出观察笔记 + 问卷汇总 + 原话清单</td></tr></tbody></table>
+<h2 class="h2">九、交付物</h2>
+<ol><li>现场观察笔记（≤6 页，含照片）</li><li>问卷汇总（30 份，卡点分布图）</li><li>原话清单（8–10 条，标注受访者编号与场景）</li><li>深访记录（5–8 份，含时间线与记录表）</li><li>一页判断：P11e / P11f 在赛场是否重现</li></ol>
+<h2 class="h2">十、风险与对策</h2>
+<table><thead><tr><th>风险</th><th>对策</th></tr></thead><tbody><tr><td>打扰选手被反感</td><td>只在"提交后""卡死时""等编译时"开口；倒计时 20 分钟内不打扰</td></tr><tr><td>录音质量差（场地吵）</td><td>不依赖录音，手记为主，访谈后 10 分钟内补记</td></tr><tr><td>受访者不愿多聊</td><td>先给 2 分钟问卷，愿意的再约赛后</td></tr><tr><td>合规（代码/日志）</td><td>只看结构不带走代码；材料请求要口头授权并记录</td></tr><tr><td>拿不到失败样本</td><td>蹲"提前离场"和"没提交"的人，这类人反而最愿意说</td></tr></tbody></table>
+<h2 class="h2">十一、与上一轮的衔接</h2>
+<ul><li><b>分组沿用</b>：放手组 / 审查组 / 自己写组（上一轮已验证的三类）。新受访者先归组，再看结论。</li><li><b>三层沿用</b>：明确表达（他说的）/ 实际做法（他做的）/ 研究者解释（我们推断）。三者不一致的地方就是本轮最有价值的发现。</li><li><b>不引入新术语</b>：沿用"每轮都看""交给它跑""先试方向"等已被认可的表述。</li></ul>
+<h2 class="h2">十二、成功 / 失败判据</h2>
+<p><b>成功的标志</b>：</p>
+<ul><li>至少有 3 个人说的卡点，和日志里的步数/耗时能对上</li><li>至少有 1 个"他说的"和"他做的"不一致的例子</li><li>至少 1 个没做完的人的完整叙述</li></ul>
+<p><b>失败的标志</b>：</p>
+<ul><li>全是"挺好用的""没什么问题"——说明问法有问题，或样本全是强手</li><li>拿到的都是"平时怎么样"，没有"刚才怎么样"</li></ul>
+<hr>
+<p><i>配套执行细节见《CANN挑战赛-访谈提纲与执行手册.md》</i></p></div></div>
+  <div class="doc" id="d1"><div class="sheet"><h1 class="h1">CANN 挑战赛 · 访谈提纲与执行手册</h1>
+<blockquote>版本：v1（2026-12-03）<br>用法：现场直接照着执行。正面问题、背面记录表，建议打印 5 份。<br>配套文档：《CANN挑战赛-现场调研规划.md》</blockquote>
+<hr>
+<h2 class="h2">0. 物料清单（周六早上带齐）</h2>
+<ul><li class="chk"><span class="box">☐</span>本手册打印 5 份 + 记录表 10 份</li><li class="chk"><span class="box">☐</span>问卷二维码（纸质 A4 立牌 + 手机备用二维码）</li><li class="chk"><span class="box">☐</span><b>A3 图两张</b>：P11e（40 步换源）、P11f（3.5 小时 233 步）——用于现场验证</li><li class="chk"><span class="box">☐</span>名片 / 微信群二维码（用于后续预约）</li><li class="chk"><span class="box">☐</span>小礼品（贴纸、书签等，说明"不是报酬，是纪念"）</li><li class="chk"><span class="box">☐</span>充电宝、笔（多支）、夹板</li><li class="chk"><span class="box">☐</span>录音笔（可选，场地吵，以手记为主）</li></ul>
+<hr>
+<h2 class="h2">1. 开口话术（30 秒，别超过）</h2>
+<p><b>对正在等编译/等下载的人：</b></p>
+<blockquote>你好，打扰一下，我们是做昇腾开发者体验研究的，不是厂商、不推销。你现在是在等编译对吧？能耽误你 5 分钟吗？就问几个刚才比赛里的问题，随便答，不方便的可以直接跳过。</blockquote>
+<p><b>对已提交/休息的人：</b></p>
+<blockquote>你好，我们是做开发者体验研究的，看到你刚提交完。想请你聊 5 分钟——今天这题你卡在哪了？不用评价好坏，就说过程。</blockquote>
+<p><b>关键三句</b>（每次都要说）：</p>
+<ol><li>不是厂商，不推销（降低防备）</li><li>只要 5 分钟，随时可以停（降低压力）</li><li>想问"刚才"的，不问"平时"（设定范围）</li></ol>
+<p><b>不要说的话</b>：</p>
+<ul><li>❌ "能耽误你几分钟吗？"（没有给时长上限）</li><li>❌ "你觉得这个工具怎么样？"（问观点，会得到客套话）</li><li>❌ "我们想了解一下你的使用习惯"（太抽象，对方不知道从哪答）</li></ul>
+<hr>
+<h2 class="h2">2. 观察记录表（每 15 分钟扫一圈）</h2>
+<table><thead><tr><th>时间</th><th>在等编译/下载</th><th>在翻文档</th><th>屏幕有报错</th><th>离开座位</th><th>备注（谁用了几个工具）</th></tr></thead><tbody><tr><td>10:00</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10:15</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10:30</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10:45</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>11:00</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p><b>观察要点</b>（不打扰，只看）：</p>
+<ul><li>屏幕上开了几个窗口 / 几个工具</li><li>是不是在 IDE 里做（Cursor/Trae/VS Code）还是纯终端</li><li>有没有人在纸上/白板上画东西</li><li>有没有人频繁切到浏览器（查文档）</li><li>队伍内部有没有在说话（知识传递的现场）</li></ul>
+<hr>
+<h2 class="h2">3. 两分钟问卷（6 题，二维码）</h2>
+<blockquote>我们做开发者体验研究，2 分钟，匿名，结果只用于改进文档和工具。留联系方式可参与赛后 30 分钟深访（有小礼品）。</blockquote>
+<p><b>Q1</b> 今天用了哪些工具？（多选） <code>□ Cursor  □ Trae  □ VS Code  □ Claude Code  □ Codex  □ DeepSeek  □ OpenCode  □ 其它____</code></p>
+<p><b>Q2</b> 用 AI 写代码多久了？ <code>□ 半年以内  □ 半年–1 年  □ 1–2 年  □ 2 年以上</code></p>
+<p><b>Q3</b> 今天卡最久的是哪一类？（单选） <code>□ 环境/依赖  □ 编译报错  □ 精度/结果不对  □ 性能不达标  □ 文档看不懂  □ 不知道下一步做什么  □ 其它____</code></p>
+<p><b>Q4</b> 今天翻过官方文档吗？主要看哪一层？ <code>□ 没翻  □ API/参数  □ 样例代码  □ 版本/兼容  □ 报错说明</code></p>
+<p><b>Q5</b> 今天有没有因为卡住换过工具或模型？ <code>□ 没换  □ 换过一次  □ 换了两次以上  □ 记不清</code></p>
+<p><b>Q6</b> 赛后可不可以找你聊 30 分钟？（可选） <code>□ 可以，联系方式：______  □ 不方便</code></p>
+<p><b>问卷统计口径</b>：Q3 是核心，要能出"卡点分布"；Q5 要和上一轮"平台忠诚度低"对照。</p>
+<hr>
+<h2 class="h2">4. 十分钟拦截脚本（现场聊，5–10 分钟）</h2>
+<p>只问三个问题，全部锚定"刚才"：</p>
+<blockquote><b>Q1</b> 刚才这题，你第一步做的是什么？<br><b>Q2</b> 卡最久的是哪一步？现在还在卡吗？卡了大概多久？<br><b>Q3</b> 如果现在有个东西能帮你省掉这一步，你希望它是什么？</blockquote>
+<p><b>追问库</b>（按需用，不要全问）：</p>
+<ul><li>"那一步屏幕上是什么？报错还是没反应？"</li><li>"你试了几个办法？分别是什么？"</li><li>"有没有换工具/换模型？换了几个？"</li><li>"旁边有人帮你吗？"</li><li>"当时你是怎么判断该不该继续试的？"</li></ul>
+<p><b>结束动作</b>：</p>
+<ul><li>"谢谢你，这个很有用。赛后如果有 30 分钟，能不能再聊细一点？"（加微信）</li><li>递小礼品</li></ul>
+<hr>
+<h2 class="h2">5. 赛后 30 分钟深访（核心）</h2>
+<blockquote>前置：对方已提交或已放弃，情绪平稳。先说"大概 30 分钟，随时可以停"。</blockquote>
+<h3 class="h3">5.0 开场（2′）</h3>
+<blockquote>谢谢你来。就聊今天这一场，从拿到题到现在。没有对错，也不用评价工具好坏，我就想知道过程。可以录音吗？只做研究，不对外。</blockquote>
+<h3 class="h3">5.1 赛前（5′）</h3>
+<p><b>5.1.1</b> 这次比赛你是什么时候开始准备的？为它专门练过什么？</p>
+<p><b>5.1.2</b> 赛前手上已经有什么"存货"——模板、脚本、能跑通的环境、别人给的代码？</p>
+<p><b>5.1.3</b> 队伍怎么组的？谁找的谁？</p>
+<blockquote><i>为什么问</i>：上一轮发现"学会"分三档（会用 / 能复现 / 亲手写）。赛前存货能反推他属于哪一档，不用直接问"你会不会"。</blockquote>
+<h3 class="h3">5.2 赛场时间线（10′，最重要）</h3>
+<p><b>5.2.1</b> 拿到题的那一刻，你做的第一件事是什么？</p>
+<p><b>5.2.2</b> 从拿到题到现在，中间有哪几个"明显卡住"的点？按顺序说。</p>
+<p><b>5.2.3</b> 每个点上，是谁先动的——你、AI、还是环境（编译/下载/报错）？</p>
+<p><b>5.2.4</b> 哪一步花的时间最长？大概多久？</p>
+<p><b>必追问</b>：</p>
+<ul><li>"那一步之前你在做什么？"</li><li>"屏幕上当时是报错，还是没反应？"</li><li>"换过工具/模型/问法吗？几次？"</li></ul>
+<blockquote><i>为什么问</i>：这是把 P11f 的"233 步"换成人的叙述，也是唯一能判断"他是在等还是在干别的"的方式。</blockquote>
+<h3 class="h3">5.3 卡点深挖（6′，只挑一个最痛的）</h3>
+<p><b>5.3.1</b> 当时你确定问题出在哪吗？</p>
+<p><b>5.3.2</b> 你试了几个方向？分别是什么？</p>
+<p><b>5.3.3</b> 有没有哪一刻你想放弃、或者想交个半成品？</p>
+<p><b>5.3.4</b> 最后是怎么过去的——自己想通、AI 给的、查到的、还是队友帮的？</p>
+<p><b>5.3.5</b> 现在回头看，如果当时有人告诉你一句话，你希望那句话是什么？</p>
+<blockquote><i>为什么问</i>：5.3.5 是最能反推设计需求的一问。它从真实卡点里长出来，比"你想要什么功能"可靠得多。</blockquote>
+<h3 class="h3">5.4 团队（3′，组队才问）</h3>
+<p><b>5.4.1</b> 你们几个人各管什么？</p>
+<p><b>5.4.2</b> 有人卡住的时候，其他人在干嘛？</p>
+<p><b>5.4.3</b> 有人搞明白了一个东西，是怎么讲给别人的——口头、写文档、还是直接让他看代码？</p>
+<blockquote><i>为什么问</i>：补 P41"团队理解在变薄"。赛场是最好的观察窗口。</blockquote>
+<h3 class="h3">5.5 赛后反思（3′）</h3>
+<p><b>5.5.1</b> 如果下周还有一场一样的比赛，你会改哪一件事？</p>
+<p><b>5.5.2</b> 这次学到的东西，回去会写下来吗？写在哪？</p>
+<p><b>5.5.3</b> 有没有哪个工具/资料，让你觉得"以后就一直用它"？</p>
+<blockquote><i>为什么问</i>：5.5.1 是行为预测；5.5.3 是忠诚度的真实信号（比"你喜不喜欢"准），可直接对照 P39。</blockquote>
+<h3 class="h3">5.6 收尾（1′）</h3>
+<p><b>5.6.1</b> 能不能给我看一眼今天的终端记录 / 对话截图？脱敏，只看结构，不带走代码。</p>
+<p><b>5.6.2</b> 以后有问题能不能再找你聊 15 分钟？</p>
+<hr>
+<h2 class="h2">6. 失败样本专项（没做完 / 提前离场的人）</h2>
+<blockquote>⚠️ 这组问题<b>不要和上面的提纲混着问</b>。顺序不对会让他觉得被审问。<br>先聊"今天做了什么"，再说"没做完"，最后才问原因。</blockquote>
+<p><b>6.1</b> 今天你们做到哪一步了？（先让他自己说进度）</p>
+<p><b>6.2</b> 从哪一刻开始觉得"这次可能做不完了"？</p>
+<p><b>6.3</b> 那个时刻之后，你们改策略了吗？改成了什么？</p>
+<p><b>6.4</b> 最后是放弃、还是交了半成品？</p>
+<p><b>6.5</b> 如果现在给你多两个小时，你觉得能做完吗？缺的是哪一块？</p>
+<p><b>6.6</b> 这次之后，下次还会参加吗？（判断是"这次运气不好"还是"这个方向我放弃了"）</p>
+<p><b>禁语</b>：</p>
+<ul><li>❌ "为什么没做完？"（指责感）</li><li>❌ "是不是你没准备够？"（归因于个人）</li><li>✅ "从哪一刻开始觉得来不及了？"（归因于过程）</li></ul>
+<hr>
+<h2 class="h2">7. 记录模板（每人一页，边听边填）</h2>
+<pre class="code">编号：S__   时间：__:__   场景：赛场/午饭/赛后
+受访者：____  队伍：____  完成度：□做完 □半成品 □没提交
+身份：□本科生 □研究生 □企业 □其它____
+赛前存货：□模板 □环境 □脚本 □别人代码 □无
+
+时间线
+节点1 __:__  做了什么__  谁先动：人/AI/环境  耗时__
+节点2 __:__  做了什么__  谁先动：人/AI/环境  耗时__
+节点3 __:__  ...
+
+最痛的卡点：____________________
+试了几个方向：__  分别：____________
+想放弃：□是（第__分钟）□否
+怎么过去的：□自己想通 □AI □查资料 □队友
+&quot;希望有人说的一句话&quot;：______________
+
+团队：__ 人，分工____，知识怎么传：____
+再来一次会改：______________
+会一直用的工具：______________
+
+材料：□终端 □对话 □代码  联系方式：□是
+分组判定：□放手组 □审查组 □自己写组 □无法判定</pre>
+<hr>
+<h2 class="h2">8. 提问纪律（五条）</h2>
+<ol><li><b>只问"刚才"，不问"平时"</b>——3 小时内的事才记得住</li><li><b>问行为，不问观点</b>——"你做了什么"而不是"你觉得好不好"</li><li><b>要数字不要形容词</b>——"等了多久"要追到"大概几分钟"</li><li><b>不打断沉默</b>——他停 5 秒往往在回忆</li><li><b>当场不解释、不评价</b>——别说"对，我们也是这么想的"</li></ol>
+<p><b>通用禁语</b>：</p>
+<ul><li>❌ "你觉得这个功能怎么样？"</li><li>❌ "你平时一般怎么用？"</li><li>❌ "是不是因为……？"（诱导）</li><li>❌ "我们打算做一个……你觉得行吗？"（变成需求评审）</li></ul>
+<hr>
+<h2 class="h2">9. 访谈结束后 10 分钟内必做</h2>
+<ol><li><b>补记原话</b>——尤其 5.3.3（想放弃）和 5.3.5（希望有人说的一句话），这两句要进报告</li><li><b>对一遍数</b>——他说的卡点耗时，和日志里的步数/耗时能不能对上；对不上就是新发现</li><li><b>标分组</b>——放手 / 审查 / 自己写，沿用上一轮分类</li><li><b>标证据强度</b>——这条是"他说的"还是"你看到的"，分开记</li></ol>
+<hr>
+<h2 class="h2">10. 当晚整理要求</h2>
+<table><thead><tr><th>产出</th><th>要求</th></tr></thead><tbody><tr><td>观察笔记</td><td>≤6 页，按时间顺序，含照片（已授权）</td></tr><tr><td>问卷汇总</td><td>30 份，出 Q3 卡点分布图、Q5 换工具比例</td></tr><tr><td>原话清单</td><td>8–10 条，每条带编号、场景、时间点</td></tr><tr><td>深访记录</td><td>5–8 份，每份有时间线 + 记录表</td></tr><tr><td>一页判断</td><td>P11e（40 步换源）/ P11f（3.5 小时 233 步）在赛场像不像，各列出支持与反例</td></tr></tbody></table>
+<hr>
+<h2 class="h2">11. 快速对照：这轮要验证的四个假设</h2>
+<table><thead><tr><th>假设（来自上一轮）</th><th>现场怎么验</th></tr></thead><tbody><tr><td>环境门槛是最大隐形工时（P11e）</td><td>Q3 选"环境/依赖"的比例；观察"在等下载"的人数</td></tr><tr><td>长任务黑盒，人只能干等（P11f）</td><td>5.2.3 谁先动；观察"离开座位"人数</td></tr><tr><td>平台忠诚度低（P39）</td><td>Q5 换工具/模型比例；5.5.3 会不会"一直用"</td></tr><tr><td>团队理解在变薄（P41）</td><td>5.4.3 知识怎么传；观察队内交流频次</td></tr></tbody></table>
+<hr>
+<p><i>现场遇到提纲覆盖不到的新情况，记下来，别硬套问题。</i></p></div></div>
+</div>
+
+<div class="foot">
+  <span>配套上一轮报告：AI-Coding 用户访谈分析（52 页）</span>
+  <span>· 结论编号 P11e / P11f / P39 / P41 可直接回填</span>
+</div>
+
+<script>
+function sw(i){
+  document.querySelectorAll('.doc').forEach((el,k)=>el.classList.toggle('on',k===i));
+  document.querySelectorAll('.tab').forEach((el,k)=>el.classList.toggle('on',k===i));
+  window.scrollTo({top:0,behavior:'instant'});
+  history.replaceState(null,'','#'+(i===0?'plan':'guide'));
+  document.body.classList.add('print-active');
+}
+document.body.classList.add('print-active');
+if(location.hash==='#guide') sw(1);
+</script>
+</body>
+</html>
