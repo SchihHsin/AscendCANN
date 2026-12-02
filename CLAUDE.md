@@ -892,3 +892,11 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 **踩坑**：用 python 按 `TAB 2` 标记截断替换时，把 `pane-overview` 的收尾 `</div>` 一起删掉，导致其余三个 Tab 全部嵌进 overview 内、切 Tab 后空白。已补回，并改用 CDP 实测点击验证。
 
 **验证**：headless Chrome 截图四 Tab；CDP 脚本实测点击 —— 01 楼层胶囊 → `#paths`（period/2d）、03 → `#map`、04 → `#blogs`、主线卡 → `#paths`（train）、高校方案卡 → `#map`。commit `ef692175` 已 push。
+
+#### 最新资讯移到页尾（同日追加）
+
+- 资讯条不再夹在 03 高校与 04 资源之间，改为 04 之后、footer 之前的收尾窄条（仍无楼层号、`NEWS.slice(0,4)` 两条列）
+- 理由：四个楼层是连续入口动线，资讯不属于任何 Tab 且信息密度低；资源楼层是落地动作，收尾更顺
+- 总览 DOM 顺序：`下载 Skill → floorStarter → mainlinesBlock → floorUniversity → floorResource → floorNews`
+- CDP 复核：`#pane-overview` 直接子级顺序与上表一致，`floorNews` 为最后一个子元素，04 胶囊仍正确跳 `#blogs`
+- commit `ec5be26b` 已 push
