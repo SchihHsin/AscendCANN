@@ -417,7 +417,7 @@
     .floor-tab:hover b { color: var(--link-blue); }
     .floor-tab:hover .ico { opacity: 1; }
 
-    /* Floor 01 — 零基础起步（整卡 + 卡内切换）｜右侧并排最新资讯 */
+    /* Floor 01 — 从第一课开始（整卡 + 卡内切换）｜右侧并排最新资讯 */
     .split-band { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 20px; align-items: stretch; }
     .band-col { min-width: 0; display: flex; flex-direction: column; }
     .band-col > .floor-head { min-height: 42px; margin-bottom: 14px; }
@@ -523,7 +523,7 @@
     .uni-plan-desc { font-size: 11.5px; line-height: 1.55; color: var(--text-secondary); }
     .uni-plan-meta { margin-top: auto; padding-top: 9px; border-top: 1px solid #f2f4f7; font-size: 11px; color: var(--text-muted); }
 
-    /* Floor 04 — 资料案例 · 资源 */
+    /* Floor 04 — 案例与工具 */
     .resource-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; align-items: stretch; }
     .resource-main {
       border: 1px solid #e7ebf1;
@@ -3376,7 +3376,7 @@
         </span>
         <h1>高效掌握昇腾 NPU 全栈开发</h1>
         <p class="hero-desc">
-          汇聚零门槛第一课、五大核心技术主线、Ascend C 算子与大模型训推实战，支持 Notebook 浏览器直连与 CANNLab 云端算力。
+          汇聚零门槛第一课、五条技术主线、Ascend C 算子与大模型训推实战，支持 Notebook 浏览器直连与 CANNLab 云端算力。
         </p>
         <div class="hero-foot-row">
           <button class="btn btn-dark" onclick="switchTab('paths')">浏览全部路径</button>
@@ -3409,7 +3409,7 @@
         </div>
       </section>
 
-      <!-- ===== 楼层 01 · 零基础起步（整卡切换）｜右侧并排最新资讯 ===== -->
+      <!-- ===== 楼层 01 · 从第一课开始（整卡切换）｜右侧并排最新资讯 ===== -->
       <section class="block" id="floorStarter" aria-labelledby="floorStarterTitle">
         <div class="split-band">
 
@@ -3418,13 +3418,13 @@
               <div class="floor-head-left">
                 <span class="floor-no" aria-hidden="true">01</span>
                 <div>
-                  <h2 class="block-title" id="floorStarterTitle">零基础起步</h2>
-                  <p class="block-sub">第一次接触昇腾？先在浏览器里跑通第一课，再决定走哪条主线</p>
+                  <h2 class="block-title" id="floorStarterTitle">从第一课开始</h2>
+                  <p class="block-sub">还没想好学哪条主线？先用一节课跑通环境，再回来挑方向</p>
                 </div>
               </div>
               <div class="floor-actions">
                 <a class="floor-tab" href="#paths" onclick="enterPersona('starter'); return false;">
-                  <b>自主学习</b><span>2 天启航营</span>
+                  <b>自主学习</b><span>进入板块</span>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
               </div>
@@ -3475,14 +3475,14 @@
         </div>
       </section>
 
-      <!-- ===== 楼层 02 · 自主学习：五大核心技术主线 → 自主学习 ===== -->
+      <!-- ===== 楼层 02 · 挑一条技术主线 → 自主学习 ===== -->
       <div class="block" id="mainlinesBlock">
         <div class="floor-head">
           <div class="floor-head-left">
             <span class="floor-no" aria-hidden="true">02</span>
             <div>
-              <h2 class="block-title">五大核心技术主线</h2>
-              <p class="block-sub">方向已明确？按技术主线直接进入对应阶段课程与实战</p>
+              <h2 class="block-title">挑一条技术主线</h2>
+              <p class="block-sub">5 条主线、19 个阶段，都从「通识 · CANN 基础」起步</p>
             </div>
           </div>
           <div class="floor-actions">
@@ -3500,14 +3500,14 @@
         </div>
       </div>
 
-      <!-- ===== 楼层 03 · 高校教学 → 高校教学 ===== -->
+      <!-- ===== 楼层 03 · 高校课堂怎么用 → 高校教学 ===== -->
       <section class="block" id="floorUniversity" aria-labelledby="floorUniversityTitle">
         <div class="floor-head">
           <div class="floor-head-left">
             <span class="floor-no" aria-hidden="true">03</span>
             <div>
-              <div class="floor-title-row"><h2 class="block-title" id="floorUniversityTitle">高校教学</h2><span class="role-tag">建设中</span></div>
-              <p class="block-sub">从原子课程到学分课与教材，支持高校组课、排课与实验教学</p>
+              <div class="floor-title-row"><h2 class="block-title" id="floorUniversityTitle">高校课堂怎么用</h2><span class="role-tag">建设中</span></div>
+              <p class="block-sub">从原子课到学分课，组课、排课、实验教学一套给齐</p>
             </div>
           </div>
           <div class="floor-actions">
@@ -3530,14 +3530,14 @@
         </div>
       </section>
 
-      <!-- ===== 楼层 04 · 资料案例 · 资源 → 资料案例 ===== -->
+      <!-- ===== 楼层 04 · 案例与工具 → 资料案例 ===== -->
       <section class="block" id="floorResource" aria-labelledby="floorResourceTitle">
         <div class="floor-head">
           <div class="floor-head-left">
             <span class="floor-no" aria-hidden="true">04</span>
             <div>
-              <h2 class="block-title" id="floorResourceTitle">资料案例 · 资源</h2>
-              <p class="block-sub">行业与科研实践案例，配套在线评测、云端算力与赛事入口</p>
+              <h2 class="block-title" id="floorResourceTitle">案例与工具</h2>
+              <p class="block-sub">行业与科研实践案例，外加评测、算力与赛事入口</p>
             </div>
           </div>
           <div class="floor-actions">
