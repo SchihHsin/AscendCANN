@@ -868,3 +868,27 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
   - tag `pre-gitcode-redesign-2026-11-26` 固定旧版代码状态；commit `ee1f5311` 已 push
   - 旧版在线地址：https://schihhsin.github.io/AscendCANN/cann-learning-hub/reference/previous-redesign-2026-11-26/
 - 新建 `cann-learning-hub/index-v2.html` 作为无 AI 版副本（后续修改在此）：移除 AI 输入框与规则上传、连线探索、AI 生成学习路径、我的定制路径、旅程抽屉；保留总览/自主学习/高校教学/技术博客；专项学习通道下只保留最新资讯与更多专题与资源入口（commit `4b0d2802`）。commit `fda76053`
+
+### 2026-12-03（本会话）
+
+#### index-v2.html 首页楼层重构：一楼层对应一个 Tab
+
+**诉求**：总览页从"内容堆叠"改为"楼层 = Tab 入口"，删除专项学习通道、继续探索两个楼层。
+
+| 改后楼层 | 对应 Tab | 内容 |
+|---|---|---|
+| 01 零基础起步 | 自主学习（2 天启航营） | 5 节第一课步骤卡（FIRST_LESSONS）+ 前置基础自查 + 开始第一课 |
+| 02 五大核心技术主线 | 自主学习 | 原 5 张主线卡；头部保留"按学习周期选课"链接 |
+| 03 高校教学 | 高校教学 | 135 原子课 / 6 学分课 / 13 共建课 + 2 天 / 1–4 周 / 16 周三卡 |
+| （最新资讯，无楼层号） | — | 收为 4 条窄条（`NEWS.slice(0,4)`），仍为 2 列 |
+| 04 资料案例 · 资源 | 资料案例 | 54 篇案例分类计数 + 2 篇精选 + CANNJudge / CANNLab / 大赛三卡（吸收原"配套生态"） |
+
+**删除**：`#specialChannelsBlock`（专项学习通道）、`#tabEntryBlock`（继续探索）。原教师/备赛入口分别落到 03 楼层 CTA 与 04 楼层工具卡。
+
+**新增 CSS**（插在 `.text-link` 之后，约 200 行）：`.floor-head` / `.floor-no` / `.floor-tab` / `.starter-*` / `.uni-floor-*` / `.uni-plan-*` / `.resource-*`。楼层号方块 32px、Tab 胶囊 30px 高圆角；断点 1000 / 760 / 520。
+
+**新增 JS**（`renderOverview` 内调用）：`renderStarterFloor()`（读 `FIRST_LESSONS`，`short` 按首个空格拆成编号+标签）、`UNIVERSITY_FLOOR_PLANS` + `renderUniversityFloor()`、`RESOURCE_TOOLS` + `renderResourceFloor()`（分类计数由 `BLOGS` 实时统计，精选取 `BLOG_FEATURED_TITLES`）。
+
+**踩坑**：用 python 按 `TAB 2` 标记截断替换时，把 `pane-overview` 的收尾 `</div>` 一起删掉，导致其余三个 Tab 全部嵌进 overview 内、切 Tab 后空白。已补回，并改用 CDP 实测点击验证。
+
+**验证**：headless Chrome 截图四 Tab；CDP 脚本实测点击 —— 01 楼层胶囊 → `#paths`（period/2d）、03 → `#map`、04 → `#blogs`、主线卡 → `#paths`（train）、高校方案卡 → `#map`。commit `ef692175` 已 push。
