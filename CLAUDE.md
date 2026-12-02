@@ -977,3 +977,13 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 修复：在 `#topologyViewWrap` 之后补回 `</div>`；复核 DOM：五个 `.tab-pane` 均为 `.page-wrap` 直接子级，`#pane-paths` 子级为 `filter-bar / trackViewWrap / periodViewWrap`
 - 教训：整段替换 HTML 后必须用 DOM 校验 pane 父子关系（静态正则数 div 不可靠，`<script>` 里的模板字符串会干扰）；同类事故已发生两次（2026-12-03 上午同一位置）
 - commit `12ebcfe9` 已 push，线上已验证（`#map` 高度 1986、hero 存在）
+
+#### 「高校教学」Tab 改名「教学专区」（同日）
+
+- 顶部导航 `高校教学` → `教学专区`；首页 03 楼层右侧胶囊同步改为「教学专区 · 进入板块」
+- 专区头标题 `高校教学方案专区` → `教学专区`，副标题去掉「高校快速」→「支持组课、排课和实验教学」
+- 分区工作台 `aria-label` → 「教学专区课程分区」；CSS 注释、楼层注释一并更新
+- 不可达的 `pane-academia`（“高校教学方案、共建课程与生态案例”、“高校教学方案”副页签）与 AI 推荐死代码里的「查看/进入/打开高校教学 →」全部对齐
+- 结果：`index-v2.html` 内「高校教学」0 处；内容层面的「高校」表述保留（13 门高校共建课程、高校开课指南、面向高校教师、已开课高校等）
+- 未改：URL hash 仍是 `#map`（避免已分享链接失效）；首页楼层标题仍是「高校课堂怎么用」
+- commit `b7fd4e3c` 已 push
