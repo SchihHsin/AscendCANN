@@ -1066,3 +1066,11 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 圆点联动：滚动事件按 `scrollLeft / (卡片宽 × 每屏张数)` 反推当前页；点圆点/箭头都会重置计时器
 - CDP 实测：1440 下 9 张/3 点，5.6s 后 scrollLeft 0→1228，箭头翻到 2456 且第 3 个圆点亮；900 宽下变 2 张/5 点
 - commit `4bde16aa` 已 push
+
+#### 教师轮播试做 3D 效果（同日）
+
+- 实现的是**卡片层 3D 透视**（非 3D 人物模型）：按每张卡到视口中心的偏移算 `rotateY(±7.6°)/scale(0.95)/translateY(4px)`，中心卡加 `0 18px 38px` 阴影；悬停时叠加随指针的 ±7°/±5° 倾斜（`pointermove`），移出恢复到透视态
+- 滚动、翻页、resize 都会重算；不改 DOM 与轮播逻辑
+- 未采用真 3D 人物（GLB + three.js）：需引入约 600KB 库与模型文件，且不再单文件、离线可用；如用户坚持可另做，代价是依赖外部资源
+- CDP 复核：page1 → page2 后三张卡 transform 均为 `perspective(1100px) rotateY(±7.x°) scale(0.94x) translateY(4px)`，`is-center` 恰好 1 张
+- commit `4bdaf4c9` 已 push
