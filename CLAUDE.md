@@ -1090,3 +1090,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 圆点数量 = 页数；箭头/圆点/5s 自动/悬停暂停/IntersectionObserver 暂停沿用；`prefers-reduced-motion` 关闭滑动过渡与自动翻页
 - CDP 实测：12 张卡、2 个 page、2 个圆点；5.6s 后 `translateX(-100%)`、第 2 个圆点亮
 - commit `e2d52ac8` 已 push
+
+#### 主线三改名「算子开发」（同日）
+
+- 只改首页「挑一条技术主线」楼层的卡片标题：`DIRECTIONS` 里 operator 的 `name` 由「Ascend C 算子开发」改为「算子开发」（`index-v2.html` 一处字符串，只影响该楼层 5 张卡片的渲染）
+- 其他仍写「Ascend C 算子开发」的位置**未动**：全局拓扑中环标签（`GRAPH_TRACK_NAMES`）、AI 推荐文案、前置自查里的「C / C++ 基础」说明；如要统一需另行确认
+- commit `4d349aef` 已 push
