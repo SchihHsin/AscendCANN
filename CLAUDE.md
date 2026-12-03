@@ -1056,3 +1056,13 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 头像 106px、姓名 15.5px、学校 10.5px、共建内容 11.5px（单行，最多两行截断）、数字 13.5px
 - 第一条共建内容去掉「与 3 门原子课」（数字区已有），避免换行后出现孤字「课」
 - commit `b78d8e19` 已 push
+
+#### 优秀合作教师加自动轮播（同日）
+
+- 数据扩到 9 位（新增 孙/周/吴，头像 `assets/teachers/{sun,zhou,wu}.svg`），一屏 3 张 × 3 页
+- 结构：`.teacher-carousel > .teacher-viewport(overflow-x:auto + scroll-snap) > .teacher-wall-grid(flex 轨道) + .teacher-nav(圆点 + 箭头)`
+- 卡片宽度 `flex-basis: calc((100% - 24px)/3)`，≤1100 两列、≤700 单列；圆点数随每屏张数重算（9/3=3、9/2=5）
+- 自动翻页 5s；悬停/聚焦暂停、移出恢复；`IntersectionObserver`（阈值 .25）在滚出视口时停止；`prefers-reduced-motion` 下不启动
+- 圆点联动：滚动事件按 `scrollLeft / (卡片宽 × 每屏张数)` 反推当前页；点圆点/箭头都会重置计时器
+- CDP 实测：1440 下 9 张/3 点，5.6s 后 scrollLeft 0→1228，箭头翻到 2456 且第 3 个圆点亮；900 宽下变 2 张/5 点
+- commit `4bde16aa` 已 push
