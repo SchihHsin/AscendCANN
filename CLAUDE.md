@@ -1080,3 +1080,13 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户看完效果后决定不要，`git revert 4bdaf4c9`：去掉 `applyTeacherDepth` / `bindTeacherTilt` 与 `.teacher-card` 的 3D 过渡、`is-center` / `is-far` 样式
 - 现在卡片回到平面，轮播（自动翻页、圆点、箭头、悬停暂停）保持不变
 - commit `fef3b964`（revert）
+
+#### 教师轮播改为 3×2 分页（同日）
+
+- 用户要求默认就显示两排三列（一屏 6 位），再随时间翻页，因此把「单行 3 张」改成「每页 3×2」
+- 结构：`.teacher-wall-grid` 作为轨道，子节点是 `.teacher-page`（`flex:0 0 100%` + 3 列网格），翻页用 `translateX(-page*100%)`
+- 教师扩到 12 位（新增 郭/郑/冯 与头像 `assets/teachers/{guo,zheng,feng}.svg`），1440 下正好 2 页
+- 响应式：≤1100 每页 2×2=4 位、≤700 每页 1×2=2 位，`resize` 防抖 200ms 后重建分页并回到第 1 页
+- 圆点数量 = 页数；箭头/圆点/5s 自动/悬停暂停/IntersectionObserver 暂停沿用；`prefers-reduced-motion` 关闭滑动过渡与自动翻页
+- CDP 实测：12 张卡、2 个 page、2 个圆点；5.6s 后 `translateX(-100%)`、第 2 个圆点亮
+- commit `e2d52ac8` 已 push
