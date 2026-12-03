@@ -1074,3 +1074,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 未采用真 3D 人物（GLB + three.js）：需引入约 600KB 库与模型文件，且不再单文件、离线可用；如用户坚持可另做，代价是依赖外部资源
 - CDP 复核：page1 → page2 后三张卡 transform 均为 `perspective(1100px) rotateY(±7.x°) scale(0.94x) translateY(4px)`，`is-center` 恰好 1 张
 - commit `4bdaf4c9` 已 push
+
+#### 3D 透视已回退（同日）
+
+- 用户看完效果后决定不要，`git revert 4bdaf4c9`：去掉 `applyTeacherDepth` / `bindTeacherTilt` 与 `.teacher-card` 的 3D 过渡、`is-center` / `is-far` 样式
+- 现在卡片回到平面，轮播（自动翻页、圆点、箭头、悬停暂停）保持不变
+- commit `fef3b964`（revert）
