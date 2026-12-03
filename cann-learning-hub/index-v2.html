@@ -1055,9 +1055,7 @@
     .teacher-viewport { overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -ms-overflow-style:none; }
     .teacher-viewport::-webkit-scrollbar { display:none; }
     .teacher-wall-grid { display:flex; gap:12px; }
-    .teacher-card { flex:0 0 calc((100% - 24px) / 3); scroll-snap-align:start; transform-style:preserve-3d; transform-origin:50% 60%; transition:transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .3s ease, border-color .3s ease; will-change:transform; }
-    .teacher-card.is-center { box-shadow:0 18px 38px rgba(30,45,70,.16); border-color:#e3e8f0; }
-    .teacher-card.is-far { opacity:.94; }
+    .teacher-card { flex:0 0 calc((100% - 24px) / 3); scroll-snap-align:start; }
     .teacher-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
     .teacher-dots { display:flex; align-items:center; gap:6px; }
     .teacher-dot { width:18px; height:3px; padding:0; border:0; border-radius:999px; background:#d5dae2; cursor:pointer; transition:background .2s ease, width .2s ease; }
@@ -7927,41 +7925,6 @@
     }
     function stopTeacherAuto() { clearInterval(teacherAutoTimer); teacherAutoTimer = 0; }
     let teacherObserved = false;
-    // 3D 层次：左右卡片朝中心转、中间抬起；悬停时随指针微倾
-    function applyTeacherDepth() {
-      const view = document.getElementById("teacherViewport");
-      if (!view) return;
-      const rect = view.getBoundingClientRect();
-      const center = rect.left + rect.width / 2;
-      const half = Math.max(1, rect.width / 2);
-      view.querySelectorAll(".teacher-card").forEach(card => {
-        const box = card.getBoundingClientRect();
-        const t = Math.max(-1, Math.min(1, (box.left + box.width / 2 - center) / half));
-        const rotY = (-t * 11);
-        const scale = 1 - Math.abs(t) * 0.08;
-        const lift = Math.abs(t) * 6;
-        card.style.setProperty("--ry", rotY.toFixed(2));
-        card.style.setProperty("--sc", scale.toFixed(3));
-        card.style.transform = `perspective(1100px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)}) translateY(${lift.toFixed(1)}px)`;
-        card.classList.toggle("is-center", Math.abs(t) < 0.25);
-        card.classList.toggle("is-far", Math.abs(t) > 0.55);
-      });
-    }
-    function bindTeacherTilt(card) {
-      card.addEventListener("pointermove", e => {
-        const box = card.getBoundingClientRect();
-        const dx = (e.clientX - box.left) / box.width - 0.5;
-        const dy = (e.clientY - box.top) / box.height - 0.5;
-        const ry = Number(card.style.getPropertyValue("--ry") || 0);
-        const sc = Number(card.style.getPropertyValue("--sc") || 1);
-        card.style.transform = `perspective(900px) rotateY(${(ry + dx * 7).toFixed(2)}deg) rotateX(${(-dy * 5).toFixed(2)}deg) scale(${(sc + 0.025).toFixed(3)})`;
-        card.style.transition = "transform .12s ease-out, box-shadow .3s ease";
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transition = "";
-        applyTeacherDepth();
-      });
-    }
     function initTeacherCarousel() {
       const view = document.getElementById("teacherViewport");
       if (!view) return;
@@ -7974,8 +7937,6 @@
       teacherPage = 0;
       renderTeacherDots();
       view.scrollTo({ left: 0, behavior: "auto" });
-      applyTeacherDepth();
-      view.querySelectorAll(".teacher-card").forEach(bindTeacherTilt);
       if (!teacherCarouselReady) {
         teacherCarouselReady = true;
         view.addEventListener("scroll", () => {
@@ -7983,7 +7944,6 @@
           if (!step) return;
           const page = Math.round(view.scrollLeft / (step * teacherPerView()));
           if (page !== teacherPage) { teacherPage = page; renderTeacherDots(); }
-          applyTeacherDepth();
         }, { passive: true });
         view.addEventListener("mouseenter", stopTeacherAuto);
         view.addEventListener("mouseleave", startTeacherAuto);
@@ -8004,7 +7964,7 @@
             startTeacherAuto();
           });
         });
-        window.addEventListener("resize", () => { goTeacherPage(teacherPage, false); renderTeacherDots(); applyTeacherDepth(); });
+        window.addEventListener("resize", () => { goTeacherPage(teacherPage, false); renderTeacherDots(); });
       }
       startTeacherAuto();
     }
