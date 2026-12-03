@@ -1031,3 +1031,12 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 「教学专区」Tab 名保持不变
 - commit `6783beca` 已 push
+
+#### 教学专区新增「优秀合作教师」楼层（同日）
+
+- 位置：`pane-map` 内「课程共建专区」之后（`#teacherWallFloor`），用途是激励——展示共建课程/教学方案的合作教师
+- 结构：`TEACHER_WALL` 数组（6 位）+ `renderTeacherWall()`，初始化时调用；3 列卡片，≤1000px 两列、≤640px 单列
+- 每张卡：首字母圆形头像（6 色）、姓名、学校/学院、徽章（金牌共建 / 年度活跃 / 学分课落地 / 首次开课 / 教材共著）、共建课程一句话、两个数字（共建课门数 / 授课轮次）、一句成果
+- 标题旁标「示例」，右上角挂「合作教师计划」→ `standard_course/README.md`；**教师姓名与数据均为示例**，接入真实名单时只改 `TEACHER_WALL`
+- 复用现有视觉：`.block-head`、`.role-tag`、白卡 + 12px 圆角 + hover 上浮
+- commit `55af68cf` 已 push
