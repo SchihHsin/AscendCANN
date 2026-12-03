@@ -1051,7 +1051,19 @@
     .plan-duration-switch button { padding:5px 12px; border:1px solid var(--border); border-radius:7px; color:var(--text-secondary); font-size:11px; }
     .plan-duration-switch button.active { color:#6c5d91; border-color:#d8cde9; background:#f7f3fc; }
     /* 优秀合作教师（肖像卡，一行 3 个） */
-    .teacher-wall-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .teacher-carousel { position:relative; }
+    .teacher-viewport { overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -ms-overflow-style:none; }
+    .teacher-viewport::-webkit-scrollbar { display:none; }
+    .teacher-wall-grid { display:flex; gap:12px; }
+    .teacher-card { flex:0 0 calc((100% - 24px) / 3); scroll-snap-align:start; }
+    .teacher-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
+    .teacher-dots { display:flex; align-items:center; gap:6px; }
+    .teacher-dot { width:18px; height:3px; padding:0; border:0; border-radius:999px; background:#d5dae2; cursor:pointer; transition:background .2s ease, width .2s ease; }
+    .teacher-dot:hover { background:#b6bfcc; }
+    .teacher-dot.is-on { width:26px; background:#2b3442; }
+    .teacher-arrows { display:flex; align-items:center; gap:6px; }
+    .teacher-arrow { width:28px; height:28px; display:grid; place-items:center; border:1px solid #e3e8f0; border-radius:50%; background:#fff; color:#5b6675; font-size:13px; line-height:1; cursor:pointer; transition:border-color .15s ease, color .15s ease, background .15s ease; }
+    .teacher-arrow:hover { border-color:#c7d8ef; color:#1677ff; background:#f7faff; }
     .teacher-card { position:relative; display:grid; grid-template-columns:118px minmax(0,1fr); min-height:168px; border-radius:14px; background:linear-gradient(118deg,#f7f8fa 0%,#f2f3f6 60%,#f4f5f8 100%); border:1px solid #eef0f4; overflow:hidden; }
     .tc-photo { position:relative; display:flex; align-items:flex-end; justify-content:center; }
     .tc-photo img { width:106px; height:auto; margin-bottom:-3px; filter:drop-shadow(0 8px 14px rgba(30,45,70,.12)); }
@@ -1072,8 +1084,8 @@
     .tc-blob.b2 { right:26px; bottom:-18px; width:34px; height:34px; background:radial-gradient(circle at 35% 30%,#9bf0cc,#2fc98b); }
     .teacher-credit { margin-top:10px; text-align:right; font-size:10px; color:#a6aeb9; }
     .teacher-credit a { color:#8f9aa9; text-decoration:underline; text-underline-offset:2px; }
-    @media (max-width: 1100px) { .teacher-wall-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (max-width: 700px) { .teacher-wall-grid { grid-template-columns:1fr; } }
+    @media (max-width: 1100px) { .teacher-card { flex-basis:calc((100% - 12px) / 2); } }
+    @media (max-width: 700px) { .teacher-card { flex-basis:100%; } }
 
     .cobuild-course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; }
     .cobuild-course-card { min-width:0; min-height:76px; display:grid; grid-template-columns:28px minmax(0,1fr) auto; align-items:center; gap:3px 11px; padding:10px 13px; border:1px solid #e8ecf2; border-radius:10px; background:#fff; transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease; }
@@ -3742,7 +3754,18 @@
           </div>
           <a class="text-link" href="https://gitcode.com/cann/cann-learning-hub/blob/master/standard_course/README.md" target="_blank" rel="noopener noreferrer">合作教师计划 &gt;</a>
         </div>
-        <div class="teacher-wall-grid" id="teacherWall"></div>
+        <div class="teacher-carousel" id="teacherCarousel">
+          <div class="teacher-viewport" id="teacherViewport">
+            <div class="teacher-wall-grid" id="teacherWall"></div>
+          </div>
+          <div class="teacher-nav">
+            <div class="teacher-dots" id="teacherDots" role="group" aria-label="教师页切换"></div>
+            <div class="teacher-arrows">
+              <button type="button" class="teacher-arrow" data-teacher-prev aria-label="上一组教师">←</button>
+              <button type="button" class="teacher-arrow" data-teacher-next aria-label="下一组教师">→</button>
+            </div>
+          </div>
+        </div>
         <div class="teacher-credit">人物肖像由 <a href="https://www.dicebear.com/styles/miniavs/" target="_blank" rel="noopener noreferrer">DiceBear · miniavs</a>（Webpixels，CC BY 4.0）生成，仅作示意</div>
       </section>
 </div></div>
@@ -7841,7 +7864,13 @@
       { name: "陈老师", school: "南京信息工程大学 · 人工智能学院", img: "assets/teachers/chen.svg", badge: ["首次开课", "tb-gold"],
         work: "共建《大模型系统工程》本科选修课", stats: [[1, "门共建课"], [2, "轮授课"]] },
       { name: "赵老师", school: "北京师范大学 · 人工智能学院", img: "assets/teachers/zhao.svg", badge: ["教材共著", "tb-book"],
-        work: "参与《Ascend C 并行程序设计》3 章编写", stats: [[1, "部教材"], [3, "章编写"]] }
+        work: "参与《Ascend C 并行程序设计》3 章编写", stats: [[1, "部教材"], [3, "章编写"]] },
+      { name: "孙老师", school: "北京航空航天大学 · 计算机学院", img: "assets/teachers/sun.svg", badge: ["年度活跃", "tb-active"],
+        work: "共建《嵌入式系统与 NPU 实验》", stats: [[2, "门共建课"], [3, "轮授课"]] },
+      { name: "周老师", school: "华南理工大学 · 软件学院", img: "assets/teachers/zhou.svg", badge: ["首次开课", "tb-gold"],
+        work: "共建《算子开发实践》暑期课程", stats: [[1, "门共建课"], [2, "轮授课"]] },
+      { name: "吴老师", school: "中国科学技术大学 · 计算机学院", img: "assets/teachers/wu.svg", badge: ["金牌共建", "tb-gold"],
+        work: "共建《高性能计算数据结构》课程", stats: [[2, "门共建课"], [4, "轮授课"]] }
     ];
     function renderTeacherWall() {
       const host = document.getElementById("teacherWall");
@@ -7860,6 +7889,84 @@
           </div>
           <span class="tc-blob b1"></span><span class="tc-blob b2"></span>
         </article>`).join("");
+      initTeacherCarousel();
+    }
+
+    // 教师轮播：一屏 N 张，5s 自动翻页，悬停/聚焦暂停
+    let teacherPage = 0, teacherAutoTimer = 0, teacherCarouselReady = false;
+    function teacherPerView() {
+      const w = window.innerWidth;
+      return w <= 700 ? 1 : w <= 1100 ? 2 : 3;
+    }
+    function teacherPageCount() { return Math.ceil(TEACHER_WALL.length / teacherPerView()); }
+    function teacherStep() {
+      const card = document.querySelector("#teacherWall .teacher-card");
+      return card ? card.getBoundingClientRect().width + 12 : 0;
+    }
+    function renderTeacherDots() {
+      const dots = document.getElementById("teacherDots");
+      if (!dots) return;
+      dots.innerHTML = Array.from({ length: teacherPageCount() }, (_, i) =>
+        `<button type="button" class="teacher-dot${i === teacherPage ? " is-on" : ""}" data-teacher-page="${i}" aria-label="第 ${i + 1} 组" aria-current="${i === teacherPage}"></button>`).join("");
+    }
+    function goTeacherPage(page, smooth = true) {
+      const view = document.getElementById("teacherViewport");
+      if (!view) return;
+      const total = teacherPageCount();
+      teacherPage = ((page % total) + total) % total;
+      view.scrollTo({ left: teacherPage * teacherStep() * teacherPerView(), behavior: smooth ? "smooth" : "auto" });
+      renderTeacherDots();
+    }
+    function startTeacherAuto() {
+      stopTeacherAuto();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (teacherPageCount() <= 1) return;
+      teacherAutoTimer = setInterval(() => goTeacherPage(teacherPage + 1), 5000);
+    }
+    function stopTeacherAuto() { clearInterval(teacherAutoTimer); teacherAutoTimer = 0; }
+    let teacherObserved = false;
+    function initTeacherCarousel() {
+      const view = document.getElementById("teacherViewport");
+      if (!view) return;
+      if (!teacherObserved && "IntersectionObserver" in window) {
+        teacherObserved = true;
+        new IntersectionObserver(entries => {
+          entries.forEach(entry => { if (entry.isIntersecting) startTeacherAuto(); else stopTeacherAuto(); });
+        }, { threshold: 0.25 }).observe(document.getElementById("teacherCarousel"));
+      }
+      teacherPage = 0;
+      renderTeacherDots();
+      view.scrollTo({ left: 0, behavior: "auto" });
+      if (!teacherCarouselReady) {
+        teacherCarouselReady = true;
+        view.addEventListener("scroll", () => {
+          const step = teacherStep();
+          if (!step) return;
+          const page = Math.round(view.scrollLeft / (step * teacherPerView()));
+          if (page !== teacherPage) { teacherPage = page; renderTeacherDots(); }
+        }, { passive: true });
+        view.addEventListener("mouseenter", stopTeacherAuto);
+        view.addEventListener("mouseleave", startTeacherAuto);
+        view.addEventListener("focusin", stopTeacherAuto);
+        view.addEventListener("focusout", startTeacherAuto);
+        const dots = document.getElementById("teacherDots");
+        if (dots) dots.addEventListener("click", e => {
+          const dot = e.target.closest("[data-teacher-page]");
+          if (!dot) return;
+          stopTeacherAuto();
+          goTeacherPage(Number(dot.dataset.teacherPage));
+          startTeacherAuto();
+        });
+        document.querySelectorAll("[data-teacher-prev],[data-teacher-next]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stopTeacherAuto();
+            goTeacherPage(teacherPage + (btn.hasAttribute("data-teacher-next") ? 1 : -1));
+            startTeacherAuto();
+          });
+        });
+        window.addEventListener("resize", () => { goTeacherPage(teacherPage, false); renderTeacherDots(); });
+      }
+      startTeacherAuto();
     }
 
     // Render Academia
