@@ -1040,3 +1040,12 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 标题旁标「示例」，右上角挂「合作教师计划」→ `standard_course/README.md`；**教师姓名与数据均为示例**，接入真实名单时只改 `TEACHER_WALL`
 - 复用现有视觉：`.block-head`、`.role-tag`、白卡 + 12px 圆角 + hover 上浮
 - commit `55af68cf` 已 push
+
+#### 优秀合作教师改为「肖像卡」（同日）
+
+- 参考图：左人像 + 右文字。用户明确**不要引言**（参考图里的引言只是对方业务示意），右半边放徽章 + 共建内容 + 姓名 + 数字
+- 布局：两列（≤1000px 单列），卡片 172px 头像列 + 右侧内容，浅灰渐变底、圆角 18、右下蓝绿装饰圆
+- 头像：DiceBear `miniavs`（Webpixels，CC BY 4.0）按 seed 生成 6 个 SVG，落在 `assets/teachers/{zhang,li,wang,liu,chen,zhao}.svg`（每个约 3KB），页面底部有一行署名链接
+- 卡片字段：徽章（金牌共建/年度活跃/学分课落地/首次开课/教材共著）、共建内容一句话、姓名、学校/学院、两个数字（共建课 / 授课轮次）
+- 数据仍为示例，集中在 `TEACHER_WALL`；换真实名单只需替换数组与 `assets/teachers/` 里的图片
+- commit `7ff3b500` 已 push
