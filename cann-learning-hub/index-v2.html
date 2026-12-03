@@ -1050,30 +1050,30 @@
     .plan-duration-switch { display:flex; gap:6px; margin-top:12px; }
     .plan-duration-switch button { padding:5px 12px; border:1px solid var(--border); border-radius:7px; color:var(--text-secondary); font-size:11px; }
     .plan-duration-switch button.active { color:#6c5d91; border-color:#d8cde9; background:#f7f3fc; }
-    /* 优秀合作教师（肖像 + 引言卡） */
-    .teacher-wall-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-    .teacher-card { position:relative; display:grid; grid-template-columns:172px minmax(0,1fr); min-height:212px; border-radius:18px; background:linear-gradient(118deg,#f7f8fa 0%,#f2f3f6 60%,#f4f5f8 100%); border:1px solid #eef0f4; overflow:hidden; }
+    /* 优秀合作教师（肖像卡，一行 3 个） */
+    .teacher-wall-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .teacher-card { position:relative; display:grid; grid-template-columns:118px minmax(0,1fr); min-height:168px; border-radius:14px; background:linear-gradient(118deg,#f7f8fa 0%,#f2f3f6 60%,#f4f5f8 100%); border:1px solid #eef0f4; overflow:hidden; }
     .tc-photo { position:relative; display:flex; align-items:flex-end; justify-content:center; }
-    .tc-photo img { width:152px; height:auto; margin-bottom:-4px; filter:drop-shadow(0 10px 18px rgba(30,45,70,.12)); }
-    .tc-body { display:flex; flex-direction:column; padding:18px 24px 18px 2px; }
-    .tc-badge { align-self:flex-start; padding:2px 8px; border-radius:999px; font-size:10px; line-height:18px; }
+    .tc-photo img { width:106px; height:auto; margin-bottom:-3px; filter:drop-shadow(0 8px 14px rgba(30,45,70,.12)); }
+    .tc-body { display:flex; flex-direction:column; padding:13px 15px 12px 2px; min-width:0; }
+    .tc-badge { align-self:flex-start; padding:1px 7px; border-radius:999px; font-size:9.5px; line-height:17px; }
     .tb-gold { background:#fdf1de; color:#95641a; }
     .tb-active { background:#eaf1ff; color:#3a60b5; }
     .tb-book { background:#f0eefb; color:#5a4ea6; }
-    .tc-work { margin:10px 0 auto; font-size:12.5px; line-height:1.65; color:#4a5566; }
-    .tc-stats { display:flex; align-items:baseline; gap:16px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(30,45,70,.08); }
-    .tc-stat { font-size:10.5px; color:#8f9aa9; }
-    .tc-stat b { margin-right:3px; font-size:16px; font-weight:650; color:#26354a; font-variant-numeric:tabular-nums; }
+    .tc-work { margin:6px 0 auto; font-size:11.5px; line-height:1.55; color:#4a5566; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .tc-person { margin-top:9px; }
+    .tc-name { font-size:15.5px; font-weight:650; letter-spacing:-.01em; color:#1f2937; }
+    .tc-role { margin-top:2px; font-size:10.5px; line-height:1.45; color:#7b8798; }
+    .tc-stats { display:flex; align-items:baseline; gap:11px; margin-top:8px; padding-top:7px; border-top:1px solid rgba(30,45,70,.08); }
+    .tc-stat { font-size:10px; color:#8f9aa9; white-space:nowrap; }
+    .tc-stat b { margin-right:2px; font-size:13.5px; font-weight:650; color:#26354a; font-variant-numeric:tabular-nums; }
+    .tc-blob { position:absolute; border-radius:50%; pointer-events:none; }
+    .tc-blob.b1 { right:-16px; bottom:-24px; width:58px; height:58px; background:radial-gradient(circle at 35% 30%,#8fd9ff,#3aa0ff); }
+    .tc-blob.b2 { right:26px; bottom:-18px; width:34px; height:34px; background:radial-gradient(circle at 35% 30%,#9bf0cc,#2fc98b); }
     .teacher-credit { margin-top:10px; text-align:right; font-size:10px; color:#a6aeb9; }
     .teacher-credit a { color:#8f9aa9; text-decoration:underline; text-underline-offset:2px; }
-    .tc-person { margin-top:14px; }
-    .tc-name { font-size:19px; font-weight:650; letter-spacing:-.01em; color:#1f2937; }
-    .tc-role { margin-top:3px; font-size:11.5px; color:#7b8798; }
-    .tc-blob { position:absolute; border-radius:50%; pointer-events:none; }
-    .tc-blob.b1 { right:-20px; bottom:-30px; width:76px; height:76px; background:radial-gradient(circle at 35% 30%,#8fd9ff,#3aa0ff); }
-    .tc-blob.b2 { right:36px; bottom:-22px; width:46px; height:46px; background:radial-gradient(circle at 35% 30%,#9bf0cc,#2fc98b); }
-    @media (max-width: 1000px) { .teacher-wall-grid { grid-template-columns:1fr; } }
-    @media (max-width: 640px) { .teacher-card { grid-template-columns:132px minmax(0,1fr); } .tc-photo img { width:118px; } .tc-quote { font-size:12.5px; } }
+    @media (max-width: 1100px) { .teacher-wall-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 700px) { .teacher-wall-grid { grid-template-columns:1fr; } }
 
     .cobuild-course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; }
     .cobuild-course-card { min-width:0; min-height:76px; display:grid; grid-template-columns:28px minmax(0,1fr) auto; align-items:center; gap:3px 11px; padding:10px 13px; border:1px solid #e8ecf2; border-radius:10px; background:#fff; transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease; }
@@ -7831,7 +7831,7 @@
     // 优秀合作教师（示例数据；肖像为 DiceBear miniavs，CC BY 4.0）
     const TEACHER_WALL = [
       { name: "张老师", school: "华中科技大学 · 计算机学院", img: "assets/teachers/zhang.svg", badge: ["金牌共建", "tb-gold"],
-        work: "共建《计算机体系结构》实验替换包与 3 门原子课", stats: [[3, "门共建课"], [6, "轮授课"]] },
+        work: "共建《计算机体系结构》实验替换包", stats: [[3, "门共建课"], [6, "轮授课"]] },
       { name: "李老师", school: "东南大学 · 计算机科学与工程学院", img: "assets/teachers/li.svg", badge: ["年度活跃", "tb-active"],
         work: "共建《计算机组成原理》外挂式 6–8 学时实验", stats: [[2, "门共建课"], [4, "轮授课"]] },
       { name: "王老师", school: "上海交通大学 · 人工智能学院", img: "assets/teachers/wang.svg", badge: ["学分课落地", "tb-book"],
