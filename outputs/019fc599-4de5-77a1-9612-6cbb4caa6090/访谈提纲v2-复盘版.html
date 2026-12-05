@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Coding 访谈提纲 v2 · 基于 6 份逐字稿复盘</title>
+<style>
+:root{--bg:#F0F1F4;--paper:#fff;--ink:#181C24;--ink2:#4C5563;--ink3:#8A93A3;
+  --line:rgba(30,40,65,.11);--line2:rgba(30,40,65,.06);--indigo:#4B4BA8;--teal:#0E7C86;--red:#B3403A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"HarmonyOS Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:48px 28px 100px}
+.paper{background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:44px 48px 52px;
+  box-shadow:0 24px 60px -50px rgba(20,28,48,.6)}
+h1{font-size:27px;font-weight:800;letter-spacing:-.015em;margin:0 0 6px}
+.sub{font-size:13px;color:var(--ink3);margin-bottom:26px}
+h2{font-size:17px;font-weight:800;margin:38px 0 12px;padding-top:20px;border-top:1px solid var(--line2)}
+h2:first-of-type{border-top:0;padding-top:0;margin-top:8px}
+h3{font-size:14.5px;font-weight:700;margin:22px 0 8px}
+p{font-size:13.5px;color:var(--ink2);margin:8px 0}
+b{color:var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;font-size:12.5px;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#F7F8FA;text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px}
+td{padding:10px 12px;border-bottom:1px solid var(--line2);color:var(--ink2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+.k{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;color:var(--indigo)}
+.q{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:10px 0;
+  font-size:13.5px;line-height:1.65;color:var(--ink)}
+.q .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--indigo);
+  background:rgba(75,75,168,.09);padding:2px 7px;border-radius:4px;margin-right:8px}
+.q .goal{display:block;margin-top:7px;font-size:11.5px;color:var(--ink3)}
+.note{background:linear-gradient(180deg,rgba(75,75,168,.055),rgba(75,75,168,.03));border-radius:10px;
+  padding:13px 16px;margin:14px 0;font-size:12.5px;color:var(--ink2)}
+.del{border-left:0;background:rgba(179,64,58,.05);border-radius:10px;padding:13px 16px;margin:14px 0;font-size:12.5px;color:var(--ink2)}
+.del b{color:var(--red)}
+ul{margin:8px 0;padding-left:20px}
+li{font-size:13px;color:var(--ink2);margin:5px 0}
+.tag{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:100px;
+  background:rgba(14,124,134,.08);color:var(--teal);margin-left:6px}
+.btn{position:fixed;right:24px;bottom:24px;font:inherit;font-size:12.5px;padding:10px 18px;border-radius:100px;
+  background:var(--ink);color:#fff;border:0;cursor:pointer;box-shadow:0 12px 30px -14px rgba(0,0,0,.6)}
+@media print{body{background:#fff}.btn{display:none}.paper{border:0;box-shadow:none;padding:0}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="paper">
+
+<h1>AI Coding 访谈提纲 v2</h1>
+<div class="sub">基于 6 份逐字稿（5.8 小时 / 973 次提问）复盘重写 · 2026-12-05</div>
+
+<h2>一、这一版为什么改</h2>
+<p>v1 的问题不是问题少，是<b>问得太密</b>：973 次提问、平均每 21 秒一次，受访者平均只能答 46 个字。真正有信息量的句子，多发生在访谈者放弃提纲、开始追问的时候。</p>
+
+<table>
+  <thead><tr><th>v1 实测</th><th>数字</th><th>v2 目标</th></tr></thead>
+  <tbody>
+    <tr><td>提问次数 / 人</td><td>142–195</td><td><b>32 次</b></td></tr>
+    <tr><td>平均每次回答</td><td>46 字</td><td><b>≥150 字</b></td></tr>
+    <tr><td>提问间隔</td><td>21 秒</td><td><b>≥90 秒</b></td></tr>
+    <tr><td>“按时间还原 4–8 个节点”</td><td>6 人共 366 字</td><td><b>删除</b>，改为单动作追问</td></tr>
+    <tr><td>“哪些判断依赖经验”</td><td>3 人共 324 字</td><td><b>改为</b>“上一次你凭经验看出它错了，是什么让你看出来的”</td></tr>
+    <tr><td>团队 / 多任务 / 等待</td><td>v1 没有对应问题</td><td><b>新增</b> 7 题</td></tr>
+  </tbody>
+</table>
+
+<div class="note"><b>三条设计原则</b>：① 只问最近 48 小时里发生过的事；② 每个抽象名词后面必须跟一个具体例子；③ 一个问题只问一件事，等他答完再追。</div>
+
+<h2>二、时间分配（60 分钟标准版）</h2>
+<table>
+  <thead><tr><th>段落</th><th>时长</th><th>题数</th><th>要拿到什么</th></tr></thead>
+  <tbody>
+    <tr><td>0 开场与授权</td><td>3′</td><td>—</td><td>录音许可、范围约定</td></tr>
+    <tr><td>1 背景快问</td><td>5′</td><td>5</td><td>身份、工具、时长、权限（一次问完，不展开）</td></tr>
+    <tr><td>2 任务回放<span class="tag">核心</span></td><td>15′</td><td>7</td><td>最近一次任务的完整链路 + 屏幕共享</td></tr>
+    <tr><td>3 卡住与接手<span class="tag">核心</span></td><td>10′</td><td>5</td><td>一次具体失败：怎么发现、试了几次、怎么过去</td></tr>
+    <tr><td>4 验收与证据</td><td>8′</td><td>4</td><td>先看什么、什么算过、什么时候不信</td></tr>
+    <tr><td>5 被占用的时间<span class="tag">新增</span></td><td>7′</td><td>4</td><td>多任务、等待、切换</td></tr>
+    <tr><td>6 团队承接<span class="tag">新增</span></td><td>5′</td><td>3</td><td>要不要告诉同事、怎么讲</td></tr>
+    <tr><td>7 学习与压缩</td><td>5′</td><td>3</td><td>哪些过程被跳过、会不会补</td></tr>
+    <tr><td>8 收尾</td><td>2′</td><td>1</td><td>材料授权、后续联系</td></tr>
+    <tr><td><b>合计</b></td><td><b>60′</b></td><td><b>32</b></td><td>平均每题 1.6 分钟</td></tr>
+  </tbody>
+</table>
+
+<h2>三、提纲正文</h2>
+
+<h3>0 · 开场（3′）</h3>
+<div class="q">就聊你最近这两天做的一件具体的事，不评价工具好坏，也不用准备。可以录音吗？只做研究，随时可以停。
+<span class="goal">要拿到：同意 + 把预期锚到“具体的事”</span></div>
+
+<h3>1 · 背景快问（5′，连问不展开）</h3>
+<div class="q"><span class="n">1.1</span>现在主要做什么？（学生 / 工程师 / 研究 / 测试）</div>
+<div class="q"><span class="n">1.2</span>过去三个月，实际用过哪几个 AI 工具？</div>
+<div class="q"><span class="n">1.3</span>用 AI 写代码多久了？每天大概几次？</div>
+<div class="q"><span class="n">1.4</span>给它什么权限——全部放行，还是关键操作自己点？</div>
+<div class="q"><span class="n">1.5</span>算力 / 环境是自己搭还是单位给的？有没有卡过？
+<span class="goal">要拿到：后三个是 v1 意外高产的三题——权限、环境、工具组合</span></div>
+
+<h3>2 · 任务回放（15′，核心）</h3>
+<div class="q"><span class="n">2.1</span>最近一次用 AI 干的活是什么？做到什么程度算完？
+<span class="goal">要拿到：任务类型 + 完成标准（功能 / 精度 / 性能 / 能讲清）</span></div>
+<div class="q"><span class="n">2.2</span>能不能把当时的窗口打开给我看一下？（终端 / 对话 / diff，脱敏即可）<span class="tag">关键动作</span>
+<span class="goal">要拿到：真实材料。v1 问“有没有材料”只拿到 294 字，直接要屏幕能拿到 3 倍</span></div>
+<div class="q"><span class="n">2.3</span>你打开这个页面的第一件事做了什么？</div>
+<div class="q"><span class="n">2.4</span>从开始到现在，你亲手改过哪几处？</div>
+<div class="q"><span class="n">2.5</span>哪一步是你决定的、哪一步是它自己定的？</div>
+<div class="q"><span class="n">2.6</span>这件事如果不用 AI，你会怎么做？要多久？
+<span class="goal">要拿到：AI 的真实增量，而不是“提效很大”</span></div>
+<div class="q"><span class="n">2.7</span>这件事里，有多少时间是在等它？
+<span class="goal">要拿到：等待占比。v1 完全没有这题</span></div>
+
+<h3>3 · 卡住与接手（10′，核心）</h3>
+<div class="q"><span class="n">3.1</span>这次有没有哪一步它明显不对？你是怎么发现的？
+<span class="goal">要拿到：“发现的信号”——报错、结果对不上、代码变短、说不清</span></div>
+<div class="q"><span class="n">3.2</span>发现之后你先做了什么？试了几个方向？</div>
+<div class="q"><span class="n">3.3</span>有没有哪一刻你想放弃，或者想先交个半成品？</div>
+<div class="q"><span class="n">3.4</span>最后是怎么过去的——自己想通、它给的、查到的、还是问人？</div>
+<div class="q"><span class="n">3.5</span>换过模型 / 工具 / 问法吗？为什么换那一个？
+<span class="goal">要拿到：失败恢复的真实路径 + 平台切换的触发</span></div>
+
+<h3>4 · 验收与证据（8′）</h3>
+<div class="q"><span class="n">4.1</span>做完之后你先看什么？</div>
+<div class="q"><span class="n">4.2</span>什么情况下你一定会去读代码？</div>
+<div class="q"><span class="n">4.3</span>它是“看着对”还是“真的对”，你怎么区分？</div>
+<div class="q"><span class="n">4.4</span>有没有一次你信了、后来发现是错的？那次之后你改了什么做法？</div>
+
+<h3>5 · 被占用的时间（7′，新增）</h3>
+<div class="q"><span class="n">5.1</span>手上同时有几个任务？怎么知道哪个要你？</div>
+<div class="q"><span class="n">5.2</span>等它跑的时候你在干嘛？</div>
+<div class="q"><span class="n">5.3</span>有没有两个任务抢同一个文件 / 环境的时候？怎么发现、怎么处理？</div>
+<div class="q"><span class="n">5.4</span>几十轮之后，要找之前的一个结论，你怎么办？
+<span class="goal">要拿到：多任务、等待、会话找回——v1 全靠跑题，这次正面问</span></div>
+
+<h3>6 · 团队承接（5′，新增）</h3>
+<div class="q"><span class="n">6.1</span>这件事需要告诉别人吗？怎么讲？</div>
+<div class="q"><span class="n">6.2</span>你搞明白的东西，是怎么给同事的？（口头 / 文档 / 直接看代码）</div>
+<div class="q"><span class="n">6.3</span>有没有“跑通了但团队没人真的懂”的情况？
+<span class="goal">要拿到：P41 团队理解变薄的直接证据（v1 只有 1 人原声）</span></div>
+
+<h3>7 · 学习与压缩（5′，可选）</h3>
+<div class="q"><span class="n">7.1</span>这次有没有哪块是你自己真正搞懂的？哪块只是“它会了”？</div>
+<div class="q"><span class="n">7.2</span>如果下次遇到同类问题，你能自己解决吗？</div>
+<div class="q"><span class="n">7.3</span>这次学到的东西记下来了吗？记在哪？</div>
+
+<h3>8 · 收尾（2′）</h3>
+<div class="q"><span class="n">8.1</span>刚才那个窗口 / 日志，能不能给我一份脱敏的？以后有问题能不能再找你 15 分钟？</div>
+
+<h2>四、追问句式库（比主问题更重要）</h2>
+<div class="note">
+<b>要数量</b>：“大概几分钟？”“试了几次？”<br>
+<b>要现场</b>：“当时屏幕上是什么？报错还是没反应？”<br>
+<b>要边界</b>：“那一步你确定问题出在哪吗？”<br>
+<b>要对比</b>：“以前不用 AI 的时候也是这样吗？”<br>
+<b>要原话</b>：“你当时心里那句话是什么？”（这句能直接进报告）<br>
+<b>禁语</b>：不要问“你觉得这个功能怎么样”“你平时一般怎么用”——v1 里这两类问法的回答平均只有 30 字。
+</div>
+
+<h2>五、v1 → v2 删了什么</h2>
+<div class="del">
+<b>删除</b>：按时间还原 4–8 个关键节点（6 人共 366 字）｜ 有没有可回看的材料（改为直接要屏幕）｜ 编程经验与熟悉度（无区分度）｜ 版本 / 过期 / 冲突（10 次 536 字，只用到 1 条）<br><br>
+<b>改写</b>：哪些判断依赖经验 → 上一次你凭经验看出它错了，是什么让你看出来的｜哪些能交给 AI 审核 → 什么情况下你一定会去读代码<br><br>
+<b>新增</b>：等待时间、多任务、文件冲突、会话找回、团队承接
+</div>
+
+<h2>六、时间预估</h2>
+<table>
+  <thead><tr><th>环节</th><th>单人</th><th>6 人合计</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>访谈本身</td><td>60 分钟</td><td><b>6–7 小时</b></td><td>含间隔与超时余量</td></tr>
+    <tr><td>当场补记</td><td>15 分钟</td><td>1.5 小时</td><td>结束后立刻写，别隔夜</td></tr>
+    <tr><td>转写</td><td>—</td><td>2–3 小时</td><td>ASR 自动，人工校对专名</td></tr>
+    <tr><td>编码与提炼</td><td>2–3 小时</td><td><b>12–18 小时</b></td><td>按 7 个阶段打标</td></tr>
+    <tr><td>出结论页</td><td>—</td><td>1 天</td><td>沿用三层结构</td></tr>
+  </tbody>
+</table>
+<p>整体节奏：<b>访谈 1 天（6 人排开）+ 整理分析 3 天 = 4 个工作日</b>。如果只有 2 天，建议砍到 4 人。</p>
+
+<h3>三档可选</h3>
+<table>
+  <thead><tr><th>版本</th><th>时长</th><th>题数</th><th>适合</th></tr></thead>
+  <tbody>
+    <tr><td>精简版</td><td>40′</td><td>22</td><td>现场 / 展会拦截，砍掉第 6、7 段</td></tr>
+    <tr><td><b>标准版</b></td><td><b>60′</b></td><td><b>32</b></td><td>正式深访，本页这一版</td></tr>
+    <tr><td>深访版</td><td>90′</td><td>40</td><td>加“当场一起做 15 分钟”的观察段</td></tr>
+  </tbody>
+</table>
+
+<h2>七、执行清单</h2>
+<ul>
+  <li><b>提前 24 小时</b>：发一条消息，请他准备好“最近一次那个任务的窗口 / 日志”，并说明不需要代码权限。</li>
+  <li><b>开始前</b>：确认录音、确认屏幕共享方式、说明“可以随时说跳过”。</li>
+  <li><b>进行中</b>：一次只问一件事；答完先停 5 秒再追；每段结束看一眼表。</li>
+  <li><b>结束后 15 分钟</b>：补记原话（尤其是“想放弃的那一刻”和“当时心里那句话”）。</li>
+  <li><b>当天</b>：把 6 份记录按同一模板填完，标出“说的 / 做的 / 不一致”三处。</li>
+</ul>
+
+</div></div>
+<button class="btn" onclick="window.print()">打印</button>
+</body>
+</html>
