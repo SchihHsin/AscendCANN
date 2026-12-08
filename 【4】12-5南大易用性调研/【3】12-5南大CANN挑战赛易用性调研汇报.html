@@ -122,7 +122,7 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .s-gray{color:var(--ink);padding:4.2vh 3.8vw 3.8vh;display:flex;flex-direction:column;background:var(--paper);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cpath d='M0 320 C 380 250 760 330 1080 195 C 1280 140 1380 185 1440 130 L1440 480 L0 480 Z' fill='%237e8696' fill-opacity='0.07'/%3E%3Cpath d='M0 372 C 430 305 820 405 1180 245 C 1340 198 1402 240 1440 190 L1440 480 L0 480 Z' fill='%23949bab' fill-opacity='0.08'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(120,128,145,.05),transparent 50%);
   background-position:bottom center,0 0;background-size:100% 50%,100% 100%;background-repeat:no-repeat,no-repeat}
-.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5vw;flex:0 0 auto;margin-bottom:2.2vh}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5vw;flex:0 0 auto;margin-bottom:1.7vh}
 .head-l{display:flex;flex-direction:column-reverse;gap:.55vh;min-width:0}
 .brand{display:flex;align-items:center;gap:.5em}
 .brand .ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.22;color:var(--ink)}
@@ -154,10 +154,13 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .tag.dark{background:var(--c-ink);color:#fff}
 .tag.inv{background:rgba(255,255,255,.16);color:#fff}
 
-.verdict{flex:0 0 auto;display:block;padding:0 0 .3vh 0;color:var(--ink)}
+.verdict{flex:0 0 auto;display:block;padding:0 0 .2vh 0;color:var(--ink)}
 .verdict .vk{display:none}
-.verdict .vv{display:block;font-size:var(--fs-h3);font-weight:500;line-height:1.5;color:var(--ink)}
+.verdict .vv{display:block;font-size:clamp(16.5px,1.22vw,20px);font-weight:600;line-height:1.46;color:var(--ink)}
 .verdict .vv b{color:var(--ink);font-weight:800;background:linear-gradient(transparent 58%,rgba(91,91,214,.2) 0);padding:0 3px;border-radius:3px}
+.pts-top{flex:0 0 auto;display:grid;gap:1.1vw;margin-top:-.5vh;margin-bottom:.5vh}
+.pts-top.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pts-top.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 .hl{font-weight:700;color:var(--ink);background:linear-gradient(transparent 62%,rgba(91,91,214,.16) 0)}
 .hl-red{font-weight:700;color:#B91C1C;background:linear-gradient(transparent 62%,rgba(240,90,104,.18) 0)}
@@ -871,8 +874,26 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">范式反转</span>
         <span class="vv">传统“先啃文档再手写”已瓦解，新生代全面转向<b>“AI 出初版 → 看日志与真机跑分 → 倒推底层认知”</b>，底层知识从入场门槛迁移为<b>冲顶杠杆</b>。</span>
       </div>
-      <!-- Top Main SVG: Old vs New Paradigm Inversion Diagram -->
-      <div class="svg-box" style="flex:1.12">
+      <!-- Explanation Points directly under Verdict -->
+      <div class="pts-top c3">
+        <div class="card" style="padding:1.15vh 1.1vw;display:flex;flex-direction:column;gap:.45vh">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.4vw"><span class="tag blue">零基础直接进场</span><span class="src-tag">[AI录音笔 14:03]</span></div>
+          <div class="ev-lead">仅接触 2–6 个月，由 AI 直接带入门</div>
+          <div class="ev-detail">二等奖坦言<span class="hl">“不知 FP32/FP16 就开打”</span>；南理工先让 Agent 出初版，再对着代码逐行问语法。</div>
+        </div>
+        <div class="card" style="padding:1.15vh 1.1vw;display:flex;flex-direction:column;gap:.45vh">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.4vw"><span class="tag indigo">基本不看传统说明书</span><span class="src-tag">[UCD2 · 01:58]</span></div>
+          <div class="ev-lead">硬件特性与 API 坑是在试错中“撞出来的”</div>
+          <div class="ev-detail">冠军直言<span class="hl">“文档就是说明书，基本不看”</span>；电科/南航总结“一上来就是 AI，入门即接近精通”。</div>
+        </div>
+        <div class="card" style="padding:1.15vh 1.1vw;display:flex;flex-direction:column;gap:.45vh">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.4vw"><span class="tag purple">底层认知迁移为冲顶杠杆</span><span class="src-tag">[UCD2 · 15:29]</span></div>
+          <div class="ev-lead">不是不要底层知识，而是移到“冲顶期”</div>
+          <div class="ev-detail">前五选手<span class="hl">倒查 AI 犯错与猛进日志</span>，反向沉淀底层知识库，成为突破 80%→T-best 的杠杆。</div>
+        </div>
+      </div>
+      <!-- Main SVG below Points -->
+      <div class="svg-box" style="flex:1;min-height:0">
         <svg viewBox="0 0 1160 280" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p06new" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4B8DFF"/><stop offset="55%" stop-color="#5B5BD6"/><stop offset="100%" stop-color="#8D63D8"/></linearGradient>
@@ -942,27 +963,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </g>
         </svg>
       </div>
-      <!-- Bottom: 3 Evidence Cards (Big Lead + Detailed Reasoning & Quotes) -->
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw;flex:0 0 auto">
-        <div class="card" style="padding:1.3vh 1.2vw;display:flex;flex-direction:column;gap:.55vh">
-          <span class="tag blue">零基础直接进场</span>
-          <div class="ev-lead">绝大多数选手仅接触 2–6 个月，由 AI 直接带入门</div>
-          <div class="ev-detail">二等奖队伍坦言<span class="hl">“一开始连 FP32/FP16 都不知道就开打”</span>；南理工团队采用“先让 Agent 生成初版，再对着代码让 AI 逐行讲语法”。</div>
-          <div class="src-tag">[AI录音笔 14:03 · 08:26; 算子&amp;CANNBot 05 · 04:00]</div>
-        </div>
-        <div class="card" style="padding:1.3vh 1.2vw;display:flex;flex-direction:column;gap:.55vh">
-          <span class="tag indigo">基本不看传统说明书</span>
-          <div class="ev-lead">硬件特性与 API 坑是在开发试错中“撞出来”的</div>
-          <div class="ev-detail">冠军直言<span class="hl">“文档说白了就是看说明书，我现在基本不看”</span>；电科/南航总结“一上来就是 AI，入门就接近精通”，系统通读文档已成过去式。</div>
-          <div class="src-tag">[UCD2 · 01:58–02:15; 昇腾CANN开发体验调研 · 16:05]</div>
-        </div>
-        <div class="card" style="padding:1.3vh 1.2vw;display:flex;flex-direction:column;gap:.55vh">
-          <span class="tag purple">底层认知迁移为冲顶杠杆</span>
-          <div class="ev-lead">并非不要底层知识，而是从“入场前”移到“冲顶期”</div>
-          <div class="ev-detail">前五选手通过<span class="hl">倒查 AI 犯错与突发猛进的日志</span>，在纠偏过程中反向沉淀个人底层知识库，成为突破 80%→T-best 的决定性杠杆。</div>
-          <div class="src-tag">[UCD2 · 15:29–16:33]</div>
-        </div>
-      </div>
     
     </div>
   </section>
@@ -981,8 +981,23 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">实证发现</span>
         <span class="vv">强基模在算子调优上存在显著代差，<b>高阶开发者必然追着外部最强模型跑</b>；不仅愿自费订阅，更普遍演进出多模型混编与内部 API 中转工作流。</span>
       </div>
-      <!-- Top Visual: 3-Way Model Gap Comparison SVG directly on gray background -->
-      <div class="svg-box" style="flex:1.05">
+      <!-- Empirical Points directly under Verdict -->
+      <div class="pts-top c3">
+        <div class="ev-block" style="--ev-c:#4B8DFF">
+          <div class="ev-lead"><span class="ev-num blue">1</span>主动打百个消融探针 <span class="src-tag" style="margin-left:auto">[UCD8 · 00:28]</span></div>
+          <div class="ev-detail">强基模<span class="hl">主动插入几百个微探针做消融实验</span>定位瓶颈后再重写；弱模型易在局部报错打转。</div>
+        </div>
+        <div class="ev-block" style="--ev-c:#8D63D8">
+          <div class="ev-lead"><span class="ev-num purple">2</span>自费 $100×2 追随强模型 <span class="src-tag" style="margin-left:auto">[UCD1 · 02:55]</span></div>
+          <div class="ev-detail">即便提供免费内置工具，高阶学生仍<span class="hl">自费充值两个 $100 套餐</span>买配额，代差面前免费留不住人。</div>
+        </div>
+        <div class="ev-block" style="--ev-c:#39B982">
+          <div class="ev-lead"><span class="ev-num green">3</span>强弱混编与 API 中转 <span class="src-tag" style="margin-left:auto">[UCD4 · 00:21]</span></div>
+          <div class="ev-detail">普遍采用<span class="hl">“强模型定方向 + 便宜 DeepSeek 跑执行”</span>，甚至把内部 API 中转接入外部框架。</div>
+        </div>
+      </div>
+      <!-- Main SVG below Points -->
+      <div class="svg-box" style="flex:1;min-height:0">
         <svg viewBox="0 0 1160 228" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p07ai" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2F6FED"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient>
@@ -1034,25 +1049,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <text x="828" y="184" fill="rgba(255,255,255,.88)" font-size="11.5">自主规划优化路径、主动打探针消融突破瓶颈</text>
           <text x="828" y="204" fill="rgba(255,255,255,.68)" font-size="10.5" font-family="JetBrains Mono,monospace">[算子03 · 04:08–04:30]</text>
         </svg>
-      </div>
-
-      <!-- Bottom: 3 Empirical Evidence Rows (Frameless on gray background, left anchor + right evidence + aligned source) -->
-      <div style="display:flex;flex-direction:column;flex:0 0 auto;border-top:1px solid rgba(15,23,42,.1)">
-        <div style="display:grid;grid-template-columns:19.5vw 1fr auto;gap:1.4vw;align-items:center;padding:1.25vh 0;border-bottom:1px solid rgba(15,23,42,.08)">
-          <div style="display:flex;align-items:center;gap:.55vw;font-size:var(--fs-body);font-weight:800;color:var(--ink)"><span class="ev-num blue">1</span>主动打百个消融探针</div>
-          <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:1.45">强基模不会停留在盲猜改代码，而是<span class="hl">主动插入几百个微探针做消融实验</span>定位瓶颈后再重写；弱模型易在局部报错打转。</div>
-          <span class="src-tag">[UCD8 · 00:28]</span>
-        </div>
-        <div style="display:grid;grid-template-columns:19.5vw 1fr auto;gap:1.4vw;align-items:center;padding:1.25vh 0;border-bottom:1px solid rgba(15,23,42,.08)">
-          <div style="display:flex;align-items:center;gap:.55vw;font-size:var(--fs-body);font-weight:800;color:var(--ink)"><span class="ev-num purple">2</span>自费 $100×2 追随强模型</div>
-          <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:1.45">即便比赛提供免费内置工具，高阶学生仍愿<span class="hl">自费充值两个 $100 Pro 套餐</span>获取强基模配额，能力代差面前“免费”留不住人。</div>
-          <span class="src-tag">[UCD1 · 02:55]</span>
-        </div>
-        <div style="display:grid;grid-template-columns:19.5vw 1fr auto;gap:1.4vw;align-items:center;padding:1.25vh 0">
-          <div style="display:flex;align-items:center;gap:.55vw;font-size:var(--fs-body);font-weight:800;color:var(--ink)"><span class="ev-num green">3</span>强弱混编与 API 中转</div>
-          <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:1.45">普遍采用<span class="hl">“强模型主代理定方向 + 便宜 DeepSeek 子代理跑执行”</span>，甚至把华为内部 API 中转接入 DeepSeek 框架协同跑分。</div>
-          <span class="src-tag">[UCD4 · 00:21; 算子03 · 05:03]</span>
-        </div>
       </div>
     
     </div>
@@ -1623,8 +1619,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">降本增效</span>
         <span class="vv">高智商基模配额稀缺且单价高，头部队伍普遍采用<b>“强基模主代理定方向 + 便宜/免费子代理跑执行”</b>的异构混编策略，甚至将内部 API 中转接入外部框架。</span>
       </div>
-      <!-- Main Routing SVG directly on gray background -->
-      <div class="svg-box" style="flex:1.1">
+      <!-- Explanation Points directly under Verdict -->
+      <div class="pts-top c2">
+        <div class="ev-block" style="--ev-c:#4B8DFF">
+          <div class="ev-lead"><span class="ev-num blue">1</span>强弱分工最大化思考配额 <span class="src-tag" style="margin-left:auto">[UCD4 · 00:21–00:47]</span></div>
+          <div class="ev-detail">“最聪明的 Gemini 负责想清楚往哪改，便宜/免费的 DeepSeek 负责批量改代码和跑编译”，显著延长主代理有效作战时间。</div>
+        </div>
+        <div class="ev-block" style="--ev-c:#28A8D8">
+          <div class="ev-lead"><span class="ev-num teal">2</span>工程框架比单个模型更粘人 <span class="src-tag" style="margin-left:auto">[算子03 · 05:03]</span></div>
+          <div class="ev-detail">即便使用官方内部 API，选手仍倾向中转接入自己熟悉的 Harness，说明<b>“开放底座 + 自带编排”</b>才是高阶真实使用形态。</div>
+        </div>
+      </div>
+      <!-- Main Routing SVG below Points -->
+      <div class="svg-box" style="flex:1;min-height:0">
         <svg viewBox="0 0 1160 270" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p09b_top" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22262F"/><stop offset="100%" stop-color="#312E81"/></linearGradient>
@@ -1661,19 +1668,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <text x="634" y="240" fill="#0E7490" font-size="12" font-weight="600">既白嫖/复用官方内部配额，又保留自己顺手的多 Agent 工程框架</text>
         </svg>
       </div>
-      <!-- Bottom: 2 Frameless Evidence Rows on gray background -->
-      <div style="display:flex;flex-direction:column;flex:0 0 auto;border-top:1px solid rgba(15,23,42,.1)">
-        <div style="display:grid;grid-template-columns:18vw 1fr auto;gap:1.4vw;align-items:center;padding:1.2vh 0;border-bottom:1px solid rgba(15,23,42,.08)">
-          <div style="display:flex;align-items:center;gap:.55vw;font-size:var(--fs-body);font-weight:800;color:var(--ink)"><span class="ev-num blue">1</span>强弱分工最大化思考配额</div>
-          <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:1.45">“最聪明的 Gemini 负责想清楚往哪改，便宜/免费的 DeepSeek 负责批量改代码和跑编译”，显著延长主代理有效作战时间。</div>
-          <span class="src-tag">[UCD4 · 00:21–00:47]</span>
-        </div>
-        <div style="display:grid;grid-template-columns:18vw 1fr auto;gap:1.4vw;align-items:center;padding:1.2vh 0">
-          <div style="display:flex;align-items:center;gap:.55vw;font-size:var(--fs-body);font-weight:800;color:var(--ink)"><span class="ev-num teal">2</span>工程框架比单个模型更粘人</div>
-          <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:1.45">即便使用官方内部 API，选手仍倾向中转接入自己熟悉的 Harness，说明<b>“开放底座 + 自带编排”</b>才是高阶真实使用形态。</div>
-          <span class="src-tag">[算子03 · 05:03]</span>
-        </div>
-      </div>
     
     </div>
   </section>
@@ -1692,8 +1686,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">本质归因</span>
         <span class="vv">保持项目线索、长周期记忆与无损上下文接力，本应是 <b>Agent 原生 Harness 能力</b>，目前却被迫由竞赛选手自行编写 Hook 兜底。 <span class="src-tag">[UCD2 · 06:43–07:48]</span></span>
       </div>
-      <!-- Main SVG directly on gray background: Symmetric BEFORE vs AFTER comparison -->
-      <div class="svg-box" style="flex:1.12">
+      <!-- Explanation Points directly under Verdict -->
+      <div class="pts-top c2" style="grid-template-columns:1fr 1.25fr">
+        <div class="ev-block" style="--ev-c:#F05A68">
+          <div class="ev-lead" style="color:#BE123C"><span class="ev-num red">1</span>痛点机制：自动压缩保留无关信息，“直接把题目忘了” <span class="src-tag" style="margin-left:auto">[UCD2 · 06:16]</span></div>
+          <div class="ev-detail">900K 自动压到 25K 后丢失核心约束与历史尝试，导致 Agent 原地打转、重复踩坑。</div>
+        </div>
+        <div class="ev-block" style="--ev-c:#5B5BD6">
+          <div class="ev-lead" style="color:#3730A3"><span class="ev-num indigo">2</span>工程解法：800K 强制写 5 项 Handoff，850K Kill 重启接棒 <span class="src-tag" style="margin-left:auto">[UCD2 · 06:43]</span></div>
+          <div class="ev-detail">监控 Hook 强制交接<span class="hl">“改了什么 · 尝试 · 提分 · 踩坑 · 下一步”</span>，全新 0K Worker 读档接力实现“永不压缩”。</div>
+        </div>
+      </div>
+      <!-- Main SVG below Points -->
+      <div class="svg-box" style="flex:1;min-height:0">
         <svg viewBox="0 0 1160 330" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p10bar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#39B982"/><stop offset="75%" stop-color="#F4B450"/><stop offset="100%" stop-color="#F05A68"/></linearGradient>
@@ -1774,16 +1779,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="994" y="84" text-anchor="middle" fill="#42D4B8" font-size="11" font-weight="700">长周期探索连续不丢题</text>
           </g>
         </svg>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:1.2vw;flex:0 0 auto">
-        <div class="ev-block" style="--ev-c:#F05A68">
-          <div class="ev-lead" style="color:#BE123C"><span class="ev-num red">1</span>痛点机制：自动压缩保留的都是无关信息，“直接把题目忘了”</div>
-          <div class="ev-detail">长周期算子调优极易打满上下文，Antigravity 从 900K 自动压到 25K 后丢失核心约束与历史尝试，导致 Agent 原地打转、重复踩坑。<span class="src-tag"> [UCD2 · 06:16–06:43]</span></div>
-        </div>
-        <div class="ev-block" style="--ev-c:#5B5BD6">
-          <div class="ev-lead" style="color:#3730A3"><span class="ev-num indigo">2</span>工程解法：800K 强制写 5 项结构化 Handoff，850K Kill 重启接棒</div>
-          <div class="ev-detail">监控 Hook 强制 Worker 交接<span class="hl">“改了什么文件 · 做了什么尝试 · 提分多少 · 踩过什么坑 · 下一步怎么做”</span>，全新 0K Worker 读档接力，实现“永不压缩”。<span class="src-tag"> [UCD2 · 06:43–07:48]</span></div>
-        </div>
       </div>
     
       <div class="voice-strip">
@@ -2555,8 +2550,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">核心症结</span>
         <span class="vv">最大知识效率杀手不是“没做”，而是<b>入口极度分散、SPA 网页面向人而非 AI、长文档极耗 Token</b>。 <span class="src-tag">[UCD4 · 06:30; 昇腾CANN · 06:35, 28:36]</span></span>
       </div>
-      <!-- Main SVG directly on gray background (no giant outer white card) -->
-      <div class="svg-box" style="flex:1.12">
+      <!-- Explanation Points directly under Verdict -->
+      <div class="pts-top c2">
+        <div class="ev-block" style="--ev-c:#F05A68">
+          <div class="ev-lead" style="color:#BE123C"><span class="ev-num red">1</span>“藏太深”成最高频吐槽，部分文档自相矛盾 <span class="src-tag" style="margin-left:auto">[昇腾CANN · 25:50]</span></div>
+          <div class="ev-detail"><code>asc.gitcode.com</code>、寄存器读取工具与 <code>cannbot-knowledge</code> 等优质资产全员不知情，不贴链接 AI 几乎检索不到。</div>
+        </div>
+        <div class="ev-block" style="--ev-c:#39B982">
+          <div class="ev-lead" style="color:#065F46"><span class="ev-num green">2</span>SPA 不可爬 + 长文档耗 Token → 渴求按需精简检索 <span class="src-tag" style="margin-left:auto">[UCD4 · 06:30]</span></div>
+          <div class="ev-detail">官网 SPA 导致外部 Agent 抓不到内容，亟需按芯片型号与关键词返回精简、经实测验证的避坑片段。</div>
+        </div>
+      </div>
+      <!-- Main SVG below Points -->
+      <div class="svg-box" style="flex:1;min-height:0">
         <svg viewBox="0 0 1160 285" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="arr17r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
@@ -2614,16 +2620,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="718" y="44" text-anchor="middle" fill="#525965" font-size="11">A2/A3 常见报错与精准解法</text>
           </g>
         </svg>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;flex:0 0 auto">
-        <div class="ev-block" style="--ev-c:#F05A68">
-          <div class="ev-lead" style="color:#BE123C"><span class="ev-num red">1</span>“藏太深”成全员最高频吐槽，部分文档自相矛盾</div>
-          <div class="ev-detail"><code>asc.gitcode.com</code>、硬件实现指南、寄存器读取工具与 <code>cannbot-knowledge</code> 等优质资产选手几乎全员不知情，“没主动把链接贴给 AI 时，它几乎检索不到”。<span class="src-tag"> [昇腾CANN · 25:50–26:59, 28:36]</span></div>
-        </div>
-        <div class="ev-block" style="--ev-c:#39B982">
-          <div class="ev-lead" style="color:#065F46"><span class="ev-num green">2</span>SPA 不可爬 + 长文档耗 Token → 渴求按需精简检索</div>
-          <div class="ev-detail">官网复杂 SPA 渲染导致外部 Agent 抓不到内容，自带助手偶发“假仓库”幻觉 <span class="src-tag">[UCD4 · 06:30]</span>；亟需按芯片型号与关键词返回精简、经实测验证的避坑片段。<span class="src-tag"> [昇腾CANN · 06:35–07:52]</span></div>
-        </div>
       </div>
     
       <div class="voice-strip">
