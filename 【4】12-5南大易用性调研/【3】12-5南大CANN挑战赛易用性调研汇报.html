@@ -1046,8 +1046,8 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </svg>
       </div>
 
-      <!-- Bottom: 3 Empirical Evidence Cards (3-column grid with clean spacing) -->
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3vw;align-items:stretch;flex:0 0 auto">
+      <!-- Bottom: 3 Empirical Evidence Cards (Stacked vertically with clean spacing) -->
+      <div style="display:flex;flex-direction:column;gap:1vh;flex:0 0 auto">
         <div class="ev-block" style="--ev-c:#2F6FED">
           <div class="ev-lead"><span class="ev-num blue">1</span>主动打几百个消融探针定位瓶颈</div>
           <div class="ev-detail">强基模不会停留在盲猜改代码，而是<span class="hl">主动插入几百个微探针做消融实验</span>，精准定位算子瓶颈后再重写；弱模型则极易在局部报错里打转。 <span class="src-tag">[UCD8 · 00:28]</span></div>
