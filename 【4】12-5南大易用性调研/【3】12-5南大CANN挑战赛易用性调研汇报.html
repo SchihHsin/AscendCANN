@@ -1689,7 +1689,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
               <!-- Watchdog -->
               <rect x="365" y="288" width="290" height="70" rx="12" fill="#22262F"/>
               <text x="510" y="315" text-anchor="middle" fill="#93C5FD" font-size="14" font-weight="800">Watchdog（独立巡检与防卡死）</text>
-              <text x="510" y="339" text-anchor="middle" fill="#CBD5E1" font-size="12">每 5 分钟巡检隐藏思维链，汇总异常状态</text>
+              <text x="510" y="339" text-anchor="middle" fill="#CBD5E1" font-size="12">每 5 分钟巡检单行黑盒进程，强制输出状态总结</text>
             </svg>
           </div>
         </div>
@@ -1699,10 +1699,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:.75vh;padding:1.8vh 1.5vw">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <span class="tag purple">多会话监管补位</span>
-              <span class="src-tag">[UCD8 · 00:53–01:16]</span>
+              <span class="src-tag">[UCD1 · 02:37; UCD8 · 00:53–01:16]</span>
             </div>
-            <div class="ev-lead">针对隐藏思维链难监管短板，每 5 分钟独立巡检</div>
-            <div class="ev-detail">Antigravity 隐藏中间思维链导致子任务状态黑盒，选手被迫另开独立 Watchdog 会话<b>每 5 分钟巡检汇总一次进度</b>，防止子代理跑偏耗尽配额。</div>
+            <div class="ev-lead">界面仅显单行、过程黑盒 → 另开独立会话每 5 分钟外化汇报</div>
+            <div class="ev-detail">相比 Codex 实时输出思维链可随时纠偏，Antigravity 隐藏思维链且界面仅剩单行状态；选手被迫<b>另开独立监管会话，要求每隔 5 分钟查看运行状态并输出阶段性总结与结果汇报</b>，把黑盒过程显性化。</div>
           </div>
 
           <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:.75vh;padding:1.8vh 1.5vw">
