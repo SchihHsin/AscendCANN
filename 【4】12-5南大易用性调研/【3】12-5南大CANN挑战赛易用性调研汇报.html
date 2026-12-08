@@ -2468,8 +2468,8 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">核心症结</span>
         <span class="vv">最大知识效率杀手不是“没做”，而是<b>入口极度分散、SPA 网页面向人而非 AI、长文档极耗 Token</b>。 <span class="src-tag">[UCD4 · 06:30; 昇腾CANN · 06:35, 28:36]</span></span>
       </div>
-      <!-- Main SVG: "Hidden Assets & SPA Wall" vs "AI-Ready Structured Retrieval" -->
-      <div class="card svg-box" style="flex:1.05;padding:1.3vh 1.4vw">
+      <!-- Main SVG directly on gray background (no giant outer white card) -->
+      <div class="svg-box" style="flex:1.12">
         <svg viewBox="0 0 1160 285" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="arr17r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
@@ -2552,51 +2552,51 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="split-lr l60" style="flex:1.15">
-        <!-- Left: Hero Spotlight Quote Card -->
-        <div class="card col-stack" style="justify-content:flex-start;gap:2.2vh;padding:2.4vh 2vw;background:rgba(255,255,255,.86);border-color:rgba(91,91,214,.3)">
+      <div class="split-lr l60" style="flex:1;min-height:0">
+        <!-- Left: Hero Spotlight Quote Card (Hugs content snugly) -->
+        <div class="card col-stack" style="align-self:center;justify-content:flex-start;gap:1.6vh;padding:2.2vh 2vw;background:rgba(255,255,255,.92);border-color:rgba(91,91,214,.25)">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <span class="tag indigo">原声特写 · 总决赛冠军（两分钟深度吐槽）</span>
             <span class="src-tag">[UCD2 · 00:02–01:47]</span>
           </div>
-          <div style="font-family:Georgia,serif;font-size:56px;line-height:.6;color:var(--c-indigo);opacity:.22;margin-bottom:-1.2vh">“</div>
-          <div style="font-size:var(--fs-h3);line-height:1.72;color:var(--ink);font-weight:500">
+          <div style="font-family:Georgia,serif;font-size:48px;line-height:.5;color:var(--c-indigo);opacity:.22;margin-bottom:-1.4vh">“</div>
+          <div style="font-size:var(--fs-h3);line-height:1.68;color:var(--ink);font-weight:500">
             “我们打了那么久的比赛，很多源码其实有很高深的优化方法，但现在去找，<span class="hl">很多都还留在各家的 PR 里，没有合进来</span>，有的流水线都不通过、PR 之间还互相冲突，根本没法直接用。<br><br>
             而且历届什么星辰杯、电力赛、全国赛，我根本不知道仓库名字叫什么，<span class="hl">整个信息非常散，也没有按芯片型号（如 910C）和版本来分</span>——甚至我们这次比赛也没写明型号，都是看了评测机才知道是 910C。<br><br>
             有的优化手法确实是 <span class="hl-red">AI 自己肯定想不到的、高度人类精华的东西</span>。如果查 910C 就能直接查到过往整理好的代码和手法就好了——现在只能自己大量搜索，<span class="hl">整理成一个 Wiki 喂给我的 AI 参考</span>。”
           </div>
         </div>
 
-        <!-- Right: Visual "PR Archaeology -> Wiki -> AI" SVG -->
-        <div class="card col-stack" style="justify-content:space-between">
-          <span class="tag purple">顶尖选手被迫进行的“手工考古”链路</span>
+        <!-- Right: Frameless Visual "PR Archaeology -> Wiki -> AI" SVG directly on gray background -->
+        <div class="col-stack" style="justify-content:space-between">
+          <span class="tag purple" style="align-self:flex-start">顶尖选手被迫进行的“手工考古”链路</span>
           <div class="svg-box">
             <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
               <defs><marker id="arr18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7C3AED"/></marker></defs>
               <!-- Scattered PRs -->
-              <rect x="10" y="10" width="118" height="44" rx="9" fill="#FFF1F2" stroke="#FDA4AF"/>
-              <text x="69" y="29" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">星辰杯未合入 PR</text>
-              <text x="69" y="45" text-anchor="middle" fill="#9F1239" font-size="10">无型号标注</text>
+              <rect x="10" y="10" width="118" height="46" rx="9" fill="#FFF1F2" stroke="#FDA4AF"/>
+              <text x="69" y="30" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">星辰杯未合入 PR</text>
+              <text x="69" y="46" text-anchor="middle" fill="#9F1239" font-size="10">无型号标注</text>
 
-              <rect x="150" y="10" width="118" height="44" rx="9" fill="#FFF1F2" stroke="#FDA4AF"/>
-              <text x="209" y="29" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">电力赛冲突 PR</text>
-              <text x="209" y="45" text-anchor="middle" fill="#9F1239" font-size="10">流水线未通过</text>
+              <rect x="150" y="10" width="118" height="46" rx="9" fill="#FFF1F2" stroke="#FDA4AF"/>
+              <text x="209" y="30" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">电力赛冲突 PR</text>
+              <text x="209" y="46" text-anchor="middle" fill="#9F1239" font-size="10">流水线未通过</text>
 
-              <rect x="290" y="10" width="118" height="44" rx="9" fill="#FFF1F2" stroke="#FDA4AF"/>
-              <text x="349" y="29" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">各赛区决赛 PR</text>
-              <text x="349" y="45" text-anchor="middle" fill="#9F1239" font-size="10">仓库名难检索</text>
+              <rect x="290" y="10" width="118" height="46" rx="9" fill="#FFF1F2" stroke="#FDA4AF"/>
+              <text x="349" y="30" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">各赛区决赛 PR</text>
+              <text x="349" y="46" text-anchor="middle" fill="#9F1239" font-size="10">仓库名难检索</text>
 
-              <path d="M69,54 L210,104 M209,54 L210,104 M349,54 L210,104" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <path d="M69,56 L210,104 M209,56 L210,104 M349,56 L210,104" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4 3"/>
 
               <!-- Manual Archaeology -->
-              <rect x="50" y="106" width="320" height="58" rx="12" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.6"/>
+              <rect x="34" y="106" width="352" height="58" rx="12" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.6"/>
               <text x="210" y="131" text-anchor="middle" fill="#5B21B6" font-size="14" font-weight="800">选手被迫手工搜仓 + 清洗整理成私有 Wiki</text>
               <text x="210" y="151" text-anchor="middle" fill="#6D28D9" font-size="11.5">“现在比的是信息收集能力”</text>
 
               <line x1="210" y1="164" x2="210" y2="196" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arr18)"/>
 
               <!-- Feed AI -->
-              <rect x="50" y="202" width="320" height="58" rx="12" fill="#22262F"/>
+              <rect x="34" y="202" width="352" height="58" rx="12" fill="#22262F"/>
               <text x="210" y="227" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">喂给外部 AI 复盘学习 → 突破冲顶</text>
               <text x="210" y="247" text-anchor="middle" fill="#C4B5FD" font-size="11.5">若官方按 910C 建标杆库，可省去全员重复考古</text>
             </svg>
@@ -2604,17 +2604,17 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
 
-      <!-- Bottom: 3 Cross-interview Corroborations -->
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1vw;flex:0 0 auto">
-        <div class="card" style="padding:1.25vh 1.1vw">
+      <!-- Bottom: 3 Frameless Cross-interview Corroborations on gray background -->
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw;flex:0 0 auto;border-top:1px solid rgba(15,23,42,.1);padding-top:1.3vh">
+        <div style="padding-right:1vw;border-right:1px solid rgba(15,23,42,.08)">
           <div style="font-size:var(--fs-sm);line-height:1.48;color:var(--ink-2)">“现在比的是信息收集能力……我们会去<b>扒之前所有算子比赛的冠军代码</b>，让 AI 复盘建立知识库。”</div>
           <div class="src-tag" style="margin-top:.45vh">[算子&amp;CANNBot 05 · 跨场次印证]</div>
         </div>
-        <div class="card" style="padding:1.25vh 1.1vw">
+        <div style="padding-right:1vw;border-right:1px solid rgba(15,23,42,.08)">
           <div style="font-size:var(--fs-sm);line-height:1.48;color:var(--ink-2)">“我会<b>手工去搜其他赛区决赛的 PR</b>，找到具体链接后再丢给 AI 去里面学。”</div>
           <div class="src-tag" style="margin-top:.45vh">[UCD8 · 跨场次印证]</div>
         </div>
-        <div class="card" style="padding:1.25vh 1.1vw">
+        <div>
           <div style="font-size:var(--fs-sm);line-height:1.48;color:var(--ink-2)">“大模型预训练昇腾语料少、幻觉严重，官方资料零散分布在各仓，<b>AI 根本检索不到</b>。”</div>
           <div class="src-tag" style="margin-top:.45vh">[昇腾CANN开发体验调研 · 跨场次印证]</div>
         </div>
