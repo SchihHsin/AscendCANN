@@ -2288,8 +2288,8 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vv">上层 Workflow/Skill 应定位为<b>“供参考的新手脚手架”</b>，允许按需拆解，绝不强绑定、不束缚强模型冲顶。</span>
       </div>
       <div class="split-lr l60">
-        <!-- Left: Bitter Lesson Performance Curve SVG -->
-        <div class="card col-stack" style="justify-content:space-between">
+        <!-- Left: Frameless Bitter Lesson Performance Curve SVG on gray background -->
+        <div class="col-stack" style="justify-content:space-between">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <span class="tag indigo">Bitter Lesson 分阶段性能曲线：先验知识价值两极分化</span>
             <span class="src-tag">[UCD4 · 05:10; PyPTO 交流; 昇腾算子 · 08:37]</span>
@@ -2297,15 +2297,15 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div class="svg-box">
             <svg viewBox="0 0 680 350" xmlns="http://www.w3.org/2000/svg">
               <!-- Phase shading -->
-              <rect x="56" y="24" width="320" height="276" fill="rgba(75,141,255,0.06)"/>
-              <rect x="376" y="24" width="280" height="276" fill="rgba(141,99,216,0.06)"/>
-              <line x1="376" y1="24" x2="376" y2="300" stroke="#8D63D8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <rect x="56" y="20" width="320" height="280" rx="8" fill="rgba(255,255,255,.68)"/>
+              <rect x="376" y="20" width="280" height="280" rx="8" fill="rgba(238,242,255,.72)"/>
+              <line x1="376" y1="20" x2="376" y2="300" stroke="#8D63D8" stroke-width="1.5" stroke-dasharray="5 4"/>
 
               <!-- Axes -->
               <line x1="56" y1="300" x2="656" y2="300" stroke="#94A3B8" stroke-width="1.5"/>
-              <line x1="56" y1="24" x2="56" y2="300" stroke="#94A3B8" stroke-width="1.5"/>
-              <text x="216" y="46" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="800">阶段 0 → 80%：常规开发与初版</text>
-              <text x="516" y="46" text-anchor="middle" fill="#6D28D9" font-size="13.5" font-weight="800">阶段 80% → 99%：极限冲顶</text>
+              <line x1="56" y1="20" x2="56" y2="300" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="216" y="44" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="800">阶段 0 → 80%：常规开发与初版</text>
+              <text x="516" y="44" text-anchor="middle" fill="#6D28D9" font-size="13.5" font-weight="800">阶段 80% → 99%：极限冲顶</text>
 
               <!-- Y labels -->
               <g font-family="JetBrains Mono,monospace" font-size="11" fill="#64748B" text-anchor="end">
@@ -2315,7 +2315,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
               <line x1="56" y1="110" x2="656" y2="110" stroke="#CBD5E1" stroke-dasharray="3 4"/>
               <line x1="56" y1="156" x2="656" y2="156" stroke="#FDA4AF" stroke-dasharray="3 4"/>
 
-              <!-- Curve 1 (Green/Indigo): Strong Model + Raw Hardware Facts + True Feedback -->
+              <!-- Curve 1 (Indigo): Strong Model + Raw Hardware Facts + True Feedback -->
               <path d="M56,296 C150,230 260,132 376,110 C470,92 560,64 644,54" fill="none" stroke="#5B5BD6" stroke-width="3.2"/>
               <circle cx="644" cy="54" r="6" fill="#5B5BD6"/>
               <rect x="438" y="62" width="206" height="44" rx="9" fill="#22262F"/>
@@ -2339,7 +2339,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </div>
         </div>
 
-        <!-- Right: 3 Evidence Cards (Big Lead + Detailed Reasoning) -->
+        <!-- Right: 3 Clean White Evidence Cards (Unified visual rhythm) -->
         <div class="col-stack">
           <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.55vh">
             <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag red">“0 Skill”呼声与实测天花板</span><span class="src-tag">[UCD2 · 04:22; UCD4 · 05:10]</span></div>
@@ -2351,7 +2351,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <div class="ev-lead"><code>cannbot-skills</code> 含大量过时、矛盾且未实测条目</div>
             <div class="ev-detail">理想化规则未经过真机实测验证，既大量消耗上下文 Token，又在关键优化决策时反向误导强模型。</div>
           </div>
-          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.55vh;background:rgba(236,236,251,.65);border-color:rgba(91,91,214,.28)">
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.55vh">
             <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag indigo">Bitter Lesson 两阶段分化</span><span class="src-tag">[PyPTO 交流; 昇腾算子 · 08:37]</span></div>
             <div class="ev-lead">0→80% 剪枝省 Token，80%→99% 退回底层客观事实</div>
             <div class="ev-detail">常规开发期 Skill 可加速初版并省 Token；但进入冲顶期必须移除人类预设套路，让 AI 直接面对真机反馈与硬件规律。</div>
@@ -2377,48 +2377,48 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vv">网页操作慢且消耗 AI Token，开发者已<b>全员自封本地 CLI</b>，并明确偏好<b>“轻量 CLI &gt; 重配置 MCP &gt; 网页 UI”</b>。</span>
       </div>
       <div class="split-lr eq">
-        <!-- Left: Preference Staircase SVG (CLI > Managed MCP > Web UI) -->
-        <div class="card col-stack" style="justify-content:space-between">
+        <!-- Left: Frameless Preference Staircase SVG directly on gray background -->
+        <div class="col-stack" style="justify-content:space-between">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <span class="tag indigo">开发者明确形态偏好阶梯</span>
             <span class="src-tag">[UCD4 · 16:41; 昇腾CANN · 13:04–13:27]</span>
           </div>
           <div class="svg-box">
-            <svg viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="p16top" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2F6FED"/><stop offset="100%" stop-color="#5B5BD6"/></linearGradient>
               </defs>
               <!-- Step 1: Lightweight CLI (Top) -->
-              <rect x="18" y="18" width="504" height="86" rx="14" fill="url(#p16top)"/>
-              <rect x="34" y="34" width="66" height="54" rx="10" fill="rgba(255,255,255,.18)"/>
-              <text x="67" y="68" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="Inter,sans-serif">#1</text>
-              <text x="118" y="51" fill="#fff" font-size="16" font-weight="800">官方轻量 CLI（首选 · 类抖音 CLI 模式）</text>
-              <text x="118" y="76" fill="rgba(255,255,255,.9)" font-size="12.5">无状态、零配置、直接被任意外部 Agent 调用，Token 损耗最低</text>
+              <rect x="8" y="16" width="524" height="90" rx="15" fill="url(#p16top)"/>
+              <rect x="26" y="34" width="66" height="54" rx="10" fill="rgba(255,255,255,.18)"/>
+              <text x="59" y="68" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="Inter,sans-serif">#1</text>
+              <text x="110" y="52" fill="#fff" font-size="16" font-weight="800">官方轻量 CLI（首选 · 类抖音 CLI 模式）</text>
+              <text x="110" y="77" fill="rgba(255,255,255,.9)" font-size="12.5">无状态、零配置、直接被任意外部 Agent 调用，Token 损耗最低</text>
 
               <!-- Greater than indicator -->
-              <text x="270" y="124" text-anchor="middle" fill="#5B5BD6" font-size="14" font-weight="800">▲ 显著优于 ▲</text>
+              <text x="270" y="128" text-anchor="middle" fill="#5B5BD6" font-size="13.5" font-weight="800">▲ 显著优于 ▲</text>
 
               <!-- Step 2: Official Managed MCP -->
-              <rect x="46" y="136" width="448" height="78" rx="14" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.5"/>
-              <rect x="62" y="150" width="56" height="50" rx="10" fill="#5B5BD6"/>
-              <text x="90" y="182" text-anchor="middle" fill="#fff" font-size="19" font-weight="800" font-family="Inter,sans-serif">#2</text>
-              <text x="134" y="168" fill="#3730A3" font-size="15" font-weight="800">官方托管 / 开箱即用 MCP</text>
-              <text x="134" y="191" fill="#525965" font-size="12">可作为补充；但多组选手指出“自配 MCP 服务太重、不够顺手”</text>
+              <rect x="38" y="140" width="464" height="82" rx="15" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.6"/>
+              <rect x="56" y="156" width="56" height="50" rx="10" fill="#5B5BD6"/>
+              <text x="84" y="188" text-anchor="middle" fill="#fff" font-size="19" font-weight="800" font-family="Inter,sans-serif">#2</text>
+              <text x="128" y="174" fill="#3730A3" font-size="15" font-weight="800">官方托管 / 开箱即用 MCP</text>
+              <text x="128" y="197" fill="#525965" font-size="12">可作为补充；但多组选手指出“自配 MCP 服务太重、不够顺手”</text>
 
-              <text x="270" y="232" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="800">▲ 远优于 ▲</text>
+              <text x="270" y="242" text-anchor="middle" fill="#94A3B8" font-size="13.5" font-weight="800">▲ 远优于 ▲</text>
 
               <!-- Step 3: Web UI (Bottom) -->
-              <rect x="78" y="244" width="384" height="72" rx="14" fill="#FFF1F2" stroke="#FECDD3"/>
-              <rect x="94" y="256" width="52" height="48" rx="10" fill="#F05A68"/>
-              <text x="120" y="286" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="Inter,sans-serif">#3</text>
-              <text x="160" y="274" fill="#BE123C" font-size="14.5" font-weight="800">传统网页 UI（已被全员绕开）</text>
-              <text x="160" y="296" fill="#9F1239" font-size="12">点按钮慢、AI 无法操作且极度消耗 Token</text>
+              <rect x="70" y="254" width="400" height="74" rx="15" fill="rgba(255,255,255,.85)" stroke="#FECDD3" stroke-width="1.4"/>
+              <rect x="88" y="267" width="50" height="48" rx="10" fill="#F05A68"/>
+              <text x="113" y="297" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="Inter,sans-serif">#3</text>
+              <text x="154" y="285" fill="#BE123C" font-size="14.5" font-weight="800">传统网页 UI（已被全员绕开）</text>
+              <text x="154" y="307" fill="#9F1239" font-size="12">点按钮慢、AI 无法操作且极度消耗 Token</text>
             </svg>
           </div>
         </div>
 
-        <!-- Right: Developer-wrapped CLI Pipeline SVG -->
-        <div class="card col-stack" style="justify-content:space-between">
+        <!-- Right: Frameless Terminal Window + Quote Block directly on gray background -->
+        <div class="col-stack" style="justify-content:space-between">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <span class="tag blue">全员 CLI 化实况：自己抓包封命令</span>
             <span class="src-tag">[UCD2 · 10:43; UCD4 · 06:06; UCD8 · 01:54]</span>
@@ -2426,10 +2426,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div class="svg-box">
             <svg viewBox="0 0 540 250" xmlns="http://www.w3.org/2000/svg">
               <!-- Terminal window mockup -->
-              <rect x="8" y="8" width="524" height="234" rx="14" fill="#181C24"/>
+              <rect x="6" y="6" width="528" height="238" rx="15" fill="#181C24"/>
               <circle cx="28" cy="26" r="5" fill="#FF5F56"/><circle cx="44" cy="26" r="5" fill="#FFBD2E"/><circle cx="60" cy="26" r="5" fill="#27C93F"/>
               <text x="82" y="30" fill="#94A3B8" font-size="11.5" font-family="JetBrains Mono,monospace">developer-self-wrapped-cli · bash (冠军 / 前五 / UCD4 / UCD8)</text>
-              <line x1="8" y1="42" x2="532" y2="42" stroke="#2D3342"/>
+              <line x1="6" y1="42" x2="534" y2="42" stroke="#2D3342"/>
 
               <!-- Commands -->
               <g font-family="JetBrains Mono,monospace" font-size="12.5">
