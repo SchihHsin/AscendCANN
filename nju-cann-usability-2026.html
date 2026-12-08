@@ -206,7 +206,20 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .pf-side{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:1.6vh 1.2vw;
   display:flex;flex-direction:column;gap:1vh;min-height:0;box-shadow:0 10px 28px -16px rgba(30,40,70,.18)}
 .pf-ava-wrap{width:100%;height:16vh;border-radius:12px;overflow:hidden;background:var(--bs);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.pf-ava-wrap svg{width:100%;height:100%;display:block}
+.pf-ava-wrap img,.pf-ava-wrap svg{width:auto;height:13.8vh;aspect-ratio:1/1;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(15,23,42,.12);display:block;object-fit:cover}
+
+/* 方案 A：底部极简贴背景用户原声条（技能库头像 + 大引号 + 原声） */
+.voice-strip{flex:0 0 auto;display:flex;align-items:center;gap:1.1vw;padding:.85vh .2vw .1vh .2vw;border-top:1px solid rgba(15,23,42,.1)}
+.voice-who{display:flex;align-items:center;gap:.6vw;flex:0 0 auto}
+.voice-ava{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 3px 10px rgba(15,23,42,.12);flex:0 0 auto}
+.voice-ava img,.voice-ava svg{width:100%;height:100%;display:block;object-fit:cover}
+.voice-meta{display:flex;flex-direction:column;gap:2px}
+.voice-role{font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+.voice-src{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-3);white-space:nowrap}
+.voice-body{flex:1;min-width:0;display:flex;align-items:flex-start;gap:.45vw;padding-left:.75vw;border-left:2px solid rgba(91,91,214,.22)}
+.voice-qmark{font-family:Georgia,serif;font-size:32px;line-height:.82;color:var(--c-indigo);opacity:.38;flex:0 0 auto;margin-top:1px;user-select:none}
+.voice-txt{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2);font-weight:500}
+.voice-txt b{color:var(--ink);font-weight:700}
 .pf-sb{border-radius:11px;padding:1vh .9vw;flex:0 0 auto}
 .pf-sb.head-box{background:var(--bs)}
 .pf-sb.head-box .nm{font-weight:800;font-size:var(--fs-h2);color:var(--ink);line-height:1.25}
@@ -582,25 +595,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="pf" style="--b:#4B8DFF;--bs:rgba(75,141,255,.11)">
         <div class="pf-side">
-          <div class="pf-ava-wrap">
-        <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="150" fill="#EBF2FF"/>
-          <circle cx="235" cy="28" r="56" fill="#2F6FED" opacity="0.10"/>
-          <circle cx="42" cy="130" r="44" fill="#2F6FED" opacity="0.08"/>
-          <!-- Stylized bust -->
-          <g transform="translate(82,18)">
-            <path d="M12,132 C12,98 34,86 58,86 C82,86 104,98 104,132" fill="#2F6FED" opacity="0.9"/>
-            <rect x="47" y="70" width="22" height="20" rx="8" fill="#F5D0B8"/>
-            <circle cx="58" cy="50" r="27" fill="#F7D7C0"/>
-            <path d="M31,46 C33,22 83,22 85,46 C77,36 42,35 31,46 Z" fill="#1E2433"/>
-            <circle cx="49" cy="51" r="2.3" fill="#1E2433"/>
-            <circle cx="67" cy="51" r="2.3" fill="#1E2433"/>
-            <path d="M53,61 Q58,65 63,61" fill="none" stroke="#8C5A44" stroke-width="1.8" stroke-linecap="round"/>
-            <rect x="38" y="45" width="18" height="11" rx="3" fill="none" stroke="#1E2433" stroke-width="1.6"/><rect x="60" y="45" width="18" height="11" rx="3" fill="none" stroke="#1E2433" stroke-width="1.6"/><line x1="56" y1="50" x2="60" y2="50" stroke="#1E2433" stroke-width="1.5"/>
-          </g>
-          <rect x="14" y="14" width="84" height="22" rx="11" fill="#fff" opacity="0.92"/>
-          <text x="56" y="29" text-anchor="middle" fill="#2F6FED" font-size="11" font-weight="700">画像 A · 老手</text>
-        </svg></div>
+          <div class="pf-ava-wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuWPpOazleiAgeaJiy/lupXlsYLov4Hnp7vmtL7lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X3ZldCI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X3ZldCkiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2U4ZjFmMiIvPgo8cGF0aCBkPSJNLTggMTgyYzMtNDMgMjItNjcgNjEtNzZsMzggOSAzNy05YzM3IDkgNTcgMzEgNjAgNzYiIGZpbGw9IiM2NjgxOGIiLz4KPHBhdGggZD0iTTUyIDEyNWM4IDEyIDIyIDIyIDM4IDI3IDE5LTUgMjktMTUgMzktMjdsLTctMTctMzMgMS0zMC0yeiIgZmlsbD0iI2Y5ZmJmYiIvPgo8cGF0aCBkPSJNNjUgMTIybDI1IDIyIDI1LTIyLTQtMjZINjh6IiBmaWxsPSIjZDg5ZjdiIi8+CjxlbGxpcHNlIGN4PSI4OSIgY3k9Ijc4IiByeD0iNDciIHJ5PSI1NiIgZmlsbD0iI2U1YjE4YyIvPgo8cGF0aCBkPSJNNDMgNzNRMzggMjAgODggMjJjMzEtNSA1MyAxOCA0NyA1NGwtNy0xMC00LTIxcS0yNyAxNy02NyAxNEw1MCA3OHoiIGZpbGw9IiMyNzNiNDkiLz4KPHBhdGggZD0iTTYzIDc5aDE1bTIzIDBoMTUiIHN0cm9rZT0iIzI1MzU0NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iNzIiIGN5PSI4MiIgcj0iMi42IiBmaWxsPSIjMjYzNTQ0Ii8+PGNpcmNsZSBjeD0iMTA3IiBjeT0iODIiIHI9IjIuNiIgZmlsbD0iIzI2MzU0NCIvPgo8cGF0aCBkPSJNODQgOTlxNiA0IDEyIDBtLTIxIDEycTE1IDExIDMwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FkNzA1ZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0ibTM5IDE2OCAxOC01MCAzNCAyOCAzMS0yOCAyMCA1MCIgZmlsbD0iIzRjNmQ3YSIvPgo8L2c+PC9zdmc+" alt="古法老手头像"/></div>
           <div class="pf-sb head-box">
             <div class="nm">古法老手 / 底层迁移派</div>
             <div class="rl">接触 CANN ~1 年 · GPU/硬件迁移背景</div>
@@ -684,25 +679,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="pf" style="--b:#5B5BD6;--bs:rgba(91,91,214,.11)">
         <div class="pf-side">
-          <div class="pf-ava-wrap">
-        <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="150" fill="#EFEFFF"/>
-          <circle cx="235" cy="28" r="56" fill="#5B5BD6" opacity="0.10"/>
-          <circle cx="42" cy="130" r="44" fill="#5B5BD6" opacity="0.08"/>
-          <!-- Stylized bust -->
-          <g transform="translate(82,18)">
-            <path d="M12,132 C12,98 34,86 58,86 C82,86 104,98 104,132" fill="#5B5BD6" opacity="0.9"/>
-            <rect x="47" y="70" width="22" height="20" rx="8" fill="#F5D0B8"/>
-            <circle cx="58" cy="50" r="27" fill="#F7D7C0"/>
-            <path d="M31,46 C33,22 83,22 85,46 C77,36 42,35 31,46 Z" fill="#1E2433"/>
-            <circle cx="49" cy="51" r="2.3" fill="#1E2433"/>
-            <circle cx="67" cy="51" r="2.3" fill="#1E2433"/>
-            <path d="M53,61 Q58,65 63,61" fill="none" stroke="#8C5A44" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M29,48 C29,28 87,28 87,48" fill="none" stroke="#5B5BD6" stroke-width="3.5"/><rect x="24" y="44" width="8" height="16" rx="4" fill="#5B5BD6"/><rect x="84" y="44" width="8" height="16" rx="4" fill="#5B5BD6"/>
-          </g>
-          <rect x="14" y="14" width="84" height="22" rx="11" fill="#fff" opacity="0.92"/>
-          <text x="56" y="29" text-anchor="middle" fill="#5B5BD6" font-size="11" font-weight="700">画像 B · 极客</text>
-        </svg></div>
+          <div class="pf-ava-wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iuernui1m+aegeWuoi9BZ2VudOe8luaOkua0vuWktOWDjyI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYXZfZ2VlayI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X2dlZWspIj4KPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlZWYwZmYiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIyOCIgcj0iNjIiIGZpbGw9IiNkZmUzZmYiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjE0OCIgcj0iNDYiIGZpbGw9IiNlMmU2ZmYiIG9wYWNpdHk9Ii43Ii8+CjwhLS0gaGVhZHBob25lcyBiYW5kICYgY3VwcyAtLT4KPHBhdGggZD0iTTQ2IDgyYzAtMzIgMTgtNTIgNDQtNTJzNDQgMjAgNDQgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMzgiIHk9IjcyIiB3aWR0aD0iMTQiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjNDMzOGNhIi8+CjxyZWN0IHg9IjEyOCIgeT0iNzIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiM0MzM4Y2EiLz4KPCEtLSBob29kaWUgLS0+CjxwYXRoIGQ9Ik0yNCAxODJjNC0zOCAyMi02MiA1MC02OWwxNiA4IDE3LThjMzAgOCA0NiAzMiA1MCA2OSIgZmlsbD0iIzViNWJkNiIvPgo8cGF0aCBkPSJNNzggMTAzaDI0djI0bC0xMiAxMi0xMi0xMnoiIGZpbGw9IiNkODllODAiLz4KPHBhdGggZD0iTTY4IDExNWwyMiAyNCAyMi0yNCAxMCA5LTMyIDM2LTMyLTM2eiIgZmlsbD0iI2VlZjJmZiIvPgo8IS0tIGVhcnMgJiBmYWNlIC0tPgo8ZWxsaXBzZSBjeD0iNTQiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPjxlbGxpcHNlIGN4PSIxMjYiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPgo8ZWxsaXBzZSBjeD0iOTAiIGN5PSI3OSIgcng9IjM2IiByeT0iNDQiIGZpbGw9IiNmMGJhYTAiLz4KPCEtLSBoYWlyIC0tPgo8cGF0aCBkPSJNNTIgNzJjLTQtMjQgNC00NCAyMC01MCAxOC05IDQyLTQgNTQgMTIgNyA5IDkgMjQgNCAzOC03LTEwLTEyLTE4LTIwLTIxLTE0IDgtMjYgMTEtNDAgMTEtNiA0LTEyIDctMTggMTB6IiBmaWxsPSIjMWUyNDMzIi8+CjwhLS0gc2xlZWsgZ2xhc3NlcyAtLT4KPHJlY3QgeD0iNTkiIHk9Ijc1IiB3aWR0aD0iMjYiIGhlaWdodD0iMTkiIHJ4PSI2IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxOSIgcng9IjYiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjE4IiBzdHJva2U9IiMxZTI0MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxsaW5lIHgxPSI4NSIgeTE9IjgzIiB4Mj0iOTUiIHkyPSI4MyIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9Ijg0IiByPSIyLjUiIGZpbGw9IiMxZTI0MzMiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI4NCIgcj0iMi41IiBmaWxsPSIjMWUyNDMzIi8+CjxwYXRoIGQ9Ik05MCA4OGwtMiA5IDQgMSIgc3Ryb2tlPSIjZDQ5MDc0IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA3cTggNSAxNi0xIiBzdHJva2U9IiNhNjY4NWUiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPCEtLSBjb2RlIGVtYmxlbSBvbiBjaGVzdCAtLT4KPHBhdGggZD0iTTgwIDE1NmwtNy02IDctNk0xMDAgMTU2bDctNi03LTZNOTIgMTQybC00IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2QyZmUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPjwvc3ZnPg==" alt="竞赛极客头像"/></div>
           <div class="pf-sb head-box">
             <div class="nm">竞赛极客 / Agent 编排派</div>
             <div class="rl">接触 CANN 仅 2–6 个月 · 推动底座 AI 化的先锋</div>
@@ -785,25 +762,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="pf" style="--b:#0E9F6E;--bs:rgba(57,185,130,.12)">
         <div class="pf-side">
-          <div class="pf-ava-wrap">
-        <svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="150" fill="#E8FBF3"/>
-          <circle cx="235" cy="28" r="56" fill="#0E9F6E" opacity="0.10"/>
-          <circle cx="42" cy="130" r="44" fill="#0E9F6E" opacity="0.08"/>
-          <!-- Stylized bust -->
-          <g transform="translate(82,18)">
-            <path d="M12,132 C12,98 34,86 58,86 C82,86 104,98 104,132" fill="#0E9F6E" opacity="0.9"/>
-            <rect x="47" y="70" width="22" height="20" rx="8" fill="#F5D0B8"/>
-            <circle cx="58" cy="50" r="27" fill="#F7D7C0"/>
-            <path d="M31,46 C33,22 83,22 85,46 C77,36 42,35 31,46 Z" fill="#1E2433"/>
-            <circle cx="49" cy="51" r="2.3" fill="#1E2433"/>
-            <circle cx="67" cy="51" r="2.3" fill="#1E2433"/>
-            <path d="M53,61 Q58,65 63,61" fill="none" stroke="#8C5A44" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="88" cy="30" r="9" fill="#39B982" opacity="0.25"/><path d="M88,25 L88,35 M83,30 L93,30" stroke="#0E9F6E" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <rect x="14" y="14" width="84" height="22" rx="11" fill="#fff" opacity="0.92"/>
-          <text x="56" y="29" text-anchor="middle" fill="#0E9F6E" font-size="11" font-weight="700">画像 C · 新手</text>
-        </svg></div>
+          <div class="pf-ava-wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFJLU5hdGl2ZeaWsOaJiy/lrabnlJ/lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X25ldyI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X25ldykiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2ZmZjBkYiIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjI1IiByPSI2NiIgZmlsbD0iI2ZmZTFiNSIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iMTQ1IiByPSI0OCIgZmlsbD0iI2ZmZGZiMSIgb3BhY2l0eT0iLjYyIi8+CjxwYXRoIGQ9Ik00OSA4NGMtNi0yMC0yLTQ0IDExLTU2IDEyLTE0IDQ0LTE4IDYyLTUgMTcgMTAgMjcgMzIgMTcgNjRsLTEwIDIwSDU3eiIgZmlsbD0iIzNjMzk0MyIvPgo8cGF0aCBkPSJNMjcgMTgxYzItMzYgMTktNjEgNDctNjhsMTYgNyAxNy03YzMwIDEwIDQ0IDMzIDQ4IDY4IiBmaWxsPSIjZWY5MjNjIi8+CjxwYXRoIGQ9Ik00OCAxMjVjLTkgMTItMTMgMjgtMTMgNTZoMTZjMC0xOSA0LTM1IDEyLTQ3ek0xMzIgMTI2YzkgMTIgMTMgMjggMTMgNTVoLTE2YzAtMTktNC0zNS0xMi00N3oiIGZpbGw9IiM1MjRhNTAiLz4KPHBhdGggZD0iTTgwIDEwM2gyMHYyNmwtMTAgMTEtMTAtMTF6IiBmaWxsPSIjZGFhMDgwIi8+CjxwYXRoIGQ9Ik03MSAxMTVsMTkgMjUgMjAtMjUgMTAgOC0zMCAzNy0yOS0zNnoiIGZpbGw9IiNmZmY0ZTciLz4KPGVsbGlwc2UgY3g9IjU0IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz4KPGVsbGlwc2UgY3g9IjkwIiBjeT0iNzgiIHJ4PSIzNiIgcnk9IjQ0IiBmaWxsPSIjZjFiYTlkIi8+CjxwYXRoIGQ9Ik01MyA3M2MtNS0yNSAwLTQ3IDE2LTU0IDIxLTEyIDQ1LTUgNTkgMTAgOCAxMCAxMSAyNyA2IDQyLTctOC05LTE2LTEyLTI0LTE0IDctMjEgOS0zNCAxMC04IDktMjEgMTQtMzUgMTYiIGZpbGw9IiMzYzM5NDMiLz4KPHBhdGggZD0iTTU4IDU2YzEwLTUgMTctMTIgMTktMTlNOTUgMzFjNyAxMCAxNyAxNCAyOCAxNSIgc3Ryb2tlPSIjNTU1MDVjIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI1OCIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cGF0aCBkPSJNODYgODNxNS0zIDkgME01OCA4MWwtNi0zbTcxIDMgNy00IiBzdHJva2U9IiM1NTRjNTAiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9Ijc0IiBjeT0iODYiIHI9IjIuNiIgZmlsbD0iIzJkMzQzOSIvPjxjaXJjbGUgY3g9IjEwOCIgY3k9Ijg2IiByPSIyLjYiIGZpbGw9IiMyZDM0MzkiLz4KPHBhdGggZD0iTTkxIDg5bC0zIDEwIDUgMSIgc3Ryb2tlPSIjZDk5NDc4IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA5cTkgNiAxOC0xIiBzdHJva2U9IiNhYTY5NWYiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ4IDE3MWM3LTIwIDEwLTM1IDIyLTQ4bDIwIDI2IDE5LTI2YzEzIDE0IDE4IDI4IDIyIDQ4IiBmaWxsPSIjZTc4NDJjIi8+CjxwYXRoIGQ9Ik02NSAxMjdjMCAxNSAxMCAyMiAyNSAzN20yNC0zN2MwIDE1LTExIDI4LTI0IDM3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmFiNjQiIHN0cm9rZS13aWR0aD0iMyIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OSAxNTEpIj48cGF0aCBkPSJNLTE2LTNjNy0zIDEzLTIgMTYgMSA1LTQgMTEtNCAxNy0ydjE5Yy03LTItMTItMS0xNyAzLTQtNC0xMC01LTE2LTN6IiBmaWxsPSIjZmZmOWViIiBzdHJva2U9IiM5NTU2MjkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wLTJ2MjBNLTEyIDRsNy0xTTUgNGw3LTFNLTEyIDlsNy0xTTUgOWw3LTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NkOWQ3MCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48L2c+CjwvZz48L3N2Zz4=" alt="AI-Native新手头像"/></div>
           <div class="pf-sb head-box">
             <div class="nm">AI-Native 新手 / 入门探索派</div>
             <div class="rl">接触 CANN 1–6 个月 · 0 并行计算基础起步</div>
@@ -1610,6 +1569,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iuernui1m+aegeWuoi9BZ2VudOe8luaOkua0vuWktOWDjyI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYXZfZ2VlayI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X2dlZWspIj4KPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlZWYwZmYiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIyOCIgcj0iNjIiIGZpbGw9IiNkZmUzZmYiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjE0OCIgcj0iNDYiIGZpbGw9IiNlMmU2ZmYiIG9wYWNpdHk9Ii43Ii8+CjwhLS0gaGVhZHBob25lcyBiYW5kICYgY3VwcyAtLT4KPHBhdGggZD0iTTQ2IDgyYzAtMzIgMTgtNTIgNDQtNTJzNDQgMjAgNDQgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMzgiIHk9IjcyIiB3aWR0aD0iMTQiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjNDMzOGNhIi8+CjxyZWN0IHg9IjEyOCIgeT0iNzIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiM0MzM4Y2EiLz4KPCEtLSBob29kaWUgLS0+CjxwYXRoIGQ9Ik0yNCAxODJjNC0zOCAyMi02MiA1MC02OWwxNiA4IDE3LThjMzAgOCA0NiAzMiA1MCA2OSIgZmlsbD0iIzViNWJkNiIvPgo8cGF0aCBkPSJNNzggMTAzaDI0djI0bC0xMiAxMi0xMi0xMnoiIGZpbGw9IiNkODllODAiLz4KPHBhdGggZD0iTTY4IDExNWwyMiAyNCAyMi0yNCAxMCA5LTMyIDM2LTMyLTM2eiIgZmlsbD0iI2VlZjJmZiIvPgo8IS0tIGVhcnMgJiBmYWNlIC0tPgo8ZWxsaXBzZSBjeD0iNTQiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPjxlbGxpcHNlIGN4PSIxMjYiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPgo8ZWxsaXBzZSBjeD0iOTAiIGN5PSI3OSIgcng9IjM2IiByeT0iNDQiIGZpbGw9IiNmMGJhYTAiLz4KPCEtLSBoYWlyIC0tPgo8cGF0aCBkPSJNNTIgNzJjLTQtMjQgNC00NCAyMC01MCAxOC05IDQyLTQgNTQgMTIgNyA5IDkgMjQgNCAzOC03LTEwLTEyLTE4LTIwLTIxLTE0IDgtMjYgMTEtNDAgMTEtNiA0LTEyIDctMTggMTB6IiBmaWxsPSIjMWUyNDMzIi8+CjwhLS0gc2xlZWsgZ2xhc3NlcyAtLT4KPHJlY3QgeD0iNTkiIHk9Ijc1IiB3aWR0aD0iMjYiIGhlaWdodD0iMTkiIHJ4PSI2IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxOSIgcng9IjYiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjE4IiBzdHJva2U9IiMxZTI0MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxsaW5lIHgxPSI4NSIgeTE9IjgzIiB4Mj0iOTUiIHkyPSI4MyIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9Ijg0IiByPSIyLjUiIGZpbGw9IiMxZTI0MzMiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI4NCIgcj0iMi41IiBmaWxsPSIjMWUyNDMzIi8+CjxwYXRoIGQ9Ik05MCA4OGwtMiA5IDQgMSIgc3Ryb2tlPSIjZDQ5MDc0IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA3cTggNSAxNi0xIiBzdHJva2U9IiNhNjY4NWUiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPCEtLSBjb2RlIGVtYmxlbSBvbiBjaGVzdCAtLT4KPHBhdGggZD0iTTgwIDE1NmwtNy02IDctNk0xMDAgMTU2bDctNi03LTZNOTIgMTQybC00IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2QyZmUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPjwvc3ZnPg==" alt="竞赛极客头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">总决赛冠军</span>
+            <span class="voice-src">UCD2 · 05:56–08:28</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">我同时开 1 个主 Commander 和十几个 Worker 并行跑算子变体，每 5 分钟让主代理只看 <b>Commit 与真机跑分</b>合并一次，彻底不在长对话里来回汇报。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1790,6 +1762,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iuernui1m+aegeWuoi9BZ2VudOe8luaOkua0vuWktOWDjyI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYXZfZ2VlayI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X2dlZWspIj4KPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlZWYwZmYiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIyOCIgcj0iNjIiIGZpbGw9IiNkZmUzZmYiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjE0OCIgcj0iNDYiIGZpbGw9IiNlMmU2ZmYiIG9wYWNpdHk9Ii43Ii8+CjwhLS0gaGVhZHBob25lcyBiYW5kICYgY3VwcyAtLT4KPHBhdGggZD0iTTQ2IDgyYzAtMzIgMTgtNTIgNDQtNTJzNDQgMjAgNDQgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMzgiIHk9IjcyIiB3aWR0aD0iMTQiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjNDMzOGNhIi8+CjxyZWN0IHg9IjEyOCIgeT0iNzIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiM0MzM4Y2EiLz4KPCEtLSBob29kaWUgLS0+CjxwYXRoIGQ9Ik0yNCAxODJjNC0zOCAyMi02MiA1MC02OWwxNiA4IDE3LThjMzAgOCA0NiAzMiA1MCA2OSIgZmlsbD0iIzViNWJkNiIvPgo8cGF0aCBkPSJNNzggMTAzaDI0djI0bC0xMiAxMi0xMi0xMnoiIGZpbGw9IiNkODllODAiLz4KPHBhdGggZD0iTTY4IDExNWwyMiAyNCAyMi0yNCAxMCA5LTMyIDM2LTMyLTM2eiIgZmlsbD0iI2VlZjJmZiIvPgo8IS0tIGVhcnMgJiBmYWNlIC0tPgo8ZWxsaXBzZSBjeD0iNTQiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPjxlbGxpcHNlIGN4PSIxMjYiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPgo8ZWxsaXBzZSBjeD0iOTAiIGN5PSI3OSIgcng9IjM2IiByeT0iNDQiIGZpbGw9IiNmMGJhYTAiLz4KPCEtLSBoYWlyIC0tPgo8cGF0aCBkPSJNNTIgNzJjLTQtMjQgNC00NCAyMC01MCAxOC05IDQyLTQgNTQgMTIgNyA5IDkgMjQgNCAzOC03LTEwLTEyLTE4LTIwLTIxLTE0IDgtMjYgMTEtNDAgMTEtNiA0LTEyIDctMTggMTB6IiBmaWxsPSIjMWUyNDMzIi8+CjwhLS0gc2xlZWsgZ2xhc3NlcyAtLT4KPHJlY3QgeD0iNTkiIHk9Ijc1IiB3aWR0aD0iMjYiIGhlaWdodD0iMTkiIHJ4PSI2IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxOSIgcng9IjYiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjE4IiBzdHJva2U9IiMxZTI0MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxsaW5lIHgxPSI4NSIgeTE9IjgzIiB4Mj0iOTUiIHkyPSI4MyIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9Ijg0IiByPSIyLjUiIGZpbGw9IiMxZTI0MzMiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI4NCIgcj0iMi41IiBmaWxsPSIjMWUyNDMzIi8+CjxwYXRoIGQ9Ik05MCA4OGwtMiA5IDQgMSIgc3Ryb2tlPSIjZDQ5MDc0IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA3cTggNSAxNi0xIiBzdHJva2U9IiNhNjY4NWUiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPCEtLSBjb2RlIGVtYmxlbSBvbiBjaGVzdCAtLT4KPHBhdGggZD0iTTgwIDE1NmwtNy02IDctNk0xMDAgMTU2bDctNi03LTZNOTIgMTQybC00IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2QyZmUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPjwvc3ZnPg==" alt="竞赛极客头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">总决赛冠军</span>
+            <span class="voice-src">UCD2 · 06:16–07:48</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">一到 900K 自动压缩，保留的都是无关信息，<b>直接把题目忘了</b>；所以我用 Hook 盯在 800K 写 5 项 Handoff，850K 强制 Kill 重开 0K 新会话接力。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1893,6 +1878,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iuernui1m+aegeWuoi9BZ2VudOe8luaOkua0vuWktOWDjyI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYXZfZ2VlayI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X2dlZWspIj4KPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlZWYwZmYiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIyOCIgcj0iNjIiIGZpbGw9IiNkZmUzZmYiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjE0OCIgcj0iNDYiIGZpbGw9IiNlMmU2ZmYiIG9wYWNpdHk9Ii43Ii8+CjwhLS0gaGVhZHBob25lcyBiYW5kICYgY3VwcyAtLT4KPHBhdGggZD0iTTQ2IDgyYzAtMzIgMTgtNTIgNDQtNTJzNDQgMjAgNDQgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMzgiIHk9IjcyIiB3aWR0aD0iMTQiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjNDMzOGNhIi8+CjxyZWN0IHg9IjEyOCIgeT0iNzIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiM0MzM4Y2EiLz4KPCEtLSBob29kaWUgLS0+CjxwYXRoIGQ9Ik0yNCAxODJjNC0zOCAyMi02MiA1MC02OWwxNiA4IDE3LThjMzAgOCA0NiAzMiA1MCA2OSIgZmlsbD0iIzViNWJkNiIvPgo8cGF0aCBkPSJNNzggMTAzaDI0djI0bC0xMiAxMi0xMi0xMnoiIGZpbGw9IiNkODllODAiLz4KPHBhdGggZD0iTTY4IDExNWwyMiAyNCAyMi0yNCAxMCA5LTMyIDM2LTMyLTM2eiIgZmlsbD0iI2VlZjJmZiIvPgo8IS0tIGVhcnMgJiBmYWNlIC0tPgo8ZWxsaXBzZSBjeD0iNTQiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPjxlbGxpcHNlIGN4PSIxMjYiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPgo8ZWxsaXBzZSBjeD0iOTAiIGN5PSI3OSIgcng9IjM2IiByeT0iNDQiIGZpbGw9IiNmMGJhYTAiLz4KPCEtLSBoYWlyIC0tPgo8cGF0aCBkPSJNNTIgNzJjLTQtMjQgNC00NCAyMC01MCAxOC05IDQyLTQgNTQgMTIgNyA5IDkgMjQgNCAzOC03LTEwLTEyLTE4LTIwLTIxLTE0IDgtMjYgMTEtNDAgMTEtNiA0LTEyIDctMTggMTB6IiBmaWxsPSIjMWUyNDMzIi8+CjwhLS0gc2xlZWsgZ2xhc3NlcyAtLT4KPHJlY3QgeD0iNTkiIHk9Ijc1IiB3aWR0aD0iMjYiIGhlaWdodD0iMTkiIHJ4PSI2IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxOSIgcng9IjYiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjE4IiBzdHJva2U9IiMxZTI0MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxsaW5lIHgxPSI4NSIgeTE9IjgzIiB4Mj0iOTUiIHkyPSI4MyIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9Ijg0IiByPSIyLjUiIGZpbGw9IiMxZTI0MzMiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI4NCIgcj0iMi41IiBmaWxsPSIjMWUyNDMzIi8+CjxwYXRoIGQ9Ik05MCA4OGwtMiA5IDQgMSIgc3Ryb2tlPSIjZDQ5MDc0IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA3cTggNSAxNi0xIiBzdHJva2U9IiNhNjY4NWUiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPCEtLSBjb2RlIGVtYmxlbSBvbiBjaGVzdCAtLT4KPHBhdGggZD0iTTgwIDE1NmwtNy02IDctNk0xMDAgMTU2bDctNi03LTZNOTIgMTQybC00IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2QyZmUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPjwvc3ZnPg==" alt="竞赛极客头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">总决赛冠军</span>
+            <span class="voice-src">UCD2 · 04:49–05:31</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">十几个 Agent 同时改同一个算子文件，传统 Git 全库扫描直接锁死——最后只好自己重写了一套<b>只管单文件隔离与归并的轻量版本控制</b>。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2087,6 +2085,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iuernui1m+aegeWuoi9BZ2VudOe8luaOkua0vuWktOWDjyI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYXZfZ2VlayI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X2dlZWspIj4KPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlZWYwZmYiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIyOCIgcj0iNjIiIGZpbGw9IiNkZmUzZmYiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjE0OCIgcj0iNDYiIGZpbGw9IiNlMmU2ZmYiIG9wYWNpdHk9Ii43Ii8+CjwhLS0gaGVhZHBob25lcyBiYW5kICYgY3VwcyAtLT4KPHBhdGggZD0iTTQ2IDgyYzAtMzIgMTgtNTIgNDQtNTJzNDQgMjAgNDQgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMzgiIHk9IjcyIiB3aWR0aD0iMTQiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjNDMzOGNhIi8+CjxyZWN0IHg9IjEyOCIgeT0iNzIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiM0MzM4Y2EiLz4KPCEtLSBob29kaWUgLS0+CjxwYXRoIGQ9Ik0yNCAxODJjNC0zOCAyMi02MiA1MC02OWwxNiA4IDE3LThjMzAgOCA0NiAzMiA1MCA2OSIgZmlsbD0iIzViNWJkNiIvPgo8cGF0aCBkPSJNNzggMTAzaDI0djI0bC0xMiAxMi0xMi0xMnoiIGZpbGw9IiNkODllODAiLz4KPHBhdGggZD0iTTY4IDExNWwyMiAyNCAyMi0yNCAxMCA5LTMyIDM2LTMyLTM2eiIgZmlsbD0iI2VlZjJmZiIvPgo8IS0tIGVhcnMgJiBmYWNlIC0tPgo8ZWxsaXBzZSBjeD0iNTQiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPjxlbGxpcHNlIGN4PSIxMjYiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPgo8ZWxsaXBzZSBjeD0iOTAiIGN5PSI3OSIgcng9IjM2IiByeT0iNDQiIGZpbGw9IiNmMGJhYTAiLz4KPCEtLSBoYWlyIC0tPgo8cGF0aCBkPSJNNTIgNzJjLTQtMjQgNC00NCAyMC01MCAxOC05IDQyLTQgNTQgMTIgNyA5IDkgMjQgNCAzOC03LTEwLTEyLTE4LTIwLTIxLTE0IDgtMjYgMTEtNDAgMTEtNiA0LTEyIDctMTggMTB6IiBmaWxsPSIjMWUyNDMzIi8+CjwhLS0gc2xlZWsgZ2xhc3NlcyAtLT4KPHJlY3QgeD0iNTkiIHk9Ijc1IiB3aWR0aD0iMjYiIGhlaWdodD0iMTkiIHJ4PSI2IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxOSIgcng9IjYiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjE4IiBzdHJva2U9IiMxZTI0MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxsaW5lIHgxPSI4NSIgeTE9IjgzIiB4Mj0iOTUiIHkyPSI4MyIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9Ijg0IiByPSIyLjUiIGZpbGw9IiMxZTI0MzMiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI4NCIgcj0iMi41IiBmaWxsPSIjMWUyNDMzIi8+CjxwYXRoIGQ9Ik05MCA4OGwtMiA5IDQgMSIgc3Ryb2tlPSIjZDQ5MDc0IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA3cTggNSAxNi0xIiBzdHJva2U9IiNhNjY4NWUiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPCEtLSBjb2RlIGVtYmxlbSBvbiBjaGVzdCAtLT4KPHBhdGggZD0iTTgwIDE1NmwtNy02IDctNk0xMDAgMTU2bDctNi03LTZNOTIgMTQybC00IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2QyZmUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPjwvc3ZnPg==" alt="竞赛极客头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">多队交叉实证</span>
+            <span class="voice-src">UCD8 · 00:28; UCD2 · 18:31</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">强基模会主动打几百个消融探针摸硬件脾气——极小向量开满 20 核反而更快，理论尾波均衡失效后故意做<b>非均衡切分</b>才反超。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2170,6 +2181,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFJLU5hdGl2ZeaWsOaJiy/lrabnlJ/lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X25ldyI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X25ldykiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2ZmZjBkYiIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjI1IiByPSI2NiIgZmlsbD0iI2ZmZTFiNSIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iMTQ1IiByPSI0OCIgZmlsbD0iI2ZmZGZiMSIgb3BhY2l0eT0iLjYyIi8+CjxwYXRoIGQ9Ik00OSA4NGMtNi0yMC0yLTQ0IDExLTU2IDEyLTE0IDQ0LTE4IDYyLTUgMTcgMTAgMjcgMzIgMTcgNjRsLTEwIDIwSDU3eiIgZmlsbD0iIzNjMzk0MyIvPgo8cGF0aCBkPSJNMjcgMTgxYzItMzYgMTktNjEgNDctNjhsMTYgNyAxNy03YzMwIDEwIDQ0IDMzIDQ4IDY4IiBmaWxsPSIjZWY5MjNjIi8+CjxwYXRoIGQ9Ik00OCAxMjVjLTkgMTItMTMgMjgtMTMgNTZoMTZjMC0xOSA0LTM1IDEyLTQ3ek0xMzIgMTI2YzkgMTIgMTMgMjggMTMgNTVoLTE2YzAtMTktNC0zNS0xMi00N3oiIGZpbGw9IiM1MjRhNTAiLz4KPHBhdGggZD0iTTgwIDEwM2gyMHYyNmwtMTAgMTEtMTAtMTF6IiBmaWxsPSIjZGFhMDgwIi8+CjxwYXRoIGQ9Ik03MSAxMTVsMTkgMjUgMjAtMjUgMTAgOC0zMCAzNy0yOS0zNnoiIGZpbGw9IiNmZmY0ZTciLz4KPGVsbGlwc2UgY3g9IjU0IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz4KPGVsbGlwc2UgY3g9IjkwIiBjeT0iNzgiIHJ4PSIzNiIgcnk9IjQ0IiBmaWxsPSIjZjFiYTlkIi8+CjxwYXRoIGQ9Ik01MyA3M2MtNS0yNSAwLTQ3IDE2LTU0IDIxLTEyIDQ1LTUgNTkgMTAgOCAxMCAxMSAyNyA2IDQyLTctOC05LTE2LTEyLTI0LTE0IDctMjEgOS0zNCAxMC04IDktMjEgMTQtMzUgMTYiIGZpbGw9IiMzYzM5NDMiLz4KPHBhdGggZD0iTTU4IDU2YzEwLTUgMTctMTIgMTktMTlNOTUgMzFjNyAxMCAxNyAxNCAyOCAxNSIgc3Ryb2tlPSIjNTU1MDVjIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI1OCIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cGF0aCBkPSJNODYgODNxNS0zIDkgME01OCA4MWwtNi0zbTcxIDMgNy00IiBzdHJva2U9IiM1NTRjNTAiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9Ijc0IiBjeT0iODYiIHI9IjIuNiIgZmlsbD0iIzJkMzQzOSIvPjxjaXJjbGUgY3g9IjEwOCIgY3k9Ijg2IiByPSIyLjYiIGZpbGw9IiMyZDM0MzkiLz4KPHBhdGggZD0iTTkxIDg5bC0zIDEwIDUgMSIgc3Ryb2tlPSIjZDk5NDc4IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA5cTkgNiAxOC0xIiBzdHJva2U9IiNhYTY5NWYiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ4IDE3MWM3LTIwIDEwLTM1IDIyLTQ4bDIwIDI2IDE5LTI2YzEzIDE0IDE4IDI4IDIyIDQ4IiBmaWxsPSIjZTc4NDJjIi8+CjxwYXRoIGQ9Ik02NSAxMjdjMCAxNSAxMCAyMiAyNSAzN20yNC0zN2MwIDE1LTExIDI4LTI0IDM3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmFiNjQiIHN0cm9rZS13aWR0aD0iMyIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OSAxNTEpIj48cGF0aCBkPSJNLTE2LTNjNy0zIDEzLTIgMTYgMSA1LTQgMTEtNCAxNy0ydjE5Yy03LTItMTItMS0xNyAzLTQtNC0xMC01LTE2LTN6IiBmaWxsPSIjZmZmOWViIiBzdHJva2U9IiM5NTU2MjkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wLTJ2MjBNLTEyIDRsNy0xTTUgNGw3LTFNLTEyIDlsNy0xTTUgOWw3LTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NkOWQ3MCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48L2c+CjwvZz48L3N2Zz4=" alt="AI-Native新手头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">参赛选手实证</span>
+            <span class="voice-src">AI录音笔 12:00 · 10:00–13:00</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">CANNBot 查仓内知识还行，但写长文件一触发截断就停住不恢复，卡死两三个小时；而且<b>能算出硬件理论极限在哪，但就是写不出来</b>。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2359,6 +2383,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iuernui1m+aegeWuoi9BZ2VudOe8luaOkua0vuWktOWDjyI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYXZfZ2VlayI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X2dlZWspIj4KPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlZWYwZmYiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIyOCIgcj0iNjIiIGZpbGw9IiNkZmUzZmYiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjE0OCIgcj0iNDYiIGZpbGw9IiNlMmU2ZmYiIG9wYWNpdHk9Ii43Ii8+CjwhLS0gaGVhZHBob25lcyBiYW5kICYgY3VwcyAtLT4KPHBhdGggZD0iTTQ2IDgyYzAtMzIgMTgtNTIgNDQtNTJzNDQgMjAgNDQgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMzgiIHk9IjcyIiB3aWR0aD0iMTQiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjNDMzOGNhIi8+CjxyZWN0IHg9IjEyOCIgeT0iNzIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiM0MzM4Y2EiLz4KPCEtLSBob29kaWUgLS0+CjxwYXRoIGQ9Ik0yNCAxODJjNC0zOCAyMi02MiA1MC02OWwxNiA4IDE3LThjMzAgOCA0NiAzMiA1MCA2OSIgZmlsbD0iIzViNWJkNiIvPgo8cGF0aCBkPSJNNzggMTAzaDI0djI0bC0xMiAxMi0xMi0xMnoiIGZpbGw9IiNkODllODAiLz4KPHBhdGggZD0iTTY4IDExNWwyMiAyNCAyMi0yNCAxMCA5LTMyIDM2LTMyLTM2eiIgZmlsbD0iI2VlZjJmZiIvPgo8IS0tIGVhcnMgJiBmYWNlIC0tPgo8ZWxsaXBzZSBjeD0iNTQiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPjxlbGxpcHNlIGN4PSIxMjYiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPgo8ZWxsaXBzZSBjeD0iOTAiIGN5PSI3OSIgcng9IjM2IiByeT0iNDQiIGZpbGw9IiNmMGJhYTAiLz4KPCEtLSBoYWlyIC0tPgo8cGF0aCBkPSJNNTIgNzJjLTQtMjQgNC00NCAyMC01MCAxOC05IDQyLTQgNTQgMTIgNyA5IDkgMjQgNCAzOC03LTEwLTEyLTE4LTIwLTIxLTE0IDgtMjYgMTEtNDAgMTEtNiA0LTEyIDctMTggMTB6IiBmaWxsPSIjMWUyNDMzIi8+CjwhLS0gc2xlZWsgZ2xhc3NlcyAtLT4KPHJlY3QgeD0iNTkiIHk9Ijc1IiB3aWR0aD0iMjYiIGhlaWdodD0iMTkiIHJ4PSI2IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxOSIgcng9IjYiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjE4IiBzdHJva2U9IiMxZTI0MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxsaW5lIHgxPSI4NSIgeTE9IjgzIiB4Mj0iOTUiIHkyPSI4MyIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9Ijg0IiByPSIyLjUiIGZpbGw9IiMxZTI0MzMiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI4NCIgcj0iMi41IiBmaWxsPSIjMWUyNDMzIi8+CjxwYXRoIGQ9Ik05MCA4OGwtMiA5IDQgMSIgc3Ryb2tlPSIjZDQ5MDc0IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA3cTggNSAxNi0xIiBzdHJva2U9IiNhNjY4NWUiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPCEtLSBjb2RlIGVtYmxlbSBvbiBjaGVzdCAtLT4KPHBhdGggZD0iTTgwIDE1NmwtNy02IDctNk0xMDAgMTU2bDctNi03LTZNOTIgMTQybC00IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2QyZmUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPjwvc3ZnPg==" alt="竞赛极客头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">总决赛冠军 &amp; UCD4</span>
+            <span class="voice-src">UCD2 · 04:22; UCD4 · 05:10</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">0 Skill, 0 MCP——规定太细 AI 就写死了；实测把调优 Skill 接到 Codex，<b>最多从 50% 提到 60%–70% 就卡死</b>。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2451,6 +2488,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iuernui1m+aegeWuoi9BZ2VudOe8luaOkua0vuWktOWDjyI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYXZfZ2VlayI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X2dlZWspIj4KPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlZWYwZmYiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIyOCIgcj0iNjIiIGZpbGw9IiNkZmUzZmYiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjE0OCIgcj0iNDYiIGZpbGw9IiNlMmU2ZmYiIG9wYWNpdHk9Ii43Ii8+CjwhLS0gaGVhZHBob25lcyBiYW5kICYgY3VwcyAtLT4KPHBhdGggZD0iTTQ2IDgyYzAtMzIgMTgtNTIgNDQtNTJzNDQgMjAgNDQgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMzgiIHk9IjcyIiB3aWR0aD0iMTQiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjNDMzOGNhIi8+CjxyZWN0IHg9IjEyOCIgeT0iNzIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiM0MzM4Y2EiLz4KPCEtLSBob29kaWUgLS0+CjxwYXRoIGQ9Ik0yNCAxODJjNC0zOCAyMi02MiA1MC02OWwxNiA4IDE3LThjMzAgOCA0NiAzMiA1MCA2OSIgZmlsbD0iIzViNWJkNiIvPgo8cGF0aCBkPSJNNzggMTAzaDI0djI0bC0xMiAxMi0xMi0xMnoiIGZpbGw9IiNkODllODAiLz4KPHBhdGggZD0iTTY4IDExNWwyMiAyNCAyMi0yNCAxMCA5LTMyIDM2LTMyLTM2eiIgZmlsbD0iI2VlZjJmZiIvPgo8IS0tIGVhcnMgJiBmYWNlIC0tPgo8ZWxsaXBzZSBjeD0iNTQiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPjxlbGxpcHNlIGN4PSIxMjYiIGN5PSI4OCIgcng9IjciIHJ5PSIxMSIgZmlsbD0iI2U1YWI4ZCIvPgo8ZWxsaXBzZSBjeD0iOTAiIGN5PSI3OSIgcng9IjM2IiByeT0iNDQiIGZpbGw9IiNmMGJhYTAiLz4KPCEtLSBoYWlyIC0tPgo8cGF0aCBkPSJNNTIgNzJjLTQtMjQgNC00NCAyMC01MCAxOC05IDQyLTQgNTQgMTIgNyA5IDkgMjQgNCAzOC03LTEwLTEyLTE4LTIwLTIxLTE0IDgtMjYgMTEtNDAgMTEtNiA0LTEyIDctMTggMTB6IiBmaWxsPSIjMWUyNDMzIi8+CjwhLS0gc2xlZWsgZ2xhc3NlcyAtLT4KPHJlY3QgeD0iNTkiIHk9Ijc1IiB3aWR0aD0iMjYiIGhlaWdodD0iMTkiIHJ4PSI2IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxOSIgcng9IjYiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjE4IiBzdHJva2U9IiMxZTI0MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxsaW5lIHgxPSI4NSIgeTE9IjgzIiB4Mj0iOTUiIHkyPSI4MyIgc3Ryb2tlPSIjMWUyNDMzIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9Ijg0IiByPSIyLjUiIGZpbGw9IiMxZTI0MzMiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSI4NCIgcj0iMi41IiBmaWxsPSIjMWUyNDMzIi8+CjxwYXRoIGQ9Ik05MCA4OGwtMiA5IDQgMSIgc3Ryb2tlPSIjZDQ5MDc0IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA3cTggNSAxNi0xIiBzdHJva2U9IiNhNjY4NWUiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPCEtLSBjb2RlIGVtYmxlbSBvbiBjaGVzdCAtLT4KPHBhdGggZD0iTTgwIDE1NmwtNy02IDctNk0xMDAgMTU2bDctNi03LTZNOTIgMTQybC00IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2QyZmUiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPjwvc3ZnPg==" alt="竞赛极客头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">总决赛冠军</span>
+            <span class="voice-src">UCD2 · 10:43; UCD4 · 16:41</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">自己抓接口封装本地 CLI，就是为了<b>消除 AI 的 dirty work，让 100% Token 都用于思考</b>；自配 MCP 服务太重、不够顺手。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2539,6 +2589,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFJLU5hdGl2ZeaWsOaJiy/lrabnlJ/lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X25ldyI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X25ldykiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2ZmZjBkYiIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjI1IiByPSI2NiIgZmlsbD0iI2ZmZTFiNSIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iMTQ1IiByPSI0OCIgZmlsbD0iI2ZmZGZiMSIgb3BhY2l0eT0iLjYyIi8+CjxwYXRoIGQ9Ik00OSA4NGMtNi0yMC0yLTQ0IDExLTU2IDEyLTE0IDQ0LTE4IDYyLTUgMTcgMTAgMjcgMzIgMTcgNjRsLTEwIDIwSDU3eiIgZmlsbD0iIzNjMzk0MyIvPgo8cGF0aCBkPSJNMjcgMTgxYzItMzYgMTktNjEgNDctNjhsMTYgNyAxNy03YzMwIDEwIDQ0IDMzIDQ4IDY4IiBmaWxsPSIjZWY5MjNjIi8+CjxwYXRoIGQ9Ik00OCAxMjVjLTkgMTItMTMgMjgtMTMgNTZoMTZjMC0xOSA0LTM1IDEyLTQ3ek0xMzIgMTI2YzkgMTIgMTMgMjggMTMgNTVoLTE2YzAtMTktNC0zNS0xMi00N3oiIGZpbGw9IiM1MjRhNTAiLz4KPHBhdGggZD0iTTgwIDEwM2gyMHYyNmwtMTAgMTEtMTAtMTF6IiBmaWxsPSIjZGFhMDgwIi8+CjxwYXRoIGQ9Ik03MSAxMTVsMTkgMjUgMjAtMjUgMTAgOC0zMCAzNy0yOS0zNnoiIGZpbGw9IiNmZmY0ZTciLz4KPGVsbGlwc2UgY3g9IjU0IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz4KPGVsbGlwc2UgY3g9IjkwIiBjeT0iNzgiIHJ4PSIzNiIgcnk9IjQ0IiBmaWxsPSIjZjFiYTlkIi8+CjxwYXRoIGQ9Ik01MyA3M2MtNS0yNSAwLTQ3IDE2LTU0IDIxLTEyIDQ1LTUgNTkgMTAgOCAxMCAxMSAyNyA2IDQyLTctOC05LTE2LTEyLTI0LTE0IDctMjEgOS0zNCAxMC04IDktMjEgMTQtMzUgMTYiIGZpbGw9IiMzYzM5NDMiLz4KPHBhdGggZD0iTTU4IDU2YzEwLTUgMTctMTIgMTktMTlNOTUgMzFjNyAxMCAxNyAxNCAyOCAxNSIgc3Ryb2tlPSIjNTU1MDVjIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI1OCIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cGF0aCBkPSJNODYgODNxNS0zIDkgME01OCA4MWwtNi0zbTcxIDMgNy00IiBzdHJva2U9IiM1NTRjNTAiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9Ijc0IiBjeT0iODYiIHI9IjIuNiIgZmlsbD0iIzJkMzQzOSIvPjxjaXJjbGUgY3g9IjEwOCIgY3k9Ijg2IiByPSIyLjYiIGZpbGw9IiMyZDM0MzkiLz4KPHBhdGggZD0iTTkxIDg5bC0zIDEwIDUgMSIgc3Ryb2tlPSIjZDk5NDc4IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA5cTkgNiAxOC0xIiBzdHJva2U9IiNhYTY5NWYiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ4IDE3MWM3LTIwIDEwLTM1IDIyLTQ4bDIwIDI2IDE5LTI2YzEzIDE0IDE4IDI4IDIyIDQ4IiBmaWxsPSIjZTc4NDJjIi8+CjxwYXRoIGQ9Ik02NSAxMjdjMCAxNSAxMCAyMiAyNSAzN20yNC0zN2MwIDE1LTExIDI4LTI0IDM3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmFiNjQiIHN0cm9rZS13aWR0aD0iMyIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OSAxNTEpIj48cGF0aCBkPSJNLTE2LTNjNy0zIDEzLTIgMTYgMSA1LTQgMTEtNCAxNy0ydjE5Yy03LTItMTItMS0xNyAzLTQtNC0xMC01LTE2LTN6IiBmaWxsPSIjZmZmOWViIiBzdHJva2U9IiM5NTU2MjkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wLTJ2MjBNLTEyIDRsNy0xTTUgNGw3LTFNLTEyIDlsNy0xTTUgOWw3LTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NkOWQ3MCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48L2c+CjwvZz48L3N2Zz4=" alt="AI-Native新手头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">开发体验调研</span>
+            <span class="voice-src">昇腾CANN · 25:50–26:59</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">像 <code>asc.gitcode.com</code> 和 <code>cannbot-knowledge</code> 这些官方资料，<b>没主动把链接贴给 AI 时，它几乎检索不到</b>。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2695,6 +2758,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </svg>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuWPpOazleiAgeaJiy/lupXlsYLov4Hnp7vmtL7lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X3ZldCI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X3ZldCkiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2U4ZjFmMiIvPgo8cGF0aCBkPSJNLTggMTgyYzMtNDMgMjItNjcgNjEtNzZsMzggOSAzNy05YzM3IDkgNTcgMzEgNjAgNzYiIGZpbGw9IiM2NjgxOGIiLz4KPHBhdGggZD0iTTUyIDEyNWM4IDEyIDIyIDIyIDM4IDI3IDE5LTUgMjktMTUgMzktMjdsLTctMTctMzMgMS0zMC0yeiIgZmlsbD0iI2Y5ZmJmYiIvPgo8cGF0aCBkPSJNNjUgMTIybDI1IDIyIDI1LTIyLTQtMjZINjh6IiBmaWxsPSIjZDg5ZjdiIi8+CjxlbGxpcHNlIGN4PSI4OSIgY3k9Ijc4IiByeD0iNDciIHJ5PSI1NiIgZmlsbD0iI2U1YjE4YyIvPgo8cGF0aCBkPSJNNDMgNzNRMzggMjAgODggMjJjMzEtNSA1MyAxOCA0NyA1NGwtNy0xMC00LTIxcS0yNyAxNy02NyAxNEw1MCA3OHoiIGZpbGw9IiMyNzNiNDkiLz4KPHBhdGggZD0iTTYzIDc5aDE1bTIzIDBoMTUiIHN0cm9rZT0iIzI1MzU0NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iNzIiIGN5PSI4MiIgcj0iMi42IiBmaWxsPSIjMjYzNTQ0Ii8+PGNpcmNsZSBjeD0iMTA3IiBjeT0iODIiIHI9IjIuNiIgZmlsbD0iIzI2MzU0NCIvPgo8cGF0aCBkPSJNODQgOTlxNiA0IDEyIDBtLTIxIDEycTE1IDExIDMwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FkNzA1ZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0ibTM5IDE2OCAxOC01MCAzNCAyOCAzMS0yOCAyMCA1MCIgZmlsbD0iIzRjNmQ3YSIvPgo8L2c+PC9zdmc+" alt="古法老手头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">底层迁移老手</span>
+            <span class="voice-src">UCD3 · 01:36; AI录音笔 14:22</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">9.0 <b>缺反汇编，连怎么把高级指令往下打都不清楚</b>；而且官方评测平台和本地环境算子性能不一致，缺少微基准探针。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2789,6 +2865,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFJLU5hdGl2ZeaWsOaJiy/lrabnlJ/lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X25ldyI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X25ldykiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2ZmZjBkYiIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjI1IiByPSI2NiIgZmlsbD0iI2ZmZTFiNSIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iMTQ1IiByPSI0OCIgZmlsbD0iI2ZmZGZiMSIgb3BhY2l0eT0iLjYyIi8+CjxwYXRoIGQ9Ik00OSA4NGMtNi0yMC0yLTQ0IDExLTU2IDEyLTE0IDQ0LTE4IDYyLTUgMTcgMTAgMjcgMzIgMTcgNjRsLTEwIDIwSDU3eiIgZmlsbD0iIzNjMzk0MyIvPgo8cGF0aCBkPSJNMjcgMTgxYzItMzYgMTktNjEgNDctNjhsMTYgNyAxNy03YzMwIDEwIDQ0IDMzIDQ4IDY4IiBmaWxsPSIjZWY5MjNjIi8+CjxwYXRoIGQ9Ik00OCAxMjVjLTkgMTItMTMgMjgtMTMgNTZoMTZjMC0xOSA0LTM1IDEyLTQ3ek0xMzIgMTI2YzkgMTIgMTMgMjggMTMgNTVoLTE2YzAtMTktNC0zNS0xMi00N3oiIGZpbGw9IiM1MjRhNTAiLz4KPHBhdGggZD0iTTgwIDEwM2gyMHYyNmwtMTAgMTEtMTAtMTF6IiBmaWxsPSIjZGFhMDgwIi8+CjxwYXRoIGQ9Ik03MSAxMTVsMTkgMjUgMjAtMjUgMTAgOC0zMCAzNy0yOS0zNnoiIGZpbGw9IiNmZmY0ZTciLz4KPGVsbGlwc2UgY3g9IjU0IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz4KPGVsbGlwc2UgY3g9IjkwIiBjeT0iNzgiIHJ4PSIzNiIgcnk9IjQ0IiBmaWxsPSIjZjFiYTlkIi8+CjxwYXRoIGQ9Ik01MyA3M2MtNS0yNSAwLTQ3IDE2LTU0IDIxLTEyIDQ1LTUgNTkgMTAgOCAxMCAxMSAyNyA2IDQyLTctOC05LTE2LTEyLTI0LTE0IDctMjEgOS0zNCAxMC04IDktMjEgMTQtMzUgMTYiIGZpbGw9IiMzYzM5NDMiLz4KPHBhdGggZD0iTTU4IDU2YzEwLTUgMTctMTIgMTktMTlNOTUgMzFjNyAxMCAxNyAxNCAyOCAxNSIgc3Ryb2tlPSIjNTU1MDVjIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI1OCIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cGF0aCBkPSJNODYgODNxNS0zIDkgME01OCA4MWwtNi0zbTcxIDMgNy00IiBzdHJva2U9IiM1NTRjNTAiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9Ijc0IiBjeT0iODYiIHI9IjIuNiIgZmlsbD0iIzJkMzQzOSIvPjxjaXJjbGUgY3g9IjEwOCIgY3k9Ijg2IiByPSIyLjYiIGZpbGw9IiMyZDM0MzkiLz4KPHBhdGggZD0iTTkxIDg5bC0zIDEwIDUgMSIgc3Ryb2tlPSIjZDk5NDc4IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA5cTkgNiAxOC0xIiBzdHJva2U9IiNhYTY5NWYiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ4IDE3MWM3LTIwIDEwLTM1IDIyLTQ4bDIwIDI2IDE5LTI2YzEzIDE0IDE4IDI4IDIyIDQ4IiBmaWxsPSIjZTc4NDJjIi8+CjxwYXRoIGQ9Ik02NSAxMjdjMCAxNSAxMCAyMiAyNSAzN20yNC0zN2MwIDE1LTExIDI4LTI0IDM3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmFiNjQiIHN0cm9rZS13aWR0aD0iMyIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OSAxNTEpIj48cGF0aCBkPSJNLTE2LTNjNy0zIDEzLTIgMTYgMSA1LTQgMTEtNCAxNy0ydjE5Yy03LTItMTItMS0xNyAzLTQtNC0xMC01LTE2LTN6IiBmaWxsPSIjZmZmOWViIiBzdHJva2U9IiM5NTU2MjkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wLTJ2MjBNLTEyIDRsNy0xTTUgNGw3LTFNLTEyIDlsNy0xTTUgOWw3LTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NkOWQ3MCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48L2c+CjwvZz48L3N2Zz4=" alt="AI-Native新手头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">AI-Native 选手</span>
+            <span class="voice-src">UCD2 · 01:58; 算子&amp;CANNBot 05</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">文档说白了就是看说明书，我现在基本不看；<b>先让 Agent 生成初版，再对着代码让 AI 逐行讲语法</b>。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2870,6 +2959,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFJLU5hdGl2ZeaWsOaJiy/lrabnlJ/lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X25ldyI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X25ldykiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2ZmZjBkYiIvPjxjaXJjbGUgY3g9IjE0MiIgY3k9IjI1IiByPSI2NiIgZmlsbD0iI2ZmZTFiNSIvPjxjaXJjbGUgY3g9IjIzIiBjeT0iMTQ1IiByPSI0OCIgZmlsbD0iI2ZmZGZiMSIgb3BhY2l0eT0iLjYyIi8+CjxwYXRoIGQ9Ik00OSA4NGMtNi0yMC0yLTQ0IDExLTU2IDEyLTE0IDQ0LTE4IDYyLTUgMTcgMTAgMjcgMzIgMTcgNjRsLTEwIDIwSDU3eiIgZmlsbD0iIzNjMzk0MyIvPgo8cGF0aCBkPSJNMjcgMTgxYzItMzYgMTktNjEgNDctNjhsMTYgNyAxNy03YzMwIDEwIDQ0IDMzIDQ4IDY4IiBmaWxsPSIjZWY5MjNjIi8+CjxwYXRoIGQ9Ik00OCAxMjVjLTkgMTItMTMgMjgtMTMgNTZoMTZjMC0xOSA0LTM1IDEyLTQ3ek0xMzIgMTI2YzkgMTIgMTMgMjggMTMgNTVoLTE2YzAtMTktNC0zNS0xMi00N3oiIGZpbGw9IiM1MjRhNTAiLz4KPHBhdGggZD0iTTgwIDEwM2gyMHYyNmwtMTAgMTEtMTAtMTF6IiBmaWxsPSIjZGFhMDgwIi8+CjxwYXRoIGQ9Ik03MSAxMTVsMTkgMjUgMjAtMjUgMTAgOC0zMCAzNy0yOS0zNnoiIGZpbGw9IiNmZmY0ZTciLz4KPGVsbGlwc2UgY3g9IjU0IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iODgiIHJ4PSI4IiByeT0iMTIiIGZpbGw9IiNlOWFiOGUiLz4KPGVsbGlwc2UgY3g9IjkwIiBjeT0iNzgiIHJ4PSIzNiIgcnk9IjQ0IiBmaWxsPSIjZjFiYTlkIi8+CjxwYXRoIGQ9Ik01MyA3M2MtNS0yNSAwLTQ3IDE2LTU0IDIxLTEyIDQ1LTUgNTkgMTAgOCAxMCAxMSAyNyA2IDQyLTctOC05LTE2LTEyLTI0LTE0IDctMjEgOS0zNCAxMC04IDktMjEgMTQtMzUgMTYiIGZpbGw9IiMzYzM5NDMiLz4KPHBhdGggZD0iTTU4IDU2YzEwLTUgMTctMTIgMTktMTlNOTUgMzFjNyAxMCAxNyAxNCAyOCAxNSIgc3Ryb2tlPSIjNTU1MDVjIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI1OCIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cmVjdCB4PSI5NSIgeT0iNzUiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNCIgcng9IjExIiBmaWxsPSIjZmZmZGY4IiBmaWxsLW9wYWNpdHk9Ii4xNSIgc3Ryb2tlPSIjNTU0YzUwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cGF0aCBkPSJNODYgODNxNS0zIDkgME01OCA4MWwtNi0zbTcxIDMgNy00IiBzdHJva2U9IiM1NTRjNTAiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9Ijc0IiBjeT0iODYiIHI9IjIuNiIgZmlsbD0iIzJkMzQzOSIvPjxjaXJjbGUgY3g9IjEwOCIgY3k9Ijg2IiByPSIyLjYiIGZpbGw9IiMyZDM0MzkiLz4KPHBhdGggZD0iTTkxIDg5bC0zIDEwIDUgMSIgc3Ryb2tlPSIjZDk5NDc4IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODIgMTA5cTkgNiAxOC0xIiBzdHJva2U9IiNhYTY5NWYiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ4IDE3MWM3LTIwIDEwLTM1IDIyLTQ4bDIwIDI2IDE5LTI2YzEzIDE0IDE4IDI4IDIyIDQ4IiBmaWxsPSIjZTc4NDJjIi8+CjxwYXRoIGQ9Ik02NSAxMjdjMCAxNSAxMCAyMiAyNSAzN20yNC0zN2MwIDE1LTExIDI4LTI0IDM3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmFiNjQiIHN0cm9rZS13aWR0aD0iMyIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OSAxNTEpIj48cGF0aCBkPSJNLTE2LTNjNy0zIDEzLTIgMTYgMSA1LTQgMTEtNCAxNy0ydjE5Yy03LTItMTItMS0xNyAzLTQtNC0xMC01LTE2LTN6IiBmaWxsPSIjZmZmOWViIiBzdHJva2U9IiM5NTU2MjkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wLTJ2MjBNLTEyIDRsNy0xTTUgNGw3LTFNLTEyIDlsNy0xTTUgOWw3LTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NkOWQ3MCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48L2c+CjwvZz48L3N2Zz4=" alt="AI-Native新手头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">入门探索学生</span>
+            <span class="voice-src">算子&amp;CANNBot 01/04 · 14:22</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">刚讲完 Hello World 就直接跳到 DeepSeek 算子，中间坡度断了；<b>910B 文档里没写清子型号差异</b>，跑了一晚上都不通。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2957,6 +3059,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuWPpOazleiAgeaJiy/lupXlsYLov4Hnp7vmtL7lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X3ZldCI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X3ZldCkiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2U4ZjFmMiIvPgo8cGF0aCBkPSJNLTggMTgyYzMtNDMgMjItNjcgNjEtNzZsMzggOSAzNy05YzM3IDkgNTcgMzEgNjAgNzYiIGZpbGw9IiM2NjgxOGIiLz4KPHBhdGggZD0iTTUyIDEyNWM4IDEyIDIyIDIyIDM4IDI3IDE5LTUgMjktMTUgMzktMjdsLTctMTctMzMgMS0zMC0yeiIgZmlsbD0iI2Y5ZmJmYiIvPgo8cGF0aCBkPSJNNjUgMTIybDI1IDIyIDI1LTIyLTQtMjZINjh6IiBmaWxsPSIjZDg5ZjdiIi8+CjxlbGxpcHNlIGN4PSI4OSIgY3k9Ijc4IiByeD0iNDciIHJ5PSI1NiIgZmlsbD0iI2U1YjE4YyIvPgo8cGF0aCBkPSJNNDMgNzNRMzggMjAgODggMjJjMzEtNSA1MyAxOCA0NyA1NGwtNy0xMC00LTIxcS0yNyAxNy02NyAxNEw1MCA3OHoiIGZpbGw9IiMyNzNiNDkiLz4KPHBhdGggZD0iTTYzIDc5aDE1bTIzIDBoMTUiIHN0cm9rZT0iIzI1MzU0NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iNzIiIGN5PSI4MiIgcj0iMi42IiBmaWxsPSIjMjYzNTQ0Ii8+PGNpcmNsZSBjeD0iMTA3IiBjeT0iODIiIHI9IjIuNiIgZmlsbD0iIzI2MzU0NCIvPgo8cGF0aCBkPSJNODQgOTlxNiA0IDEyIDBtLTIxIDEycTE1IDExIDMwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FkNzA1ZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0ibTM5IDE2OCAxOC01MCAzNCAyOCAzMS0yOCAyMCA1MCIgZmlsbD0iIzRjNmQ3YSIvPgo8L2c+PC9zdmc+" alt="古法老手头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">框架与生态老手</span>
+            <span class="voice-src">PyPTO 交流; AI录音笔 09:04</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">一个版本对应哪个 GE/AF 都要靠社区猜；<b>我们平时用框架写模型为主，算子开发其实是低频需求</b>，官方把配套表置顶就行。</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3017,6 +3132,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </svg>
       </div>
     
+      <div class="voice-strip">
+        <div class="voice-who">
+          <div class="voice-ava"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuWPpOazleiAgeaJiy/lupXlsYLov4Hnp7vmtL7lpLTlg48iPgo8ZGVmcz48Y2xpcFBhdGggaWQ9ImF2X3ZldCI+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iOTAiLz48L2NsaXBQYXRoPjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2F2X3ZldCkiPgo8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iI2U4ZjFmMiIvPgo8cGF0aCBkPSJNLTggMTgyYzMtNDMgMjItNjcgNjEtNzZsMzggOSAzNy05YzM3IDkgNTcgMzEgNjAgNzYiIGZpbGw9IiM2NjgxOGIiLz4KPHBhdGggZD0iTTUyIDEyNWM4IDEyIDIyIDIyIDM4IDI3IDE5LTUgMjktMTUgMzktMjdsLTctMTctMzMgMS0zMC0yeiIgZmlsbD0iI2Y5ZmJmYiIvPgo8cGF0aCBkPSJNNjUgMTIybDI1IDIyIDI1LTIyLTQtMjZINjh6IiBmaWxsPSIjZDg5ZjdiIi8+CjxlbGxpcHNlIGN4PSI4OSIgY3k9Ijc4IiByeD0iNDciIHJ5PSI1NiIgZmlsbD0iI2U1YjE4YyIvPgo8cGF0aCBkPSJNNDMgNzNRMzggMjAgODggMjJjMzEtNSA1MyAxOCA0NyA1NGwtNy0xMC00LTIxcS0yNyAxNy02NyAxNEw1MCA3OHoiIGZpbGw9IiMyNzNiNDkiLz4KPHBhdGggZD0iTTYzIDc5aDE1bTIzIDBoMTUiIHN0cm9rZT0iIzI1MzU0NCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iNzIiIGN5PSI4MiIgcj0iMi42IiBmaWxsPSIjMjYzNTQ0Ii8+PGNpcmNsZSBjeD0iMTA3IiBjeT0iODIiIHI9IjIuNiIgZmlsbD0iIzI2MzU0NCIvPgo8cGF0aCBkPSJNODQgOTlxNiA0IDEyIDBtLTIxIDEycTE1IDExIDMwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FkNzA1ZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0ibTM5IDE2OCAxOC01MCAzNCAyOCAzMS0yOCAyMCA1MCIgZmlsbD0iIzRjNmQ3YSIvPgo8L2c+PC9zdmc+" alt="古法老手头像"/></div>
+          <div class="voice-meta">
+            <span class="voice-role">高校科研学生</span>
+            <span class="voice-src">AI录音笔 12:00; 算子03</span>
+          </div>
+        </div>
+        <div class="voice-body">
+          <span class="voice-qmark">“</span>
+          <div class="voice-txt">DeepInfer 等前沿开源代码全只支持 950，<b>我们高校平时只有 910C</b>；没有低摩擦的 950 卡池，赛后做科研还是会切回 CUDA。</div>
+        </div>
+      </div>
     </div>
   </section>
 
