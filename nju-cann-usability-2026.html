@@ -182,10 +182,14 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .clean-li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot,var(--c-indigo));flex:0 0 auto;margin-top:.55em}
 .clean-li b{color:var(--ink);font-weight:700}
 
-/* 引语框 */
-.quote-bar{background:rgba(241,243,246,.85);border-radius:12px;padding:1.2vh 1.1vw;font-size:var(--fs-sm);line-height:1.55;color:var(--ink);border:1px solid rgba(212,216,223,.75)}
+/* 引语框与“大字定调 + 小字讲透”层级组件 */
+.quote-bar{background:rgba(241,243,246,.85);border-radius:12px;padding:1.1vh 1.1vw;font-size:var(--fs-sm);line-height:1.5;color:var(--ink);border:1px solid rgba(212,216,223,.75)}
 .quote-bar b{color:var(--c-indigo)}
-.quote-bar .qs{display:block;margin-top:.45vh;font-family:'JetBrains Mono',monospace;font-size:var(--fs-xs);color:var(--ink-3)}
+.quote-bar .qs{display:block;margin-top:.35vh;font-family:'JetBrains Mono',monospace;font-size:var(--fs-xs);color:var(--ink-3)}
+.ev-block{display:flex;flex-direction:column;gap:.45vh;padding:1.05vh 1.1vw;border-radius:12px;background:rgba(248,250,252,.86);border:1px solid rgba(212,216,223,.72)}
+.ev-lead{font-size:var(--fs-body);font-weight:700;color:var(--ink);line-height:1.38}
+.ev-detail{font-size:var(--fs-sm);color:var(--ink-2);line-height:1.48}
+.ev-detail b{color:var(--ink);font-weight:700}
 
 /* ============ 用户画像（P03 / P04 / P05）============ */
 .pf{--b:var(--c-indigo);--bs:rgba(91,91,214,.1);flex:1;min-height:0;display:grid;grid-template-columns:26% 1fr;gap:1.4vw;align-items:stretch}
@@ -857,99 +861,100 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
+      <div class="verdict">
+        <span class="vk">范式反转</span>
+        <span class="vv">传统“先啃文档再手写”已瓦解，新生代全面转向<b>“AI 出初版 → 看日志与真机跑分 → 倒推底层认知”</b>，底层知识从入场门槛迁移为<b>冲顶杠杆</b>。</span>
+      </div>
       <!-- Top Main SVG: Old vs New Paradigm Inversion Diagram -->
-      <div class="card svg-box" style="flex:1.25;padding:1.6vh 1.5vw">
-        <svg viewBox="0 0 1160 320" xmlns="http://www.w3.org/2000/svg">
+      <div class="card svg-box" style="flex:1.1;padding:1.3vh 1.4vw">
+        <svg viewBox="0 0 1160 280" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p06new" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4B8DFF"/><stop offset="55%" stop-color="#5B5BD6"/><stop offset="100%" stop-color="#8D63D8"/></linearGradient>
             <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#9BA5B4"/></marker>
             <marker id="arrInd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
           </defs>
           <!-- Row 1: Legacy Paradigm -->
-          <rect x="8" y="14" width="1144" height="114" rx="14" fill="#F4F5F8" stroke="#DCE0E7"/>
-          <rect x="24" y="34" width="128" height="74" rx="10" fill="#E5E8EF"/>
-          <text x="88" y="65" text-anchor="middle" fill="#525965" font-size="14" font-weight="800">传统古法范式</text>
-          <text x="88" y="88" text-anchor="middle" fill="#868F9C" font-size="11.5">已瓦解 · 门槛前置</text>
+          <rect x="8" y="8" width="1144" height="96" rx="14" fill="#F4F5F8" stroke="#DCE0E7"/>
+          <rect x="24" y="22" width="128" height="68" rx="10" fill="#E5E8EF"/>
+          <text x="88" y="51" text-anchor="middle" fill="#525965" font-size="14" font-weight="800">传统古法范式</text>
+          <text x="88" y="72" text-anchor="middle" fill="#868F9C" font-size="11.5">已瓦解 · 门槛前置</text>
 
-          <g transform="translate(178,34)">
-            <rect x="0" y="0" width="200" height="74" rx="10" fill="#fff" stroke="#D4D8DF"/>
-            <text x="100" y="32" text-anchor="middle" fill="#525965" font-size="14" font-weight="700">1. 系统啃白皮书</text>
-            <text x="100" y="54" text-anchor="middle" fill="#868F9C" font-size="12">先背架构与硬件手册</text>
+          <g transform="translate(178,22)">
+            <rect x="0" y="0" width="200" height="68" rx="10" fill="#fff" stroke="#D4D8DF"/>
+            <text x="100" y="29" text-anchor="middle" fill="#525965" font-size="14" font-weight="700">1. 系统啃白皮书</text>
+            <text x="100" y="50" text-anchor="middle" fill="#868F9C" font-size="12">先背架构与硬件手册</text>
+            <line x1="208" y1="34" x2="246" y2="34" stroke="#9BA5B4" stroke-width="2" marker-end="url(#arrGray)"/>
 
-            <line x1="208" y1="37" x2="246" y2="37" stroke="#9BA5B4" stroke-width="2" marker-end="url(#arrGray)"/>
+            <rect x="256" y="0" width="200" height="68" rx="10" fill="#fff" stroke="#D4D8DF"/>
+            <text x="356" y="29" text-anchor="middle" fill="#525965" font-size="14" font-weight="700">2. 通读 API 说明书</text>
+            <text x="356" y="50" text-anchor="middle" fill="#868F9C" font-size="12">逐个查参数与接口定义</text>
+            <line x1="464" y1="34" x2="502" y2="34" stroke="#9BA5B4" stroke-width="2" marker-end="url(#arrGray)"/>
 
-            <rect x="256" y="0" width="200" height="74" rx="10" fill="#fff" stroke="#D4D8DF"/>
-            <text x="356" y="32" text-anchor="middle" fill="#525965" font-size="14" font-weight="700">2. 通读 API 说明书</text>
-            <text x="356" y="54" text-anchor="middle" fill="#868F9C" font-size="12">逐个查参数与接口定义</text>
+            <rect x="512" y="0" width="190" height="68" rx="10" fill="#fff" stroke="#D4D8DF"/>
+            <text x="607" y="29" text-anchor="middle" fill="#525965" font-size="14" font-weight="700">3. 手写算子代码</text>
+            <text x="607" y="50" text-anchor="middle" fill="#868F9C" font-size="12">编译报错靠人工翻文档</text>
+            <line x1="710" y1="34" x2="748" y2="34" stroke="#9BA5B4" stroke-width="2" marker-end="url(#arrGray)"/>
 
-            <line x1="464" y1="37" x2="502" y2="37" stroke="#9BA5B4" stroke-width="2" marker-end="url(#arrGray)"/>
-
-            <rect x="512" y="0" width="190" height="74" rx="10" fill="#fff" stroke="#D4D8DF"/>
-            <text x="607" y="32" text-anchor="middle" fill="#525965" font-size="14" font-weight="700">3. 手写算子代码</text>
-            <text x="607" y="54" text-anchor="middle" fill="#868F9C" font-size="12">编译报错靠人工翻文档</text>
-
-            <line x1="710" y1="37" x2="748" y2="37" stroke="#9BA5B4" stroke-width="2" marker-end="url(#arrGray)"/>
-
-            <rect x="758" y="0" width="196" height="74" rx="10" fill="#fff" stroke="#D4D8DF"/>
-            <text x="856" y="32" text-anchor="middle" fill="#525965" font-size="14" font-weight="700">4. 尝试性能调优</text>
-            <text x="856" y="54" text-anchor="middle" fill="#868F9C" font-size="12">入场周期长、劝退率高</text>
+            <rect x="758" y="0" width="196" height="68" rx="10" fill="#fff" stroke="#D4D8DF"/>
+            <text x="856" y="29" text-anchor="middle" fill="#525965" font-size="14" font-weight="700">4. 尝试性能调优</text>
+            <text x="856" y="50" text-anchor="middle" fill="#868F9C" font-size="12">入场周期长、劝退率高</text>
           </g>
 
           <!-- Inversion Divider -->
-          <rect x="440" y="138" width="280" height="28" rx="14" fill="#22262F"/>
-          <text x="580" y="156" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">底层知识角色迁移：入场门槛 → 冲顶杠杆</text>
+          <rect x="420" y="114" width="320" height="26" rx="13" fill="#22262F"/>
+          <text x="580" y="131" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">底层知识角色迁移：入场门槛 → 冲顶杠杆</text>
 
           <!-- Row 2: AI-Native Paradigm -->
-          <rect x="8" y="176" width="1144" height="132" rx="14" fill="rgba(91,91,214,0.06)" stroke="#B7B9F4" stroke-width="1.5"/>
-          <rect x="24" y="198" width="128" height="88" rx="10" fill="url(#p06new)"/>
-          <text x="88" y="234" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">AI-Native 范式</text>
-          <text x="88" y="258" text-anchor="middle" fill="rgba(255,255,255,.88)" font-size="11.5">干中学 · 反向建认知</text>
+          <rect x="8" y="150" width="1144" height="122" rx="14" fill="rgba(91,91,214,0.06)" stroke="#B7B9F4" stroke-width="1.5"/>
+          <rect x="24" y="168" width="128" height="86" rx="10" fill="url(#p06new)"/>
+          <text x="88" y="204" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">AI-Native 范式</text>
+          <text x="88" y="228" text-anchor="middle" fill="rgba(255,255,255,.88)" font-size="11.5">干中学 · 反向建认知</text>
 
-          <g transform="translate(178,198)">
-            <rect x="0" y="0" width="200" height="88" rx="10" fill="#fff" stroke="#8FAEFF" stroke-width="1.6"/>
-            <text x="100" y="30" text-anchor="middle" fill="#2563EB" font-size="14.5" font-weight="800">1. AI 直接出初版</text>
-            <text x="100" y="53" text-anchor="middle" fill="#525965" font-size="12">零基础直接进场开打</text>
-            <text x="100" y="73" text-anchor="middle" fill="#525965" font-size="12">对着生成代码让 AI 讲语法</text>
+          <g transform="translate(178,168)">
+            <rect x="0" y="0" width="200" height="86" rx="10" fill="#fff" stroke="#8FAEFF" stroke-width="1.6"/>
+            <text x="100" y="28" text-anchor="middle" fill="#2563EB" font-size="14" font-weight="800">1. AI 直接出初版</text>
+            <text x="100" y="51" text-anchor="middle" fill="#525965" font-size="12">零基础直接进场开打</text>
+            <text x="100" y="71" text-anchor="middle" fill="#525965" font-size="12">对着生成代码让 AI 讲语法</text>
+            <line x1="208" y1="43" x2="246" y2="43" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arrInd)"/>
 
-            <line x1="208" y1="44" x2="246" y2="44" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arrInd)"/>
+            <rect x="256" y="0" width="200" height="86" rx="10" fill="#fff" stroke="#7B7CE6" stroke-width="1.6"/>
+            <text x="356" y="28" text-anchor="middle" fill="#4338CA" font-size="14" font-weight="800">2. 看日志与真机跑分</text>
+            <text x="356" y="51" text-anchor="middle" fill="#525965" font-size="12">基本不看传统说明书</text>
+            <text x="356" y="71" text-anchor="middle" fill="#525965" font-size="12">特性与 API 坑在开发中撞出</text>
+            <line x1="464" y1="43" x2="502" y2="43" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arrInd)"/>
 
-            <rect x="256" y="0" width="200" height="88" rx="10" fill="#fff" stroke="#7B7CE6" stroke-width="1.6"/>
-            <text x="356" y="30" text-anchor="middle" fill="#4338CA" font-size="14.5" font-weight="800">2. 看日志与真机跑分</text>
-            <text x="356" y="53" text-anchor="middle" fill="#525965" font-size="12">基本不看传统说明书</text>
-            <text x="356" y="73" text-anchor="middle" fill="#525965" font-size="12">特性与 API 坑全在开发中撞出</text>
+            <rect x="512" y="0" width="190" height="86" rx="10" fill="#fff" stroke="#9D7BE8" stroke-width="1.6"/>
+            <text x="607" y="28" text-anchor="middle" fill="#6D28D9" font-size="14" font-weight="800">3. 倒查 AI 犯错日志</text>
+            <text x="607" y="51" text-anchor="middle" fill="#525965" font-size="12">审计卡分与突发猛进节点</text>
+            <text x="607" y="71" text-anchor="middle" fill="#525965" font-size="12">精准定位底层规律</text>
+            <line x1="710" y1="43" x2="748" y2="43" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arrInd)"/>
 
-            <line x1="464" y1="44" x2="502" y2="44" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arrInd)"/>
-
-            <rect x="512" y="0" width="190" height="88" rx="10" fill="#fff" stroke="#9D7BE8" stroke-width="1.6"/>
-            <text x="607" y="30" text-anchor="middle" fill="#6D28D9" font-size="14.5" font-weight="800">3. 倒查 AI 犯错日志</text>
-            <text x="607" y="53" text-anchor="middle" fill="#525965" font-size="12">审计卡分与突发猛进节点</text>
-            <text x="607" y="73" text-anchor="middle" fill="#525965" font-size="12">精准定位底层规律</text>
-
-            <line x1="710" y1="44" x2="748" y2="44" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arrInd)"/>
-
-            <rect x="758" y="0" width="196" height="88" rx="10" fill="#22262F"/>
-            <text x="856" y="30" text-anchor="middle" fill="#A5B4FC" font-size="14.5" font-weight="800">4. 反向沉淀底层认知</text>
-            <text x="856" y="53" text-anchor="middle" fill="#E2E8F0" font-size="12">建立个人底层知识库</text>
-            <text x="856" y="73" text-anchor="middle" fill="#E2E8F0" font-size="12">成为 80%→极限的冲顶杠杆</text>
+            <rect x="758" y="0" width="196" height="86" rx="10" fill="#22262F"/>
+            <text x="856" y="28" text-anchor="middle" fill="#A5B4FC" font-size="14" font-weight="800">4. 反向沉淀底层认知</text>
+            <text x="856" y="51" text-anchor="middle" fill="#E2E8F0" font-size="12">建立个人底层知识库</text>
+            <text x="856" y="71" text-anchor="middle" fill="#E2E8F0" font-size="12">成为 80%→极限的冲顶杠杆</text>
           </g>
         </svg>
       </div>
-      <!-- Bottom: 3 Evidence Quotes -->
+      <!-- Bottom: 3 Evidence Cards (Big Lead + Detailed Reasoning & Quotes) -->
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw;flex:0 0 auto">
-        <div class="card" style="padding:1.4vh 1.2vw">
+        <div class="card" style="padding:1.3vh 1.2vw;display:flex;flex-direction:column;gap:.55vh">
           <span class="tag blue">零基础直接进场</span>
-          <div style="font-size:var(--fs-body);line-height:1.5;color:var(--ink-2);margin-top:.8vh">二等奖队伍坦言<span class="hl">“一开始连 FP32/FP16 都不知道就开打”</span>；南理工团队先让 Agent 生成初版，再对着代码学语法。</div>
-          <div class="src-tag" style="margin-top:.6vh">[AI录音笔 14:03 · 08:26; 算子&amp;CANNBot 05]</div>
+          <div class="ev-lead">绝大多数选手仅接触 2–6 个月，由 AI 直接带入门</div>
+          <div class="ev-detail">二等奖队伍坦言<span class="hl">“一开始连 FP32/FP16 都不知道就开打”</span>；南理工团队采用“先让 Agent 生成初版，再对着代码让 AI 逐行讲语法”。</div>
+          <div class="src-tag">[AI录音笔 14:03 · 08:26; 算子&amp;CANNBot 05 · 04:00]</div>
         </div>
-        <div class="card" style="padding:1.4vh 1.2vw">
+        <div class="card" style="padding:1.3vh 1.2vw;display:flex;flex-direction:column;gap:.55vh">
           <span class="tag indigo">基本不看传统说明书</span>
-          <div style="font-size:var(--fs-body);line-height:1.5;color:var(--ink-2);margin-top:.8vh">冠军直言<span class="hl">“文档说白了就是看说明书，我现在基本不看”</span>；电科/南航总结“一上来就是 AI，入门就接近精通”。</div>
-          <div class="src-tag" style="margin-top:.6vh">[UCD2 · 01:58–02:15; 昇腾CANN开发体验调研 · 16:05]</div>
+          <div class="ev-lead">硬件特性与 API 坑是在开发试错中“撞出来”的</div>
+          <div class="ev-detail">冠军直言<span class="hl">“文档说白了就是看说明书，我现在基本不看”</span>；电科/南航总结“一上来就是 AI，入门就接近精通”，系统通读文档已成过去式。</div>
+          <div class="src-tag">[UCD2 · 01:58–02:15; 昇腾CANN开发体验调研 · 16:05]</div>
         </div>
-        <div class="card" style="padding:1.4vh 1.2vw">
-          <span class="tag purple">底层认知成为冲顶杠杆</span>
-          <div style="font-size:var(--fs-body);line-height:1.5;color:var(--ink-2);margin-top:.8vh">前五选手通过<span class="hl">倒查 AI 犯错与突发猛进的日志</span>，在纠偏过程中反向沉淀个人底层硬件知识库。</div>
-          <div class="src-tag" style="margin-top:.6vh">[UCD2 · 15:29–16:33]</div>
+        <div class="card" style="padding:1.3vh 1.2vw;display:flex;flex-direction:column;gap:.55vh">
+          <span class="tag purple">底层认知迁移为冲顶杠杆</span>
+          <div class="ev-lead">并非不要底层知识，而是从“入场前”移到“冲顶期”</div>
+          <div class="ev-detail">前五选手通过<span class="hl">倒查 AI 犯错与突发猛进的日志</span>，在纠偏过程中反向沉淀个人底层知识库，成为突破 80%→T-best 的决定性杠杆。</div>
+          <div class="src-tag">[UCD2 · 15:29–16:33]</div>
         </div>
       </div>
     
@@ -968,75 +973,83 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="verdict">
         <span class="vk">战略推论</span>
-        <span class="vv">开发者必然追随外部最强模型，<b>封闭做黑盒 Bot 必然留不住高阶开发者</b>；唯有将 CANN 能力开放为<b>标准原子底座</b>，才能让任何外部最强模型无缝为昇腾生态干活。</span>
+        <span class="vv">开发者一定会追着外部最强基模跑，<b>封闭做黑盒 Bot 必然留不住高阶开发者</b>；唯有把 CANN 能力开放为<b>标准原子底座</b>，才能让任何外部最强模型都无缝为昇腾生态干活。</span>
       </div>
       <div class="split-lr r55">
-        <!-- Left: Triad Interaction Architecture SVG -->
-        <div class="card col-stack" style="justify-content:space-between">
-          <span class="tag indigo">开发者与 CANN 之间已多出一层“外部最强 AI 中介”</span>
+        <!-- Left: Triad Interaction Architecture SVG + Why Open Base -->
+        <div class="card col-stack" style="justify-content:space-between;gap:.9vh">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="tag indigo">交互架构变迁：开发者 ↔ 外部强 AI 中介 ↔ CANN 底座</span>
+          </div>
           <div class="svg-box">
-            <svg viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 540 275" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="p07ai" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2F6FED"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient>
                 <marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
               </defs>
               <!-- Node 1: Developer -->
-              <rect x="135" y="8" width="270" height="62" rx="14" fill="#22262F"/>
-              <text x="270" y="35" text-anchor="middle" fill="#fff" font-size="15.5" font-weight="800">开发者（人 + 工程编排）</text>
-              <text x="270" y="55" text-anchor="middle" fill="#94A3B8" font-size="11.5">愿自费 $100×2 追随外部最强基模</text>
+              <rect x="125" y="6" width="290" height="54" rx="12" fill="#22262F"/>
+              <text x="270" y="29" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">开发者（人 + 工程编排）</text>
+              <text x="270" y="48" text-anchor="middle" fill="#94A3B8" font-size="11">愿自费 $100×2 追随外部最强基模</text>
 
-              <!-- Bi-arrow -->
-              <line x1="270" y1="74" x2="270" y2="112" stroke="#5B5BD6" stroke-width="2.4" marker-end="url(#arr7)"/>
-              <rect x="285" y="81" width="160" height="22" rx="11" fill="#ECECFB"/>
-              <text x="365" y="96" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="700">被迫补课①：Agent 协作工程</text>
+              <line x1="270" y1="62" x2="270" y2="92" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr7)"/>
+              <rect x="284" y="66" width="166" height="20" rx="10" fill="#ECECFB"/>
+              <text x="367" y="80" text-anchor="middle" fill="#4338CA" font-size="10.5" font-weight="700">被迫补课①：Agent 协作工程</text>
 
               <!-- Node 2: External Strong Model Intermediary -->
-              <rect x="30" y="118" width="480" height="82" rx="16" fill="url(#p07ai)"/>
-              <text x="270" y="146" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">外部最强 AI 中介（Gemini / Antigravity &gt; Codex）</text>
-              <text x="270" y="169" text-anchor="middle" fill="rgba(255,255,255,.9)" font-size="12">主动打几百个消融探针 · 强模型主代理 + DeepSeek 子代理混编</text>
-              <text x="270" y="188" text-anchor="middle" fill="rgba(255,255,255,.78)" font-size="11">甚至将内部 API 中转接入 DeepSeek Harness</text>
+              <rect x="24" y="96" width="492" height="74" rx="14" fill="url(#p07ai)"/>
+              <text x="270" y="121" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">外部最强 AI 中介（Gemini / Antigravity &gt; Codex）</text>
+              <text x="270" y="142" text-anchor="middle" fill="rgba(255,255,255,.92)" font-size="11.5">主动打几百个消融探针 · 强模型主代理 + DeepSeek 子代理混编</text>
+              <text x="270" y="159" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="11">甚至将内部 API 中转接入 DeepSeek Harness</text>
 
-              <!-- Down arrow -->
-              <line x1="270" y1="204" x2="270" y2="244" stroke="#5B5BD6" stroke-width="2.4" marker-end="url(#arr7)"/>
-              <rect x="285" y="212" width="174" height="22" rx="11" fill="#F3E8FF"/>
-              <text x="372" y="227" text-anchor="middle" fill="#6D28D9" font-size="11" font-weight="700">被迫补课②：CANN 知识与 CLI</text>
+              <line x1="270" y1="172" x2="270" y2="204" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr7)"/>
+              <rect x="284" y="177" width="176" height="20" rx="10" fill="#F3E8FF"/>
+              <text x="372" y="191" text-anchor="middle" fill="#6D28D9" font-size="10.5" font-weight="700">被迫补课②：CANN 知识与 CLI</text>
 
               <!-- Node 3: CANN Open Base -->
-              <rect x="30" y="250" width="480" height="70" rx="14" fill="#fff" stroke="#5B5BD6" stroke-width="1.8" stroke-dasharray="6 4"/>
-              <text x="270" y="278" text-anchor="middle" fill="#16191E" font-size="15.5" font-weight="800">CANN 开放原子底座（目标形态）</text>
-              <text x="270" y="302" text-anchor="middle" fill="#525965" font-size="12.5">轻量 CLI 操作 + 按型号索引实战知识 + AI 可读真机反馈</text>
+              <rect x="24" y="208" width="492" height="60" rx="12" fill="#fff" stroke="#5B5BD6" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <text x="270" y="233" text-anchor="middle" fill="#16191E" font-size="14.5" font-weight="800">CANN 开放原子底座（目标形态 · 供集成）</text>
+              <text x="270" y="254" text-anchor="middle" fill="#525965" font-size="11.5">轻量 CLI 操作 + 按型号索引实战知识 + AI 可读真机反馈</text>
             </svg>
+          </div>
+          <div class="ev-block" style="background:rgba(236,236,251,.55);border-color:rgba(91,91,214,.25)">
+            <div class="ev-lead" style="font-size:var(--fs-sm);color:#3730A3">为什么这直接决定了必须开放原子底座？</div>
+            <div class="ev-detail">易用性评估对象已从“人”转向<b>“人 + AI 中介”</b>。高阶用户今天用 Gemini，明天会迁向更强模型；若官方只做封闭黑盒 Bot，反而阻断外部强模型接入，用户只能在两边被迫自建脚手架。</div>
           </div>
         </div>
 
-        <!-- Right: Model Gap Visual + Evidence -->
-        <div class="col-stack">
-          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="tag blue">强基模实测代差</span>
-              <span class="src-tag">[算子&amp;CANNBot 03 · 04:08–04:40; UCD8]</span>
+        <!-- Right: Model Gap Visual + Complete Evidence Chain -->
+        <div class="card col-stack" style="justify-content:space-between;gap:.9vh">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="tag blue">强基模实测代差：Gemini &gt; Codex &gt;&gt; CANNBot</span>
+            <span class="src-tag">[算子03 · 04:08–05:03; UCD8; UCD1; UCD4]</span>
+          </div>
+          <svg viewBox="0 0 560 138" style="width:100%;height:auto;display:block;flex:0 0 auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="256" height="126" rx="12" fill="#F4F5F8" stroke="#DCE0E7"/>
+            <text x="20" y="30" fill="#525965" font-size="13" font-weight="700">Codex（实测对照）</text>
+            <text x="20" y="74" fill="#525965" font-size="34" font-weight="300" font-family="Inter,sans-serif">+10<tspan font-size="15" font-weight="600"> 分</tspan></text>
+            <rect x="20" y="88" width="220" height="8" rx="4" fill="#E2E6EE"/>
+            <rect x="20" y="88" width="55" height="8" rx="4" fill="#9BA5B4"/>
+            <text x="20" y="116" fill="#64748B" font-size="11.5" font-weight="600">耗时 5 天 · 弱模型易在局部死循环</text>
+
+            <text x="280" y="75" text-anchor="middle" fill="#5B5BD6" font-size="17" font-weight="800">VS</text>
+
+            <rect x="300" y="6" width="256" height="126" rx="12" fill="url(#p07ai)"/>
+            <text x="316" y="30" fill="rgba(255,255,255,.88)" font-size="13" font-weight="700">Gemini / Antigravity</text>
+            <text x="316" y="74" fill="#fff" font-size="34" font-weight="800" font-family="Inter,sans-serif">+40<tspan font-size="15" font-weight="600"> 分</tspan></text>
+            <rect x="316" y="88" width="220" height="8" rx="4" fill="rgba(255,255,255,.22)"/>
+            <rect x="316" y="88" width="220" height="8" rx="4" fill="#42D4B8"/>
+            <text x="316" y="116" fill="#fff" font-size="11.5" font-weight="700">仅用 1 天 · “用上它基本已经赢了一半”</text>
+          </svg>
+
+          <div class="col-stack" style="gap:.8vh;flex:1;justify-content:center">
+            <div class="ev-block">
+              <div class="ev-lead">① 强基模拉开代差：主动打百个探针 vs 局部死循环</div>
+              <div class="ev-detail">“所有队基本都在用 Gemini，写算子比 Codex 强非常多” <span class="src-tag">[算子03]</span>；强基模会<b>主动打几百个探针做消融</b>定位瓶颈 <span class="src-tag">[UCD8 · 00:28]</span>，而 CANNBot“能算出硬件理论极限，但写不出来” <span class="src-tag">[AI录音笔 12:00 · 13:00]</span>。</div>
             </div>
-            <svg viewBox="0 0 560 175" style="width:100%;height:auto;display:block;margin:.6vh 0" xmlns="http://www.w3.org/2000/svg">
-              <!-- Comparison bar: Codex vs Gemini -->
-              <rect x="6" y="14" width="256" height="148" rx="14" fill="#F4F5F8" stroke="#DCE0E7"/>
-              <text x="24" y="42" fill="#525965" font-size="13.5" font-weight="700">Codex（实测对照）</text>
-              <text x="24" y="92" fill="#525965" font-size="38" font-weight="300" font-family="Inter,sans-serif">+10<tspan font-size="16" font-weight="600"> 分</tspan></text>
-              <rect x="24" y="108" width="218" height="10" rx="5" fill="#E2E6EE"/>
-              <rect x="24" y="108" width="54" height="10" rx="5" fill="#9BA5B4"/>
-              <text x="24" y="142" fill="#64748B" font-size="12.5" font-weight="600">耗时 5 天 · 局部微调较慢</text>
-
-              <text x="280" y="95" text-anchor="middle" fill="#5B5BD6" font-size="18" font-weight="800">VS</text>
-
-              <rect x="298" y="14" width="256" height="148" rx="14" fill="url(#p07ai)"/>
-              <text x="316" y="42" fill="rgba(255,255,255,.88)" font-size="13.5" font-weight="700">Gemini / Antigravity</text>
-              <text x="316" y="92" fill="#fff" font-size="38" font-weight="800" font-family="Inter,sans-serif">+40<tspan font-size="16" font-weight="600"> 分</tspan></text>
-              <rect x="316" y="108" width="218" height="10" rx="5" fill="rgba(255,255,255,.22)"/>
-              <rect x="316" y="108" width="218" height="10" rx="5" fill="#42D4B8"/>
-              <text x="316" y="142" fill="#fff" font-size="12.5" font-weight="700">仅用 1 天 · “用上它基本赢了一半”</text>
-            </svg>
-            <div class="clean-list">
-              <div class="clean-li"><span><b>一边倒格局</b>：“了解到的所有队基本都在用 Gemini，写算子比 Codex 强非常多”。</span></div>
-              <div class="clean-li"><span><b>强付费意愿</b>：学生愿自费充两个 <b>$100 Pro 套餐</b>，并普遍采用强/弱模型混编降本。</span></div>
+            <div class="ev-block">
+              <div class="ev-lead">② 强付费意愿 + 多模型混编与 API 中转成常态</div>
+              <div class="ev-detail">学生愿自费充两个 <b>$100 Pro 套餐</b> <span class="src-tag">[UCD1 · 02:55]</span>；普遍采用<b>“强模型主代理定方向 + 便宜/免费模型（DeepSeek）子代理跑执行”</b> <span class="src-tag">[UCD4 · 00:21]</span>，甚至将华为内部 API 中转接入 DeepSeek Harness <span class="src-tag">[算子03 · 05:03]</span>。</div>
             </div>
           </div>
         </div>
@@ -1242,6 +1255,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
+      <div class="verdict">
+        <span class="vk">协同演进</span>
+        <span class="vv">单一对话无法支撑高强度算子调优，头部选手已演进为<b>“主从多 Agent 并发 + 异构多模型混编”</b>，用代码 Commit 与真机跑分取代低效自然语言汇报。</span>
+      </div>
       <div class="split-lr l60">
         <!-- Left: Native SVG Commander-Worker-Reviewer-Watchdog Topology -->
         <div class="card col-stack" style="justify-content:space-between">
@@ -1306,32 +1323,38 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </div>
         </div>
 
-        <!-- Right: Heterogeneous Model Routing + Supervision -->
+        <!-- Right: Heterogeneous Model Routing + Supervision (Rich Reasoning) -->
         <div class="col-stack">
-          <div class="card col-stack" style="flex:1.1;justify-content:space-between">
-            <span class="tag blue">异构多模型混编：降本增效成常态</span>
-            <svg viewBox="0 0 420 170" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="10" width="408" height="58" rx="12" fill="#22262F"/>
-              <text x="24" y="35" fill="#93C5FD" font-size="13.5" font-weight="800">主代理 Commander · 最强基模（Gemini）</text>
-              <text x="24" y="54" fill="#CBD5E1" font-size="11.5">负责架构拆解、性能诊断与方向决策（高智商高单价）</text>
+          <div class="card col-stack" style="flex:1.15;justify-content:space-between;gap:.7vh">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="tag blue">异构多模型混编：降本增效成常态</span>
+              <span class="src-tag">[UCD4 · 00:21–00:47; 算子03 · 05:03]</span>
+            </div>
+            <svg viewBox="0 0 420 156" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="408" height="54" rx="12" fill="#22262F"/>
+              <text x="22" y="29" fill="#93C5FD" font-size="13" font-weight="800">主代理 Commander · 最强基模（Gemini）</text>
+              <text x="22" y="48" fill="#CBD5E1" font-size="11">负责架构拆解、性能诊断与方向决策（高智商高单价）</text>
 
-              <path d="M110,68 L110,98 M310,68 L310,98" stroke="#5B5BD6" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M110,60 L110,88 M310,60 L310,88" stroke="#5B5BD6" stroke-width="2" stroke-dasharray="4 3"/>
 
-              <rect x="6" y="102" width="194" height="60" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
-              <text x="103" y="128" text-anchor="middle" fill="#3730A3" font-size="13" font-weight="800">DeepSeek / Codex 子代理</text>
-              <text x="103" y="148" text-anchor="middle" fill="#525965" font-size="11">便宜/免费模型批量跑具体执行</text>
+              <rect x="6" y="92" width="194" height="58" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+              <text x="103" y="116" text-anchor="middle" fill="#3730A3" font-size="12.5" font-weight="800">DeepSeek / Codex 子代理</text>
+              <text x="103" y="136" text-anchor="middle" fill="#525965" font-size="11">便宜/免费模型批量跑具体执行</text>
 
-              <rect x="220" y="102" width="194" height="60" rx="12" fill="#ECFEFF" stroke="#A5F3FC"/>
-              <text x="317" y="128" text-anchor="middle" fill="#0E7490" font-size="13" font-weight="800">内部 API 中转 Harness</text>
-              <text x="317" y="148" text-anchor="middle" fill="#525965" font-size="11">把华为内部 API 接入 DeepSeek</text>
+              <rect x="220" y="92" width="194" height="58" rx="12" fill="#ECFEFF" stroke="#A5F3FC"/>
+              <text x="317" y="116" text-anchor="middle" fill="#0E7490" font-size="12.5" font-weight="800">内部 API 中转 Harness</text>
+              <text x="317" y="136" text-anchor="middle" fill="#525965" font-size="11">把华为内部 API 接入 DeepSeek</text>
             </svg>
-            <div class="src-tag">[UCD4 · 00:21–00:47; 算子&amp;CANNBot 03 · 05:03]</div>
+            <div class="ev-detail">用最聪明的 Gemini 定方向，把大量试错与代码改写分发给便宜/免费的 DeepSeek 或 Codex 子代理；甚至将华为内部 API 中转接入 DeepSeek Harness，最大化主代理思考配额。</div>
           </div>
 
-          <div class="card" style="flex:.85;display:flex;flex-direction:column;justify-content:center;gap:.8vh">
-            <span class="tag purple">多会话监管补位</span>
-            <div style="font-size:var(--fs-body);line-height:1.52;color:var(--ink-2)">针对 Antigravity <span class="hl">隐藏思维链、过程难监管</span> 的短板，选手另开独立会话<b>每 5 分钟自动巡检并汇总状态</b>，避免子任务跑偏耗尽配额。</div>
-            <div class="src-tag">[UCD8 · 00:53–01:16]</div>
+          <div class="card" style="flex:.85;display:flex;flex-direction:column;justify-content:center;gap:.6vh">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="tag purple">多会话监管补位</span>
+              <span class="src-tag">[UCD8 · 00:53–01:16]</span>
+            </div>
+            <div class="ev-lead">针对隐藏思维链难监管短板，每 5 分钟独立巡检</div>
+            <div class="ev-detail">Antigravity 隐藏中间思维链导致子任务状态黑盒，选手被迫另开独立会话<b>每 5 分钟巡检汇总一次进度</b>，防止子代理跑偏耗尽配额。</div>
           </div>
         </div>
       </div>
@@ -1354,7 +1377,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vv">保持项目线索、长周期记忆与无损上下文接力，本应是 <b>Agent 原生 Harness 能力</b>，目前却被迫由竞赛选手自行编写 Hook 兜底。 <span class="src-tag" style="color:rgba(255,255,255,.55)">[UCD2 · 06:43–07:48]</span></span>
       </div>
       <!-- Main SVG: Pain vs Self-built Handoff Lifecycle SVG -->
-      <div class="card svg-box" style="flex:1.25;padding:1.6vh 1.5vw">
+      <div class="card svg-box" style="flex:1.1;padding:1.3vh 1.4vw">
         <svg viewBox="0 0 1160 330" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p10bar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#39B982"/><stop offset="68%" stop-color="#F4B450"/><stop offset="100%" stop-color="#F05A68"/></linearGradient>
@@ -1421,6 +1444,16 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="989" y="94" text-anchor="middle" fill="#42D4B8" font-size="11.5" font-weight="700">长周期探索连续不丢题</text>
           </g>
         </svg>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:1.2vw;flex:0 0 auto">
+        <div class="ev-block" style="background:rgba(255,241,242,.78);border-color:#FECDD3">
+          <div class="ev-lead" style="color:#BE123C">痛点机制：自动压缩保留的都是无关信息，“直接把题目忘了”</div>
+          <div class="ev-detail">长周期算子调优极易打满上下文，Antigravity 从 900K 自动压到 25K 后丢失核心约束与历史尝试，导致 Agent 原地打转、重复踩坑。<span class="src-tag"> [UCD2 · 06:16–06:43]</span></div>
+        </div>
+        <div class="ev-block" style="background:rgba(236,236,251,.62);border-color:rgba(91,91,214,.25)">
+          <div class="ev-lead" style="color:#3730A3">工程解法：800K 强制写 5 项结构化 Handoff，850K Kill 重启接棒</div>
+          <div class="ev-detail">监控 Hook 强制 Worker 交接<b>“改了什么文件 · 做了什么尝试 · 提分多少 · 踩过什么坑 · 下一步怎么做”</b>，全新 0K Worker 读档接力，实现“永不压缩”。<span class="src-tag"> [UCD2 · 06:43–07:48]</span></div>
+        </div>
       </div>
     
     </div>
@@ -1539,6 +1572,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
+      <div class="verdict">
+        <span class="vk">人机闭环</span>
+        <span class="vv">高阶选手绝非无脑盲试，而是形成<b>“先跑 5–10 轮观测现象 → 动态调工程 / 鱼骨图捞分支 / 打探针实测 → 倒查日志沉淀底层认知”</b>的闭环。</span>
+      </div>
       <div class="split-lr r55">
         <!-- Left: 3-Step Closed-Loop Cycle SVG -->
         <div class="card col-stack" style="justify-content:space-between">
@@ -1642,10 +1679,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
     <div class="body-area">
 
       <!-- Top positive recognition bar -->
-      <div class="card" style="flex:0 0 auto;padding:1.25vh 1.4vw;background:linear-gradient(95deg,rgba(236,253,245,.86),rgba(255,255,255,.72));border-color:#A7F3D0;display:flex;align-items:center;justify-content:space-between;gap:1.2vw">
+      <div class="card" style="flex:0 0 auto;padding:1.15vh 1.4vw;background:linear-gradient(95deg,rgba(236,253,245,.86),rgba(255,255,255,.72));border-color:#A7F3D0;display:flex;align-items:center;justify-content:space-between;gap:1.2vw">
         <div style="display:flex;align-items:center;gap:.9vw">
           <span class="tag green">正向认可 · 6–8 分</span>
-          <span style="font-size:var(--fs-body);color:var(--ink)">作为华为生态一站式入门入口，<b>查仓内基础知识、梳理算子公式与接口流程</b>能切实省时间。</span>
+          <span style="font-size:var(--fs-body);color:var(--ink)">作为华为生态一站式入门入口，<b>查仓内基础知识、梳理算子公式与接口流程</b>能切实省时间；但 4 大工程短板使其难以留住主力开发。</span>
         </div>
         <span class="src-tag">[算子&amp;CANNBot 02 / 06]</span>
       </div>
@@ -1693,20 +1730,20 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
         <!-- Right: Other 3 High-Frequency Shortcomings -->
         <div class="col-stack">
-          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.6vh">
-            <span class="tag orange">短板 ② · 基模上限不足</span>
-            <div style="font-size:var(--fs-body);color:var(--ink-2);line-height:1.48"><span class="hl">“能算出硬件理论极限，但就是写不出来”</span>——缺乏主动打探针做消融的深度推理力。</div>
-            <div class="src-tag">[AI录音笔 12:00 · 13:00]</div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5vh">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag orange">短板 ② · 基模上限不足</span><span class="src-tag">[AI录音笔 12:00 · 13:00]</span></div>
+            <div class="ev-lead">“能算出硬件理论极限在哪，但就是写不出来”</div>
+            <div class="ev-detail">缺乏强基模的主动打探针消融推理力，遇到复杂优化易陷入局部微调死循环，无法替代外部强模型。</div>
           </div>
-          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.6vh">
-            <span class="tag purple">短板 ③ · 模式同质 + 调优保守黑盒</span>
-            <div style="font-size:var(--fs-body);color:var(--ink-2);line-height:1.48"><code>plan</code> 与 <code>算子</code> 模式无感知差异；调优过于保守，缺乏透明决策过程与人工 Checkpoint。</div>
-            <div class="src-tag">[AI录音笔 12:00 · 09:56; 算子06 · 02:41–04:53]</div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5vh">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag purple">短板 ③ · 模式同质 + 调优保守黑盒</span><span class="src-tag">[12:00 · 09:56; 算子06]</span></div>
+            <div class="ev-lead"><code>plan</code> 与 <code>算子</code> 模式无感知差异，调优过程不透明</div>
+            <div class="ev-detail">优化策略过于保守，且缺少透明的中间决策依据与人工介入 Checkpoint，开发者无法判断它在试什么。</div>
           </div>
-          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.6vh">
-            <span class="tag neutral">短板 ④ · 新版交互变繁琐</span>
-            <div style="font-size:var(--fs-body);color:var(--ink-2);line-height:1.48">1.2.x 版本需<b>先登录再创建会话</b>，启动路径较旧版明显变重，增加入门摩擦。</div>
-            <div class="src-tag">[算子&amp;CANNBot 01 · 05:14]</div>
+          <div class="card" style="flex:.85;display:flex;flex-direction:column;justify-content:center;gap:.5vh">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag neutral">短板 ④ · 新版交互变繁琐</span><span class="src-tag">[算子&amp;CANNBot 01 · 05:14]</span></div>
+            <div class="ev-lead">1.2.x 须“先登录再建会话”，启动路径重于旧版</div>
+            <div class="ev-detail">相比旧版即开即用，新版额外登录步骤增加了新手首次试用的操作摩擦。</div>
           </div>
         </div>
       </div>
@@ -1880,17 +1917,22 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </div>
         </div>
 
-        <!-- Right: 3 Evidence Cards -->
+        <!-- Right: 3 Evidence Cards (Big Lead + Detailed Reasoning) -->
         <div class="col-stack">
-          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.7vh">
-            <span class="tag red">“0 Skill”呼声强烈</span>
-            <div style="font-size:var(--fs-body);line-height:1.5;color:var(--ink-2)">总决赛冠军提出 <span class="hl-red">“0 Skill, 0 MCP”</span>，认为强模型下给死板 Skill 反而是干扰；多队印证“规定太细 AI 就写死了”。</div>
-            <div class="src-tag">[UCD2 · 04:22; AI录音笔 13:43; 昇腾CANN · 31:28]</div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.55vh">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag red">“0 Skill”呼声与实测天花板</span><span class="src-tag">[UCD2 · 04:22; UCD4 · 05:10]</span></div>
+            <div class="ev-lead">死板 Skill 对强模型是干扰，实测 60%–70% 即触顶</div>
+            <div class="ev-detail">冠军提出 <span class="hl-red">“0 Skill, 0 MCP”</span>，多队印证“规定太细 AI 就写死了”；实测摘取 CANNBot 调优 Skill 接到 Codex，<b>最多从 50% 提到 60%–70% 即卡死</b>。</div>
           </div>
-          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.7vh">
-            <span class="tag orange">现存 Skill 质量堪忧</span>
-            <div style="font-size:var(--fs-body);line-height:1.5;color:var(--ink-2)"><code>cannbot-skills</code> 包含大量<b>过时、理想化、相互矛盾且未经真机实测</b>的内容，既浪费 Token 又反向误导模型。</div>
-            <div class="src-tag">[昇腾CANN开发体验调研 · 04:47–06:16]</div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.55vh">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag orange">现存 Skill 质量堪忧</span><span class="src-tag">[昇腾CANN · 04:47–06:16]</span></div>
+            <div class="ev-lead"><code>cannbot-skills</code> 含大量过时、矛盾且未实测条目</div>
+            <div class="ev-detail">理想化规则未经过真机实测验证，既大量消耗上下文 Token，又在关键优化决策时反向误导强模型。</div>
+          </div>
+          <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.55vh;background:rgba(236,236,251,.65);border-color:rgba(91,91,214,.28)">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="tag indigo">Bitter Lesson 两阶段分化</span><span class="src-tag">[PyPTO 交流; 昇腾算子 · 08:37]</span></div>
+            <div class="ev-lead">0→80% 剪枝省 Token，80%→99% 退回底层客观事实</div>
+            <div class="ev-detail">常规开发期 Skill 可加速初版并省 Token；但进入冲顶期必须移除人类预设套路，让 AI 直接面对真机反馈与硬件规律。</div>
           </div>
         </div>
       </div>
@@ -1908,6 +1950,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
+      <div class="verdict">
+        <span class="vk">操作底座</span>
+        <span class="vv">网页操作慢且消耗 AI Token，开发者已<b>全员自封本地 CLI</b>，并明确偏好<b>“轻量 CLI &gt; 重配置 MCP &gt; 网页 UI”</b>。</span>
+      </div>
       <div class="split-lr eq">
         <!-- Left: Preference Staircase SVG (CLI > Managed MCP > Web UI) -->
         <div class="card col-stack" style="justify-content:space-between">
@@ -1976,9 +2022,9 @@ body.overview #panel,body.overview #toggle{display:none!important}
               </g>
             </svg>
           </div>
-          <div class="quote-bar">
-            核心目标：<b>“消除 AI 的 dirty work，让 100% 的 Token 都用于思考。”</b>
-            <span class="qs">[UCD2 · 10:43–11:50]</span>
+          <div class="ev-block" style="background:rgba(236,236,251,.55);border-color:rgba(91,91,214,.25)">
+            <div class="ev-lead">“消除 AI 的 dirty work，让 100% Token 都用于思考”</div>
+            <div class="ev-detail">冠军、前五、UCD4、UCD8 等多组选手均自行抓接口/传 Cookie 封装本地命令；并明确反馈<b>自配 MCP 服务太重、不够顺手</b>，更期待类抖音 CLI 的官方轻量命令行或托管 MCP。<span class="src-tag"> [UCD2 · 10:43; UCD4 · 16:41]</span></div>
           </div>
         </div>
       </div>
@@ -2001,7 +2047,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vv">最大知识效率杀手不是“没做”，而是<b>入口极度分散、SPA 网页面向人而非 AI、长文档极耗 Token</b>。 <span class="src-tag" style="color:rgba(255,255,255,.55)">[UCD4 · 06:30; 昇腾CANN · 06:35, 28:36]</span></span>
       </div>
       <!-- Main SVG: "Hidden Assets & SPA Wall" vs "AI-Ready Structured Retrieval" -->
-      <div class="card svg-box" style="flex:1.2;padding:1.6vh 1.5vw">
+      <div class="card svg-box" style="flex:1.05;padding:1.3vh 1.4vw">
         <svg viewBox="0 0 1160 285" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="arr17r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
@@ -2059,6 +2105,16 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="718" y="44" text-anchor="middle" fill="#525965" font-size="11">A2/A3 常见报错与精准解法</text>
           </g>
         </svg>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;flex:0 0 auto">
+        <div class="ev-block" style="background:rgba(255,241,242,.72);border-color:#FECDD3">
+          <div class="ev-lead" style="color:#BE123C">“藏太深”成全员最高频吐槽，部分文档自相矛盾</div>
+          <div class="ev-detail"><code>asc.gitcode.com</code>、硬件实现指南、寄存器读取工具与 <code>cannbot-knowledge</code> 等优质资产选手几乎全员不知情，“没主动把链接贴给 AI 时，它几乎检索不到”。<span class="src-tag"> [昇腾CANN · 25:50–26:59, 28:36]</span></div>
+        </div>
+        <div class="ev-block" style="background:rgba(236,253,245,.75);border-color:#A7F3D0">
+          <div class="ev-lead" style="color:#065F46">SPA 不可爬 + 长文档耗 Token → 渴求按需精简检索</div>
+          <div class="ev-detail">官网复杂 SPA 渲染导致外部 Agent 抓不到内容，自带助手偶发“假仓库”幻觉 <span class="src-tag">[UCD4 · 06:30]</span>；亟需按芯片型号与关键词返回精简、经实测验证的避坑片段。<span class="src-tag"> [昇腾CANN · 06:35–07:52]</span></div>
+        </div>
       </div>
     
     </div>
@@ -2324,6 +2380,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
+      <div class="verdict">
+        <span class="vk">入门断层</span>
+        <span class="vv">即使在用户愿意看的入门窗口期，现有教程仍存在<b>课程坡度跳跃、偏“使用者视角”、910B 部署门槛</b>三大断层，亟需一键上板的 0→1 开发者闭环。</span>
+      </div>
       <div class="split-lr l60">
         <!-- Left: Cliff vs Smooth Learning Curve SVG -->
         <div class="card col-stack" style="justify-content:space-between">
@@ -2401,6 +2461,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
+      <div class="verdict">
+        <span class="vk">框架摩擦</span>
+        <span class="vv"><code>torch_npu</code> 接口虽已由繁入简（7–9 分），但<b>前后端版本配套不透明、文档滞后于迭代、多技术路线并行</b>显著推高了维护与排查成本。</span>
+      </div>
       <div class="split-lr l60">
         <!-- Left: Version Mismatch & Diverging Tracks SVG -->
         <div class="card col-stack" style="justify-content:space-between">
@@ -2484,7 +2548,11 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="card svg-box" style="flex:1.18;padding:1.6vh 1.5vw">
+      <div class="verdict">
+        <span class="vk">留存警报</span>
+        <span class="vv">前沿开源与新资料聚焦 <b>950（Register-based）</b>，而高校手里只有 <b>910B/910C</b> 且 950 抢不到卡，种子开发者赛后极易切回 CUDA。</span>
+      </div>
+      <div class="card svg-box" style="flex:1.18;padding:1.4vh 1.5vw">
         <svg viewBox="0 0 1160 325" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p22g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4B8DFF"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient>
