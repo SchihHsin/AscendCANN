@@ -253,12 +253,14 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .pf-anchors{display:flex;flex-wrap:wrap;gap:.45vw}
 .pf-anchor{font-size:var(--fs-xs);font-weight:600;color:var(--ink-2);background:rgba(15,23,42,.045);border-radius:999px;padding:.22vh .6vw;white-space:nowrap}
 .pf-anchor b{color:var(--ink);font-weight:700}
-.pf-meters{display:grid;grid-template-columns:1fr 1fr;gap:.75vh 1.8vw}
-.pf-meter{display:flex;flex-direction:column;gap:.28vh}
+.pf-meters{display:grid;grid-template-columns:1fr 1fr;gap:1.05vh 2.2vw}
+.pf-meter{display:flex;flex-direction:column;gap:.45vh}
 .pf-meter-top{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);font-weight:700;color:var(--ink)}
 .pf-meter-lvl{color:var(--b);font-weight:800}
-.pf-mbar{height:7px;border-radius:999px;background:rgba(15,23,42,.08);overflow:hidden}
-.pf-mfill{height:100%;border-radius:999px;background:var(--b)}
+.pf-mbar{position:relative;height:4px;border-radius:999px;background:rgba(15,23,42,.09);margin:4px 6px}
+.pf-mbar::before{content:"";position:absolute;left:50%;top:-3px;width:1.5px;height:10px;background:rgba(15,23,42,.15);transform:translateX(-50%);border-radius:1px}
+.pf-mfill{height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--b) 24%,transparent),var(--b))}
+.pf-thumb{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--b);border:2.5px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 8px color-mix(in srgb,var(--b) 48%,rgba(15,23,42,.22))}
 
 .pf-r{display:flex;flex-direction:column;gap:1.2vh;min-height:0;min-width:0}
 .pf-top-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:1.2vw;flex:0 0 auto;min-height:0}
@@ -697,19 +699,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <div class="pf-meters">
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>并行计算与硬件基础</span><span class="pf-meter-lvl">极高（跨生态迁移）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:92%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:92%"></div><div class="pf-thumb" style="left:92%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>AI 编排依赖度</span><span class="pf-meter-lvl">中（初版辅助+人工点拨）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:52%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:52%"></div><div class="pf-thumb" style="left:52%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>底层硬件下探意愿</span><span class="pf-meter-lvl">极高（绕开高层直调 CCE）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:95%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:95%"></div><div class="pf-thumb" style="left:95%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>传统文档依赖度</span><span class="pf-meter-lvl">中低（重实测与版本表）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:38%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:38%"></div><div class="pf-thumb" style="left:38%"></div></div>
               </div>
             </div>
           </div>
@@ -822,19 +824,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <div class="pf-meters">
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>并行计算与硬件基础</span><span class="pf-meter-lvl">中（靠探针反推规律）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:55%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:55%"></div><div class="pf-thumb" style="left:55%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>AI 编排依赖度</span><span class="pf-meter-lvl">极高（全流程 Agent 工程化）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:98%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:98%"></div><div class="pf-thumb" style="left:98%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>底层硬件下探意愿</span><span class="pf-meter-lvl">高（为冲榜主动读真机数据）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:82%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:82%"></div><div class="pf-thumb" style="left:82%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>传统文档依赖度</span><span class="pf-meter-lvl">极低（不看说明书·自建 Wiki）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:15%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:15%"></div><div class="pf-thumb" style="left:15%"></div></div>
               </div>
             </div>
           </div>
@@ -946,19 +948,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <div class="pf-meters">
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>并行计算与硬件基础</span><span class="pf-meter-lvl">极低（0 基础直接起步）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:12%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:12%"></div><div class="pf-thumb" style="left:12%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>AI 编排依赖度</span><span class="pf-meter-lvl">极高（完全由 AI 带入门）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:92%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:92%"></div><div class="pf-thumb" style="left:92%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>底层硬件下探意愿</span><span class="pf-meter-lvl">低（先求跑通看结果）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:18%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:18%"></div><div class="pf-thumb" style="left:18%"></div></div>
               </div>
               <div class="pf-meter">
                 <div class="pf-meter-top"><span>入门教程与版本指引依赖</span><span class="pf-meter-lvl">极高（急需平滑阶梯）</span></div>
-                <div class="pf-mbar"><div class="pf-mfill" style="width:95%"></div></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:95%"></div><div class="pf-thumb" style="left:95%"></div></div>
               </div>
             </div>
           </div>
