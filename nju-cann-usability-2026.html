@@ -1079,86 +1079,104 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">架构推论</span>
         <span class="vv">交互对象已从“人”转向<b>“人 + AI 中介”</b>；做封闭黑盒 Bot 会同时在上下两头断层，唯有做强<b>CANN 开放原子底座</b>，才能承接持续轮换的外部最强模型。</span>
       </div>
-      <!-- Full-width Before vs After Architectural Comparison directly on gray background -->
+      <!-- Direction 1: Frameless minimalist pyramid on gray canvas (Muted gray Before vs Crisp White/Indigo/Black Foundation After) -->
       <div class="svg-box" style="flex:1.18">
-        <svg viewBox="0 0 1160 396" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 1160 400" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="p07bai" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2F6FED"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient>
-            <marker id="arr7br" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
+            <linearGradient id="p07bai" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B72F0"/><stop offset="100%" stop-color="#6D4AFF"/></linearGradient>
+            <linearGradient id="p07b_dark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#272C38"/><stop offset="100%" stop-color="#12151C"/></linearGradient>
+            <filter id="p07b_sh" x="-8%" y="-12%" width="116%" height="136%">
+              <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1E293B" flood-opacity="0.09"/>
+            </filter>
+            <filter id="p07b_sh_d" x="-6%" y="-12%" width="112%" height="140%">
+              <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.22"/>
+            </filter>
+            <marker id="arr7bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
             <marker id="arr7bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
+            <marker id="arr7bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1E222B"/></marker>
           </defs>
 
-          <!-- LEFT PANEL: BEFORE (Traditional 2-layer / Closed Black-box Bot) -->
-          <rect x="6" y="6" width="538" height="384" rx="18" fill="rgba(255,241,242,.72)" stroke="#FECDD3" stroke-width="1.5"/>
-          <rect x="26" y="22" width="234" height="26" rx="13" fill="#F05A68"/>
-          <text x="143" y="39" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">BEFORE · 传统两层 / 封闭黑盒模式</text>
+          <!-- ===== LEFT: BEFORE (Muted Cool Gray, Recedes Visually) ===== -->
+          <circle cx="26" cy="24" r="4.5" fill="#94A3B8"/>
+          <text x="38" y="29" fill="#64748B" font-size="13" font-weight="700" letter-spacing="0.03em">BEFORE · 传统封闭模式</text>
 
-          <!-- Before Tier 1 (Narrow) -->
-          <rect x="140" y="66" width="270" height="58" rx="12" fill="#22262F"/>
-          <text x="275" y="91" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">开发者（人）</text>
-          <text x="275" y="111" text-anchor="middle" fill="#FDA4AF" font-size="11.5">想用当下最强的外部 AI 提效</text>
+          <!-- Before Tier 1 (Narrow, w=264, cx=250) -->
+          <rect x="118" y="54" width="264" height="58" rx="12" fill="rgba(255,255,255,.68)" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="250" y="79" text-anchor="middle" fill="#475569" font-size="14.5" font-weight="700">开发者（人）</text>
+          <text x="250" y="99" text-anchor="middle" fill="#94A3B8" font-size="11.5">想用当下最强的外部 AI 提效</text>
 
-          <!-- Fracture 1 -->
-          <line x1="275" y1="126" x2="275" y2="162" stroke="#F05A68" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr7br)"/>
-          <rect x="292" y="131" width="218" height="24" rx="12" fill="#FFE4E6" stroke="#FDA4AF"/>
-          <text x="401" y="147" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="700">断层①：基模代差，留不住高阶开发者</text>
+          <!-- Fracture 1 (Restrained red accent only) -->
+          <line x1="250" y1="114" x2="250" y2="152" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr7bg)"/>
+          <circle cx="266" cy="133" r="3.5" fill="#DC2626"/>
+          <text x="276" y="137" fill="#B91C1C" font-size="11.5" font-weight="600">断层①：基模代差，留不住高阶开发者</text>
 
-          <!-- Before Tier 2 (Blocked Black-box Bot) -->
-          <rect x="86" y="166" width="378" height="66" rx="14" fill="#FFF1F2" stroke="#F05A68" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <text x="275" y="194" text-anchor="middle" fill="#BE123C" font-size="14.5" font-weight="800">官方封闭黑盒 Bot（试图包办中层）</text>
-          <text x="275" y="216" text-anchor="middle" fill="#9F1239" font-size="11.5">把模型与工具锁死在黑盒内，外部强 AI 接不进来</text>
+          <!-- Before Tier 2 (Blocked Black-box Bot, w=366, cx=250) -->
+          <rect x="67" y="156" width="366" height="66" rx="13" fill="rgba(226,232,240,.52)" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <text x="250" y="184" text-anchor="middle" fill="#475569" font-size="14.5" font-weight="700">官方封闭黑盒 Bot（试图包办中层）</text>
+          <text x="250" y="205" text-anchor="middle" fill="#64748B" font-size="11.5">把模型与工具锁死在黑盒内，外部强 AI 接不进来</text>
 
           <!-- Fracture 2 -->
-          <line x1="275" y1="234" x2="275" y2="270" stroke="#F05A68" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr7br)"/>
-          <rect x="292" y="239" width="218" height="24" rx="12" fill="#FFE4E6" stroke="#FDA4AF"/>
-          <text x="401" y="255" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="700">断层②：网页/黑盒封闭，外部 AI 用不了</text>
+          <line x1="250" y1="224" x2="250" y2="262" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr7bg)"/>
+          <circle cx="266" cy="243" r="3.5" fill="#DC2626"/>
+          <text x="276" y="247" fill="#B91C1C" font-size="11.5" font-weight="600">断层②：网页/黑盒封闭，外部 AI 用不了</text>
 
-          <!-- Before Tier 3 (Closed CANN) -->
-          <rect x="34" y="274" width="482" height="58" rx="14" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5"/>
-          <text x="275" y="299" text-anchor="middle" fill="#881337" font-size="14.5" font-weight="800">现存 CANN 生态（面向人手点 · 网页文档与工具）</text>
-          <text x="275" y="319" text-anchor="middle" fill="#9F1239" font-size="11.5">SPA 不可爬 · 缺轻量 CLI · 评测日志不面向 AI 读取</text>
+          <!-- Before Tier 3 (Closed CANN, w=472, cx=250) -->
+          <rect x="14" y="266" width="472" height="86" rx="14" fill="rgba(255,255,255,.55)" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="250" y="295" text-anchor="middle" fill="#475569" font-size="14.5" font-weight="700">现存 CANN 生态（面向人手点 · 网页与封闭工具）</text>
+          <rect x="36" y="311" width="134" height="28" rx="7" fill="rgba(226,232,240,.75)"/>
+          <text x="103" y="329" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="600">SPA 不可爬</text>
+          <rect x="183" y="311" width="134" height="28" rx="7" fill="rgba(226,232,240,.75)"/>
+          <text x="250" y="329" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="600">缺轻量 CLI</text>
+          <rect x="330" y="311" width="134" height="28" rx="7" fill="rgba(226,232,240,.75)"/>
+          <text x="397" y="329" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="600">日志不可机读</text>
 
-          <!-- Before Bottom Warning -->
-          <rect x="26" y="344" width="498" height="34" rx="10" fill="#FFE4E6"/>
-          <text x="275" y="365" text-anchor="middle" fill="#9F1239" font-size="12" font-weight="700">结果：两头落空，高阶选手被迫自己手搓 CLI、扒 PR 建 Wiki 搭桥</text>
+          <!-- Before Bottom Caption (Frameless) -->
+          <text x="250" y="382" text-anchor="middle" fill="#64748B" font-size="12" font-weight="500">结果：两头落空，高阶选手被迫自己手搓 CLI、扒 PR 建 Wiki 搭桥</text>
 
-          <!-- CENTER TRANSITION ARROW -->
-          <circle cx="580" cy="198" r="22" fill="#5B5BD6"/>
-          <path d="M 571,198 L 587,198 M 581,192 L 588,198 L 581,204" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- ===== CENTER SUBTLE HAIRLINE + TRANSITION ===== -->
+          <line x1="538" y1="42" x2="538" y2="366" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="538" cy="204" r="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#p07b_sh)"/>
+          <path d="M 530,204 L 545,204 M 539,198 L 546,204 L 539,210" fill="none" stroke="#5B5BD6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- RIGHT PANEL: AFTER (Universal 3-Tier Progressive Pyramid Architecture) -->
-          <rect x="616" y="6" width="538" height="384" rx="18" fill="rgba(255,255,255,.92)" stroke="#C7D2FE" stroke-width="1.6"/>
-          <rect x="636" y="22" width="246" height="26" rx="13" fill="url(#p07bai)"/>
-          <text x="759" y="39" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">AFTER · AI-Native 通用三层渐进架构</text>
+          <!-- ===== RIGHT: AFTER (Frameless 3-Tier Progressive Pyramid: White -> Indigo -> Solid Black Foundation) ===== -->
+          <circle cx="604" cy="24" r="4.5" fill="#5B5BD6"/>
+          <text x="616" y="29" fill="#3730A3" font-size="13" font-weight="800" letter-spacing="0.03em">AFTER · AI-Native 通用三层渐进架构</text>
 
-          <!-- After Tier 1 (Top · Narrowest, w=270, cx=885) -->
-          <rect x="750" y="66" width="270" height="58" rx="12" fill="#22262F"/>
-          <text x="885" y="91" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">开发者（意图与决策层）</text>
-          <text x="885" y="111" text-anchor="middle" fill="#93C5FD" font-size="11.5">定目标、做验收，始终选择最强外部 AI</text>
+          <!-- After Tier 1 (Top · Narrowest · Crisp White Card, w=280, cx=872) -->
+          <rect x="732" y="54" width="280" height="58" rx="12" fill="#FFFFFF" stroke="#DCE1EC" stroke-width="1.2" filter="url(#p07b_sh)"/>
+          <text x="872" y="79" text-anchor="middle" fill="#16191E" font-size="14.5" font-weight="800">开发者（意图与决策层）</text>
+          <text x="872" y="99" text-anchor="middle" fill="#64748B" font-size="11.5">定目标、做验收，始终选择最强外部 AI</text>
 
           <!-- Connector 1 -> 2 -->
-          <line x1="885" y1="126" x2="885" y2="160" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr7bi)"/>
-          <rect x="902" y="131" width="126" height="22" rx="11" fill="#ECECFB"/>
-          <text x="965" y="146" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="700">目标拆解与验收</text>
+          <line x1="872" y1="114" x2="872" y2="150" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arr7bi)"/>
+          <text x="888" y="136" fill="#5B5BD6" font-size="11.5" font-weight="600">目标拆解与验收</text>
 
-          <!-- After Tier 2 (Middle · Medium, w=384, cx=885) -->
-          <rect x="693" y="164" width="384" height="68" rx="14" fill="url(#p07bai)"/>
-          <text x="885" y="192" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">外部最强 AI 中介（理解与执行层）</text>
-          <text x="885" y="215" text-anchor="middle" fill="rgba(255,255,255,.92)" font-size="11.5">查资料、写代码、跑调优 · 基模持续轮换（今天 Gemini，明天新模型）</text>
+          <!-- After Tier 2 (Middle · Medium · Indigo-Violet Bridge, w=416, cx=872) -->
+          <rect x="664" y="154" width="416" height="68" rx="14" fill="url(#p07bai)" filter="url(#p07b_sh)"/>
+          <text x="872" y="182" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">外部最强 AI 中介（理解与执行层）</text>
+          <text x="872" y="205" text-anchor="middle" fill="rgba(255,255,255,.88)" font-size="11.5">查资料、写代码、跑调优 · 基模持续轮换（今天 Gemini，明天新模型）</text>
 
           <!-- Connector 2 -> 3 -->
-          <line x1="885" y1="234" x2="885" y2="268" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr7bi)"/>
-          <rect x="902" y="239" width="136" height="22" rx="11" fill="#F3E8FF"/>
-          <text x="970" y="254" text-anchor="middle" fill="#6D28D9" font-size="11" font-weight="700">标准原子接口调用</text>
+          <line x1="872" y1="224" x2="872" y2="260" stroke="#1E222B" stroke-width="2.2" marker-end="url(#arr7bk)"/>
+          <text x="888" y="246" fill="#1E222B" font-size="11.5" font-weight="700">标准原子接口调用</text>
 
-          <!-- After Tier 3 (Bottom · Widest Base, w=492, cx=885) -->
-          <rect x="639" y="272" width="492" height="62" rx="14" fill="#F5F7FF" stroke="#5B5BD6" stroke-width="2"/>
-          <text x="885" y="298" text-anchor="middle" fill="#1E1B4B" font-size="15" font-weight="800">CANN 开放原子底座（能力与反馈层 · 供任意 AI 集成）</text>
-          <text x="885" y="320" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="600">轻量 CLI 操作  +  按型号索引实战知识  +  AI 可读真机反馈</text>
+          <!-- After Tier 3 (Bottom · Widest · Solid Charcoal-Black Foundation, w=552, cx=872) -->
+          <rect x="596" y="264" width="552" height="90" rx="16" fill="url(#p07b_dark)" filter="url(#p07b_sh_d)"/>
+          <rect x="597" y="265" width="550" height="88" rx="15" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+          <text x="872" y="294" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="800">CANN 开放原子底座<tspan fill="#94A3B8" font-size="12" font-weight="500">　能力与反馈层 · 供任意 AI 集成</tspan></text>
 
-          <!-- After Bottom Success Strip -->
-          <rect x="636" y="344" width="498" height="34" rx="10" fill="#D1FAE5"/>
-          <text x="885" y="365" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">结果：无论外部最强模型如何轮换，都能无缝接入 CANN 生态干活</text>
+          <!-- 3 Embedded Dark-Glass Modules inside Black Foundation -->
+          <rect x="618" y="310" width="162" height="32" rx="8" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.16)"/>
+          <text x="699" y="330" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="600">轻量 CLI 操作</text>
+
+          <rect x="791" y="310" width="162" height="32" rx="8" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.16)"/>
+          <text x="872" y="330" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="600">按型号索引实战知识</text>
+
+          <rect x="964" y="310" width="162" height="32" rx="8" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.16)"/>
+          <text x="1045" y="330" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="600">AI 可读真机反馈</text>
+
+          <!-- After Bottom Caption (Frameless) -->
+          <text x="872" y="382" text-anchor="middle" fill="#16191E" font-size="12.5" font-weight="700">结果：无论外部最强模型如何轮换，都能无缝接入 CANN 生态干活</text>
         </svg>
       </div>
     
