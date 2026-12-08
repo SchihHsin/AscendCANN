@@ -217,8 +217,8 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .pf{--b:var(--c-indigo);--bs:rgba(91,91,214,.1);flex:1;min-height:0;display:grid;grid-template-columns:26% 1fr;gap:1.4vw;align-items:stretch}
 .pf-side{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:1.6vh 1.2vw;
   display:flex;flex-direction:column;gap:1vh;min-height:0;box-shadow:0 10px 28px -16px rgba(30,40,70,.18)}
-.pf-ava-wrap{width:100%;height:15.5vh;border-radius:12px;overflow:hidden;background:var(--bs);display:flex;align-items:flex-end;justify-content:center;flex:0 0 auto;border:1px solid rgba(255,255,255,.55)}
-.pf-ava-wrap img,.pf-ava-wrap svg{width:auto;height:14.8vh;display:block;object-fit:contain}
+.pf-ava-wrap{width:100%;height:13.8vh;border-radius:12px;overflow:hidden;background:var(--bs);display:flex;align-items:flex-end;justify-content:center;flex:0 0 auto;border:1px solid rgba(255,255,255,.55)}
+.pf-ava-wrap img,.pf-ava-wrap svg{width:auto;height:13.2vh;display:block;object-fit:contain}
 
 /* 方案 A：底部极简贴背景用户原声条（技能库头像 + 大引号 + 原声） */
 .voice-strip{flex:0 0 auto;display:flex;align-items:center;gap:1.1vw;padding:.85vh .2vw .1vh .2vw;border-top:1px solid rgba(15,23,42,.1)}
@@ -232,16 +232,33 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .voice-qmark{font-family:Georgia,serif;font-size:32px;line-height:.82;color:var(--c-indigo);opacity:.38;flex:0 0 auto;margin-top:1px;user-select:none}
 .voice-txt{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-2);font-weight:500}
 .voice-txt b{color:var(--ink);font-weight:700}
-.pf-sb{border-radius:11px;padding:1vh .9vw;flex:0 0 auto}
+.pf-sb{border-radius:11px;padding:.85vh .85vw;flex:0 0 auto}
 .pf-sb.head-box{background:var(--bs)}
 .pf-sb.head-box .nm{font-weight:800;font-size:var(--fs-h2);color:var(--ink);line-height:1.25}
 .pf-sb.head-box .rl{font-size:var(--fs-sm);color:var(--b);font-weight:700;margin-top:.25vh}
 .pf-sb.white{background:rgba(255,255,255,.9);border:1px solid rgba(212,216,223,.55)}
 .pf-sb .sbh{font-size:var(--fs-xs);color:var(--ink-3);font-weight:700;letter-spacing:.04em;margin-bottom:.35vh;text-transform:uppercase}
-.pf-sb .sbt{font-size:var(--fs-body);color:var(--ink-2);line-height:1.48}
-.pf-chips{display:flex;flex-wrap:wrap;gap:.35vw}
-.pf-chips span{font-size:var(--fs-xs);color:var(--b);background:var(--bs);border-radius:999px;padding:.3vh .6vw;font-weight:600}
-.pf-quote{font-size:var(--fs-body);color:var(--ink);font-weight:600;line-height:1.48}
+.pf-sb .sbt{font-size:var(--fs-sm);color:var(--ink-2);line-height:1.42}
+.pf-chips{display:flex;flex-wrap:wrap;gap:.32vw}
+.pf-chips span{font-size:var(--fs-xs);color:var(--b);background:var(--bs);border-radius:999px;padding:.26vh .55vw;font-weight:600}
+.pf-quote{font-size:var(--fs-sm);color:var(--ink);font-weight:600;line-height:1.45}
+/* 左栏：人 × AI × CANN 协同分工微块 */
+.pf-coop{display:flex;flex-direction:column;gap:.45vh}
+.pf-coop-row{display:grid;grid-template-columns:5.2vw 1fr;gap:.5vw;align-items:baseline;font-size:var(--fs-xs);line-height:1.38}
+.pf-coop-k{font-weight:700;color:var(--b);white-space:nowrap}
+.pf-coop-v{color:var(--ink-2);font-weight:500}
+.pf-coop-v b{color:var(--ink);font-weight:700}
+/* 右栏：特征刻度条 2x2 */
+.pf-meters-head{display:flex;align-items:center;justify-content:space-between;gap:1vw;margin-bottom:.75vh}
+.pf-anchors{display:flex;flex-wrap:wrap;gap:.45vw}
+.pf-anchor{font-size:var(--fs-xs);font-weight:600;color:var(--ink-2);background:rgba(15,23,42,.045);border-radius:999px;padding:.22vh .6vw;white-space:nowrap}
+.pf-anchor b{color:var(--ink);font-weight:700}
+.pf-meters{display:grid;grid-template-columns:1fr 1fr;gap:.75vh 1.8vw}
+.pf-meter{display:flex;flex-direction:column;gap:.28vh}
+.pf-meter-top{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xs);font-weight:700;color:var(--ink)}
+.pf-meter-lvl{color:var(--b);font-weight:800}
+.pf-mbar{height:7px;border-radius:999px;background:rgba(15,23,42,.08);overflow:hidden}
+.pf-mfill{height:100%;border-radius:999px;background:var(--b)}
 
 .pf-r{display:flex;flex-direction:column;gap:1.2vh;min-height:0;min-width:0}
 .pf-top-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:1.2vw;flex:0 0 auto;min-height:0}
@@ -621,8 +638,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <div class="pf-chips"><span>CUDA / 摩尔线程</span><span>WGPU / 图形引擎</span><span>FPGA</span><span>CCE / 反汇编</span><span>AI 辅助点拨</span></div>
           </div>
           <div class="pf-sb white">
-            <div class="sbh">工作模式与生态感知</div>
-            <div class="sbt"><b>AI 写初版 + 人工定方向</b>（如裁剪 I-cache）；主力用框架写模型，<b>算子开发属低频迁移需求</b>；认可 9.0 分包解耦进步。</div>
+            <div class="sbh">人 × AI × CANN 协同分工</div>
+            <div class="pf-coop">
+              <div class="pf-coop-row"><span class="pf-coop-k">主力工具</span><span class="pf-coop-v">框架模型 + AI 助手 + CCE/反汇编</span></div>
+              <div class="pf-coop-row"><span class="pf-coop-k">人机分工</span><span class="pf-coop-v"><b>AI 写初版</b> · <b>人定底层方向</b>（如裁 I-cache）</span></div>
+              <div class="pf-coop-row"><span class="pf-coop-k">依赖层级</span><span class="pf-coop-v"><b>L1 基础生态 + L2 底层可控性</b>（低频写算子）</span></div>
+            </div>
           </div>
           <div class="pf-sb white" style="margin-top:auto">
             <div class="sbh">典型原声</div>
@@ -631,37 +652,66 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </div>
         </div>
         <div class="pf-r">
-          <!-- Top: Depth & Workflow SVG Diagram -->
-          <div class="card" style="flex:0 0 auto;padding:1.4vh 1.3vw">
-            <div class="pf-h2">开发路径：全面转向 AI 辅助，但冲顶期主动下探至硬件指令层</div>
-            <svg viewBox="0 0 880 128" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top 1: Depth & Workflow SVG Diagram -->
+          <div class="card" style="flex:0 0 auto;padding:1.1vh 1.2vw">
+            <div class="pf-h2" style="margin-bottom:.55vh">开发路径：全面转向 AI 辅助，但冲顶期主动下探至硬件指令层</div>
+            <svg viewBox="0 0 880 116" style="width:100%;height:auto;max-height:12vh;display:block" xmlns="http://www.w3.org/2000/svg">
               <defs><marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#4B8DFF"/></marker></defs>
-              <rect x="6" y="18" width="190" height="88" rx="12" fill="#F4F7FC" stroke="#C7D9FF"/>
-              <text x="101" y="45" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="800">1. 跨生态硬件直觉</text>
-              <text x="101" y="68" text-anchor="middle" fill="#525965" font-size="12">熟悉 CUDA/编译器/流水</text>
-              <text x="101" y="88" text-anchor="middle" fill="#525965" font-size="12">认可 9.0 分包解耦进步</text>
+              <rect x="6" y="10" width="190" height="88" rx="12" fill="#F4F7FC" stroke="#C7D9FF"/>
+              <text x="101" y="37" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="800">1. 跨生态硬件直觉</text>
+              <text x="101" y="60" text-anchor="middle" fill="#525965" font-size="12">熟悉 CUDA/编译器/流水</text>
+              <text x="101" y="80" text-anchor="middle" fill="#525965" font-size="12">认可 9.0 分包解耦进步</text>
 
-              <line x1="202" y1="62" x2="232" y2="62" stroke="#4B8DFF" stroke-width="2" marker-end="url(#arrB)"/>
+              <line x1="202" y1="54" x2="232" y2="54" stroke="#4B8DFF" stroke-width="2" marker-end="url(#arrB)"/>
 
-              <rect x="240" y="18" width="195" height="88" rx="12" fill="#F4F7FC" stroke="#C7D9FF"/>
-              <text x="337" y="45" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="800">2. AI 辅助 + 精准点拨</text>
-              <text x="337" y="68" text-anchor="middle" fill="#525965" font-size="12">同样用 AI 写初版代码</text>
-              <text x="337" y="88" text-anchor="middle" fill="#16191E" font-size="12" font-weight="700">能给方向点拨“裁剪 I-cache”</text>
+              <rect x="240" y="10" width="195" height="88" rx="12" fill="#F4F7FC" stroke="#C7D9FF"/>
+              <text x="337" y="37" text-anchor="middle" fill="#1D4ED8" font-size="13.5" font-weight="800">2. AI 辅助 + 精准点拨</text>
+              <text x="337" y="60" text-anchor="middle" fill="#525965" font-size="12">同样用 AI 写初版代码</text>
+              <text x="337" y="80" text-anchor="middle" fill="#16191E" font-size="12" font-weight="700">能给方向点拨“裁剪 I-cache”</text>
 
-              <line x1="441" y1="62" x2="471" y2="62" stroke="#4B8DFF" stroke-width="2" marker-end="url(#arrB)"/>
+              <line x1="441" y1="54" x2="471" y2="54" stroke="#4B8DFF" stroke-width="2" marker-end="url(#arrB)"/>
 
-              <rect x="479" y="18" width="190" height="88" rx="12" fill="#FFF1F2" stroke="#FECDD3"/>
-              <text x="574" y="45" text-anchor="middle" fill="#BE123C" font-size="13.5" font-weight="800">3. 下探底层遇阻</text>
-              <text x="574" y="68" text-anchor="middle" fill="#7F1D1D" font-size="12">绕开高层 API 调 CCE</text>
-              <text x="574" y="88" text-anchor="middle" fill="#7F1D1D" font-size="12">9.0 缺反汇编 / 缺 barrier</text>
+              <rect x="479" y="10" width="190" height="88" rx="12" fill="#FFF1F2" stroke="#FECDD3"/>
+              <text x="574" y="37" text-anchor="middle" fill="#BE123C" font-size="13.5" font-weight="800">3. 下探底层遇阻</text>
+              <text x="574" y="60" text-anchor="middle" fill="#7F1D1D" font-size="12">绕开高层 API 调 CCE</text>
+              <text x="574" y="80" text-anchor="middle" fill="#7F1D1D" font-size="12">9.0 缺反汇编 / 缺 barrier</text>
 
-              <line x1="675" y1="62" x2="705" y2="62" stroke="#4B8DFF" stroke-width="2" marker-end="url(#arrB)"/>
+              <line x1="675" y1="54" x2="705" y2="54" stroke="#4B8DFF" stroke-width="2" marker-end="url(#arrB)"/>
 
-              <rect x="713" y="18" width="160" height="88" rx="12" fill="#22262F"/>
-              <text x="793" y="45" text-anchor="middle" fill="#93C5FD" font-size="13.5" font-weight="800">4. 跨代算力断层</text>
-              <text x="793" y="68" text-anchor="middle" fill="#E2E8F0" font-size="12">前沿工作仅支持 950</text>
-              <text x="793" y="88" text-anchor="middle" fill="#E2E8F0" font-size="12">高校手里只有 910C</text>
+              <rect x="713" y="10" width="160" height="88" rx="12" fill="#22262F"/>
+              <text x="793" y="37" text-anchor="middle" fill="#93C5FD" font-size="13.5" font-weight="800">4. 跨代算力断层</text>
+              <text x="793" y="60" text-anchor="middle" fill="#E2E8F0" font-size="12">前沿工作仅支持 950</text>
+              <text x="793" y="80" text-anchor="middle" fill="#E2E8F0" font-size="12">高校手里只有 910C</text>
             </svg>
+          </div>
+          <!-- Top 2: Persona Trait Meters (Scheme 1) -->
+          <div class="card" style="flex:0 0 auto;padding:1.1vh 1.2vw">
+            <div class="pf-meters-head">
+              <div class="pf-h2" style="margin-bottom:0">能力与行为特征刻度</div>
+              <div class="pf-anchors">
+                <span class="pf-anchor">接触 CANN <b>~1 年</b></span>
+                <span class="pf-anchor">核心瓶颈 <b>9.0 反汇编 / 950 卡池</b></span>
+                <span class="pf-anchor">留存关键 <b>底层可控性</b></span>
+              </div>
+            </div>
+            <div class="pf-meters">
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>并行计算与硬件基础</span><span class="pf-meter-lvl">极高（跨生态迁移）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:92%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>AI 编排依赖度</span><span class="pf-meter-lvl">中（初版辅助+人工点拨）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:52%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>底层硬件下探意愿</span><span class="pf-meter-lvl">极高（绕开高层直调 CCE）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:95%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>传统文档依赖度</span><span class="pf-meter-lvl">中低（重实测与版本表）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:38%"></div></div>
+              </div>
+            </div>
           </div>
           <!-- Bottom: Pain Points vs Core Demands -->
           <div class="pf-mid-card">
@@ -713,8 +763,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <div class="pf-chips"><span>Gemini &gt; Codex</span><span>多模型混编</span><span>$100×2 自费</span><span>12 并发</span><span>Handoff</span><span>文件级 Git</span><span>本地 CLI</span></div>
           </div>
           <div class="pf-sb white">
-            <div class="sbh">工程策略与原则</div>
-            <div class="sbt"><b>0 Skill · 0 MCP</b>（拒绝死板规则过拟合）；800K Hook 主动接力；先跑 5–10 轮看真机，再通过消融探针倒查硬件规律。</div>
+            <div class="sbh">人 × AI × CANN 协同分工</div>
+            <div class="pf-coop">
+              <div class="pf-coop-row"><span class="pf-coop-k">主力工具</span><span class="pf-coop-v">Gemini + DeepSeek + 自封 CLI</span></div>
+              <div class="pf-coop-row"><span class="pf-coop-k">人机分工</span><span class="pf-coop-v"><b>人搭 Harness</b> · <b>AI 12 并发</b>打百个探针</span></div>
+              <div class="pf-coop-row"><span class="pf-coop-k">依赖层级</span><span class="pf-coop-v"><b>L2 原子 Tools/Resources</b>（0 Skill 强绑定）</span></div>
+            </div>
           </div>
           <div class="pf-sb white" style="margin-top:auto">
             <div class="sbh">典型原声</div>
@@ -723,37 +777,66 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </div>
         </div>
         <div class="pf-r">
-          <!-- Top: Self-built Agent Engineering Stack SVG -->
-          <div class="card" style="flex:0 0 auto;padding:1.4vh 1.3vw">
-            <div class="pf-h2">核心特征：“不一定很懂底层，但极其懂 AI”——以工程化编排冲击硬件极限</div>
-            <svg viewBox="0 0 880 128" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top 1: Self-built Agent Engineering Stack SVG -->
+          <div class="card" style="flex:0 0 auto;padding:1.1vh 1.2vw">
+            <div class="pf-h2" style="margin-bottom:.55vh">核心特征：“不一定很懂底层，但极其懂 AI”——以工程化编排冲击硬件极限</div>
+            <svg viewBox="0 0 880 116" style="width:100%;height:auto;max-height:12vh;display:block" xmlns="http://www.w3.org/2000/svg">
               <defs><marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker></defs>
-              <rect x="6" y="16" width="196" height="92" rx="12" fill="#F3F2FF" stroke="#C7C6F8"/>
-              <text x="104" y="42" text-anchor="middle" fill="#4338CA" font-size="13.5" font-weight="800">强模型主代理 + 混编</text>
-              <text x="104" y="66" text-anchor="middle" fill="#525965" font-size="12">Gemini 主控定方向</text>
-              <text x="104" y="86" text-anchor="middle" fill="#525965" font-size="12">DeepSeek/Codex 子代理跑活</text>
+              <rect x="6" y="10" width="196" height="92" rx="12" fill="#F3F2FF" stroke="#C7C6F8"/>
+              <text x="104" y="36" text-anchor="middle" fill="#4338CA" font-size="13.5" font-weight="800">强模型主代理 + 混编</text>
+              <text x="104" y="60" text-anchor="middle" fill="#525965" font-size="12">Gemini 主控定方向</text>
+              <text x="104" y="80" text-anchor="middle" fill="#525965" font-size="12">DeepSeek/Codex 子代理跑活</text>
 
-              <line x1="208" y1="62" x2="236" y2="62" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arrP)"/>
+              <line x1="208" y1="56" x2="236" y2="56" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arrP)"/>
 
-              <rect x="244" y="16" width="204" height="92" rx="12" fill="#F3F2FF" stroke="#C7C6F8"/>
-              <text x="346" y="42" text-anchor="middle" fill="#4338CA" font-size="13.5" font-weight="800">手搓 Harness 工程</text>
-              <text x="346" y="66" text-anchor="middle" fill="#525965" font-size="12">12 并发 · Handoff 防失忆</text>
-              <text x="346" y="86" text-anchor="middle" fill="#525965" font-size="12">重写文件级 Git · 鱼骨图捞分支</text>
+              <rect x="244" y="10" width="204" height="92" rx="12" fill="#F3F2FF" stroke="#C7C6F8"/>
+              <text x="346" y="36" text-anchor="middle" fill="#4338CA" font-size="13.5" font-weight="800">手搓 Harness 工程</text>
+              <text x="346" y="60" text-anchor="middle" fill="#525965" font-size="12">12 并发 · Handoff 防失忆</text>
+              <text x="346" y="80" text-anchor="middle" fill="#525965" font-size="12">重写文件级 Git · 鱼骨图捞分支</text>
 
-              <line x1="454" y1="62" x2="482" y2="62" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arrP)"/>
+              <line x1="454" y1="56" x2="482" y2="56" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arrP)"/>
 
-              <rect x="490" y="16" width="190" height="92" rx="12" fill="#F3F2FF" stroke="#C7C6F8"/>
-              <text x="585" y="42" text-anchor="middle" fill="#4338CA" font-size="13.5" font-weight="800">自建数据与工具管道</text>
-              <text x="585" y="66" text-anchor="middle" fill="#525965" font-size="12">绕开网页自封本地 CLI</text>
-              <text x="585" y="86" text-anchor="middle" fill="#525965" font-size="12">扒历届 910C PR 建 Wiki 喂 AI</text>
+              <rect x="490" y="10" width="190" height="92" rx="12" fill="#F3F2FF" stroke="#C7C6F8"/>
+              <text x="585" y="36" text-anchor="middle" fill="#4338CA" font-size="13.5" font-weight="800">自建数据与工具管道</text>
+              <text x="585" y="60" text-anchor="middle" fill="#525965" font-size="12">绕开网页自封本地 CLI</text>
+              <text x="585" y="80" text-anchor="middle" fill="#525965" font-size="12">扒历届 910C PR 建 Wiki 喂 AI</text>
 
-              <line x1="686" y1="62" x2="714" y2="62" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arrP)"/>
+              <line x1="686" y1="56" x2="714" y2="56" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arrP)"/>
 
-              <rect x="722" y="16" width="152" height="92" rx="12" fill="#22262F"/>
-              <text x="798" y="42" text-anchor="middle" fill="#C4B5FD" font-size="13.5" font-weight="800">真机实测驱动</text>
-              <text x="798" y="66" text-anchor="middle" fill="#E2E8F0" font-size="12">打几百个消融探针</text>
-              <text x="798" y="86" text-anchor="middle" fill="#E2E8F0" font-size="12">倒查日志反向学底层</text>
+              <rect x="722" y="10" width="152" height="92" rx="12" fill="#22262F"/>
+              <text x="798" y="36" text-anchor="middle" fill="#C4B5FD" font-size="13.5" font-weight="800">真机实测驱动</text>
+              <text x="798" y="60" text-anchor="middle" fill="#E2E8F0" font-size="12">打几百个消融探针</text>
+              <text x="798" y="80" text-anchor="middle" fill="#E2E8F0" font-size="12">倒查日志反向学底层</text>
             </svg>
+          </div>
+          <!-- Top 2: Persona Trait Meters (Scheme 1) -->
+          <div class="card" style="flex:0 0 auto;padding:1.1vh 1.2vw">
+            <div class="pf-meters-head">
+              <div class="pf-h2" style="margin-bottom:0">能力与行为特征刻度</div>
+              <div class="pf-anchors">
+                <span class="pf-anchor">接触 CANN <b>2–6 个月</b></span>
+                <span class="pf-anchor">工程投入 <b>$100×2 · 12 并发</b></span>
+                <span class="pf-anchor">主战场 <b>80%→极限冲顶</b></span>
+              </div>
+            </div>
+            <div class="pf-meters">
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>并行计算与硬件基础</span><span class="pf-meter-lvl">中（靠探针反推规律）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:55%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>AI 编排依赖度</span><span class="pf-meter-lvl">极高（全流程 Agent 工程化）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:98%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>底层硬件下探意愿</span><span class="pf-meter-lvl">高（为冲榜主动读真机数据）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:82%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>传统文档依赖度</span><span class="pf-meter-lvl">极低（不看说明书·自建 Wiki）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:15%"></div></div>
+              </div>
+            </div>
           </div>
           <div class="pf-mid-card">
             <div class="card" style="display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh">
@@ -804,8 +887,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <div class="pf-chips"><span>AI 生成初版</span><span>对着代码学语法</span><span>CANNBot</span><span>课程视频</span><span>cann-learning-hub</span></div>
           </div>
           <div class="pf-sb white">
-            <div class="sbh">关键行为与断点</div>
-            <div class="sbt">不知 FP32/FP16 直接开打；先跑通再逐行问 AI；<b>卡点集中在 910B 环境坑、第二课骤跳 DeepSeek 与 CANNBot 断流</b>。</div>
+            <div class="sbh">人 × AI × CANN 协同分工</div>
+            <div class="pf-coop">
+              <div class="pf-coop-row"><span class="pf-coop-k">主力工具</span><span class="pf-coop-v">CANNBot + 课程视频 + 在线 Lab</span></div>
+              <div class="pf-coop-row"><span class="pf-coop-k">人机分工</span><span class="pf-coop-v"><b>AI 生成初版</b> · <b>人对着代码学语法</b></span></div>
+              <div class="pf-coop-row"><span class="pf-coop-k">依赖层级</span><span class="pf-coop-v"><b>L1 基础生态 0→1 闭环</b> + 入门脚手架</span></div>
+            </div>
           </div>
           <div class="pf-sb white" style="margin-top:auto">
             <div class="sbh">典型原声</div>
@@ -814,37 +901,66 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </div>
         </div>
         <div class="pf-r">
-          <!-- Top: Beginner Onboarding Friction SVG -->
-          <div class="card" style="flex:0 0 auto;padding:1.4vh 1.3vw">
-            <div class="pf-h2">成长路径：零基础由 AI 带入门、边干边学，极度依赖平滑 0→1 闭环</div>
-            <svg viewBox="0 0 880 128" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top 1: Beginner Onboarding Friction SVG -->
+          <div class="card" style="flex:0 0 auto;padding:1.1vh 1.2vw">
+            <div class="pf-h2" style="margin-bottom:.55vh">成长路径：零基础由 AI 带入门、边干边学，极度依赖平滑 0→1 闭环</div>
+            <svg viewBox="0 0 880 116" style="width:100%;height:auto;max-height:12vh;display:block" xmlns="http://www.w3.org/2000/svg">
               <defs><marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0E9F6E"/></marker></defs>
-              <rect x="6" y="16" width="194" height="92" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
-              <text x="103" y="42" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">1. 零基础直接开干</text>
-              <text x="103" y="66" text-anchor="middle" fill="#525965" font-size="12">不知 FP32/FP16 起步</text>
-              <text x="103" y="86" text-anchor="middle" fill="#525965" font-size="12">不从头啃架构白皮书</text>
+              <rect x="6" y="10" width="194" height="92" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+              <text x="103" y="36" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">1. 零基础直接开干</text>
+              <text x="103" y="60" text-anchor="middle" fill="#525965" font-size="12">不知 FP32/FP16 起步</text>
+              <text x="103" y="80" text-anchor="middle" fill="#525965" font-size="12">不从头啃架构白皮书</text>
 
-              <line x1="206" y1="62" x2="234" y2="62" stroke="#0E9F6E" stroke-width="2" marker-end="url(#arrG)"/>
+              <line x1="206" y1="56" x2="234" y2="56" stroke="#0E9F6E" stroke-width="2" marker-end="url(#arrG)"/>
 
-              <rect x="242" y="16" width="198" height="92" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
-              <text x="341" y="42" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">2. 优先试官方入门件</text>
-              <text x="341" y="66" text-anchor="middle" fill="#525965" font-size="12">尝试 CANNBot / 课程视频</text>
-              <text x="341" y="86" text-anchor="middle" fill="#525965" font-size="12">让 AI 生成初版再学语法</text>
+              <rect x="242" y="10" width="198" height="92" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+              <text x="341" y="36" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">2. 优先试官方入门件</text>
+              <text x="341" y="60" text-anchor="middle" fill="#525965" font-size="12">尝试 CANNBot / 课程视频</text>
+              <text x="341" y="80" text-anchor="middle" fill="#525965" font-size="12">让 AI 生成初版再学语法</text>
 
-              <line x1="446" y1="62" x2="474" y2="62" stroke="#0E9F6E" stroke-width="2" marker-end="url(#arrG)"/>
+              <line x1="446" y1="56" x2="474" y2="56" stroke="#0E9F6E" stroke-width="2" marker-end="url(#arrG)"/>
 
-              <rect x="482" y="16" width="196" height="92" rx="12" fill="#FFF1F2" stroke="#FECDD3"/>
-              <text x="580" y="42" text-anchor="middle" fill="#BE123C" font-size="13.5" font-weight="800">3. 部署与坡度卡壳</text>
-              <text x="580" y="66" text-anchor="middle" fill="#7F1D1D" font-size="12">910B 环境坑 · 版本不齐</text>
-              <text x="580" y="86" text-anchor="middle" fill="#7F1D1D" font-size="12">第二课骤跳 DeepSeek</text>
+              <rect x="482" y="10" width="196" height="92" rx="12" fill="#FFF1F2" stroke="#FECDD3"/>
+              <text x="580" y="36" text-anchor="middle" fill="#BE123C" font-size="13.5" font-weight="800">3. 部署与坡度卡壳</text>
+              <text x="580" y="60" text-anchor="middle" fill="#7F1D1D" font-size="12">910B 环境坑 · 版本不齐</text>
+              <text x="580" y="80" text-anchor="middle" fill="#7F1D1D" font-size="12">第二课骤跳 DeepSeek</text>
 
-              <line x1="684" y1="62" x2="712" y2="62" stroke="#0E9F6E" stroke-width="2" marker-end="url(#arrG)"/>
+              <line x1="684" y1="56" x2="712" y2="56" stroke="#0E9F6E" stroke-width="2" marker-end="url(#arrG)"/>
 
-              <rect x="720" y="16" width="154" height="92" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
-              <text x="797" y="42" text-anchor="middle" fill="#C2410C" font-size="13.5" font-weight="800">4. 工具断流劝退</text>
-              <text x="797" y="66" text-anchor="middle" fill="#7C2D12" font-size="12">CANNBot 写长文件</text>
-              <text x="797" y="86" text-anchor="middle" fill="#7C2D12" font-size="12">截断卡死 2–3 小时</text>
+              <rect x="720" y="10" width="154" height="92" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
+              <text x="797" y="36" text-anchor="middle" fill="#C2410C" font-size="13.5" font-weight="800">4. 工具断流劝退</text>
+              <text x="797" y="60" text-anchor="middle" fill="#7C2D12" font-size="12">CANNBot 写长文件</text>
+              <text x="797" y="80" text-anchor="middle" fill="#7C2D12" font-size="12">截断卡死 2–3 小时</text>
             </svg>
+          </div>
+          <!-- Top 2: Persona Trait Meters (Scheme 1) -->
+          <div class="card" style="flex:0 0 auto;padding:1.1vh 1.2vw">
+            <div class="pf-meters-head">
+              <div class="pf-h2" style="margin-bottom:0">能力与行为特征刻度</div>
+              <div class="pf-anchors">
+                <span class="pf-anchor">接触 CANN <b>1–6 个月</b></span>
+                <span class="pf-anchor">核心瓶颈 <b>910B 环境 / 坡度断层</b></span>
+                <span class="pf-anchor">主战场 <b>0→1 跑通闭环</b></span>
+              </div>
+            </div>
+            <div class="pf-meters">
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>并行计算与硬件基础</span><span class="pf-meter-lvl">极低（0 基础直接起步）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:12%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>AI 编排依赖度</span><span class="pf-meter-lvl">极高（完全由 AI 带入门）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:92%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>底层硬件下探意愿</span><span class="pf-meter-lvl">低（先求跑通看结果）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:18%"></div></div>
+              </div>
+              <div class="pf-meter">
+                <div class="pf-meter-top"><span>入门教程与版本指引依赖</span><span class="pf-meter-lvl">极高（急需平滑阶梯）</span></div>
+                <div class="pf-mbar"><div class="pf-mfill" style="width:95%"></div></div>
+              </div>
+            </div>
           </div>
           <div class="pf-mid-card">
             <div class="card" style="display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh">
