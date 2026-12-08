@@ -185,10 +185,22 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .quote-bar{background:rgba(241,243,246,.85);border-radius:12px;padding:1.1vh 1.1vw;font-size:var(--fs-sm);line-height:1.5;color:var(--ink);border:1px solid rgba(212,216,223,.75)}
 .quote-bar b{color:var(--c-indigo)}
 .quote-bar .qs{display:block;margin-top:.35vh;font-family:'JetBrains Mono',monospace;font-size:var(--fs-xs);color:var(--ink-3)}
-.ev-block{display:flex;flex-direction:column;gap:.45vh;padding:1.05vh 1.1vw;border-radius:12px;background:rgba(248,250,252,.86);border:1px solid rgba(212,216,223,.72)}
-.ev-lead{font-size:var(--fs-body);font-weight:700;color:var(--ink);line-height:1.38}
-.ev-detail{font-size:var(--fs-sm);color:var(--ink-2);line-height:1.48}
+.ev-block{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.5vh;padding:1.15vh 1.2vw;border-radius:13px;
+  background:linear-gradient(155deg,rgba(255,255,255,.86),color-mix(in srgb,var(--ev-c,#5B5BD6) 7%,rgba(255,255,255,.78)));
+  border:1px solid color-mix(in srgb,var(--ev-c,#5B5BD6) 22%,rgba(255,255,255,.9));
+  box-shadow:0 8px 22px -14px rgba(30,40,70,.22),inset 0 1px 0 rgba(255,255,255,.95)}
+.ev-lead{display:flex;align-items:center;gap:.55em;font-size:var(--fs-body);font-weight:800;color:var(--ink);line-height:1.35}
+.ev-detail{font-size:var(--fs-sm);color:var(--ink-2);line-height:1.5}
 .ev-detail b{color:var(--ink);font-weight:700}
+.ev-num{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Inter',sans-serif;font-size:12px;font-weight:800;color:#fff;box-shadow:0 3px 10px -3px rgba(30,40,70,.35)}
+.ev-num.blue{background:var(--g-blue)}
+.ev-num.indigo{background:var(--g-indigo)}
+.ev-num.purple{background:var(--g-purple)}
+.ev-num.teal{background:var(--g-teal)}
+.ev-num.green{background:var(--g-green)}
+.ev-num.red{background:var(--g-red)}
+.ev-num.orange{background:var(--g-orange)}
 
 /* ============ 用户画像（P03 / P04 / P05）============ */
 .pf{--b:var(--c-indigo);--bs:rgba(91,91,214,.1);flex:1;min-height:0;display:grid;grid-template-columns:26% 1fr;gap:1.4vw;align-items:stretch}
@@ -1011,9 +1023,9 @@ body.overview #panel,body.overview #toggle{display:none!important}
               <text x="270" y="254" text-anchor="middle" fill="#525965" font-size="11.5">轻量 CLI 操作 + 按型号索引实战知识 + AI 可读真机反馈</text>
             </svg>
           </div>
-          <div class="ev-block" style="background:rgba(236,236,251,.55);border-color:rgba(91,91,214,.25)">
-            <div class="ev-lead" style="font-size:var(--fs-sm);color:#3730A3">为什么这直接决定了必须开放原子底座？</div>
-            <div class="ev-detail">易用性评估对象已从“人”转向<b>“人 + AI 中介”</b>。高阶用户今天用 Gemini，明天会迁向更强模型；若官方只做封闭黑盒 Bot，反而阻断外部强模型接入，用户只能在两边被迫自建脚手架。</div>
+          <div class="ev-block" style="--ev-c:#5B5BD6">
+            <div class="ev-lead" style="color:#3730A3"><span class="ev-num indigo">!</span>为什么这直接决定了必须开放原子底座？</div>
+            <div class="ev-detail">易用性评估对象已从“人”转向<span class="hl">“人 + AI 中介”</span>。高阶用户今天用 Gemini，明天会迁向更强模型；若官方只做封闭黑盒 Bot，反而阻断外部强模型接入，用户只能在两边被迫自建脚手架。</div>
           </div>
         </div>
 
@@ -1041,14 +1053,14 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="316" y="116" fill="#fff" font-size="11.5" font-weight="700">仅用 1 天 · “用上它基本已经赢了一半”</text>
           </svg>
 
-          <div class="col-stack" style="gap:.8vh;flex:1;justify-content:center">
-            <div class="ev-block">
-              <div class="ev-lead">① 强基模拉开代差：主动打百个探针 vs 局部死循环</div>
-              <div class="ev-detail">“所有队基本都在用 Gemini，写算子比 Codex 强非常多” <span class="src-tag">[算子03]</span>；强基模会<b>主动打几百个探针做消融</b>定位瓶颈 <span class="src-tag">[UCD8 · 00:28]</span>，而 CANNBot“能算出硬件理论极限，但写不出来” <span class="src-tag">[AI录音笔 12:00 · 13:00]</span>。</div>
+          <div class="col-stack" style="gap:.9vh;flex:1;justify-content:center">
+            <div class="ev-block" style="--ev-c:#2F6FED">
+              <div class="ev-lead"><span class="ev-num blue">1</span>强基模拉开代差：主动打百个探针 vs 局部死循环</div>
+              <div class="ev-detail">“所有队基本都在用 Gemini，写算子比 Codex 强非常多” <span class="src-tag">[算子03]</span>；强基模会<span class="hl">主动打几百个探针做消融</span>定位瓶颈 <span class="src-tag">[UCD8 · 00:28]</span>，而 CANNBot“能算出硬件理论极限，但写不出来” <span class="src-tag">[AI录音笔 12:00 · 13:00]</span>。</div>
             </div>
-            <div class="ev-block">
-              <div class="ev-lead">② 强付费意愿 + 多模型混编与 API 中转成常态</div>
-              <div class="ev-detail">学生愿自费充两个 <b>$100 Pro 套餐</b> <span class="src-tag">[UCD1 · 02:55]</span>；普遍采用<b>“强模型主代理定方向 + 便宜/免费模型（DeepSeek）子代理跑执行”</b> <span class="src-tag">[UCD4 · 00:21]</span>，甚至将华为内部 API 中转接入 DeepSeek Harness <span class="src-tag">[算子03 · 05:03]</span>。</div>
+            <div class="ev-block" style="--ev-c:#7C3AED">
+              <div class="ev-lead"><span class="ev-num purple">2</span>强付费意愿 + 多模型混编与 API 中转成常态</div>
+              <div class="ev-detail">学生愿自费充两个 <span class="hl">$100 Pro 套餐</span> <span class="src-tag">[UCD1 · 02:55]</span>；普遍采用<span class="hl">“强模型主代理定方向 + 便宜/免费模型（DeepSeek）子代理跑执行”</span> <span class="src-tag">[UCD4 · 00:21]</span>，甚至将华为内部 API 中转接入 DeepSeek Harness <span class="src-tag">[算子03 · 05:03]</span>。</div>
             </div>
           </div>
         </div>
@@ -1445,13 +1457,13 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </svg>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:1.2vw;flex:0 0 auto">
-        <div class="ev-block" style="background:rgba(255,241,242,.78);border-color:#FECDD3">
-          <div class="ev-lead" style="color:#BE123C">痛点机制：自动压缩保留的都是无关信息，“直接把题目忘了”</div>
+        <div class="ev-block" style="--ev-c:#F05A68">
+          <div class="ev-lead" style="color:#BE123C"><span class="ev-num red">1</span>痛点机制：自动压缩保留的都是无关信息，“直接把题目忘了”</div>
           <div class="ev-detail">长周期算子调优极易打满上下文，Antigravity 从 900K 自动压到 25K 后丢失核心约束与历史尝试，导致 Agent 原地打转、重复踩坑。<span class="src-tag"> [UCD2 · 06:16–06:43]</span></div>
         </div>
-        <div class="ev-block" style="background:rgba(236,236,251,.62);border-color:rgba(91,91,214,.25)">
-          <div class="ev-lead" style="color:#3730A3">工程解法：800K 强制写 5 项结构化 Handoff，850K Kill 重启接棒</div>
-          <div class="ev-detail">监控 Hook 强制 Worker 交接<b>“改了什么文件 · 做了什么尝试 · 提分多少 · 踩过什么坑 · 下一步怎么做”</b>，全新 0K Worker 读档接力，实现“永不压缩”。<span class="src-tag"> [UCD2 · 06:43–07:48]</span></div>
+        <div class="ev-block" style="--ev-c:#5B5BD6">
+          <div class="ev-lead" style="color:#3730A3"><span class="ev-num indigo">2</span>工程解法：800K 强制写 5 项结构化 Handoff，850K Kill 重启接棒</div>
+          <div class="ev-detail">监控 Hook 强制 Worker 交接<span class="hl">“改了什么文件 · 做了什么尝试 · 提分多少 · 踩过什么坑 · 下一步怎么做”</span>，全新 0K Worker 读档接力，实现“永不压缩”。<span class="src-tag"> [UCD2 · 06:43–07:48]</span></div>
         </div>
       </div>
     
@@ -2021,9 +2033,9 @@ body.overview #panel,body.overview #toggle{display:none!important}
               </g>
             </svg>
           </div>
-          <div class="ev-block" style="background:rgba(236,236,251,.55);border-color:rgba(91,91,214,.25)">
-            <div class="ev-lead">“消除 AI 的 dirty work，让 100% Token 都用于思考”</div>
-            <div class="ev-detail">冠军、前五、UCD4、UCD8 等多组选手均自行抓接口/传 Cookie 封装本地命令；并明确反馈<b>自配 MCP 服务太重、不够顺手</b>，更期待类抖音 CLI 的官方轻量命令行或托管 MCP。<span class="src-tag"> [UCD2 · 10:43; UCD4 · 16:41]</span></div>
+          <div class="ev-block" style="--ev-c:#5B5BD6">
+            <div class="ev-lead" style="color:#3730A3"><span class="ev-num indigo">★</span>“消除 AI 的 dirty work，让 100% Token 都用于思考”</div>
+            <div class="ev-detail">冠军、前五、UCD4、UCD8 等多组选手均自行抓接口/传 Cookie 封装本地命令；并明确反馈<span class="hl">自配 MCP 服务太重、不够顺手</span>，更期待类抖音 CLI 的官方轻量命令行或托管 MCP。<span class="src-tag"> [UCD2 · 10:43; UCD4 · 16:41]</span></div>
           </div>
         </div>
       </div>
@@ -2106,12 +2118,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </svg>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;flex:0 0 auto">
-        <div class="ev-block" style="background:rgba(255,241,242,.72);border-color:#FECDD3">
-          <div class="ev-lead" style="color:#BE123C">“藏太深”成全员最高频吐槽，部分文档自相矛盾</div>
+        <div class="ev-block" style="--ev-c:#F05A68">
+          <div class="ev-lead" style="color:#BE123C"><span class="ev-num red">1</span>“藏太深”成全员最高频吐槽，部分文档自相矛盾</div>
           <div class="ev-detail"><code>asc.gitcode.com</code>、硬件实现指南、寄存器读取工具与 <code>cannbot-knowledge</code> 等优质资产选手几乎全员不知情，“没主动把链接贴给 AI 时，它几乎检索不到”。<span class="src-tag"> [昇腾CANN · 25:50–26:59, 28:36]</span></div>
         </div>
-        <div class="ev-block" style="background:rgba(236,253,245,.75);border-color:#A7F3D0">
-          <div class="ev-lead" style="color:#065F46">SPA 不可爬 + 长文档耗 Token → 渴求按需精简检索</div>
+        <div class="ev-block" style="--ev-c:#39B982">
+          <div class="ev-lead" style="color:#065F46"><span class="ev-num green">2</span>SPA 不可爬 + 长文档耗 Token → 渴求按需精简检索</div>
           <div class="ev-detail">官网复杂 SPA 渲染导致外部 Agent 抓不到内容，自带助手偶发“假仓库”幻觉 <span class="src-tag">[UCD4 · 06:30]</span>；亟需按芯片型号与关键词返回精简、经实测验证的避坑片段。<span class="src-tag"> [昇腾CANN · 06:35–07:52]</span></div>
         </div>
       </div>
