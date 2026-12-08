@@ -1494,72 +1494,86 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">本质归因</span>
         <span class="vv">保持项目线索、长周期记忆与无损上下文接力，本应是 <b>Agent 原生 Harness 能力</b>，目前却被迫由竞赛选手自行编写 Hook 兜底。 <span class="src-tag">[UCD2 · 06:43–07:48]</span></span>
       </div>
-      <!-- Main SVG directly on gray background (no outer white card wrapper) -->
+      <!-- Main SVG directly on gray background: Symmetric BEFORE vs AFTER comparison -->
       <div class="svg-box" style="flex:1.12">
         <svg viewBox="0 0 1160 330" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="p10bar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#39B982"/><stop offset="68%" stop-color="#F4B450"/><stop offset="100%" stop-color="#F05A68"/></linearGradient>
+            <linearGradient id="p10bar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#39B982"/><stop offset="75%" stop-color="#F4B450"/><stop offset="100%" stop-color="#F05A68"/></linearGradient>
+            <linearGradient id="p10after" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2F6FED"/><stop offset="100%" stop-color="#5B5BD6"/></linearGradient>
             <marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
             <marker id="arr10r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
           </defs>
-          <!-- Row 1: Default Auto-Compression Failure -->
-          <rect x="8" y="8" width="1144" height="92" rx="14" fill="rgba(255,241,242,.88)" stroke="#FECDD3"/>
-          <rect x="24" y="24" width="144" height="60" rx="10" fill="#F05A68"/>
-          <text x="96" y="49" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">原生自动压缩</text>
-          <text x="96" y="70" text-anchor="middle" fill="rgba(255,255,255,.9)" font-size="11.5">失忆式忘题</text>
 
-          <rect x="196" y="34" width="380" height="40" rx="10" fill="#fff" stroke="#FDA4AF"/>
-          <text x="386" y="59" text-anchor="middle" fill="#9F1239" font-size="14" font-weight="700">上下文膨胀至 900K Token（触发系统自动压缩）</text>
+          <!-- ROW 1: BEFORE (Native Auto-Compression Failure) -->
+          <rect x="8" y="8" width="1144" height="96" rx="14" fill="rgba(255,241,242,.88)" stroke="#FECDD3"/>
+          <!-- Symmetric Left Badge -->
+          <rect x="24" y="20" width="156" height="72" rx="10" fill="#F05A68"/>
+          <text x="102" y="42" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="10.5" font-weight="700" font-family="JetBrains Mono,monospace">BEFORE · 原生机制</text>
+          <text x="102" y="64" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">自动压缩</text>
+          <text x="102" y="82" text-anchor="middle" fill="rgba(255,255,255,.92)" font-size="11.5">失忆式忘题</text>
 
-          <line x1="584" y1="54" x2="640" y2="54" stroke="#F05A68" stroke-width="2.4" marker-end="url(#arr10r)"/>
-          <text x="612" y="42" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="700">压缩</text>
+          <rect x="204" y="34" width="366" height="44" rx="10" fill="#fff" stroke="#FDA4AF"/>
+          <text x="387" y="61" text-anchor="middle" fill="#9F1239" font-size="14" font-weight="700">上下文膨胀至 900K Token（触发系统自动压缩）</text>
 
-          <rect x="650" y="24" width="484" height="60" rx="10" fill="#fff" stroke="#F05A68" stroke-width="1.6"/>
-          <text x="892" y="49" text-anchor="middle" fill="#BE123C" font-size="14.5" font-weight="800">骤降至 25K Token：保留的都是无关信息，“直接把题目忘了”</text>
-          <text x="892" y="71" text-anchor="middle" fill="#7F1D1D" font-size="12">多轮调优历史清零，Agent 开始原地打转或重复踩坑 [UCD2 · 06:16–06:43]</text>
+          <line x1="580" y1="56" x2="636" y2="56" stroke="#F05A68" stroke-width="2.4" marker-end="url(#arr10r)"/>
+          <text x="608" y="44" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">压缩</text>
 
-          <!-- Row 2: User-built Handoff Lifecycle Loop -->
-          <rect x="8" y="116" width="1144" height="206" rx="14" fill="rgba(255,255,255,.68)" stroke="#B7B9F4" stroke-width="1.5"/>
-          <text x="28" y="144" fill="#4338CA" font-size="14.5" font-weight="800">选手手搓强制交接机制（Hook 监控 + Handoff 接力）—— 实现“Worker 永不压缩”</text>
+          <rect x="646" y="24" width="488" height="64" rx="10" fill="#fff" stroke="#F05A68" stroke-width="1.6"/>
+          <text x="890" y="50" text-anchor="middle" fill="#BE123C" font-size="14.5" font-weight="800">骤降至 25K Token：保留的都是无关信息，“直接把题目忘了”</text>
+          <text x="890" y="73" text-anchor="middle" fill="#7F1D1D" font-size="12">多轮调优历史清零，Agent 开始原地打转或重复踩坑 [UCD2 · 06:16–06:43]</text>
 
-          <!-- Token gauge bar -->
-          <rect x="28" y="158" width="1104" height="10" rx="5" fill="url(#p10bar)"/>
-          <text x="28" y="184" fill="#065F46" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">0K 新会话</text>
-          <text x="545" y="184" fill="#B45309" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">800K 警告阈值</text>
-          <text x="835" y="184" fill="#BE123C" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">850K 强制收尾</text>
-          <text x="1132" y="184" text-anchor="end" fill="#868F9C" font-size="11" font-family="JetBrains Mono,monospace">900K (永不触达)</text>
+          <!-- ROW 2: AFTER (User-built Handoff Lifecycle Loop - Symmetric Left Badge!) -->
+          <rect x="8" y="120" width="1144" height="202" rx="14" fill="rgba(255,255,255,.72)" stroke="#B7B9F4" stroke-width="1.5"/>
+          <!-- Symmetric Left Badge matching Row 1 -->
+          <rect x="24" y="134" width="156" height="72" rx="10" fill="url(#p10after)"/>
+          <text x="102" y="156" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="10.5" font-weight="700" font-family="JetBrains Mono,monospace">AFTER · 选手解法</text>
+          <text x="102" y="178" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">强制 Handoff</text>
+          <text x="102" y="196" text-anchor="middle" fill="rgba(255,255,255,.92)" font-size="11.5">Worker 永不压缩</text>
+
+          <!-- Token Gauge Bar: Track up to 900K, Colored Bar STOPS at 850K with visible gap! -->
+          <text x="204" y="150" fill="#3730A3" font-size="12.5" font-weight="800">Hook 监控 Token 进度（在 850K 强制收尾，绝不触达 900K 压缩线）</text>
+          <!-- Gray full track (0K -> 900K): width=930 -->
+          <rect x="204" y="162" width="930" height="11" rx="5.5" fill="#E2E8F0"/>
+          <!-- Colored bar stops at 850K (width=750 out of 930, leaving 180px unreached gray gap!) -->
+          <rect x="204" y="162" width="750" height="11" rx="5.5" fill="url(#p10bar)"/>
+          <!-- Stop wall at 850K -->
+          <line x1="954" y1="156" x2="954" y2="179" stroke="#BE123C" stroke-width="2.5"/>
+          <text x="204" y="192" fill="#065F46" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">0K 新会话</text>
+          <text x="820" y="192" text-anchor="middle" fill="#B45309" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">800K 警告</text>
+          <text x="954" y="192" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="800" font-family="JetBrains Mono,monospace">850K 强制 Kill</text>
+          <text x="1134" y="192" text-anchor="end" fill="#868F9C" font-size="11" font-family="JetBrains Mono,monospace">900K (永不触达)</text>
 
           <!-- 4 Lifecycle Boxes -->
-          <g transform="translate(28,196)">
-            <rect x="0" y="0" width="242" height="106" rx="12" fill="#fff" stroke="#A7F3D0" stroke-width="1.5"/>
-            <text x="121" y="28" text-anchor="middle" fill="#065F46" font-size="14" font-weight="800">① 0K → 800K 专注探索</text>
-            <text x="121" y="53" text-anchor="middle" fill="#525965" font-size="12">Worker 全速写代码与跑分</text>
-            <text x="121" y="74" text-anchor="middle" fill="#525965" font-size="12">Hook 后台实时监控 Token</text>
-            <text x="121" y="94" text-anchor="middle" fill="#059669" font-size="11.5" font-weight="700">无损完整上下文窗口</text>
+          <g transform="translate(24,218)">
+            <rect x="0" y="0" width="244" height="92" rx="12" fill="#fff" stroke="#A7F3D0" stroke-width="1.5"/>
+            <text x="122" y="25" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">① 0K → 800K 专注探索</text>
+            <text x="122" y="48" text-anchor="middle" fill="#525965" font-size="11.5">Worker 全速写代码与跑分</text>
+            <text x="122" y="67" text-anchor="middle" fill="#525965" font-size="11.5">Hook 后台实时监控 Token</text>
+            <text x="122" y="84" text-anchor="middle" fill="#059669" font-size="11" font-weight="700">无损完整上下文窗口</text>
 
-            <line x1="248" y1="53" x2="278" y2="53" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
+            <line x1="250" y1="46" x2="280" y2="46" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
 
-            <rect x="286" y="0" width="268" height="106" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
-            <text x="420" y="28" text-anchor="middle" fill="#B45309" font-size="14" font-weight="800">② 800K 警告写 Handoff</text>
-            <text x="420" y="52" text-anchor="middle" fill="#78350F" font-size="12">强制输出结构化交接文档：</text>
-            <text x="420" y="72" text-anchor="middle" fill="#78350F" font-size="11.5">改了什么文件 · 做了什么尝试 · 提分多少</text>
-            <text x="420" y="92" text-anchor="middle" fill="#78350F" font-size="11.5">踩过什么坑 · 下一步具体怎么做</text>
+            <rect x="288" y="0" width="270" height="92" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+            <text x="423" y="25" text-anchor="middle" fill="#B45309" font-size="13.5" font-weight="800">② 800K 警告写 Handoff</text>
+            <text x="423" y="47" text-anchor="middle" fill="#78350F" font-size="11.5">强制输出结构化交接文档：</text>
+            <text x="423" y="65" text-anchor="middle" fill="#78350F" font-size="11">改了什么文件 · 做了什么尝试 · 提分多少</text>
+            <text x="423" y="82" text-anchor="middle" fill="#78350F" font-size="11">踩过什么坑 · 下一步具体怎么做</text>
 
-            <line x1="560" y1="53" x2="590" y2="53" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
+            <line x1="564" y1="46" x2="594" y2="46" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
 
-            <rect x="598" y="0" width="232" height="106" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
-            <text x="714" y="28" text-anchor="middle" fill="#BE123C" font-size="14" font-weight="800">③ 850K 收尾并 Kill</text>
-            <text x="714" y="53" text-anchor="middle" fill="#7F1D1D" font-size="12">确认交接文档已落盘保存</text>
-            <text x="714" y="74" text-anchor="middle" fill="#7F1D1D" font-size="12">主动终止当前高负荷 Worker</text>
-            <text x="714" y="94" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">绝不触发原生自动压缩</text>
+            <rect x="602" y="0" width="232" height="92" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+            <text x="718" y="25" text-anchor="middle" fill="#BE123C" font-size="13.5" font-weight="800">③ 850K 收尾并 Kill</text>
+            <text x="718" y="48" text-anchor="middle" fill="#7F1D1D" font-size="11.5">确认交接文档已落盘保存</text>
+            <text x="718" y="67" text-anchor="middle" fill="#7F1D1D" font-size="11.5">主动终止当前高负荷 Worker</text>
+            <text x="718" y="84" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="700">绝不触发原生自动压缩</text>
 
-            <line x1="836" y1="53" x2="866" y2="53" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
+            <line x1="840" y1="46" x2="870" y2="46" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
 
-            <rect x="874" y="0" width="230" height="106" rx="12" fill="#22262F"/>
-            <text x="989" y="28" text-anchor="middle" fill="#A5B4FC" font-size="14" font-weight="800">④ 重启新 Worker 接棒</text>
-            <text x="989" y="53" text-anchor="middle" fill="#E2E8F0" font-size="12">全新 0K 上下文加载 Handoff</text>
-            <text x="989" y="74" text-anchor="middle" fill="#E2E8F0" font-size="12">无损继承全部线索继续冲顶</text>
-            <text x="989" y="94" text-anchor="middle" fill="#42D4B8" font-size="11.5" font-weight="700">长周期探索连续不丢题</text>
+            <rect x="878" y="0" width="232" height="92" rx="12" fill="#22262F"/>
+            <text x="994" y="25" text-anchor="middle" fill="#A5B4FC" font-size="13.5" font-weight="800">④ 重启新 Worker 接棒</text>
+            <text x="994" y="48" text-anchor="middle" fill="#E2E8F0" font-size="11.5">全新 0K 上下文加载 Handoff</text>
+            <text x="994" y="67" text-anchor="middle" fill="#E2E8F0" font-size="11.5">无损继承全部线索继续冲顶</text>
+            <text x="994" y="84" text-anchor="middle" fill="#42D4B8" font-size="11" font-weight="700">长周期探索连续不丢题</text>
           </g>
         </svg>
       </div>
