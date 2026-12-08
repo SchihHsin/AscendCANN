@@ -1156,68 +1156,97 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div class="aj-cell think">“前沿代码全只支持 950，高校只有 910C 摸不到卡，平时还是用回 CUDA。”</div>
         </div>
 
-        <!-- Row 4: 操作与触点流 (Doing · 15 Nodes across 5 Stages) -->
+        <!-- Row 4: 操作与触点流 (Doing · 非对称动作密度 + 环/分叉/重试真实工作流，与情绪曲线独立) -->
         <div class="aj-row-span" style="flex:1.05;min-height:0">
           <div class="aj-lane">操作与触点<small>DOING</small></div>
           <div class="aj-doing-canvas">
             <svg class="aj-svg" viewBox="0 0 1000 200" preserveAspectRatio="none">
+              <defs>
+                <marker id="aj-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#7ab8b8"/>
+                </marker>
+                <marker id="aj-arr-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#ed4f43"/>
+                </marker>
+              </defs>
               <g stroke="#e5e7eb" stroke-width="1">
                 <line x1="200" y1="0" x2="200" y2="200"/><line x1="400" y1="0" x2="400" y2="200"/>
                 <line x1="600" y1="0" x2="600" y2="200"/><line x1="800" y1="0" x2="800" y2="200"/>
               </g>
-              <!-- Flow polyline connecting all 15 touchpoint nodes -->
-              <polyline points="45,58 105,82 160,138 235,54 295,84 358,138 440,52 500,82 560,138 645,132 705,62 765,142 845,56 900,82 955,138"
-                fill="none" stroke="#9ecfcf" stroke-width="1.9"/>
-              <!-- 6 Red Vertical Dashed Lines -->
+              <!-- Stage 01 (3 nodes): 水平推进 + 报错反复重配回环 -->
+              <path d="M 45,108 L 160,108" fill="none" stroke="#9ecfcf" stroke-width="2" marker-end="url(#aj-arr)"/>
+              <path d="M 156,94 C 145,50 120,50 109,92" fill="none" stroke="#ed4f43" stroke-width="1.5" stroke-dasharray="3 2.5" marker-end="url(#aj-arr-r)"/>
+              <!-- Transition S1 -> S2 -->
+              <path d="M 160,108 C 192,108 206,98 235,98" fill="none" stroke="#9ecfcf" stroke-width="1.8"/>
+              <!-- Stage 02 (3 nodes): 上行遇阻分叉 + 下行绕路扒 PR 建 Wiki -->
+              <path d="M 235,98 C 282,64 316,64 358,64" fill="none" stroke="#9ecfcf" stroke-width="1.9" marker-end="url(#aj-arr)"/>
+              <path d="M 235,98 C 262,144 276,144 298,144" fill="none" stroke="#9ecfcf" stroke-width="2" marker-end="url(#aj-arr)"/>
+              <path d="M 298,144 C 362,144 402,116 442,66" fill="none" stroke="#9ecfcf" stroke-width="1.9"/>
+              <!-- Stage 03 (3 nodes): 改写 ↔ 编译调精度 环形迭代 + 断流退出 -->
+              <path d="M 442,66 C 488,52 512,92 502,138" fill="none" stroke="#9ecfcf" stroke-width="2" marker-end="url(#aj-arr)"/>
+              <path d="M 502,138 C 454,152 430,112 442,66" fill="none" stroke="#9ecfcf" stroke-width="2" marker-end="url(#aj-arr)"/>
+              <path d="M 502,138 C 530,132 542,116 560,100" fill="none" stroke="#9ecfcf" stroke-width="1.9"/>
+              <!-- Transition S3 -> S4 -->
+              <path d="M 560,100 C 588,96 600,66 620,64" fill="none" stroke="#9ecfcf" stroke-width="1.8"/>
+              <!-- Stage 04 (4 nodes, 最密集): 并发分支 ↔ 探针调优 ↔ 失忆冲突 闭环 + Skill 触顶 -->
+              <path d="M 620,64 L 712,62" fill="none" stroke="#9ecfcf" stroke-width="2" marker-end="url(#aj-arr)"/>
+              <path d="M 712,62 C 712,112 686,140 645,140" fill="none" stroke="#9ecfcf" stroke-width="2" marker-end="url(#aj-arr)"/>
+              <path d="M 645,140 C 618,124 612,92 620,64" fill="none" stroke="#ed4f43" stroke-width="1.5" stroke-dasharray="3 2.5" marker-end="url(#aj-arr-r)"/>
+              <path d="M 712,62 C 742,72 752,102 765,136" fill="none" stroke="#9ecfcf" stroke-width="1.9"/>
+              <!-- Transition S4 -> S5 -->
+              <path d="M 765,136 C 805,128 820,90 860,84" fill="none" stroke="#9ecfcf" stroke-width="1.8"/>
+              <!-- Stage 05 (2 nodes, 最稀疏): 迁回科研蹲点 -> 无950卡切回CUDA -->
+              <path d="M 860,84 C 905,84 926,112 955,134" fill="none" stroke="#9ecfcf" stroke-width="2" marker-end="url(#aj-arr)"/>
+              <!-- 6 Red Vertical Dashed Lines (aligned 1:1 to Feeling troughs) -->
               <g stroke="#ed4f43" stroke-width="1.6" stroke-dasharray="4 3">
-                <line x1="160" y1="152" x2="160" y2="200"/>
-                <line x1="358" y1="152" x2="358" y2="200"/>
-                <line x1="560" y1="152" x2="560" y2="200"/>
-                <line x1="645" y1="146" x2="645" y2="200"/>
-                <line x1="765" y1="156" x2="765" y2="200"/>
-                <line x1="955" y1="152" x2="955" y2="200"/>
+                <line x1="160" y1="122" x2="160" y2="200"/>
+                <line x1="358" y1="78"  x2="358" y2="200"/>
+                <line x1="560" y1="114" x2="560" y2="200"/>
+                <line x1="645" y1="154" x2="645" y2="200"/>
+                <line x1="765" y1="150" x2="765" y2="200"/>
+                <line x1="955" y1="148" x2="955" y2="200"/>
               </g>
             </svg>
 
-            <!-- Stage 1 (3 nodes) -->
-            <div class="aj-node" style="left:4.5%;top:29%"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <div class="aj-nlbl" style="left:4.5%;top:6%">AI 出初版</div>
-            <div class="aj-node" style="left:10.5%;top:41%"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-            <div class="aj-nlbl" style="left:10.5%;top:53%">配环境样例</div>
-            <div class="aj-node red" style="left:16.0%;top:69%"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-            <div class="aj-nlbl red" style="left:15.5%;top:35%">课程跳跃<br>910B 报错</div>
+            <!-- Stage 1 (3 nodes: horizontal + retry loop) -->
+            <div class="aj-node" style="left:4.5%;top:54%"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div class="aj-nlbl" style="left:4.5%;top:28%">AI 出初版</div>
+            <div class="aj-node" style="left:10.5%;top:54%"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="aj-nlbl" style="left:10.5%;top:69%">配环境样例</div>
+            <div class="aj-node red" style="left:16.0%;top:54%"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="aj-nlbl red" style="left:16.0%;top:17%">课程跳跃<br>910B 报错</div>
 
-            <!-- Stage 2 (3 nodes) -->
-            <div class="aj-node" style="left:23.5%;top:27%"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-            <div class="aj-nlbl" style="left:23.5%;top:5%">查官网文档</div>
-            <div class="aj-node" style="left:29.5%;top:42%"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-            <div class="aj-nlbl" style="left:29.5%;top:54%">扒 PR 建 Wiki</div>
-            <div class="aj-node red" style="left:35.8%;top:69%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
-            <div class="aj-nlbl red" style="left:35.5%;top:35%">SPA 不可爬<br>被迫封 CLI</div>
+            <!-- Stage 2 (3 nodes: upper blocked vs lower workaround) -->
+            <div class="aj-node" style="left:23.5%;top:49%"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <div class="aj-nlbl" style="left:23.5%;top:64%">查官网文档</div>
+            <div class="aj-node" style="left:29.8%;top:72%"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="aj-nlbl" style="left:29.8%;top:45%">扒 PR 建 Wiki</div>
+            <div class="aj-node red" style="left:35.8%;top:32%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+            <div class="aj-nlbl red" style="left:35.2%;top:6%">SPA 不可爬<br>被迫封 CLI</div>
 
-            <!-- Stage 3 (3 nodes) -->
-            <div class="aj-node" style="left:44.0%;top:26%"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-            <div class="aj-nlbl" style="left:44.0%;top:5%">强模型改写</div>
-            <div class="aj-node" style="left:50.0%;top:41%"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <div class="aj-nlbl" style="left:50.0%;top:53%">编译调精度</div>
-            <div class="aj-node red" style="left:56.0%;top:69%"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></div>
-            <div class="aj-nlbl red" style="left:55.5%;top:35%">CANNBot<br>长文件断流</div>
+            <!-- Stage 3 (3 nodes: oval compile-debug loop + exit) -->
+            <div class="aj-node" style="left:44.2%;top:33%"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div class="aj-nlbl" style="left:44.2%;top:8%">强模型改写</div>
+            <div class="aj-node" style="left:50.2%;top:69%"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="aj-nlbl" style="left:50.2%;top:82%">编译调精度</div>
+            <div class="aj-node red" style="left:56.0%;top:50%"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></div>
+            <div class="aj-nlbl red" style="left:56.0%;top:17%">CANNBot<br>长文件断流</div>
 
-            <!-- Stage 4 (3 nodes) -->
-            <div class="aj-node red" style="left:64.5%;top:66%"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></div>
-            <div class="aj-nlbl red" style="left:64.5%;top:32%">失忆忘题<br>单文件冲突</div>
-            <div class="aj-node" style="left:70.5%;top:31%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-            <div class="aj-nlbl" style="left:70.5%;top:7%">打探针调 CCE</div>
-            <div class="aj-node red" style="left:76.5%;top:71%"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+            <!-- Stage 4 (4 nodes, densest: ring + exit) -->
+            <div class="aj-node" style="left:62.0%;top:32%"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+            <div class="aj-nlbl" style="left:62.0%;top:7%">12 并发建分支</div>
+            <div class="aj-node red" style="left:64.5%;top:70%"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></div>
+            <div class="aj-nlbl red" style="left:65.2%;top:43%">失忆忘题<br>单文件冲突</div>
+            <div class="aj-node" style="left:71.2%;top:31%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <div class="aj-nlbl" style="left:71.2%;top:7%">打探针调 CCE</div>
+            <div class="aj-node red" style="left:76.5%;top:68%"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
             <div class="aj-nlbl red" style="left:76.5%;top:37%">Skill 触顶<br>缺反汇编</div>
 
-            <!-- Stage 5 (3 nodes) -->
-            <div class="aj-node" style="left:84.5%;top:28%"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-            <div class="aj-nlbl" style="left:84.5%;top:5%">迁回科研</div>
-            <div class="aj-node" style="left:90.0%;top:41%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-            <div class="aj-nlbl" style="left:90.0%;top:53%">蹲点抢卡</div>
-            <div class="aj-node red" style="left:95.5%;top:69%"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/></svg></div>
-            <div class="aj-nlbl red" style="left:94.5%;top:35%">无 950 卡<br>切回 CUDA</div>
+            <!-- Stage 5 (2 nodes, sparsest: exit path) -->
+            <div class="aj-node" style="left:86.0%;top:42%"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <div class="aj-nlbl" style="left:86.0%;top:12%">迁回科研<br>蹲点抢卡</div>
+            <div class="aj-node red" style="left:95.5%;top:67%"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/></svg></div>
+            <div class="aj-nlbl red" style="left:94.6%;top:36%">无 950 卡<br>切回 CUDA</div>
           </div>
         </div>
 
