@@ -230,33 +230,42 @@ body.overview.ctrl .slide{position:relative!important;opacity:1!important;visibi
 .pf-pain-item::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--b);flex:0 0 auto;margin-top:.55em}
 .pf-pain-item b{color:var(--ink);font-weight:700}
 
-/* ============ 用户旅程图（P08 · ai-user-journey 视觉体系）============ */
+/* ============ 用户旅程图（P08 · ai-user-journey 视觉体系 + 痛点/机会点完整版）============ */
+.aj-scope .head{margin-bottom:1.3vh}
+.aj-scope .body-area{gap:.9vh}
 .aj-scope .aj-sheet{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #d4d8df;border-radius:14px;overflow:hidden;box-shadow:0 10px 28px -16px rgba(30,40,70,.18)}
-.aj-scope .aj-row{display:grid;grid-template-columns:86px repeat(5,minmax(0,1fr));min-width:0}
-.aj-scope .aj-row-span{display:grid;grid-template-columns:86px 1fr;min-width:0}
-.aj-scope .aj-lane{background:#8f959e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.35);font-weight:700;font-size:12.5px;line-height:1.25;letter-spacing:.02em}
-.aj-scope .aj-lane small{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;opacity:.82;margin-top:2px;letter-spacing:.04em}
+.aj-scope .aj-row{display:grid;grid-template-columns:76px repeat(5,minmax(0,1fr));min-width:0}
+.aj-scope .aj-row-span{display:grid;grid-template-columns:76px 1fr;min-width:0}
+.aj-scope .aj-lane{background:#8f959e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 3px;border-bottom:1px solid rgba(255,255,255,.35);font-weight:700;font-size:11.5px;line-height:1.2;letter-spacing:.02em}
+.aj-scope .aj-lane small{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:500;opacity:.82;margin-top:2px;letter-spacing:.04em}
 .aj-scope .aj-stages{background:#f3f4f6;border-bottom:1px solid #d8dada}
-.aj-scope .aj-stage-arrow{position:relative;background:#989a9b;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;padding:1vh .8vw;font-weight:700;font-size:13px;letter-spacing:.01em;
-  clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%,11px 50%);margin-left:-7px}
-.aj-scope .aj-stage-arrow:nth-child(2){clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);margin-left:0}
-.aj-scope .aj-stage-arrow .sno{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.78;font-weight:600}
-.aj-scope .aj-cell{background:#fff;border-right:1px solid #e2e4e6;border-bottom:1px solid #d8dada;padding:.85vh .75vw;font-size:12px;line-height:1.42;color:#333a45;display:flex;align-items:center}
+.aj-scope .aj-stage-arrow{position:relative;background:#989a9b;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;padding:.7vh .6vw;font-weight:700;font-size:12.5px;letter-spacing:.01em;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);margin-left:-6px}
+.aj-scope .aj-stage-arrow:nth-child(2){clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);margin-left:0}
+.aj-scope .aj-stage-arrow .sno{font-family:'JetBrains Mono',monospace;font-size:10.5px;opacity:.78;font-weight:600}
+.aj-scope .aj-cell{background:#fff;border-right:1px solid #e2e4e6;border-bottom:1px solid #d8dada;padding:.55vh .6vw;font-size:11px;line-height:1.35;color:#333a45;display:flex;flex-direction:column;justify-content:center;gap:3px}
 .aj-scope .aj-cell:last-child{border-right:0}
 .aj-scope .aj-cell.think{background:#fafbfb;color:#525965;font-style:italic}
+.aj-scope .aj-chips{display:flex;flex-wrap:wrap;gap:3px}
+.aj-scope .aj-chip{font-size:9.5px;padding:1px 5px;border-radius:4px;background:#eef2f6;color:#334155;font-weight:600;line-height:1.25}
+.aj-scope .aj-cell.pain-col{background:linear-gradient(160deg,rgba(254,238,238,.72),rgba(255,248,244,.58));justify-content:flex-start;padding:.6vh .6vw;gap:3px}
+.aj-scope .aj-cell.opp-col{background:linear-gradient(160deg,rgba(222,251,234,.70),rgba(241,253,246,.58));justify-content:flex-start;padding:.6vh .6vw;gap:3px}
+.aj-scope .aj-pitem{font-size:10.8px;line-height:1.32;color:#7f1d1d}
+.aj-scope .aj-oitem{font-size:10.8px;line-height:1.32;color:#065f46;display:flex;gap:4px;align-items:flex-start}
+.aj-scope .aj-oitem::before{content:"";width:5px;height:5px;border-radius:50%;background:#10b981;flex:0 0 auto;margin-top:4.5px}
 .aj-scope .aj-doing-canvas{position:relative;flex:1;min-height:0;background:#fff;border-bottom:1px solid #d8dada;overflow:hidden}
-.aj-scope .aj-feel-canvas{position:relative;flex:1;min-height:0;background:linear-gradient(to bottom,#ffffff 0%,#ffffff 46%,rgba(22,159,161,.10) 46%,rgba(22,159,161,.15) 100%);overflow:hidden}
+.aj-scope .aj-feel-canvas{position:relative;flex:1;min-height:0;background:linear-gradient(to bottom,#ffffff 0%,#ffffff 45%,rgba(22,159,161,.10) 45%,rgba(22,159,161,.15) 100%);border-bottom:1px solid #d8dada;overflow:hidden}
 .aj-scope .aj-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.aj-scope .aj-node{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #169fa1;color:#0ea8a6;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(16,24,40,.12);z-index:3}
-.aj-scope .aj-node svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aj-scope .aj-node{position:absolute;transform:translate(-50%,-50%);width:25px;height:25px;border-radius:50%;background:#fff;border:2px solid #169fa1;color:#0ea8a6;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(16,24,40,.12);z-index:3}
+.aj-scope .aj-node svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .aj-scope .aj-node.red{background:#ed4f43;border-color:#ed4f43;color:#fff;box-shadow:0 3px 10px rgba(237,79,67,.35)}
-.aj-scope .aj-nlbl{position:absolute;transform:translateX(-50%);font-size:11px;line-height:1.28;color:#333a45;text-align:center;white-space:nowrap;z-index:4;pointer-events:none;background:rgba(255,255,255,.86);padding:1px 4px;border-radius:4px}
-.aj-scope .aj-nlbl.red{font-size:11.5px;font-weight:600;color:#a82d29;background:rgba(255,255,255,.92)}
-.aj-scope .emotion-dot{position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#12a8ab;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.22);z-index:4}
+.aj-scope .aj-nlbl{position:absolute;transform:translateX(-50%);font-size:10.2px;line-height:1.22;color:#333a45;text-align:center;white-space:nowrap;z-index:4;pointer-events:none;background:rgba(255,255,255,.88);padding:1px 3px;border-radius:3px}
+.aj-scope .aj-nlbl.red{font-size:10.5px;font-weight:600;color:#a82d29;background:rgba(255,255,255,.92)}
+.aj-scope .emotion-dot{position:absolute;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:#12a8ab;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.22);z-index:4}
 .aj-scope .emotion-dot.red{background:#ed4f43;box-shadow:0 2px 7px rgba(237,79,67,.45)}
-.aj-scope .aj-flbl{position:absolute;transform:translateX(-50%);font-size:10.5px;line-height:1.25;color:#475569;text-align:center;white-space:nowrap;z-index:4;pointer-events:none}
-.aj-scope .aj-flbl.pain{font-size:11.5px;font-weight:600;color:#a82d29;white-space:normal;width:172px;line-height:1.28}
-.aj-scope .aj-tag{display:inline-block;font-size:9.5px;font-weight:700;padding:0 4px;border-radius:3px;margin-left:2px;vertical-align:1px}
+.aj-scope .aj-flbl{position:absolute;transform:translateX(-50%);font-size:10px;line-height:1.2;color:#475569;text-align:center;white-space:nowrap;z-index:4;pointer-events:none}
+.aj-scope .aj-flbl.pain{font-size:10.5px;font-weight:600;color:#a82d29;white-space:nowrap;line-height:1.2}
+.aj-scope .aj-tag{display:inline-block;font-size:9px;font-weight:700;padding:0 4px;border-radius:3px;margin-right:3px;vertical-align:0.5px}
 .aj-scope .aj-tag.agent{background:rgba(47,111,237,.14);color:#1D4ED8}
 .aj-scope .aj-tag.eco{background:rgba(124,58,237,.13);color:#6D28D9}
 .aj-scope .aj-legend{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;font-size:var(--fs-xs);color:var(--ink-2);padding:0 2px}
@@ -1098,8 +1107,8 @@ body.overview #panel,body.overview #toggle{display:none!important}
   <section id="p08" class="slide s-gray aj-scope">
     <div class="head">
       <div class="head-l">
-        <div class="brand"><span class="ttl">5 阶段 6 个核心红点精准触发情绪低谷，痛点清晰分流至两层</span></div>
-        <div class="subttl">序章 · 端到端用户旅程全景图（5 阶段 · 触点连线与情绪低谷 1:1 映射）</div>
+        <div class="brand"><span class="ttl">5 阶段 15 触点全景还原，6 个核心红点精准触发情绪低谷</span></div>
+        <div class="subttl">序章 · 端到端用户旅程全景图（5 阶段 · 15 触点 · 痛点与机会点完整映射）</div>
       </div>
       <div class="section-tabs" aria-label="当前章节"><span class="active">00 序章与旅程</span><span>01 Agent协作</span><span>02 CANN生态</span><span>03 边界与路线</span></div>
     </div>
@@ -1116,14 +1125,29 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div class="aj-stage-arrow"><span class="sno">05</span>科研迁移与留存</div>
         </div>
 
-        <!-- Row 2: 开发活动 (Activity) -->
+        <!-- Row 2: 开发活动 + 触点胶囊 (Activity & Touchpoints) -->
         <div class="aj-row" style="flex:0 0 auto">
-          <div class="aj-lane">开发活动<small>ACTIVITY</small></div>
-          <div class="aj-cell">零基础由 AI 生成初版学语法，部署环境并排查版本依赖</div>
-          <div class="aj-cell">搜官网文档、扒历届比赛 PR 建 Wiki，把 Lab/Judge 封成本地 CLI</div>
-          <div class="aj-cell">调用 CANNBot 或外部 Agent 生成代码、编译并跑通精度</div>
-          <div class="aj-cell">搭 12 并发+Handoff+文件级 Git，写探针测硬件脾气、绕过高层 API 调 CCE</div>
-          <div class="aj-cell">将比赛经验迁回高校科研，尝试复现前沿 950 开源算子</div>
+          <div class="aj-lane">活动与触点<small>TOUCHPOINT</small></div>
+          <div class="aj-cell">
+            <div>零基础由 AI 生成初版学语法，配环境与查版本</div>
+            <div class="aj-chips"><span class="aj-chip">cann-learning-hub</span><span class="aj-chip">910B/C 云环境</span><span class="aj-chip">torch_npu/GE/AF</span></div>
+          </div>
+          <div class="aj-cell">
+            <div>搜官网文档、扒历届 PR 建 Wiki，自封本地 CLI</div>
+            <div class="aj-chips"><span class="aj-chip">官网 SPA</span><span class="aj-chip">GitCode 历届 PR</span><span class="aj-chip">Lab / CANN Judge</span></div>
+          </div>
+          <div class="aj-cell">
+            <div>调用 CANNBot 或外部 Agent 写代码、编译调精度</div>
+            <div class="aj-chips"><span class="aj-chip">CANNBot</span><span class="aj-chip">Gemini / Codex</span><span class="aj-chip">DeepSeek 子代理</span></div>
+          </div>
+          <div class="aj-cell">
+            <div>搭 12 并发+Handoff+文件级 Git，打探针调 CCE</div>
+            <div class="aj-chips"><span class="aj-chip">kernel.c</span><span class="aj-chip">msprof/MindStudio</span><span class="aj-chip">Ascend C / CCE</span></div>
+          </div>
+          <div class="aj-cell">
+            <div>迁回高校科研，尝试在 910C 复现 950 前沿工作</div>
+            <div class="aj-chips"><span class="aj-chip">高校 910C</span><span class="aj-chip">950 积分卡池</span><span class="aj-chip">DeepInfer 开源仓</span></div>
+          </div>
         </div>
 
         <!-- Row 3: 思考与疑问 (Thinking) -->
@@ -1136,133 +1160,190 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div class="aj-cell think">“前沿代码全只支持 950，高校只有 910C 摸不到卡，平时还是用回 CUDA。”</div>
         </div>
 
-        <!-- Row 4: 操作与触点流 (Doing) -->
-        <div class="aj-row-span" style="flex:1.08;min-height:0">
+        <!-- Row 4: 操作与触点流 (Doing · 15 Nodes across 5 Stages) -->
+        <div class="aj-row-span" style="flex:1.05;min-height:0">
           <div class="aj-lane">操作与触点<small>DOING</small></div>
           <div class="aj-doing-canvas">
             <svg class="aj-svg" viewBox="0 0 1000 200" preserveAspectRatio="none">
-              <!-- Column dividers -->
               <g stroke="#e5e7eb" stroke-width="1">
                 <line x1="200" y1="0" x2="200" y2="200"/><line x1="400" y1="0" x2="400" y2="200"/>
                 <line x1="600" y1="0" x2="600" y2="200"/><line x1="800" y1="0" x2="800" y2="200"/>
               </g>
-              <!-- Flow polyline connecting all 10 touchpoints -->
-              <polyline points="65,64 145,132 255,60 345,132 455,56 545,132 645,124 760,136 855,60 940,132"
-                fill="none" stroke="#9ecfcf" stroke-width="2"/>
-              <!-- 6 Red Vertical Dashed Lines (Doing Red Touchpoints -> Bottom Edge y=200) -->
+              <!-- Flow polyline connecting all 15 touchpoint nodes -->
+              <polyline points="45,58 105,82 160,138 235,54 295,84 358,138 440,52 500,82 560,138 645,132 705,62 765,142 845,56 900,82 955,138"
+                fill="none" stroke="#9ecfcf" stroke-width="1.9"/>
+              <!-- 6 Red Vertical Dashed Lines -->
               <g stroke="#ed4f43" stroke-width="1.6" stroke-dasharray="4 3">
-                <line x1="145" y1="146" x2="145" y2="200"/>
-                <line x1="345" y1="146" x2="345" y2="200"/>
-                <line x1="545" y1="146" x2="545" y2="200"/>
-                <line x1="645" y1="138" x2="645" y2="200"/>
-                <line x1="760" y1="150" x2="760" y2="200"/>
-                <line x1="940" y1="146" x2="940" y2="200"/>
+                <line x1="160" y1="152" x2="160" y2="200"/>
+                <line x1="358" y1="152" x2="358" y2="200"/>
+                <line x1="560" y1="152" x2="560" y2="200"/>
+                <line x1="645" y1="146" x2="645" y2="200"/>
+                <line x1="765" y1="156" x2="765" y2="200"/>
+                <line x1="955" y1="152" x2="955" y2="200"/>
               </g>
             </svg>
 
-            <!-- Stage 1 Nodes -->
-            <div class="aj-node" style="left:6.5%;top:32%"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <div class="aj-nlbl" style="left:6.5%;top:8%">AI 出初版学语法</div>
+            <!-- Stage 1 (3 nodes) -->
+            <div class="aj-node" style="left:4.5%;top:29%"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div class="aj-nlbl" style="left:4.5%;top:6%">AI 出初版</div>
+            <div class="aj-node" style="left:10.5%;top:41%"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="aj-nlbl" style="left:10.5%;top:53%">配环境样例</div>
+            <div class="aj-node red" style="left:16.0%;top:69%"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="aj-nlbl red" style="left:15.5%;top:35%">课程跳跃<br>910B 报错</div>
 
-            <div class="aj-node red" style="left:14.5%;top:66%"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-            <div class="aj-nlbl red" style="left:14.5%;top:37%">课程跳跃 / 910B 环境报错</div>
+            <!-- Stage 2 (3 nodes) -->
+            <div class="aj-node" style="left:23.5%;top:27%"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <div class="aj-nlbl" style="left:23.5%;top:5%">查官网文档</div>
+            <div class="aj-node" style="left:29.5%;top:42%"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="aj-nlbl" style="left:29.5%;top:54%">扒 PR 建 Wiki</div>
+            <div class="aj-node red" style="left:35.8%;top:69%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+            <div class="aj-nlbl red" style="left:35.5%;top:35%">SPA 不可爬<br>被迫封 CLI</div>
 
-            <!-- Stage 2 Nodes -->
-            <div class="aj-node" style="left:25.5%;top:30%"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-            <div class="aj-nlbl" style="left:25.5%;top:6%">搜资料搭工作流</div>
+            <!-- Stage 3 (3 nodes) -->
+            <div class="aj-node" style="left:44.0%;top:26%"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div class="aj-nlbl" style="left:44.0%;top:5%">强模型改写</div>
+            <div class="aj-node" style="left:50.0%;top:41%"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="aj-nlbl" style="left:50.0%;top:53%">编译调精度</div>
+            <div class="aj-node red" style="left:56.0%;top:69%"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></div>
+            <div class="aj-nlbl red" style="left:55.5%;top:35%">CANNBot<br>长文件断流</div>
 
-            <div class="aj-node red" style="left:34.5%;top:66%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
-            <div class="aj-nlbl red" style="left:34.5%;top:37%">SPA 不可爬 / PR 散落 / 自封 CLI</div>
+            <!-- Stage 4 (3 nodes) -->
+            <div class="aj-node red" style="left:64.5%;top:66%"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></div>
+            <div class="aj-nlbl red" style="left:64.5%;top:32%">失忆忘题<br>单文件冲突</div>
+            <div class="aj-node" style="left:70.5%;top:31%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <div class="aj-nlbl" style="left:70.5%;top:7%">打探针调 CCE</div>
+            <div class="aj-node red" style="left:76.5%;top:71%"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+            <div class="aj-nlbl red" style="left:76.5%;top:37%">Skill 触顶<br>缺反汇编</div>
 
-            <!-- Stage 3 Nodes -->
-            <div class="aj-node" style="left:45.5%;top:28%"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <div class="aj-nlbl" style="left:45.5%;top:5%">编译跑通调精度</div>
-
-            <div class="aj-node red" style="left:54.5%;top:66%"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></div>
-            <div class="aj-nlbl red" style="left:54.5%;top:37%">CANNBot 长文件断流不恢复</div>
-
-            <!-- Stage 4 Nodes (Both Pain Points) -->
-            <div class="aj-node red" style="left:64.5%;top:62%"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg></div>
-            <div class="aj-nlbl red" style="left:64.5%;top:20%">上下文失忆<br>单文件并发冲突</div>
-
-            <div class="aj-node red" style="left:76.0%;top:68%"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
-            <div class="aj-nlbl red" style="left:76.0%;top:35%">Skill 触顶 / 9.0 缺反汇编</div>
-
-            <!-- Stage 5 Nodes -->
-            <div class="aj-node" style="left:85.5%;top:30%"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-            <div class="aj-nlbl" style="left:85.5%;top:6%">迁回高校科研</div>
-
-            <div class="aj-node red" style="left:94.0%;top:66%"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/></svg></div>
-            <div class="aj-nlbl red" style="left:92.5%;top:37%">无 950 卡池 · 切回 CUDA</div>
+            <!-- Stage 5 (3 nodes) -->
+            <div class="aj-node" style="left:84.5%;top:28%"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <div class="aj-nlbl" style="left:84.5%;top:5%">迁回科研</div>
+            <div class="aj-node" style="left:90.0%;top:41%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="aj-nlbl" style="left:90.0%;top:53%">蹲点抢卡</div>
+            <div class="aj-node red" style="left:95.5%;top:69%"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/></svg></div>
+            <div class="aj-nlbl red" style="left:94.5%;top:35%">无 950 卡<br>切回 CUDA</div>
           </div>
         </div>
 
         <!-- Row 5: 体验情绪曲线 (Feeling) -->
-        <div class="aj-row-span" style="flex:1.05;min-height:0">
-          <div class="aj-lane" style="border-bottom:0">体验感受<small>FEELING</small></div>
+        <div class="aj-row-span" style="flex:.95;min-height:0">
+          <div class="aj-lane">体验感受<small>FEELING</small></div>
           <div class="aj-feel-canvas">
             <svg class="aj-svg" viewBox="0 0 1000 200" preserveAspectRatio="none">
-              <!-- Column dividers -->
               <g stroke="rgba(148,163,184,.28)" stroke-width="1">
                 <line x1="200" y1="0" x2="200" y2="200"/><line x1="400" y1="0" x2="400" y2="200"/>
                 <line x1="600" y1="0" x2="600" y2="200"/><line x1="800" y1="0" x2="800" y2="200"/>
               </g>
-              <!-- 6 Red Vertical Dashed Lines (Top Edge y=0 -> Exact Red Trough y) -->
               <g stroke="#ed4f43" stroke-width="1.6" stroke-dasharray="4 3">
-                <line x1="145" y1="0" x2="145" y2="132"/>
-                <line x1="345" y1="0" x2="345" y2="138"/>
-                <line x1="545" y1="0" x2="545" y2="134"/>
+                <line x1="160" y1="0" x2="160" y2="132"/>
+                <line x1="358" y1="0" x2="358" y2="138"/>
+                <line x1="560" y1="0" x2="560" y2="134"/>
                 <line x1="645" y1="0" x2="645" y2="144"/>
-                <line x1="760" y1="0" x2="760" y2="148"/>
-                <line x1="940" y1="0" x2="940" y2="138"/>
+                <line x1="765" y1="0" x2="765" y2="148"/>
+                <line x1="955" y1="0" x2="955" y2="138"/>
               </g>
-              <!-- Continuous Emotion Curve -->
-              <polyline points="20,74 65,52 145,132 255,66 345,138 455,48 545,134 645,144 760,148 855,74 940,138 985,140"
-                fill="none" stroke="#12a8ab" stroke-width="2.4" stroke-linejoin="round"/>
+              <polyline points="20,76 45,54 105,66 160,132 235,66 295,78 358,138 440,50 500,64 560,134 645,144 705,86 765,148 845,74 900,88 955,138 988,140"
+                fill="none" stroke="#12a8ab" stroke-width="2.3" stroke-linejoin="round"/>
             </svg>
 
-            <!-- Independent HTML Perfect Circles (.emotion-dot) at exact x% & y% -->
-            <span class="emotion-dot" style="left:6.5%;top:26%"></span>
-            <div class="aj-flbl" style="left:6.5%;top:8%">AI 带入门提速</div>
+            <span class="emotion-dot" style="left:4.5%;top:27%"></span>
+            <div class="aj-flbl" style="left:5.2%;top:8%">AI 带入门提速</div>
+            <span class="emotion-dot" style="left:10.5%;top:33%"></span>
 
-            <span class="emotion-dot red" style="left:14.5%;top:66%"></span>
-            <div class="aj-flbl pain" style="left:13.5%;top:74%">课程跳跃·910B与框架报错<span class="aj-tag eco">紫·生态</span></div>
+            <span class="emotion-dot red" style="left:16.0%;top:66%"></span>
+            <div class="aj-flbl pain" style="left:14.2%;top:75%">课程跳跃·910B报错</div>
 
-            <span class="emotion-dot" style="left:25.5%;top:33%"></span>
-            <div class="aj-flbl" style="left:25.5%;top:15%">搭建资料与工具链</div>
+            <span class="emotion-dot" style="left:23.5%;top:33%"></span>
+            <span class="emotion-dot" style="left:29.5%;top:39%"></span>
+            <div class="aj-flbl" style="left:26.5%;top:13%">搜资料·建Wiki</div>
 
-            <span class="emotion-dot red" style="left:34.5%;top:69%"></span>
-            <div class="aj-flbl pain" style="left:34.0%;top:76%">SPA不可爬·PR散落·自封CLI<span class="aj-tag eco">紫·生态</span></div>
+            <span class="emotion-dot red" style="left:35.8%;top:69%"></span>
+            <div class="aj-flbl pain" style="left:35.0%;top:77%">SPA不可爬·封CLI</div>
 
-            <span class="emotion-dot" style="left:45.5%;top:24%"></span>
-            <div class="aj-flbl" style="left:45.5%;top:6%">初版快速跑通精度</div>
+            <span class="emotion-dot" style="left:44.0%;top:25%"></span>
+            <span class="emotion-dot" style="left:50.0%;top:32%"></span>
+            <div class="aj-flbl" style="left:47.0%;top:7%">初版跑通精度</div>
 
-            <span class="emotion-dot red" style="left:54.5%;top:67%"></span>
-            <div class="aj-flbl pain" style="left:53.0%;top:75%">CANNBot长文件断流卡死<span class="aj-tag agent">蓝·Agent</span></div>
+            <span class="emotion-dot red" style="left:56.0%;top:67%"></span>
+            <div class="aj-flbl pain" style="left:54.8%;top:75%">CANNBot断流卡死</div>
 
             <span class="emotion-dot red" style="left:64.5%;top:72%"></span>
-            <div class="aj-flbl pain" style="left:64.0%;top:80%;width:144px">失忆忘题·单文件冲突<span class="aj-tag agent">蓝·Agent</span></div>
+            <div class="aj-flbl pain" style="left:64.8%;top:80%">失忆·并发冲突</div>
 
-            <span class="emotion-dot red" style="left:76.0%;top:74%"></span>
-            <div class="aj-flbl pain" style="left:76.5%;top:81%;width:154px">Skill触顶·缺反汇编观测<span class="aj-tag eco">紫·生态</span></div>
+            <span class="emotion-dot" style="left:70.5%;top:43%"></span>
+            <div class="aj-flbl" style="left:70.5%;top:23%">探针破局</div>
 
-            <span class="emotion-dot" style="left:85.5%;top:37%"></span>
-            <div class="aj-flbl" style="left:85.5%;top:19%">尝试迁移科研</div>
+            <span class="emotion-dot red" style="left:76.5%;top:74%"></span>
+            <div class="aj-flbl pain" style="left:76.8%;top:81%">Skill触顶·缺反汇编</div>
 
-            <span class="emotion-dot red" style="left:94.0%;top:69%"></span>
-            <div class="aj-flbl pain" style="left:91.8%;top:76%;width:152px">高校无950卡池·切回CUDA<span class="aj-tag eco">紫·生态</span></div>
+            <span class="emotion-dot" style="left:84.5%;top:37%"></span>
+            <span class="emotion-dot" style="left:90.0%;top:44%"></span>
+            <div class="aj-flbl" style="left:87.2%;top:16%">尝试迁回科研</div>
+
+            <span class="emotion-dot red" style="left:95.5%;top:69%"></span>
+            <div class="aj-flbl pain" style="left:93.5%;top:77%">无950·切回CUDA</div>
+          </div>
+        </div>
+
+        <!-- Row 6: 核心痛点 (Pain Points) -->
+        <div class="aj-row" style="flex:0 0 auto">
+          <div class="aj-lane">核心痛点<small>PAIN</small></div>
+          <div class="aj-cell pain-col">
+            <div class="aj-pitem"><span class="aj-tag eco">生态</span>课程坡度跳跃、教程偏使用者而非开发者</div>
+            <div class="aj-pitem"><span class="aj-tag eco">生态</span>910B 子型号坑、GE/AF 版本配套不醒目</div>
+          </div>
+          <div class="aj-cell pain-col">
+            <div class="aj-pitem"><span class="aj-tag eco">生态</span>优质资料藏太深、SPA 不可爬、无官方 CLI</div>
+            <div class="aj-pitem"><span class="aj-tag eco">生态</span>历届 910C 精华散在未合入 PR，手工考古</div>
+          </div>
+          <div class="aj-cell pain-col">
+            <div class="aj-pitem"><span class="aj-tag agent">Agent</span>CANNBot 长文件截断断流不恢复、基模偏弱</div>
+            <div class="aj-pitem"><span class="aj-tag agent">Agent</span>调优保守黑盒、缺人工 Checkpoint</div>
+          </div>
+          <div class="aj-cell pain-col">
+            <div class="aj-pitem"><span class="aj-tag agent">Agent</span>上下文压缩忘题、单文件并发冲突锁死</div>
+            <div class="aj-pitem"><span class="aj-tag eco">生态</span>Skill 过拟合、API 开销、缺 9.0 反汇编与 AI 观测</div>
+          </div>
+          <div class="aj-cell pain-col">
+            <div class="aj-pitem"><span class="aj-tag eco">生态</span>高校 950 资源断层，前沿工作难以复现</div>
+            <div class="aj-pitem"><span class="aj-tag eco">生态</span>云环境卡顿断联，赛后科研切回 CUDA</div>
+          </div>
+        </div>
+
+        <!-- Row 7: 关键机会点 (Opportunities) -->
+        <div class="aj-row" style="flex:0 0 auto">
+          <div class="aj-lane" style="border-bottom:0">机会点<small>OPP</small></div>
+          <div class="aj-cell opp-col" style="border-bottom:0">
+            <div class="aj-oitem"><span>重构一键上板 <b>0→1 开发者闭环</b>，修平课程坡度</span></div>
+            <div class="aj-oitem"><span>置顶框架前后端<b>版本配套矩阵</b></span></div>
+          </div>
+          <div class="aj-cell opp-col" style="border-bottom:0">
+            <div class="aj-oitem"><span>推出<b>官方轻量 CLI</b> 与单一 AI-Ready 检索入口</span></div>
+            <div class="aj-oitem"><span>按 910C 型号归档历届标杆 PR 与避坑库</span></div>
+          </div>
+          <div class="aj-cell opp-col" style="border-bottom:0">
+            <div class="aj-oitem"><span>修复 CANNBot 断流短板，支持接外部强基模</span></div>
+            <div class="aj-oitem"><span>清洗过时 Skill，定位为新手参考脚手架</span></div>
+          </div>
+          <div class="aj-cell opp-col" style="border-bottom:0">
+            <div class="aj-oitem"><span>开放 <b>AI 可读观测</b>、9.0 反汇编与官方探针</span></div>
+            <div class="aj-oitem"><span>Agent 补齐长周期记忆与并发 Harness</span></div>
+          </div>
+          <div class="aj-cell opp-col" style="border-bottom:0">
+            <div class="aj-oitem"><span>扩大高校 950 在线<b>“教练机”积分卡池</b></span></div>
+            <div class="aj-oitem"><span>推出 <b>CANN KernelBench</b> 评测榜牵引生态</span></div>
           </div>
         </div>
       </div>
-      <!-- Compact Legend Bar -->
+
       <div class="aj-legend">
         <div class="aj-leg-items">
-          <span class="aj-leg-item"><i class="aj-leg-dot" style="background:#12a8ab"></i>常规触点与正向进展</span>
-          <span class="aj-leg-item"><i class="aj-leg-dot" style="background:#ed4f43"></i>6 个真实痛点触点 1:1 垂直虚线直连情绪低谷</span>
+          <span class="aj-leg-item"><i class="aj-leg-dot" style="background:#12a8ab"></i>15 个全链路触点（9 常规 + 6 痛点）</span>
+          <span class="aj-leg-item"><i class="aj-leg-dot" style="background:#ed4f43"></i>6 个红色痛点 1:1 垂直虚线直连情绪低谷</span>
         </div>
         <div class="aj-leg-items">
-          <span class="aj-leg-item"><span class="aj-tag agent">蓝·Agent</span>归属板块 A（Agent 协作层 · 2 处）</span>
-          <span class="aj-leg-item"><span class="aj-tag eco">紫·生态</span>归属板块 B（CANN 知识与生态层 · 4 处）</span>
+          <span class="aj-leg-item"><span class="aj-tag agent">Agent</span>归属板块 A（Agent 协作层）</span>
+          <span class="aj-leg-item"><span class="aj-tag eco">生态</span>归属板块 B（CANN 知识与生态层）</span>
         </div>
       </div>
     
