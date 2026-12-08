@@ -1053,19 +1053,22 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </svg>
       </div>
 
-      <!-- Bottom: 3 Empirical Evidence Cards (Stacked vertically with clean spacing) -->
-      <div style="display:flex;flex-direction:column;gap:1vh;flex:0 0 auto">
-        <div class="ev-block" style="--ev-c:#2F6FED">
-          <div class="ev-lead"><span class="ev-num blue">1</span>主动打几百个消融探针定位瓶颈</div>
-          <div class="ev-detail">强基模不会停留在盲猜改代码，而是<span class="hl">主动插入几百个微探针做消融实验</span>，精准定位算子瓶颈后再重写；弱模型则极易在局部报错里打转。 <span class="src-tag">[UCD8 · 00:28]</span></div>
+      <!-- Bottom: 3 Empirical Evidence Rows (Frameless on gray background, left anchor + right evidence + aligned source) -->
+      <div style="display:flex;flex-direction:column;flex:0 0 auto;border-top:1px solid rgba(15,23,42,.1)">
+        <div style="display:grid;grid-template-columns:19.5vw 1fr auto;gap:1.4vw;align-items:center;padding:1.25vh 0;border-bottom:1px solid rgba(15,23,42,.08)">
+          <div style="display:flex;align-items:center;gap:.55vw;font-size:var(--fs-body);font-weight:800;color:var(--ink)"><span class="ev-num blue">1</span>主动打百个消融探针</div>
+          <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:1.45">强基模不会停留在盲猜改代码，而是<span class="hl">主动插入几百个微探针做消融实验</span>定位瓶颈后再重写；弱模型易在局部报错打转。</div>
+          <span class="src-tag">[UCD8 · 00:28]</span>
         </div>
-        <div class="ev-block" style="--ev-c:#7C3AED">
-          <div class="ev-lead"><span class="ev-num purple">2</span>强付费意愿：自费 $100×2 追随强模型</div>
-          <div class="ev-detail">即便比赛提供免费内置工具，高阶学生仍愿<span class="hl">自费充值两个 $100 Pro 套餐</span>以获取更强基模配额，说明能力代差面前“免费”留不住人。 <span class="src-tag">[UCD1 · 02:55]</span></div>
+        <div style="display:grid;grid-template-columns:19.5vw 1fr auto;gap:1.4vw;align-items:center;padding:1.25vh 0;border-bottom:1px solid rgba(15,23,42,.08)">
+          <div style="display:flex;align-items:center;gap:.55vw;font-size:var(--fs-body);font-weight:800;color:var(--ink)"><span class="ev-num purple">2</span>自费 $100×2 追随强模型</div>
+          <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:1.45">即便比赛提供免费内置工具，高阶学生仍愿<span class="hl">自费充值两个 $100 Pro 套餐</span>获取强基模配额，能力代差面前“免费”留不住人。</div>
+          <span class="src-tag">[UCD1 · 02:55]</span>
         </div>
-        <div class="ev-block" style="--ev-c:#10B981">
-          <div class="ev-lead"><span class="ev-num green">3</span>强弱混编与内部 API 中转已是常态</div>
-          <div class="ev-detail">普遍采用<span class="hl">“强模型主代理定方向 + 便宜 DeepSeek 子代理跑执行”</span>，甚至把华为内部 API 中转接入 DeepSeek 框架协同跑分。 <span class="src-tag">[UCD4 · 00:21; 算子03 · 05:03]</span></div>
+        <div style="display:grid;grid-template-columns:19.5vw 1fr auto;gap:1.4vw;align-items:center;padding:1.25vh 0">
+          <div style="display:flex;align-items:center;gap:.55vw;font-size:var(--fs-body);font-weight:800;color:var(--ink)"><span class="ev-num green">3</span>强弱混编与 API 中转</div>
+          <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:1.45">普遍采用<span class="hl">“强模型主代理定方向 + 便宜 DeepSeek 子代理跑执行”</span>，甚至把华为内部 API 中转接入 DeepSeek 框架协同跑分。</div>
+          <span class="src-tag">[UCD4 · 00:21; 算子03 · 05:03]</span>
         </div>
       </div>
     
