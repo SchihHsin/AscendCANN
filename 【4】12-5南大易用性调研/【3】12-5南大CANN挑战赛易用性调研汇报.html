@@ -989,54 +989,77 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vk">战略推论</span>
         <span class="vv">开发者一定会追着外部最强基模跑，<b>封闭做黑盒 Bot 必然留不住高阶开发者</b>；唯有把 CANN 能力开放为<b>标准原子底座</b>，才能让任何外部最强模型都无缝为昇腾生态干活。</span>
       </div>
-      <div class="split-lr r55">
-        <!-- Left: Triad Interaction Architecture SVG + Why Open Base -->
-        <div class="card col-stack" style="justify-content:space-between;gap:.9vh">
+      <div class="split-lr eq">
+        <!-- Left: Crystal-Clear "Reality (Broken/Workaround)" vs "Target (Open Base)" SVG -->
+        <div class="card col-stack" style="justify-content:space-between;gap:1vh">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="tag indigo">交互架构变迁：开发者 ↔ 外部强 AI 中介 ↔ CANN 底座</span>
+            <span class="tag indigo">逻辑推演：现状为什么走不通？应该怎么变？</span>
           </div>
           <div class="svg-box">
-            <svg viewBox="0 0 540 275" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="p07ai" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2F6FED"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient>
-                <marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
+                <marker id="arr7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
+                <marker id="arr7g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker>
               </defs>
-              <!-- Node 1: Developer -->
-              <rect x="125" y="6" width="290" height="54" rx="12" fill="#22262F"/>
-              <text x="270" y="29" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">开发者（人 + 工程编排）</text>
-              <text x="270" y="48" text-anchor="middle" fill="#94A3B8" font-size="11">愿自费 $100×2 追随外部最强基模</text>
 
-              <line x1="270" y1="62" x2="270" y2="92" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr7)"/>
-              <rect x="284" y="66" width="166" height="20" rx="10" fill="#ECECFB"/>
-              <text x="367" y="80" text-anchor="middle" fill="#4338CA" font-size="10.5" font-weight="700">被迫补课①：Agent 协作工程</text>
+              <!-- ZONE 1: CURRENT REALITY & PROBLEM -->
+              <rect x="4" y="4" width="552" height="176" rx="14" fill="rgba(255,241,242,.72)" stroke="#FECDD3" stroke-width="1.4"/>
+              <rect x="18" y="14" width="136" height="22" rx="11" fill="#F05A68"/>
+              <text x="86" y="29" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">现状与问题：割裂且费力</text>
 
-              <!-- Node 2: External Strong Model Intermediary -->
-              <rect x="24" y="96" width="492" height="74" rx="14" fill="url(#p07ai)"/>
-              <text x="270" y="121" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">外部最强 AI 中介（Gemini / Antigravity &gt; Codex）</text>
-              <text x="270" y="142" text-anchor="middle" fill="rgba(255,255,255,.92)" font-size="11.5">主动打几百个消融探针 · 强模型主代理 + DeepSeek 子代理混编</text>
-              <text x="270" y="159" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="11">甚至将内部 API 中转接入 DeepSeek Harness</text>
+              <!-- 3 boxes in Reality row -->
+              <rect x="18" y="48" width="144" height="70" rx="10" fill="#22262F"/>
+              <text x="90" y="75" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">开发者</text>
+              <text x="90" y="96" text-anchor="middle" fill="#93C5FD" font-size="11">只认外部最强模型</text>
 
-              <line x1="270" y1="172" x2="270" y2="204" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr7)"/>
-              <rect x="284" y="177" width="176" height="20" rx="10" fill="#F3E8FF"/>
-              <text x="372" y="191" text-anchor="middle" fill="#6D28D9" font-size="10.5" font-weight="700">被迫补课②：CANN 知识与 CLI</text>
+              <line x1="164" y1="83" x2="188" y2="83" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arr7r)"/>
 
-              <!-- Node 3: CANN Open Base -->
-              <rect x="24" y="208" width="492" height="60" rx="12" fill="#fff" stroke="#5B5BD6" stroke-width="1.6" stroke-dasharray="6 4"/>
-              <text x="270" y="233" text-anchor="middle" fill="#16191E" font-size="14.5" font-weight="800">CANN 开放原子底座（目标形态 · 供集成）</text>
-              <text x="270" y="254" text-anchor="middle" fill="#525965" font-size="11.5">轻量 CLI 操作 + 按型号索引实战知识 + AI 可读真机反馈</text>
+              <rect x="194" y="48" width="168" height="70" rx="10" fill="#fff" stroke="#818CF8" stroke-width="1.5"/>
+              <text x="278" y="74" text-anchor="middle" fill="#3730A3" font-size="13" font-weight="800">外部强 AI（Gemini等）</text>
+              <text x="278" y="95" text-anchor="middle" fill="#525965" font-size="11">不会用封闭的 CANN</text>
+
+              <line x1="364" y1="83" x2="394" y2="83" stroke="#F05A68" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr7r)"/>
+              <text x="379" y="72" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">×</text>
+
+              <rect x="400" y="48" width="142" height="70" rx="10" fill="#FEE2E2" stroke="#F05A68"/>
+              <text x="471" y="74" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">现存 CANN 生态</text>
+              <text x="471" y="95" text-anchor="middle" fill="#9F1239" font-size="11">网页/黑盒 Bot 封闭</text>
+
+              <!-- Workaround note -->
+              <rect x="18" y="130" width="524" height="38" rx="9" fill="#fff" stroke="#FDA4AF"/>
+              <text x="280" y="153" text-anchor="middle" fill="#9F1239" font-size="12" font-weight="700">结果：官方黑盒 Bot 留不住人；用户被迫在中间自己手搓 CLI、扒 PR 建 Wiki 补课</text>
+
+              <!-- ZONE 2: TARGET ARCHITECTURE (SOLUTION) -->
+              <rect x="4" y="194" width="552" height="150" rx="14" fill="rgba(236,253,245,.78)" stroke="#6EE7B7" stroke-width="1.5"/>
+              <rect x="18" y="204" width="148" height="22" rx="11" fill="#10B981"/>
+              <text x="92" y="219" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">演进方向：开放底座直连</text>
+
+              <rect x="18" y="238" width="144" height="88" rx="10" fill="#22262F"/>
+              <text x="90" y="274" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">开发者</text>
+              <text x="90" y="296" text-anchor="middle" fill="#6EE7B7" font-size="11">专注算子核心思考</text>
+
+              <line x1="164" y1="282" x2="188" y2="282" stroke="#10B981" stroke-width="2.2" marker-end="url(#arr7g)"/>
+
+              <rect x="194" y="238" width="160" height="88" rx="10" fill="url(#p07ai)"/>
+              <text x="274" y="272" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">任意外部最强 AI</text>
+              <text x="274" y="295" text-anchor="middle" fill="rgba(255,255,255,.88)" font-size="11">今天 Gemini · 明天新模型</text>
+
+              <line x1="356" y1="282" x2="386" y2="282" stroke="#10B981" stroke-width="2.4" marker-end="url(#arr7g)"/>
+
+              <rect x="392" y="238" width="150" height="88" rx="10" fill="#fff" stroke="#10B981" stroke-width="1.8"/>
+              <text x="467" y="266" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">CANN 开放原子底座</text>
+              <text x="467" y="288" text-anchor="middle" fill="#047857" font-size="11">轻量 CLI + AI-Ready 知识</text>
+              <text x="467" y="307" text-anchor="middle" fill="#047857" font-size="11">+ 真机反馈（直接集成）</text>
             </svg>
-          </div>
-          <div class="ev-block" style="--ev-c:#5B5BD6">
-            <div class="ev-lead" style="color:#3730A3"><span class="ev-num indigo">!</span>为什么这直接决定了必须开放原子底座？</div>
-            <div class="ev-detail">易用性评估对象已从“人”转向<span class="hl">“人 + AI 中介”</span>。高阶用户今天用 Gemini，明天会迁向更强模型；若官方只做封闭黑盒 Bot，反而阻断外部强模型接入，用户只能在两边被迫自建脚手架。</div>
           </div>
         </div>
 
-        <!-- Right: Model Gap Visual + Complete Evidence Chain -->
-        <div class="card col-stack" style="justify-content:space-between;gap:.9vh">
+        <!-- Right: Empirical Evidence (Why Users Chase Strong Models) -->
+        <div class="card col-stack" style="justify-content:space-between;gap:1vh">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="tag blue">强基模实测代差：Gemini &gt; Codex &gt;&gt; CANNBot</span>
-            <span class="src-tag">[算子03 · 04:08–05:03; UCD8; UCD1; UCD4]</span>
+            <span class="tag blue">实证依据：开发者为什么一边倒追随外部强模型？</span>
+            <span class="src-tag">[算子03; UCD8; UCD1; UCD4]</span>
           </div>
           <svg viewBox="0 0 560 138" style="width:100%;height:auto;display:block;flex:0 0 auto" xmlns="http://www.w3.org/2000/svg">
             <rect x="4" y="6" width="256" height="126" rx="12" fill="#F4F5F8" stroke="#DCE0E7"/>
@@ -1056,14 +1079,14 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="316" y="116" fill="#fff" font-size="11.5" font-weight="700">仅用 1 天 · “用上它基本已经赢了一半”</text>
           </svg>
 
-          <div class="col-stack" style="gap:.9vh;flex:1;justify-content:center">
+          <div class="col-stack" style="gap:.85vh;flex:1;justify-content:center">
             <div class="ev-block" style="--ev-c:#2F6FED">
-              <div class="ev-lead"><span class="ev-num blue">1</span>强基模拉开代差：主动打百个探针 vs 局部死循环</div>
-              <div class="ev-detail">“所有队基本都在用 Gemini，写算子比 Codex 强非常多” <span class="src-tag">[算子03]</span>；强基模会<span class="hl">主动打几百个探针做消融</span>定位瓶颈 <span class="src-tag">[UCD8 · 00:28]</span>，而 CANNBot“能算出硬件理论极限，但写不出来” <span class="src-tag">[AI录音笔 12:00 · 13:00]</span>。</div>
+              <div class="ev-lead"><span class="ev-num blue">1</span>事实：强基模在算子调优上存在代差，CANNBot 写不出来</div>
+              <div class="ev-detail">“所有队基本都在用 Gemini” <span class="src-tag">[算子03 · 04:08]</span>；强基模会<span class="hl">主动打几百个探针做消融</span>找瓶颈 <span class="src-tag">[UCD8 · 00:28]</span>，而弱模型只会在局部死循环；对比下 CANNBot“能算出硬件理论极限，但就是写不出来” <span class="src-tag">[AI录音笔 12:00 · 13:00]</span>。</div>
             </div>
             <div class="ev-block" style="--ev-c:#7C3AED">
-              <div class="ev-lead"><span class="ev-num purple">2</span>强付费意愿 + 多模型混编与 API 中转成常态</div>
-              <div class="ev-detail">学生愿自费充两个 <span class="hl">$100 Pro 套餐</span> <span class="src-tag">[UCD1 · 02:55]</span>；普遍采用<span class="hl">“强模型主代理定方向 + 便宜/免费模型（DeepSeek）子代理跑执行”</span> <span class="src-tag">[UCD4 · 00:21]</span>，甚至将华为内部 API 中转接入 DeepSeek Harness <span class="src-tag">[算子03 · 05:03]</span>。</div>
+              <div class="ev-lead"><span class="ev-num purple">2</span>趋势：自费订阅 + 多模型混编与 API 中转已是常态</div>
+              <div class="ev-detail">学生愿自费充两个 <span class="hl">$100 Pro 套餐</span> <span class="src-tag">[UCD1 · 02:55]</span>；普遍采用<span class="hl">“强模型主代理定方向 + 便宜 DeepSeek 子代理跑执行”</span> <span class="src-tag">[UCD4 · 00:21]</span>，甚至把内部 API 中转接入 DeepSeek 框架使用 <span class="src-tag">[算子03 · 05:03]</span>。</div>
             </div>
           </div>
         </div>
