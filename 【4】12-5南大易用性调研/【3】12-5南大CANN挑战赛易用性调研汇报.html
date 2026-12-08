@@ -1388,84 +1388,85 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="verdict">
         <span class="vk">本质归因</span>
-        <span class="vv">保持项目线索、长周期记忆与无损上下文接力，本应是 <b>Agent 原生 Harness 能力</b>，目前却被迫由竞赛选手自行编写 Hook 兜底。 <span class="src-tag">[UCD2 · 06:16–07:48]</span></span>
+        <span class="vv">保持项目线索、长周期记忆与无损上下文接力，本应是 <b>Agent 原生 Harness 能力</b>，目前却被迫由竞赛选手自行编写 Hook 兜底。 <span class="src-tag">[UCD2 · 06:43–07:48]</span></span>
       </div>
-      <!-- Clean 2-Tier Visual: Row 1 Native Failure (Red) vs Row 2 Unified Indigo Handoff Loop -->
-      <div class="card col-stack" style="flex:1;justify-content:space-between;padding:2.2vh 2vw;gap:2.2vh">
-        <!-- Row 1: Native Auto-Compression Failure -->
-        <div style="display:grid;grid-template-columns:168px 1fr;gap:1.4vw;align-items:center;padding:1.6vh 1.4vw;border-radius:14px;background:rgba(255,241,242,.72);border:1px solid #FECDD3;flex:0 0 auto">
-          <div style="display:flex;flex-direction:column;gap:.35vh">
-            <span class="tag red">现状痛点</span>
-            <div style="font-size:var(--fs-h3);font-weight:800;color:#BE123C;line-height:1.25">原生自动压缩</div>
-            <div class="src-tag">[UCD2 · 06:16–06:43]</div>
-          </div>
-          <svg viewBox="0 0 880 68" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
-            <defs><marker id="arr10r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker></defs>
-            <rect x="2" y="10" width="270" height="48" rx="10" fill="#fff" stroke="#FDA4AF"/>
-            <text x="137" y="39" text-anchor="middle" fill="#9F1239" font-size="14" font-weight="700">长周期调优膨胀至 900K Token</text>
+      <!-- Main SVG directly on gray background (no outer white card wrapper) -->
+      <div class="svg-box" style="flex:1.12">
+        <svg viewBox="0 0 1160 330" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="p10bar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#39B982"/><stop offset="68%" stop-color="#F4B450"/><stop offset="100%" stop-color="#F05A68"/></linearGradient>
+            <marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
+            <marker id="arr10r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
+          </defs>
+          <!-- Row 1: Default Auto-Compression Failure -->
+          <rect x="8" y="8" width="1144" height="92" rx="14" fill="rgba(255,241,242,.88)" stroke="#FECDD3"/>
+          <rect x="24" y="24" width="144" height="60" rx="10" fill="#F05A68"/>
+          <text x="96" y="49" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">原生自动压缩</text>
+          <text x="96" y="70" text-anchor="middle" fill="rgba(255,255,255,.9)" font-size="11.5">失忆式忘题</text>
 
-            <line x1="282" y1="34" x2="346" y2="34" stroke="#F05A68" stroke-width="2.2" marker-end="url(#arr10r)"/>
-            <text x="314" y="23" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">自动压缩</text>
+          <rect x="196" y="34" width="380" height="40" rx="10" fill="#fff" stroke="#FDA4AF"/>
+          <text x="386" y="59" text-anchor="middle" fill="#9F1239" font-size="14" font-weight="700">上下文膨胀至 900K Token（触发系统自动压缩）</text>
 
-            <rect x="356" y="4" width="520" height="60" rx="10" fill="#fff" stroke="#F05A68" stroke-width="1.5"/>
-            <text x="376" y="29" fill="#BE123C" font-size="14.5" font-weight="800">骤降至 25K：保留的都是无关信息，“直接把题目忘了”</text>
-            <text x="376" y="51" fill="#7F1D1D" font-size="12.5">多轮优化历史与核心约束清零，Agent 开始原地打转、重复踩坑</text>
-          </svg>
+          <line x1="584" y1="54" x2="640" y2="54" stroke="#F05A68" stroke-width="2.4" marker-end="url(#arr10r)"/>
+          <text x="612" y="42" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="700">压缩</text>
+
+          <rect x="650" y="24" width="484" height="60" rx="10" fill="#fff" stroke="#F05A68" stroke-width="1.6"/>
+          <text x="892" y="49" text-anchor="middle" fill="#BE123C" font-size="14.5" font-weight="800">骤降至 25K Token：保留的都是无关信息，“直接把题目忘了”</text>
+          <text x="892" y="71" text-anchor="middle" fill="#7F1D1D" font-size="12">多轮调优历史清零，Agent 开始原地打转或重复踩坑 [UCD2 · 06:16–06:43]</text>
+
+          <!-- Row 2: User-built Handoff Lifecycle Loop -->
+          <rect x="8" y="116" width="1144" height="206" rx="14" fill="rgba(255,255,255,.68)" stroke="#B7B9F4" stroke-width="1.5"/>
+          <text x="28" y="144" fill="#4338CA" font-size="14.5" font-weight="800">选手手搓强制交接机制（Hook 监控 + Handoff 接力）—— 实现“Worker 永不压缩”</text>
+
+          <!-- Token gauge bar -->
+          <rect x="28" y="158" width="1104" height="10" rx="5" fill="url(#p10bar)"/>
+          <text x="28" y="184" fill="#065F46" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">0K 新会话</text>
+          <text x="545" y="184" fill="#B45309" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">800K 警告阈值</text>
+          <text x="835" y="184" fill="#BE123C" font-size="11" font-weight="700" font-family="JetBrains Mono,monospace">850K 强制收尾</text>
+          <text x="1132" y="184" text-anchor="end" fill="#868F9C" font-size="11" font-family="JetBrains Mono,monospace">900K (永不触达)</text>
+
+          <!-- 4 Lifecycle Boxes -->
+          <g transform="translate(28,196)">
+            <rect x="0" y="0" width="242" height="106" rx="12" fill="#fff" stroke="#A7F3D0" stroke-width="1.5"/>
+            <text x="121" y="28" text-anchor="middle" fill="#065F46" font-size="14" font-weight="800">① 0K → 800K 专注探索</text>
+            <text x="121" y="53" text-anchor="middle" fill="#525965" font-size="12">Worker 全速写代码与跑分</text>
+            <text x="121" y="74" text-anchor="middle" fill="#525965" font-size="12">Hook 后台实时监控 Token</text>
+            <text x="121" y="94" text-anchor="middle" fill="#059669" font-size="11.5" font-weight="700">无损完整上下文窗口</text>
+
+            <line x1="248" y1="53" x2="278" y2="53" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
+
+            <rect x="286" y="0" width="268" height="106" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+            <text x="420" y="28" text-anchor="middle" fill="#B45309" font-size="14" font-weight="800">② 800K 警告写 Handoff</text>
+            <text x="420" y="52" text-anchor="middle" fill="#78350F" font-size="12">强制输出结构化交接文档：</text>
+            <text x="420" y="72" text-anchor="middle" fill="#78350F" font-size="11.5">改了什么文件 · 做了什么尝试 · 提分多少</text>
+            <text x="420" y="92" text-anchor="middle" fill="#78350F" font-size="11.5">踩过什么坑 · 下一步具体怎么做</text>
+
+            <line x1="560" y1="53" x2="590" y2="53" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
+
+            <rect x="598" y="0" width="232" height="106" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+            <text x="714" y="28" text-anchor="middle" fill="#BE123C" font-size="14" font-weight="800">③ 850K 收尾并 Kill</text>
+            <text x="714" y="53" text-anchor="middle" fill="#7F1D1D" font-size="12">确认交接文档已落盘保存</text>
+            <text x="714" y="74" text-anchor="middle" fill="#7F1D1D" font-size="12">主动终止当前高负荷 Worker</text>
+            <text x="714" y="94" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="700">绝不触发原生自动压缩</text>
+
+            <line x1="836" y1="53" x2="866" y2="53" stroke="#5B5BD6" stroke-width="2.2" marker-end="url(#arr10)"/>
+
+            <rect x="874" y="0" width="230" height="106" rx="12" fill="#22262F"/>
+            <text x="989" y="28" text-anchor="middle" fill="#A5B4FC" font-size="14" font-weight="800">④ 重启新 Worker 接棒</text>
+            <text x="989" y="53" text-anchor="middle" fill="#E2E8F0" font-size="12">全新 0K 上下文加载 Handoff</text>
+            <text x="989" y="74" text-anchor="middle" fill="#E2E8F0" font-size="12">无损继承全部线索继续冲顶</text>
+            <text x="989" y="94" text-anchor="middle" fill="#42D4B8" font-size="11.5" font-weight="700">长周期探索连续不丢题</text>
+          </g>
+        </svg>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:1.2vw;flex:0 0 auto">
+        <div class="ev-block" style="--ev-c:#F05A68">
+          <div class="ev-lead" style="color:#BE123C"><span class="ev-num red">1</span>痛点机制：自动压缩保留的都是无关信息，“直接把题目忘了”</div>
+          <div class="ev-detail">长周期算子调优极易打满上下文，Antigravity 从 900K 自动压到 25K 后丢失核心约束与历史尝试，导致 Agent 原地打转、重复踩坑。<span class="src-tag"> [UCD2 · 06:16–06:43]</span></div>
         </div>
-
-        <!-- Row 2: Unified Indigo 4-Step Handoff Lifecycle -->
-        <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:1.8vh;padding:2vh 1.6vw;border-radius:14px;background:rgba(244,246,252,.78);border:1px solid rgba(91,91,214,.2)">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <div style="display:flex;align-items:center;gap:.8vw">
-              <span class="tag indigo">选手手搓解法</span>
-              <span style="font-size:var(--fs-h3);font-weight:800;color:var(--ink)">Hook 监控 + 强制 Handoff 接力 —— 实现“Worker 永不压缩”</span>
-            </div>
-            <span class="src-tag">[UCD2 · 06:43–07:48]</span>
-          </div>
-
-          <!-- Clean Single-Hue Progress Gauge -->
-          <div style="display:flex;flex-direction:column;gap:.55vh">
-            <div style="height:8px;border-radius:999px;background:linear-gradient(90deg,#60A5FA 0%,#5B5BD6 72%,#F05A68 92%,#E2E8F0 92%,#E2E8F0 100%)"></div>
-            <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:var(--fs-xs);color:var(--ink-2)">
-              <span><b>0K</b> 全新会话</span>
-              <span style="color:var(--c-indigo);font-weight:700">800K Hook 触发警告</span>
-              <span style="color:#C81E38;font-weight:700">850K 强制收尾 Kill</span>
-              <span style="color:var(--ink-3)">900K（永不触达）</span>
-            </div>
-          </div>
-
-          <!-- 4 Clean Unified Step Cards -->
-          <div style="display:grid;grid-template-columns:1fr 1.35fr 1fr 1.05fr;gap:1.1vw;flex:1;min-height:0">
-            <div style="background:#fff;border:1px solid rgba(91,91,214,.18);border-radius:12px;padding:1.8vh 1.2vw;display:flex;flex-direction:column;gap:1.2vh">
-              <div class="ev-lead"><span class="ev-num blue">1</span>0K → 800K 专注探索</div>
-              <div class="ev-detail" style="line-height:1.6">Worker 在无损完整上下文内全速改代码、跑真机评测；后台 Hook 实时监控 Token 消耗。</div>
-              <span class="tag blue" style="margin-top:auto">无损上下文</span>
-            </div>
-
-            <div style="background:#fff;border:1.5px solid rgba(91,91,214,.42);border-radius:12px;padding:1.8vh 1.2vw;display:flex;flex-direction:column;gap:1.2vh;box-shadow:0 8px 20px -14px rgba(91,91,214,.32)">
-              <div class="ev-lead" style="color:#3730A3"><span class="ev-num indigo">2</span>800K 警告写 Handoff</div>
-              <div class="ev-detail" style="line-height:1.6">触发 800K 阈值后，强制输出包含 <b>5 项结构化字段</b>的交接文档落盘：</div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto">
-                <span class="tag indigo">改了什么文件</span>
-                <span class="tag indigo">做了什么尝试</span>
-                <span class="tag indigo">提分多少</span>
-                <span class="tag indigo">踩过什么坑</span>
-                <span class="tag indigo">下一步怎么做</span>
-              </div>
-            </div>
-
-            <div style="background:#fff;border:1px solid rgba(91,91,214,.18);border-radius:12px;padding:1.8vh 1.2vw;display:flex;flex-direction:column;gap:1.2vh">
-              <div class="ev-lead"><span class="ev-num purple">3</span>850K 收尾并 Kill</div>
-              <div class="ev-detail" style="line-height:1.6">确认交接文档已完整落盘后，主动终止当前高负荷 Worker，彻底避开 900K 原生压缩。</div>
-              <span class="tag purple" style="margin-top:auto">绝不触发压缩</span>
-            </div>
-
-            <div style="background:var(--g-ink);color:#fff;border-radius:12px;padding:1.8vh 1.2vw;display:flex;flex-direction:column;gap:1.2vh">
-              <div class="ev-lead" style="color:#fff"><span class="ev-num green">4</span>重启新 Worker 接棒</div>
-              <div class="ev-detail" style="color:rgba(255,255,255,.84);line-height:1.6">启动全新 0K 上下文 Worker，读取 Handoff 文档无损继承全部线索，继续长周期冲顶。</div>
-              <span class="tag inv" style="margin-top:auto">连续探索不丢题</span>
-            </div>
-          </div>
+        <div class="ev-block" style="--ev-c:#5B5BD6">
+          <div class="ev-lead" style="color:#3730A3"><span class="ev-num indigo">2</span>工程解法：800K 强制写 5 项结构化 Handoff，850K Kill 重启接棒</div>
+          <div class="ev-detail">监控 Hook 强制 Worker 交接<span class="hl">“改了什么文件 · 做了什么尝试 · 提分多少 · 踩过什么坑 · 下一步怎么做”</span>，全新 0K Worker 读档接力，实现“永不压缩”。<span class="src-tag"> [UCD2 · 06:43–07:48]</span></div>
         </div>
       </div>
     
