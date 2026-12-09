@@ -723,21 +723,21 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </div>
           <!-- Bottom: Pain Points vs Core Demands -->
           <div class="pf-mid-card">
-            <div class="card" style="display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh">
+            <div class="card" style="--b:var(--c-red);display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(0deg,rgba(255,228,230,.58) 0%,rgba(255,255,255,.88) 72%)">
               <div class="pf-h2" style="background:var(--c-red)">核心卡点</div>
               <div class="pf-pain-item"><span><b>高层 API 额外开销</b>：默认加/乘接口带冗余指令（60%–70% 等指令撑爆 I-cache），逼迫顶尖选手绕过 Ascend C 调 CCE。</span></div>
               <div class="pf-pain-item"><span><b>编译器与工具链暗坑</b>：毕昇编译器复杂代码不自动插 barrier；<b>CANN 9.0 缺反汇编</b>，无法确认真实机器指令。</span></div>
               <div class="pf-pain-item"><span><b>版本配套靠社区盲猜</b>：一个 CANN 版本对应哪个 GE/AF 版本需翻 GitHub/博客比对，环境搭建耗时。</span></div>
               <div class="pf-pain-item"><span><b>高校摸不到 950 卡</b>：DeepInfer/DeepSeek 开源代码仅支持 950，高校手头只有 910C 难以复现前沿工作。</span></div>
-              <div class="quote-bar" style="margin-top:auto"><b>关键阻碍</b>：有硬件直觉却看不到底层指令与真实开销，赛后科研易因算力与兼容摩擦回流 CUDA。</div>
+              <div class="quote-bar" style="margin-top:auto;background:rgba(255,241,242,.75);border-color:rgba(253,164,175,.5)"><b style="color:#BE123C">关键阻碍</b>：有硬件直觉却看不到底层指令与真实开销，赛后科研易因算力与兼容摩擦回流 CUDA。</div>
             </div>
-            <div class="card" style="display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(235,244,255,.72))">
+            <div class="card" style="--b:var(--c-green);display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(0deg,rgba(220,252,231,.60) 0%,rgba(255,255,255,.88) 72%)">
               <div class="pf-h2" style="background:var(--c-green)">核心诉求</div>
               <div class="pf-pain-item"><span><b>Vulkan 式简洁高定制</b>：接口轻薄、底层可控，保留直通硬件指令的能力，不把性能藏在黑盒封装里。</span></div>
               <div class="pf-pain-item"><span><b>底层硬件透明化</b>：补齐 9.0 反汇编、单指令性能公式、AI 可读 MindStudio 观测与可信微基准探针。</span></div>
               <div class="pf-pain-item"><span><b>官方版本矩阵置顶</b>：明确 CANN / 驱动 / GE / AF 配套关系与推荐主线，消除“社区猜版本”成本。</span></div>
               <div class="pf-pain-item"><span><b>950 资源池与跨代兼容</b>：扩大高校在线 950 卡池，并提供 A3→A5 / 910C→950 平滑迁移方案。</span></div>
-              <div class="quote-bar" style="margin-top:auto"><b>留存关键</b>：守住 L1/L2 底层可控性与版本清晰度，即可把跨生态老手稳步转化为长期科研贡献者。</div>
+              <div class="quote-bar" style="margin-top:auto;background:rgba(236,253,245,.75);border-color:rgba(110,231,183,.5)"><b style="color:#047857">留存关键</b>：守住 L1/L2 底层可控性与版本清晰度，即可把跨生态老手稳步转化为长期科研贡献者。</div>
             </div>
           </div>
         </div>
@@ -847,21 +847,21 @@ body.overview #panel,body.overview #toggle{display:none!important}
             </div>
           </div>
           <div class="pf-mid-card">
-            <div class="card" style="display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh">
+            <div class="card" style="--b:var(--c-red);display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(0deg,rgba(255,228,230,.58) 0%,rgba(255,255,255,.88) 72%)">
               <div class="pf-h2" style="background:var(--c-red)">核心卡点</div>
               <div class="pf-pain-item"><span><b>Agent 自身短板</b>：900K 自动压缩导致忘记题目；12 并发同改 <code>kernel.c</code> 触发 Git 锁死。</span></div>
               <div class="pf-pain-item"><span><b>知识获取极低效</b>：官网 SPA 不可爬、历届 910C 冠军 PR 散落各仓未合入，被迫手工考古建 Wiki。</span></div>
               <div class="pf-pain-item"><span><b>死板 Skill 过拟合</b>：过时/理想化规则束缚强模型，Codex 接调优 Skill 最高仅冲到 60%–70%。</span></div>
               <div class="pf-pain-item"><span><b>缺乏真机观察入口</b>：MindStudio 仅可视化给人看、无法喂给 Agent，UB/L2 冲突只能靠自打探针摸。</span></div>
-              <div class="quote-bar" style="margin-top:auto"><b>关键阻碍</b>：选手被迫把大量精力花在手搓 CLI、文件级 Git 与资料考古上，而非算子本身。</div>
+              <div class="quote-bar" style="margin-top:auto;background:rgba(255,241,242,.75);border-color:rgba(253,164,175,.5)"><b style="color:#BE123C">关键阻碍</b>：选手被迫把大量精力花在手搓 CLI、文件级 Git 与资料考古上，而非算子本身。</div>
             </div>
-            <div class="card" style="display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(236,236,251,.72))">
+            <div class="card" style="--b:var(--c-green);display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(0deg,rgba(220,252,231,.60) 0%,rgba(255,255,255,.88) 72%)">
               <div class="pf-h2" style="background:var(--c-green)">核心诉求</div>
               <div class="pf-pain-item"><span><b>官方轻量 CLI（L2 工具底座）</b>：开环境、提交评测、采集与反汇编一键调用，让 100% Token 用于思考。</span></div>
               <div class="pf-pain-item"><span><b>按芯片型号索引的实战知识</b>：查 910C 即可获取经实测验证的标杆代码、Wiki 片段与避坑库。</span></div>
               <div class="pf-pain-item"><span><b>可信真机反馈与 KernelBench</b>：开放 AI 可读真机指标与官方微基准探针，用评测榜牵引生态优化。</span></div>
               <div class="pf-pain-item"><span><b>开放标准接口不强绑定</b>：允许外部最强基模（Gemini/Codex）即插即用，Skill 仅作可选剪枝参考。</span></div>
-              <div class="quote-bar" style="margin-top:auto"><b>战略价值</b>：这批极客的“民间自救方案”，直接指明了 CANN AI 亲和底座（Tools + Resources）的演进蓝图。</div>
+              <div class="quote-bar" style="margin-top:auto;background:rgba(236,253,245,.75);border-color:rgba(110,231,183,.5)"><b style="color:#047857">战略价值</b>：这批极客的“民间自救方案”，直接指明了 CANN AI 亲和底座（Tools + Resources）的演进蓝图。</div>
             </div>
           </div>
         </div>
@@ -971,21 +971,21 @@ body.overview #panel,body.overview #toggle{display:none!important}
             </div>
           </div>
           <div class="pf-mid-card">
-            <div class="card" style="display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh">
+            <div class="card" style="--b:var(--c-red);display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(0deg,rgba(255,228,230,.58) 0%,rgba(255,255,255,.88) 72%)">
               <div class="pf-h2" style="background:var(--c-red)">核心卡点</div>
               <div class="pf-pain-item"><span><b>教程偏“使用者视角”</b>：只教点运行看输出，不讲代码组织与类结构，默认开发者已有 CUDA 基础。</span></div>
               <div class="pf-pain-item"><span><b>环境与版本门槛高</b>：910B 后缀子型号暗坑多、框架前后端版本配套不醒目，常卡死一整晚。</span></div>
               <div class="pf-pain-item"><span><b>课程坡度骤跳断层</b>：刚讲完 Hello World / 简单加法算子，第二课直接跳到适配 DeepSeek 调参。</span></div>
               <div class="pf-pain-item"><span><b>入门 Agent 不稳定</b>：CANNBot 写长文件触发截断卡死 2–3 小时不恢复，新版先登录再建会话更繁琐。</span></div>
-              <div class="quote-bar" style="margin-top:auto"><b>流失风险</b>：0→1 阶段如果前 2 小时跑不通闭环，学生与初级选手极易直接放弃 CANN 转回通用框架。</div>
+              <div class="quote-bar" style="margin-top:auto;background:rgba(255,241,242,.75);border-color:rgba(253,164,175,.5)"><b style="color:#BE123C">流失风险</b>：0→1 阶段如果前 2 小时跑不通闭环，学生与初级选手极易直接放弃 CANN 转回通用框架。</div>
             </div>
-            <div class="card" style="display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(232,251,243,.72))">
+            <div class="card" style="--b:var(--c-green);display:flex;flex-direction:column;justify-content:flex-start;gap:.5vh;background:linear-gradient(0deg,rgba(220,252,231,.60) 0%,rgba(255,255,255,.88) 72%)">
               <div class="pf-h2" style="background:var(--c-green)">核心诉求</div>
               <div class="pf-pain-item"><span><b>一键可上板运行的 0→1 闭环</b>：以加法算子等最小场景建“学练一体”闭环，当天即可看到真机正反馈。</span></div>
               <div class="pf-pain-item"><span><b>平滑课程坡度与版本矩阵</b>：补齐简单算子到复杂模型间的阶梯教程，并在官网置顶版本配套表。</span></div>
               <div class="pf-pain-item"><span><b>稳定不卡死的入门 Agent</b>：修复长文件截断断流，保留清晰可读的代码组织引导与逐行解释能力。</span></div>
               <div class="pf-pain-item"><span><b>AI 友好的错误提示与脚手架</b>：把 910B 子型号与编译报错翻译为可一键修复的清晰指引。</span></div>
-              <div class="quote-bar" style="margin-top:auto"><b>基本盘意义</b>：先把 0→1 入门体验做稳、做顺，才能为高校普及与中后段进阶源源不断输送新开发者。</div>
+              <div class="quote-bar" style="margin-top:auto;background:rgba(236,253,245,.75);border-color:rgba(110,231,183,.5)"><b style="color:#047857">基本盘意义</b>：先把 0→1 入门体验做稳、做顺，才能为高校普及与中后段进阶源源不断输送新开发者。</div>
             </div>
           </div>
         </div>
