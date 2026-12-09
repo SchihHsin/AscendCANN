@@ -1216,6 +1216,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
               <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.22"/>
             </filter>
             <marker id="arr7bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
+            <marker id="arr7br" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#DC2626"/></marker>
             <marker id="arr7bi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
             <marker id="arr7bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1E222B"/></marker>
           </defs>
@@ -1243,7 +1244,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <text x="132" y="175" fill="#64748B" font-size="11" font-weight="600">或卡在弱黑盒 Bot</text>
 
           <!-- Right vertical dashed workaround bridge: External AI -> Floating action text -> CANN -->
-          <line x1="379" y1="118" x2="379" y2="212" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr7bg)"/>
+          <line x1="379" y1="118" x2="379" y2="212" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr7br)"/>
           <circle cx="390" cy="154" r="3" fill="#DC2626"/>
           <text x="398" y="158" fill="#B91C1C" font-size="11" font-weight="700">手动拆装搭桥</text>
           <text x="398" y="175" fill="#EF4444" font-size="10.5" font-weight="500">抓包封 CLI · 扒 PR</text>
@@ -1611,6 +1612,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <defs>
             <linearGradient id="p09b_top" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22262F"/><stop offset="100%" stop-color="#312E81"/></linearGradient>
             <marker id="arr9b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
+            <marker id="arr9bt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0E7490"/></marker>
           </defs>
 
           <!-- Top Tier: Commander (Strongest Model) -->
@@ -1623,7 +1625,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <!-- Dispatch Arrows -->
           <path d="M440,94 L295,146" fill="none" stroke="#5B5BD6" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr9b)"/>
           <text x="330" y="124" fill="#4338CA" font-size="11.5" font-weight="700">分发批量改写与试错</text>
-          <path d="M720,94 L865,146" fill="none" stroke="#0E7490" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr9b)"/>
+          <path d="M720,94 L865,146" fill="none" stroke="#0E7490" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr9bt)"/>
           <text x="830" y="124" fill="#0E7490" font-size="11.5" font-weight="700">API 中转接入外部框架</text>
 
           <!-- Bottom Left: Cheap/Free Sub-agents -->
@@ -3289,7 +3291,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <!-- Top Visual Flow: Problem -> P0 Action -> Immediate Impact -->
       <div class="card svg-box" style="flex:0 0 auto;padding:1.3vh 1.4vw">
         <svg viewBox="0 0 1160 92" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
-          <defs><marker id="arr24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker></defs>
+          <defs>
+            <marker id="arr24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
+            <marker id="arr24g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker>
+          </defs>
           <rect x="6" y="10" width="248" height="72" rx="12" fill="#FFF1F2" stroke="#FDA4AF"/>
           <text x="130" y="38" text-anchor="middle" fill="#BE123C" font-size="14" font-weight="800">最高频即时痛点</text>
           <text x="130" y="61" text-anchor="middle" fill="#9F1239" font-size="12">抓包自封 CLI · 断流卡死 · SPA 抓不到</text>
@@ -3300,7 +3305,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <text x="571" y="38" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">P0 立即启动三件套（最高 ROI · 扫清 L2/L3 障碍）</text>
           <text x="571" y="61" text-anchor="middle" fill="#93C5FD" font-size="12">① 官方轻量 CLI 聚合   ·   ② 清洗 Skill + 修断流   ·   ③ 单一 AI-Ready 检索入口</text>
 
-          <line x1="824" y1="46" x2="880" y2="46" stroke="#10B981" stroke-width="2.4" marker-end="url(#arr24)"/>
+          <line x1="824" y1="46" x2="880" y2="46" stroke="#10B981" stroke-width="2.4" marker-end="url(#arr24g)"/>
 
           <rect x="888" y="10" width="266" height="72" rx="12" fill="#ECFDF5" stroke="#34D399"/>
           <text x="1021" y="38" text-anchor="middle" fill="#065F46" font-size="14" font-weight="800">立竿见影收益</text>
