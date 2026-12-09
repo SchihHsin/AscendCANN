@@ -2870,59 +2870,42 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="split-lr">
         <div class="svg-box">
-          <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="arr21r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
-              <marker id="arr21g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker>
-            </defs>
-            <!-- Top Zone: Cliff Jump -->
-            <rect x="8" y="8" width="724" height="176" rx="14" fill="#FFF1F2" stroke="#FECDD3"/>
-            <text x="26" y="34" fill="#BE123C" font-size="13" font-weight="800">现状课程坡度：从 Hello World 直接断崖跳到 DeepSeek 算子</text>
+          <svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="668" height="348" rx="16" fill="rgba(255,255,255,0.9)" stroke="#E2E8F0"/>
+            <text x="26" y="34" fill="#BE123C" font-size="13" font-weight="800">现状“断崖式”入门坡度 vs 理想 0→1 开发者闭环</text>
+            <text x="654" y="34" text-anchor="end" fill="#64748B" font-size="10.5">[AI录音笔 12:00 · 11:00; 受访选手 04 · 18:31]</text>
 
-            <!-- Step 1 low -->
-            <rect x="30" y="122" width="150" height="44" rx="8" fill="#fff" stroke="#F05A68" stroke-width="1.6"/>
-            <text x="105" y="142" text-anchor="middle" fill="#16191E" font-size="12" font-weight="800">1. Hello World</text>
-            <text x="105" y="158" text-anchor="middle" fill="#64748B" font-size="10">最小 Add 样例</text>
+            <!-- Axes -->
+            <line x1="48" y1="306" x2="648" y2="306" stroke="#94A3B8" stroke-width="1.6"/>
+            <line x1="48" y1="52" x2="48" y2="306" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="644" y="330" text-anchor="end" fill="#64748B" font-size="11.5" font-weight="700">学习进度 →</text>
+            <text x="60" y="68" fill="#64748B" font-size="11.5" font-weight="700">认知与工程难度</text>
 
-            <!-- Broken Cliff Gap -->
-            <path d="M180,144 L240,144 L240,166 L440,166 L440,86 L496,86" fill="none" stroke="#F05A68" stroke-width="2.2" stroke-dasharray="6 4"/>
-            <line x1="196" y1="132" x2="486" y2="74" stroke="#F05A68" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr21r)"/>
-            <rect x="256" y="76" width="170" height="42" rx="8" fill="#FFE4E6"/>
-            <text x="341" y="95" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">中间坡度完全断裂！</text>
-            <text x="341" y="111" text-anchor="middle" fill="#9F1239" font-size="10">且只讲正常路径，缺排障视角</text>
+            <!-- Cliff curve (Red): Lesson 1 flat -> sudden vertical cliff to Lesson 2 DeepSeek -->
+            <path d="M56,274 L210,268 L225,88 L624,80" fill="none" stroke="#F05A68" stroke-width="3.2" stroke-dasharray="6 4"/>
+            <circle cx="150" cy="270" r="6" fill="#F05A68"/>
+            <rect x="68" y="216" width="146" height="44" rx="8" fill="#FFF1F2" stroke="#FDA4AF"/>
+            <text x="141" y="235" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="800">第 1 课：简单算子</text>
+            <text x="141" y="251" text-anchor="middle" fill="#9F1239" font-size="10.5">只教“点运行看输出”</text>
 
-            <!-- Step High -->
-            <rect x="502" y="54" width="206" height="58" rx="10" fill="#BE123C"/>
-            <text x="605" y="80" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">DeepSeek 融合算子</text>
-            <text x="605" y="98" text-anchor="middle" fill="#FFE4E6" font-size="10.5">多核流水 · 复杂 Tiling · 双缓冲</text>
+            <!-- Cliff gap label -->
+            <rect x="240" y="102" width="224" height="58" rx="10" fill="#FEE2E2" stroke="#F05A68" stroke-width="1.5"/>
+            <text x="352" y="126" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">第 2 课骤跳 DeepSeek/GLM</text>
+            <text x="352" y="147" text-anchor="middle" fill="#7F1D1D" font-size="11">全套适配代码“调个参”，中间断层极大</text>
 
-            <!-- Bottom Zone: Smooth 4-step Ramp -->
-            <rect x="8" y="198" width="724" height="178" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
-            <text x="26" y="224" fill="#065F46" font-size="13" font-weight="800">载体 ② 改造：4 级平滑阶梯 + 3–5 分钟“调试者视角”排障短视频</text>
+            <!-- Smooth Ideal Ramp (Green) -->
+            <path d="M56,294 C190,276 310,230 450,168 C520,138 580,116 636,104" fill="none" stroke="#10B981" stroke-width="3.6"/>
+            <circle cx="280" cy="242" r="6" fill="#10B981"/>
+            <circle cx="465" cy="162" r="6" fill="#10B981"/>
+            <circle cx="636" cy="104" r="6" fill="#10B981"/>
 
-            <!-- 4 ascending steps -->
-            <rect x="26" y="314" width="150" height="44" rx="8" fill="#fff" stroke="#10B981" stroke-width="1.6"/>
-            <text x="101" y="334" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">L1 · Hello World</text>
-            <text x="101" y="350" text-anchor="middle" fill="#047857" font-size="9.5">最小工程跑通</text>
+            <rect x="256" y="248" width="214" height="46" rx="9" fill="#ECFDF5" stroke="#6EE7B7"/>
+            <text x="363" y="268" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="800">理想阶梯：一键上板 0→1 闭环</text>
+            <text x="363" y="285" text-anchor="middle" fill="#047857" font-size="11">加法算子最小闭环 + 调试者视角</text>
 
-            <rect x="196" y="290" width="158" height="44" rx="8" fill="#fff" stroke="#10B981" stroke-width="1.6"/>
-            <text x="275" y="310" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">L2 · Vector 切分</text>
-            <text x="275" y="326" text-anchor="middle" fill="#047857" font-size="9.5">Tiling + 常见越界报错</text>
-
-            <rect x="374" y="266" width="162" height="44" rx="8" fill="#fff" stroke="#10B981" stroke-width="1.6"/>
-            <text x="455" y="286" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">L3 · Matmul 双缓冲</text>
-            <text x="455" y="302" text-anchor="middle" fill="#047857" font-size="9.5">核内流水 + 精度对齐</text>
-
-            <rect x="556" y="242" width="158" height="44" rx="8" fill="#065F46"/>
-            <text x="635" y="262" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">L4 · 融合算子冲顶</text>
-            <text x="635" y="278" text-anchor="middle" fill="#A7F3D0" font-size="9.5">MindStudio 定位瓶颈</text>
-
-            <line x1="176" y1="336" x2="196" y2="312" stroke="#10B981" stroke-width="2" marker-end="url(#arr21g)"/>
-            <line x1="354" y1="312" x2="374" y2="288" stroke="#10B981" stroke-width="2" marker-end="url(#arr21g)"/>
-            <line x1="536" y1="288" x2="556" y2="264" stroke="#10B981" stroke-width="2" marker-end="url(#arr21g)"/>
-
-            <rect x="374" y="328" width="340" height="30" rx="8" fill="#D1FAE5"/>
-            <text x="544" y="347" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="800">配套结构化大纲，支持外部 AI 代读并规划学习路径</text>
+            <rect x="478" y="172" width="166" height="44" rx="9" fill="#ECFDF5" stroke="#6EE7B7"/>
+            <text x="561" y="191" text-anchor="middle" fill="#065F46" font-size="12" font-weight="800">平滑进阶</text>
+            <text x="561" y="208" text-anchor="middle" fill="#047857" font-size="11">代码组织 → 算子融合</text>
           </svg>
         </div>
         <div class="voice-stack">
