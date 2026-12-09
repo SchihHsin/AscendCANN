@@ -9840,3 +9840,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户反馈移除「高校开课与班级算力配置」楼层中自行归纳的四张 STEP 流程卡，取消申请提交型 CTA，保留单一「高校开课指南」入口并指向 GitCode `standard_course/README.md`；不再把 CANNLab 协调与 CANNJudge 考核写成已确认的开课步骤。
 - 来源：用户本轮明确要求；链接指向本页已引用的 GitCode 高校标准课程目录（H：页面现有链接可复核）。未改变高校教学 Tab 的其他课程内容或页面层级。
 - 验证：内联脚本 `node --check`、`git diff --check` 通过；页面提交 `7bf77842` 已推送 `origin/main`，GitHub Pages run `46597399788` 成功。线上 HTML 返回 HTTP 200，已核实该楼层不再含 STEP 卡片或申请提交按钮，指南按钮指向 `standard_course/README.md`。
+
+### 2026-12-10（追查 VitePress 首页合并对话）
+
+- 查独立仓 `SchihHsin/ascend-doc` 的提交记录，确认首页整合代码提交为 `67609b6`（2026-11-25 17:20 +0800，`feat(home): integrate 3D iridescent Hero and config-driven Bento homepage into ascend-doc`），Pages 子路径部署提交为 `8713edd`（18:11）。Codex 可检索的活跃 / 归档会话列表中未找到可确认对应这一改动的对话；Nov25 的候选“规划电脑端设计点展示方案”实际内容无关。此前“将视觉改进封装为Skill”会话（2026-07 至 2026-08）涉及 VitePress 主题精调和预览，不是已证实的首页合并对话。结论：工作位置和提交可确认，确切会话标题尚未定位。未改动页面序列或 Agent 分层边界。
