@@ -9844,3 +9844,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-10（追查 VitePress 首页合并对话）
 
 - 查独立仓 `SchihHsin/ascend-doc` 的提交记录，确认首页整合代码提交为 `67609b6`（2026-11-25 17:20 +0800，`feat(home): integrate 3D iridescent Hero and config-driven Bento homepage into ascend-doc`），Pages 子路径部署提交为 `8713edd`（18:11）。Codex 可检索的活跃 / 归档会话列表中未找到可确认对应这一改动的对话；Nov25 的候选“规划电脑端设计点展示方案”实际内容无关。此前“将视觉改进封装为Skill”会话（2026-07 至 2026-08）涉及 VitePress 主题精调和预览，不是已证实的首页合并对话。结论：工作位置和提交可确认，确切会话标题尚未定位。未改动页面序列或 Agent 分层边界。
+
+### 2026-12-10（核对是否由其他 AI 平台完成 VitePress 首页合并）
+
+- 本机 Claude Desktop 有 `ascend-doc` 项目会话记录，至少确认 2026-06-05 曾在 Claude Desktop 中向独立仓加入静态 HTML、配置 Pages 并排查发布；Codex 历史中未检索到 2026-11-25 首页合并对应的对话。Gemini 本地文件中未发现 `ascend-doc` / VitePress 项目会话目录。故可确认早期 VitePress/Pages 工作跨过 Claude Desktop，但不能据此断定 2026-11-25 的 Hero + Bento 首页合并也发生在 Claude；确切平台未定位。未改页面序列或 Agent 分层边界。
