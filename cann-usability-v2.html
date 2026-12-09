@@ -393,8 +393,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
 .ov-pts b{color:var(--ink);font-weight:700}
 .split-lr{flex:1;min-height:0;display:grid;grid-template-columns:1.58fr 1fr;gap:1.4vw;align-items:stretch}
 .split-lr .svg-box{height:100%}
-.voice-stack{display:flex;flex-direction:column;justify-content:center;gap:1.2vh}
-.voice-stack .voice-strip{flex-direction:column;align-items:flex-start;gap:.7vh;padding:1.25vh 1.15vw;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border:1px solid rgba(212,216,223,.7);border-radius:14px;box-shadow:0 8px 20px -14px rgba(15,23,42,.12)}
+.voice-stack{display:flex;flex-direction:column;justify-content:center;gap:1.15vh}
+.voice-stack .verdict{flex-direction:column;align-items:flex-start;gap:.55vh;padding:1.2vh 1.15vw;margin:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid rgba(91,91,214,.22);border-radius:14px;box-shadow:0 8px 22px -14px rgba(15,23,42,.12)}
+.voice-stack .verdict .vv{font-size:var(--fs-sm);line-height:1.48}
+.voice-stack .voice-strip{flex-direction:column;align-items:flex-start;gap:.7vh;padding:1.15vh 1.15vw;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border:1px solid rgba(212,216,223,.7);border-radius:14px;box-shadow:0 8px 20px -14px rgba(15,23,42,.12)}
 .voice-stack .voice-body{padding-left:0;border-left:0;padding-top:.65vh;border-top:1px dashed rgba(91,91,214,.22);width:100%}
 .kpi-row4{display:grid;grid-template-columns:repeat(4,1fr);gap:.95vw;flex:0 0 auto}
 .kpi-c{background:rgba(255,255,255,.9);border:1px solid rgba(212,216,223,.72);border-radius:13px;padding:1.0vh 1.05vw;display:flex;flex-direction:column;gap:.25vh;box-shadow:0 6px 18px -12px rgba(15,23,42,.12)}
@@ -2318,10 +2320,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">核心发现</span>
-        <span class="vv">CANNBot 在查仓内知识与 0→1 起步阶段有正向价值（入门可打 68 分），但<b>长文件截断停滞不恢复</b>，导致核心算子代码根本写不出来。 <span class="src-tag" style="white-space:nowrap">[AI录音笔 12:00 · 10:00–13:00; 算子03]</span></span>
-      </div>
       <div class="split-lr">
         <div class="svg-box">
           <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
@@ -2371,6 +2369,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </svg>
         </div>
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">核心发现</span>
+            <span class="vv">CANNBot 在查仓内知识与 0→1 起步阶段有正向价值（入门可打 68 分），但<b>长文件截断停滞不恢复</b>，导致核心算子代码根本写不出来。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
@@ -2517,10 +2519,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">核心洞察</span>
-        <span class="vv">强模型时代，死板 Workflow/Skill 会<b>过度拟合而锁死冲顶上限</b>——必须按“0→80% 剪枝脚手架 / 80%→100% 退回底层事实”两阶段分化。 <span class="src-tag" style="white-space:nowrap">[冠军选手 · 04:22; 受访选手 04 · 05:10]</span></span>
-      </div>
       <div class="split-lr">
         <div class="svg-box">
           <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
@@ -2574,6 +2572,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </svg>
         </div>
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">核心洞察</span>
+            <span class="vv">强模型时代，死板 Workflow/Skill 会<b>过度拟合而锁死冲顶上限</b>——必须按“0→80% 剪枝脚手架 / 80%→100% 退回底层事实”两阶段分化。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
@@ -2616,12 +2618,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">先听后查</span>
-        <span class="vv">顺着选手“过时、矛盾、未实测”的吐槽，拉取 GitCode 官方 <code>cann/cannbot-skills</code>（<b>237 个 <code>SKILL.md</code>、7,633 文件</b>）逐项核查，发现仓内全部存在硬证据。 <span class="src-tag" style="white-space:nowrap">[GitCode 实仓审计]</span></span>
-      </div>
       <div class="audit-lr">
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">先听后查</span>
+            <span class="vv">顺着选手“过时、矛盾、未实测”的吐槽，拉取 GitCode 官方 <code>cann/cannbot-skills</code>（<b>237 个 <code>SKILL.md</code>、7,633 文件</b>）逐项核查，发现仓内全部存在硬证据。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
@@ -2649,7 +2651,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div class="voice-txt">官方 Skill 条目又多又杂还带旧版本，<b>不筛选直接喂给外部强模型反而污染上下文</b>；就算勉强接入也最多从 50% 提到 60%–70% 就卡死。</div>
         </div>
       </div>
-          <div class="audit-cue">顺着上述原声拉取官方仓核查 → 右侧为物理审计实证</div>
         </div>
         <div class="audit-r">
           <div class="kpi-grid2">
@@ -2816,10 +2817,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">断层 ①</span>
-        <span class="vv">即使在用户愿意看教程的 0→1 窗口期，现有课程仍存在<b>“坡度断崖跳跃”</b>与<b>“偏使用者视角、缺调试视角”</b>两大内容断层。 <span class="src-tag" style="white-space:nowrap">[算子&amp;CANNBot 01/04 · 14:22]</span></span>
-      </div>
       <div class="split-lr">
         <div class="svg-box">
           <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
@@ -2878,6 +2875,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </svg>
         </div>
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">断层 ①</span>
+            <span class="vv">即使在用户愿意看教程的 0→1 窗口期，现有课程仍存在<b>“坡度断崖跳跃”</b>与<b>“偏使用者视角、缺调试视角”</b>两大内容断层。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
@@ -2920,10 +2921,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">断层 ②</span>
-        <span class="vv">文档未写清 <b>910B 子型号差异与本地环境坑</b>，新手跑了一晚上都跑不通——亟需“一键上板 + 高频坑自检”的 0→1 开发者闭环。 <span class="src-tag" style="white-space:nowrap">[算子&amp;CANNBot 01/04 · 14:22; 昇腾CANN]</span></span>
-      </div>
       <div class="split-lr">
         <div class="svg-box">
           <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
@@ -2950,6 +2947,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </svg>
         </div>
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">断层 ②</span>
+            <span class="vv">文档未写清 <b>910B 子型号差异与本地环境坑</b>，新手跑了一晚上都跑不通——亟需“一键上板 + 高频坑自检”的 0→1 开发者闭环。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
@@ -3294,10 +3295,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">留存警报</span>
-        <span class="vv">前沿开源与官方新资料全聚焦 <b>950（Register-based）</b>，而高校实验室只有 <b>910B/910C</b> 且线上 950 卡池极难抢，直接导致种子开发者赛后切回 CUDA。 <span class="src-tag" style="white-space:nowrap">[AI录音笔 12:00; 算子03; 昇腾CANN · 21:55]</span></span>
-      </div>
       <div class="split-lr">
         <div class="svg-box">
           <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
@@ -3348,6 +3345,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </svg>
         </div>
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">留存警报</span>
+            <span class="vv">前沿开源与官方新资料全聚焦 <b>950（Register-based）</b>，而高校实验室只有 <b>910B/910C</b> 且线上 950 卡池极难抢，直接导致种子开发者赛后切回 CUDA。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
@@ -3471,10 +3472,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">核心症结</span>
-        <span class="vv">高阶算子 API 隐藏过多底层控制权导致 <b>60%–70% 性能损耗</b>，且 BiSheng 编译器缺失显式 Barrier 同步原语，极客冲顶被迫反复试错。 <span class="src-tag" style="white-space:nowrap">[算子01 · 19:27; 受访选手 02 · 11:02]</span></span>
-      </div>
       <div class="split-lr">
         <div class="svg-box">
           <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
@@ -3520,6 +3517,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </svg>
         </div>
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">核心症结</span>
+            <span class="vv">高阶算子 API 隐藏过多底层控制权导致 <b>60%–70% 性能损耗</b>，且 BiSheng 编译器缺失显式 Barrier 同步原语，极客冲顶被迫反复试错。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
@@ -3842,10 +3843,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">断点 ①</span>
-        <span class="vv">MindStudio 的 Profiling 指标仍<b>锁在桌面客户端弹窗里给人看</b>，外部 Agent 无法通过 CLI/JSON 直读，选手被迫人工截图或抄录再喂给 AI。 <span class="src-tag" style="white-space:nowrap">[受访选手 02 · 09:08; 昇腾CANN · 18:10]</span></span>
-      </div>
       <div class="split-lr">
         <div class="svg-box">
           <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
@@ -3897,6 +3894,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </svg>
         </div>
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">断点 ①</span>
+            <span class="vv">MindStudio 的 Profiling 指标仍<b>锁在桌面客户端弹窗里给人看</b>，外部 Agent 无法通过 CLI/JSON 直读，选手被迫人工截图或抄录再喂给 AI。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
@@ -4031,10 +4032,6 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
 
-      <div class="verdict">
-        <span class="vk">核心动作</span>
-        <span class="vv">参考学术/工业界 <b>KernelBench</b> 范式共建 CANN 官方算子基准，沉淀历届标杆代码并牵引社区将前沿 950 算子反向适配至 910C。 <span class="src-tag" style="white-space:nowrap">[总决赛冠军; 昇腾CANN · 21:55]</span></span>
-      </div>
       <div class="split-lr">
         <div class="svg-box">
           <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
@@ -4092,6 +4089,10 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </svg>
         </div>
         <div class="voice-stack">
+          <div class="verdict">
+            <span class="vk">核心动作</span>
+            <span class="vv">参考学术/工业界 <b>KernelBench</b> 范式共建 CANN 官方算子基准，沉淀历届标杆代码并牵引社区将前沿 950 算子反向适配至 910C。</span>
+          </div>
           
       <div class="voice-strip">
         <div class="voice-who">
