@@ -371,6 +371,26 @@ body.on-dark .nav-dot.active{background:#fff}
 .ctrl-counter{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;min-width:48px;text-align:center;opacity:.78;user-select:none}
 .ctrl-sep{width:1px;height:13px;background:rgba(255,255,255,.18)}
 body.overview #panel,body.overview #toggle{display:none!important}
+.ov-wrap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.35vh;padding-top:.4vh}
+.ov-drivers{display:grid;grid-template-columns:1fr 1fr;gap:1.1vw}
+.ov-drv{border-radius:14px;padding:1.25vh 1.3vw;display:flex;flex-direction:column;gap:.45vh;backdrop-filter:blur(10px);box-shadow:0 6px 20px -12px rgba(15,23,42,.12)}
+.ov-drv.drv-a{background:linear-gradient(135deg,rgba(91,91,214,.10),rgba(255,255,255,.9));border:1px solid rgba(91,91,214,.22)}
+.ov-drv.drv-b{background:linear-gradient(135deg,rgba(16,185,129,.10),rgba(255,255,255,.9));border:1px solid rgba(16,185,129,.22)}
+.ov-drv-t{font-size:var(--fs-md);font-weight:800;color:var(--ink);display:flex;align-items:center;gap:.45vw}
+.ov-drv-s{font-size:var(--fs-sm);color:var(--ink-2);line-height:1.4}
+.ov-bridge{align-self:center;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);background:rgba(255,255,255,.78);border:1px solid rgba(212,216,223,.7);padding:.35vh 1.1vw;border-radius:999px}
+.ov-row4{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+.ov-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1vw}
+.ov-card{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border:1px solid rgba(212,216,223,.75);border-radius:14px;padding:1.35vh 1.15vw;display:flex;flex-direction:column;gap:.7vh;box-shadow:0 8px 22px -14px rgba(15,23,42,.14);cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s}
+.ov-card:hover{transform:translateY(-2px);border-color:rgba(91,91,214,.45);box-shadow:0 12px 26px -12px rgba(91,91,214,.22)}
+.ov-head{display:flex;align-items:center;justify-content:space-between;gap:.5vw}
+.ov-id{display:flex;align-items:center;gap:.5vw}
+.ov-num{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex:0 0 auto}
+.ov-name{font-size:var(--fs-md);font-weight:800;color:var(--ink)}
+.ov-go{font-size:10.5px;font-weight:700;color:var(--ink-3);background:rgba(15,23,42,.04);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.ov-pts{display:flex;flex-direction:column;gap:.45vh;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.42}
+.ov-pts div{display:flex;gap:.35vw;align-items:flex-start}
+.ov-pts b{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -2126,7 +2146,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
   <section id="p14" class="slide s-gray">
     <div class="head">
       <div class="head-l">
-        <div class="brand"><span class="ttl">从宏观习惯与分层出发，锁定 CANN 生态 7 大载体的精准改进靶点</span></div>
+        <div class="brand"><span class="ttl">宏观习惯 × 用户分层，精准映射到 CANN 7 大生态载体</span></div>
         <div class="subttl">Part 02 · 载体改进总览 <span class="stage-chip">宏观习惯 × 分层 → 7 大载体</span></div>
       </div>
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 宏观Agent习惯</span><span class="active" data-go="s2">02 载体改进方向</span><span data-go="s3">03 落地节奏与验证</span></div><div class="sub-tabs" aria-label="二级板块"><span class="active" data-go="p14">7大载体总览</span><span data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p17">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span><span data-go="p27kb">KernelBench</span></div></div>
@@ -2135,90 +2155,94 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="verdict">
         <span class="vk">核心总览</span>
-        <span class="vv">不做泛泛的生态说教——从<b>宏观 Agent 协作习惯 × 三类用户分层</b>出发，锁定 <b>7 大核心载体</b>的精准破局点。</span>
+        <span class="vv">不做泛泛的生态说教——从<b>宏观 Agent 协作习惯 × 三类用户分层</b>出发，锁定 <b>7 大核心载体</b>的精准改进靶点（点击卡片可直达）。</span>
       </div>
-      <div class="pts-list">
-        <div class="pts-row">
-          <div class="pts-k"><span class="ev-num blue">1</span>上层参考，下层做强</div>
-          <div class="pts-v"><b>CANNBot &amp; Skill</b> 定位为开放模板与新手脚手架，绝不强绑定；<b>Lab / 官网 / MindStudio</b> 全力向外部强 Agent 开放原子能力与真机事实。</div>
+      <div class="ov-wrap">
+        <div class="ov-drivers">
+          <div class="ov-drv drv-a">
+            <div class="ov-drv-t"><span class="ev-num blue">A</span>宏观 Agent 使用习惯（Ch 01）</div>
+            <div class="ov-drv-s">12 并发主从调度 · 强弱混编省思考配额 · 800K Handoff 防失忆 · 文件级 Git · 消融探针闭环</div>
+          </div>
+          <div class="ov-drv drv-b">
+            <div class="ov-drv-t"><span class="ev-num green">B</span>三类开发者分层诉求（Ch 00）</div>
+            <div class="ov-drv-s">竞赛极客要底层透明事实 · 高校科研要 950 复现与算力 · 跨界新手要 0→1 一键上板闭环</div>
+          </div>
         </div>
-        <div class="pts-row">
-          <div class="pts-k"><span class="ev-num green">2</span>保新手盘，放极客上限</div>
-          <div class="pts-v"><b>LearningHub / Lab</b> 托住 0→1 入门与 910B 兼容闭环；<b>Ascend C / 9.0 反汇编 / KernelBench</b> 为冲顶极客提供底层确定性。</div>
+        <div class="ov-bridge">▼ 下沉映射为 7 大生态载体改进清单 ▼</div>
+        <div class="ov-row4">
+          <div class="ov-card" data-go="p13">
+            <div class="ov-head">
+              <div class="ov-id"><span class="ov-num" style="background:#5B5BD6">1</span><span class="ov-name">CANNBot &amp; Skill</span></div>
+              <span class="ov-go">4 页 →</span>
+            </div>
+            <div class="ov-pts">
+              <div><span>·</span><span>修长文件断流，开放过程日志与 BYOK</span></div>
+              <div><span>·</span><span>清理 <b>237 个 Skill</b> 冲突，退回参考脚手架</span></div>
+            </div>
+          </div>
+          <div class="ov-card" data-go="p20">
+            <div class="ov-head">
+              <div class="ov-id"><span class="ov-num" style="background:#10B981">2</span><span class="ov-name">LearningHub</span></div>
+              <span class="ov-go">3 页 →</span>
+            </div>
+            <div class="ov-pts">
+              <div><span>·</span><span>修平“Hello World→DeepSeek”坡度</span></div>
+              <div><span>·</span><span>补<b>调试视角</b>与 910B 一键上板闭环</span></div>
+            </div>
+          </div>
+          <div class="ov-card" data-go="p17">
+            <div class="ov-head">
+              <div class="ov-id"><span class="ov-num" style="background:#2563EB">3</span><span class="ov-name">官网 &amp; GitCode</span></div>
+              <span class="ov-go">2 页 →</span>
+            </div>
+            <div class="ov-pts">
+              <div><span>·</span><span>破除 SPA 爬虫墙，建单一 AI-Ready 入口</span></div>
+              <div><span>·</span><span>归档历届 910C 精华，按芯片返回<b>避坑事实</b></span></div>
+            </div>
+          </div>
+          <div class="ov-card" data-go="p16">
+            <div class="ov-head">
+              <div class="ov-id"><span class="ov-num" style="background:#2563EB">4</span><span class="ov-name">CANN Lab &amp; Judge</span></div>
+              <span class="ov-go">3 页 →</span>
+            </div>
+            <div class="ov-pts">
+              <div><span>·</span><span>顺应 <b>CLI &gt; MCP &gt; 网页</b>，开放无头评测 CLI</span></div>
+              <div><span>·</span><span>扩 950 教练机卡池 + 降云端断联摩擦</span></div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="svg-box" style="flex:1;min-height:0">
-        <svg viewBox="0 0 1160 320" xmlns="http://www.w3.org/2000/svg">
-          <rect x="14" y="10" width="554" height="58" rx="12" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.6"/>
-          <text x="34" y="34" fill="#3730A3" font-size="13.5" font-weight="800">驱动力 A · 宏观 Agent 使用习惯（Ch 01）</text>
-          <text x="34" y="54" fill="#4338CA" font-size="11.5">12 并发调度 · 强弱混编 · Handoff 接力 · 文件级 Git · 探针闭环</text>
-
-          <rect x="592" y="10" width="554" height="58" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
-          <text x="612" y="34" fill="#065F46" font-size="13.5" font-weight="800">驱动力 B · 三类开发者分层诉求（Ch 00）</text>
-          <text x="612" y="54" fill="#047857" font-size="11.5">极客冲顶要底层事实 · 科研新锐要 950 复现 · 跨界新手要 0→1 闭环</text>
-
-          <line x1="291" y1="68" x2="291" y2="94" stroke="#6366F1" stroke-width="2"/>
-          <line x1="869" y1="68" x2="869" y2="94" stroke="#10B981" stroke-width="2"/>
-          <line x1="150" y1="94" x2="1010" y2="94" stroke="#94A3B8" stroke-width="1.8"/>
-
-          <g transform="translate(14,108)">
-            <rect x="0" y="0" width="272" height="96" rx="12" fill="#fff" stroke="#6366F1" stroke-width="1.8"/>
-            <rect x="12" y="12" width="24" height="22" rx="6" fill="#6366F1"/><text x="24" y="27" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">1</text>
-            <text x="44" y="28" fill="#16191E" font-size="13.5" font-weight="800">CANNBot &amp; Skill</text>
-            <text x="12" y="52" fill="#374151" font-size="11">· 补全工程可靠性，不做封闭黑盒</text>
-            <text x="12" y="70" fill="#374151" font-size="11">· 清理过时/矛盾 Skill，退回参考模板</text>
-            <text x="12" y="86" fill="#6366F1" font-size="10.5" font-weight="700">→ 对应 P13 / P13b / P15 / P15b</text>
-          </g>
-          <g transform="translate(300,108)">
-            <rect x="0" y="0" width="272" height="96" rx="12" fill="#fff" stroke="#10B981" stroke-width="1.8"/>
-            <rect x="12" y="12" width="24" height="22" rx="6" fill="#10B981"/><text x="24" y="27" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">2</text>
-            <text x="44" y="28" fill="#16191E" font-size="13.5" font-weight="800">LearningHub</text>
-            <text x="12" y="52" fill="#374151" font-size="11">· 修平课程坡度，补“调试者视角”</text>
-            <text x="12" y="70" fill="#374151" font-size="11">· 补齐一键本地化上板与 910B 常见坑</text>
-            <text x="12" y="86" fill="#059669" font-size="10.5" font-weight="700">→ 对应 P20 / P21 / P21b</text>
-          </g>
-          <g transform="translate(586,108)">
-            <rect x="0" y="0" width="272" height="96" rx="12" fill="#fff" stroke="#3B82F6" stroke-width="1.8"/>
-            <rect x="12" y="12" width="24" height="22" rx="6" fill="#3B82F6"/><text x="24" y="27" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">3</text>
-            <text x="44" y="28" fill="#16191E" font-size="13.5" font-weight="800">官网 &amp; GitCode</text>
-            <text x="12" y="52" fill="#374151" font-size="11">· 破除 SPA 爬虫墙，建单一 AI-Ready 入口</text>
-            <text x="12" y="70" fill="#374151" font-size="11">· 按芯片型号返回经实测验证的避坑片段</text>
-            <text x="12" y="86" fill="#2563EB" font-size="10.5" font-weight="700">→ 对应 P17 / P18</text>
-          </g>
-          <g transform="translate(872,108)">
-            <rect x="0" y="0" width="274" height="96" rx="12" fill="#fff" stroke="#3B82F6" stroke-width="1.8"/>
-            <rect x="12" y="12" width="24" height="22" rx="6" fill="#3B82F6"/><text x="24" y="27" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">4</text>
-            <text x="44" y="28" fill="#16191E" font-size="13.5" font-weight="800">CANN Lab &amp; Judge</text>
-            <text x="12" y="52" fill="#374151" font-size="11">· 开放轻量评测 CLI，顺应 CLI &gt; MCP</text>
-            <text x="12" y="70" fill="#374151" font-size="11">· 扩展 950 卡池 + 降低云端断联摩擦</text>
-            <text x="12" y="86" fill="#2563EB" font-size="10.5" font-weight="700">→ 对应 P16 / P23 / P23b</text>
-          </g>
-
-          <g transform="translate(14,218)">
-            <rect x="0" y="0" width="366" height="94" rx="12" fill="#fff" stroke="#F05A68" stroke-width="1.8"/>
-            <rect x="12" y="12" width="24" height="22" rx="6" fill="#F05A68"/><text x="24" y="27" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">5</text>
-            <text x="44" y="28" fill="#16191E" font-size="13.5" font-weight="800">Ascend C / PyPTO</text>
-            <text x="12" y="51" fill="#374151" font-size="11">· 释放 Vulkan 式控制权 + 补 9.0 原生反汇编</text>
-            <text x="12" y="68" fill="#374151" font-size="11">· 置顶前后端版本配套表 + 收敛多路线心智</text>
-            <text x="12" y="84" fill="#BE123C" font-size="10.5" font-weight="700">→ 对应 P19a / P19b / P22 / P22b</text>
-          </g>
-          <g transform="translate(396,218)">
-            <rect x="0" y="0" width="366" height="94" rx="12" fill="#fff" stroke="#F59E0B" stroke-width="1.8"/>
-            <rect x="12" y="12" width="24" height="22" rx="6" fill="#F59E0B"/><text x="24" y="27" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">6</text>
-            <text x="44" y="28" fill="#16191E" font-size="13.5" font-weight="800">MindStudio</text>
-            <text x="12" y="51" fill="#374151" font-size="11">· 指标脱离客户端弹窗，导出 AI 可读 CLI/JSON</text>
-            <text x="12" y="68" fill="#374151" font-size="11">· 补齐官方微基准探针与全量 UB/L2 冲突诊断</text>
-            <text x="12" y="84" fill="#B45309" font-size="10.5" font-weight="700">→ 对应 P19c / P19d</text>
-          </g>
-          <g transform="translate(778,218)">
-            <rect x="0" y="0" width="368" height="94" rx="12" fill="#fff" stroke="#1E293B" stroke-width="1.8"/>
-            <rect x="12" y="12" width="24" height="22" rx="6" fill="#1E293B"/><text x="24" y="27" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">7</text>
-            <text x="44" y="28" fill="#16191E" font-size="13.5" font-weight="800">CANN KernelBench</text>
-            <text x="12" y="51" fill="#374151" font-size="11">· 共建官方算子基准榜单，沉淀历届标杆代码</text>
-            <text x="12" y="68" fill="#374151" font-size="11">· 引导社区将前沿 950 算子反向适配 910C 存量卡</text>
-            <text x="12" y="84" fill="#334155" font-size="10.5" font-weight="700">→ 对应 P27kb</text>
-          </g>
-        </svg>
+        <div class="ov-row3">
+          <div class="ov-card" data-go="p19a">
+            <div class="ov-head">
+              <div class="ov-id"><span class="ov-num" style="background:#1E293B">5</span><span class="ov-name">Ascend C / PyPTO</span></div>
+              <span class="ov-go">4 页 →</span>
+            </div>
+            <div class="ov-pts">
+              <div><span>·</span><span>释放 Vulkan 式底层控制权 + 补齐 BiSheng Barrier</span></div>
+              <div><span>·</span><span>补齐 <b>9.0 原生反汇编</b> + 置顶版本配套表 + 收敛主线</span></div>
+            </div>
+          </div>
+          <div class="ov-card" data-go="p19c">
+            <div class="ov-head">
+              <div class="ov-id"><span class="ov-num" style="background:#1E293B">6</span><span class="ov-name">MindStudio</span></div>
+              <span class="ov-go">2 页 →</span>
+            </div>
+            <div class="ov-pts">
+              <div><span>·</span><span>指标脱离桌面弹窗，导出 <b>AI 可读 CLI/JSON</b></span></div>
+              <div><span>·</span><span>补齐官方 Microbenchmark 探针与全量 UB/L2 诊断</span></div>
+            </div>
+          </div>
+          <div class="ov-card" data-go="p27kb">
+            <div class="ov-head">
+              <div class="ov-id"><span class="ov-num" style="background:#1E293B">7</span><span class="ov-name">CANN KernelBench</span></div>
+              <span class="ov-go">1 页 →</span>
+            </div>
+            <div class="ov-pts">
+              <div><span>·</span><span>共建官方分级算子基准榜，沉淀历届标杆代码</span></div>
+              <div><span>·</span><span>用积分激励牵引社区将 <b>950 算子反向适配 910C</b></span></div>
+            </div>
+          </div>
+        </div>
       </div>
     
     </div>
@@ -4521,7 +4545,7 @@ else {
 }
 window.addEventListener('hashchange',()=>{ const t=parseInitialHash(); if(t!==idx) go(t, true); });
 document.addEventListener('click',e=>{
-  const t=e.target.closest('.section-tabs span[data-go], .sub-tabs span[data-go]');
+  const t=e.target.closest('[data-go]');
   if(!t || document.body.classList.contains('overview')) return;
   const el=document.getElementById(t.dataset.go);
   if(el){ const k=slides.indexOf(el); if(k>=0) go(k); }
