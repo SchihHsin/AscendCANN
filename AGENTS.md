@@ -9848,3 +9848,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-10（核对是否由其他 AI 平台完成 VitePress 首页合并）
 
 - 本机 Claude Desktop 有 `ascend-doc` 项目会话记录，至少确认 2026-06-05 曾在 Claude Desktop 中向独立仓加入静态 HTML、配置 Pages 并排查发布；Codex 历史中未检索到 2026-11-25 首页合并对应的对话。Gemini 本地文件中未发现 `ascend-doc` / VitePress 项目会话目录。故可确认早期 VitePress/Pages 工作跨过 Claude Desktop，但不能据此断定 2026-11-25 的 Hero + Bento 首页合并也发生在 Claude；确切平台未定位。未改页面序列或 Agent 分层边界。
+
+### 2026-12-10（排查 ascend-doc Pages 连接错误）
+
+- 用户截图中的 `PR_END_OF_FILE_ERROR` 发生在 HTTPS TLS 握手阶段。GitHub API 显示 `SchihHsin/ascend-doc` Pages 状态 `built`，2026-11-26 最新部署 workflow 成功；本机经 `127.0.0.1:7890` 代理访问 `github.com` 返回 200，但访问 `schihhsin.github.io` 在 TLS ClientHello 后被断开，未收到 HTTP 响应。当前证据指向本机代理 / 网络至 `github.io` 域名的链路问题，不能据此判断站点页面或构建故障。未改网站或页面序列，未影响 Agent 分层边界。
