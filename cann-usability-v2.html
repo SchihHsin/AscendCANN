@@ -2702,20 +2702,24 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <div class="audit-r">
           <div class="kpi-grid2">
             <div class="kpi-c" style="background:radial-gradient(120% 120% at 0% 0%, rgba(91,91,214,.14) 0%, rgba(255,255,255,.92) 64%);border-color:rgba(91,91,214,.18)">
-              <div class="kpi-n" style="color:#5B5BD6">237 <span style="color:#3730A3">个 SKILL.md</span></div>
-              <div class="kpi-l">7,633 文件极度臃肿，含 6 套重叠调优入口</div>
+              <div class="kpi-n" style="color:#5B5BD6">237 <span style="color:#3730A3">SKILL.md · 7,633 文件</span></div>
+              <div class="kpi-l" style="font-weight:800;color:var(--ink)">Entry 极度臃肿（ops/ 108 · community/ops/ 34）</div>
+              <div class="kpi-s">仅“算子调优/Profiling”就并存 6 套平行入口，极耗 Token</div>
             </div>
             <div class="kpi-c" style="background:radial-gradient(120% 120% at 0% 0%, rgba(240,90,104,.14) 0%, rgba(255,255,255,.92) 64%);border-color:rgba(240,90,104,.18)">
               <div class="kpi-n" style="color:#BE123C">3 重 <span style="color:#9F1239">规则互斥打架</span></div>
-              <div class="kpi-l">TQue / TBuf / TPipe 在仓内互相“⛔ 禁止”</div>
+              <div class="kpi-l" style="font-weight:800;color:var(--ink)">TQue / TBuf / TPipe 在仓内互相“⛔ 禁止”</div>
+              <div class="kpi-s">不同范式各自写死绝对禁止项，外部 AI 同时检索直接冲突</div>
             </div>
             <div class="kpi-c" style="background:radial-gradient(120% 120% at 0% 0%, rgba(245,158,11,.14) 0%, rgba(255,255,255,.92) 64%);border-color:rgba(245,158,11,.18)">
-              <div class="kpi-n" style="color:#B45309">16 处 <span style="color:#92400E">断链与 8.x 残余</span></div>
-              <div class="kpi-l">含废弃接口与 vscode://file 本地占位符</div>
+              <div class="kpi-n" style="color:#B45309">16 处 <span style="color:#92400E">断链 &amp; CANN 8.x 残余</span></div>
+              <div class="kpi-l" style="font-weight:800;color:var(--ink)">含废弃接口与本地开发占位符（未实测证据）</div>
+              <div class="kpi-s">ops/ 扫出 16 处断链，残留 8.0–8.5 及 vscode://file 路径</div>
             </div>
             <div class="kpi-c" style="background:radial-gradient(120% 120% at 0% 0%, rgba(30,41,59,.13) 0%, rgba(255,255,255,.92) 64%);border-color:rgba(30,41,59,.16)">
               <div class="kpi-n" style="color:#1E293B">&gt;12/16 <span style="color:#334155">算子族绑死 950</span></div>
-              <div class="kpi-l">仅写 arch35，直接误导高校 910C 选手</div>
+              <div class="kpi-l" style="font-weight:800;color:var(--ink)">仅写 arch35 (A5)，直接误导 910C (arch22) 选手</div>
+              <div class="kpi-s">高校选手用 910C，加载即被带偏至 950 专属 RegBase/NDDMA</div>
             </div>
           </div>
           <div class="audit-term">
