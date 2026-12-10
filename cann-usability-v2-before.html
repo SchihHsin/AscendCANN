@@ -2578,92 +2578,61 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
       <div class="verdict"><span class="vk">改进方向</span><span class="vv">四个改造点：<b>模型可换</b>、<b>入口可脚本化</b>、<b>知识可审计</b>、<b>评测可回写</b>——把 CANNBot 从“会聊天的助手”改成“任意模型都能驱动的工作台”。</span></div>
-      <div style="flex:1;min-height:0;display:flex;gap:1.6vw;align-items:center">
-        <div style="flex:1.3;min-width:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1180 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 1240 640" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
             <defs>
               <linearGradient id="p15cModel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B5BD6"/></linearGradient>
               <marker id="p15cArw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
               <marker id="p15cArwV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7C3AED"/></marker>
             </defs>
 
-            <rect x="1000" y="34" width="170" height="70" rx="12" fill="#E2E8F0" stroke="#CBD5E1"/>
-            <text x="1085" y="64" text-anchor="middle" fill="#334155" font-size="13.5" font-weight="800">外部最强模型</text>
-            <text x="1085" y="85" text-anchor="middle" fill="#64748B" font-size="10.5">Gemini / Codex / Claude</text>
+            <rect x="1030" y="36" width="180" height="84" rx="14" fill="#E2E8F0" stroke="#CBD5E1"/>
+            <text x="1120" y="70" text-anchor="middle" fill="#334155" font-size="15" font-weight="800">外部最强模型</text>
+            <text x="1120" y="93" text-anchor="middle" fill="#64748B" font-size="11.5">Gemini / Codex / Claude</text>
 
-            <rect x="520" y="34" width="440" height="70" rx="12" fill="url(#p15cModel)"/>
-            <text x="740" y="64" text-anchor="middle" fill="#fff" font-size="14.5" font-weight="800">模型层 · BYOK（Bring Your Own Key）</text>
-            <text x="740" y="85" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="10.5">自带 Key，外部强模型即插即用</text>
-            <line x1="995" y1="69" x2="966" y2="69" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#p15cArwV)"/>
-            <line x1="740" y1="106" x2="740" y2="134" stroke="#7C3AED" stroke-width="2" marker-end="url(#p15cArwV)"/>
-            <text x="752" y="126" fill="#7C3AED" font-size="10">驱动</text>
+            <rect x="520" y="36" width="470" height="92" rx="14" fill="url(#p15cModel)"/>
+            <text x="542" y="68" fill="#fff" font-size="15.5" font-weight="800">模型层 · BYOK（Bring Your Own Key）</text>
+            <text x="542" y="92" fill="rgba(255,255,255,.88)" font-size="11.5">自带 Key，外部强模型即插即用，换模型不改工作流</text>
+            <text x="542" y="114" fill="#C7D2FE" font-size="10.5" font-family="'JetBrains Mono',monospace">model: gemini-3.1-pro　key: ${USER_KEY}</text>
+            <circle cx="962" cy="80" r="14" fill="#7C3AED" stroke="#C4B5FD" stroke-width="1.2"/><text x="962" y="85" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">①</text><line x1="1026" y1="82" x2="997" y2="82" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#p15cArwV)"/>
+            <line x1="755" y1="130" x2="755" y2="148" stroke="#7C3AED" stroke-width="2" marker-end="url(#p15cArwV)"/>
+            <text x="767" y="145" fill="#7C3AED" font-size="10.5">驱动</text>
 
-            <rect x="520" y="140" width="440" height="360" rx="16" fill="#FFFFFF" stroke="#D4D8DF"/>
-            <text x="542" y="172" fill="#16191E" font-size="13" font-weight="800">CANNBot 内核</text>
+            <rect x="520" y="152" width="470" height="440" rx="18" fill="#FFFFFF" stroke="#D4D8DF"/>
+            <text x="542" y="186" fill="#16191E" font-size="14" font-weight="800">CANNBot 内核</text>
 
-            <rect x="542" y="190" width="396" height="86" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
-            <text x="560" y="220" fill="#3730A3" font-size="12.5" font-weight="800">工具层 · 原子操作</text>
-            <text x="560" y="241" fill="#5B5BD6" font-size="10.5">连接执行 / Judge / 采集 / 反汇编，CLI 可组合</text>
+            <rect x="540" y="200" width="430" height="86" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+            <text x="560" y="230" fill="#3730A3" font-size="13.5" font-weight="800">工具层 · 原子操作</text>
+            <text x="560" y="253" fill="#5B5BD6" font-size="11">连接执行 / Judge / 采集 / 反汇编，CLI 可组合</text>
 
-            <rect x="542" y="292" width="396" height="86" rx="10" fill="#FEF3C7" stroke="#FCD34D"/>
-            <text x="560" y="322" fill="#92400E" font-size="12.5" font-weight="800">知识层 · 可审计 Skill</text>
-            <text x="560" y="343" fill="#B45309" font-size="10.5">实测 / 去重合并 / 版本标注</text>
+            <rect x="540" y="304" width="430" height="118" rx="12" fill="#FEF3C7" stroke="#FCD34D"/>
+            <text x="560" y="334" fill="#92400E" font-size="13.5" font-weight="800">知识层 · 可审计 Skill（cann/cannbot-skills）</text>
+            <text x="560" y="357" fill="#B45309" font-size="11">237 个 SKILL 过三关：实测 / 去重合并 / 版本标注</text>
+            <text x="560" y="382" fill="#92400E" font-size="10.5" font-family="'JetBrains Mono',monospace">$ skill-audit --ci → 下线 42 · 合并 8</text>
+            <circle cx="948" cy="322" r="13" fill="#F59E0B"/><text x="948" y="327" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">③</text>
 
-            <rect x="542" y="394" width="396" height="86" rx="10" fill="#D1FAE5" stroke="#6EE7B7"/>
-            <text x="560" y="424" fill="#065F46" font-size="12.5" font-weight="800">评测层 · 跑分与探针</text>
-            <text x="560" y="445" fill="#047857" font-size="10.5">指标外露 · 可回写 · AI 可直读</text>
+            <rect x="540" y="442" width="430" height="118" rx="12" fill="#D1FAE5" stroke="#6EE7B7"/>
+            <text x="560" y="472" fill="#065F46" font-size="13.5" font-weight="800">评测层 · 跑分与探针</text>
+            <text x="560" y="495" fill="#047857" font-size="11">指标外露 · 可回写 · AI 可直读，评测不再是一次性消耗</text>
+            <text x="560" y="520" fill="#065F46" font-size="10.5" font-family="'JetBrains Mono',monospace">$ probe run --case 12 --json → 写回知识仓</text>
+            <circle cx="948" cy="460" r="13" fill="#10B981"/><text x="948" y="465" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">④</text>
 
-            <rect x="40" y="270" width="180" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
-            <text x="130" y="305" text-anchor="middle" fill="#334155" font-size="14.5" font-weight="800">开发者（人）</text>
-            <text x="130" y="327" text-anchor="middle" fill="#64748B" font-size="10.5">定目标 · 给方向 · 验收</text>
+            <rect x="30" y="300" width="190" height="90" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text x="125" y="336" text-anchor="middle" fill="#334155" font-size="15" font-weight="800">开发者（人）</text>
+            <text x="125" y="360" text-anchor="middle" fill="#64748B" font-size="11">定目标 · 给方向 · 验收</text>
 
-            <rect x="260" y="270" width="190" height="80" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
-            <text x="355" y="305" text-anchor="middle" fill="#3730A3" font-size="14.5" font-weight="800">入口层</text>
-            <text x="355" y="327" text-anchor="middle" fill="#5B5BD6" font-size="10.5">CLI 优先 · 可脚本化</text>
+            <rect x="250" y="300" width="220" height="90" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
+            <text x="270" y="330" fill="#3730A3" font-size="15" font-weight="800">入口层</text>
+            <text x="270" y="352" fill="#5B5BD6" font-size="11">CLI 优先 · 可脚本化</text>
+            <text x="270" y="376" fill="#3730A3" font-size="10" font-family="'JetBrains Mono',monospace">$ cannbot run --task op --json</text>
+            <circle cx="448" cy="316" r="13" fill="#5B5BD6"/><text x="448" y="321" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">②</text>
 
-            <line x1="220" y1="310" x2="252" y2="310" stroke="#94A3B8" stroke-width="2" marker-end="url(#p15cArw)"/>
-            <line x1="450" y1="310" x2="512" y2="310" stroke="#94A3B8" stroke-width="2" marker-end="url(#p15cArw)"/>
-            <text x="470" y="296" fill="#94A3B8" font-size="10">调用</text>
-
-            <circle cx="940" cy="69" r="15" fill="#7C3AED"/><text x="940" y="74" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">①</text>
-            <circle cx="436" cy="296" r="15" fill="#5B5BD6"/><text x="436" y="301" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">②</text>
-            <circle cx="922" cy="308" r="15" fill="#F59E0B"/><text x="922" y="313" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">③</text>
-            <circle cx="922" cy="410" r="15" fill="#10B981"/><text x="922" y="415" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">④</text>
-          </svg></div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:9px"><div style="border-left:3px solid #7C3AED;padding:2px 0 12px 14px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:20px;height:20px;border-radius:50%;background:#7C3AED;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">①</span>
-            <span style="font-size:12.5px;font-weight:800;color:#16191E">模型可换 · BYOK（Bring Your Own Key）</span>
-            <span style="margin-left:auto;font-size:9px;font-weight:800;color:#E5484D">P0</span>
-          </div>
-          <div style="margin-top:5px;font-size:10.5px;color:#525965;line-height:1.55">不绑死内置基模：用户填自己的 Key，工具 / 知识 / 评测三层与模型解耦，换模型不改工作流。</div>
-          <div style="margin-top:7px;display:inline-block;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#334155">model: gemini-3.1-pro   key: ${USER_KEY}</div>
-        </div><div style="border-left:3px solid #5B5BD6;padding:2px 0 12px 14px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:20px;height:20px;border-radius:50%;background:#5B5BD6;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">②</span>
-            <span style="font-size:12.5px;font-weight:800;color:#16191E">入口 CLI 化</span>
-            <span style="margin-left:auto;font-size:9px;font-weight:800;color:#E5484D">P0</span>
-          </div>
-          <div style="margin-top:5px;font-size:10.5px;color:#525965;line-height:1.55">起环境、提交、取评测、拿反汇编都做成一条命令，可被任意 harness 调用；网页与 IDE 只是可选壳。</div>
-          <div style="margin-top:7px;display:inline-block;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#334155">$ cannbot run --task op --json</div>
-        </div><div style="border-left:3px solid #F59E0B;padding:2px 0 12px 14px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:20px;height:20px;border-radius:50%;background:#F59E0B;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">③</span>
-            <span style="font-size:12.5px;font-weight:800;color:#16191E">知识可审计（cann/cannbot-skills）</span>
-            <span style="margin-left:auto;font-size:9px;font-weight:800;color:#B45309">P1</span>
-          </div>
-          <div style="margin-top:5px;font-size:10.5px;color:#525965;line-height:1.55">237 个 SKILL 过三关：实测（CI 反证）、去重合并（矛盾规则只留一条）、版本标注（过时条目下线）；外部 AI 只读通过校验的条目。</div>
-          <div style="margin-top:7px;display:inline-block;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#334155">$ skill-audit --ci  →  下线 42 · 合并 8</div>
-        </div><div style="border-left:3px solid #10B981;padding:2px 0 12px 14px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:20px;height:20px;border-radius:50%;background:#10B981;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">④</span>
-            <span style="font-size:12.5px;font-weight:800;color:#16191E">评测可回写</span>
-            <span style="margin-left:auto;font-size:9px;font-weight:800;color:#B45309">P1</span>
-          </div>
-          <div style="margin-top:5px;font-size:10.5px;color:#525965;line-height:1.55">跑分、探针、消融结果变成 AI 可读信号，回流成新知识；评测不再是终点，而是知识生产的一环。</div>
-          <div style="margin-top:7px;display:inline-block;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#334155">$ probe run --case 12 --json  →  写回知识仓</div>
-        </div></div>
+            <line x1="220" y1="345" x2="244" y2="345" stroke="#94A3B8" stroke-width="2" marker-end="url(#p15cArw)"/>
+            <line x1="470" y1="345" x2="514" y2="345" stroke="#94A3B8" stroke-width="2" marker-end="url(#p15cArw)"/>
+            <text x="484" y="334" fill="#94A3B8" font-size="10">调用</text>
+          </svg>
       </div>
-      <div style="display:flex;align-items:center;gap:18px;margin-top:.3vh;font-size:11px;color:#525965">
+      <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965">
         <span style="font-weight:800;color:#E5484D">P0</span> ① ②
         <span style="font-weight:800;color:#B45309;margin-left:10px">P1</span> ③ ④
         <span style="font-weight:800;color:#64748B;margin-left:10px">P2</span> 生态开放（外部 harness 接入）
