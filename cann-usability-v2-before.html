@@ -1192,10 +1192,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <div class="svg-box" style="order:2;justify-content:center">
           <div style="background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);border:1px solid rgba(255,255,255,.7);border-radius:16px;box-shadow:0 10px 30px -16px rgba(30,40,70,.2),inset 0 1px 0 rgba(255,255,255,.85);padding:10px 12px"><svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" style="width:100%">
             <defs>
-              <linearGradient id="p06band" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(91,91,214,.10)"/><stop offset="100%" stop-color="rgba(91,91,214,.02)"/></linearGradient>
+              <linearGradient id="p06band" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(91,91,214,.14)"/><stop offset="100%" stop-color="rgba(91,91,214,.03)"/></linearGradient>
+              <linearGradient id="p06bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#38BDF8" stop-opacity=".05"/><stop offset="55%" stop-color="#818CF8" stop-opacity=".05"/><stop offset="100%" stop-color="#5B5BD6" stop-opacity=".10"/></linearGradient>
               <marker id="p06arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker>
             </defs>
 
+            <rect x="70" y="40" width="530" height="290" fill="url(#p06bg)"/>
             <rect x="470" y="40" width="112" height="290" fill="url(#p06band)"/>
             <line x1="470" y1="40" x2="470" y2="330" stroke="rgba(91,91,214,.35)" stroke-width="1" stroke-dasharray="4 4"/>
             <line x1="582" y1="40" x2="582" y2="330" stroke="rgba(91,91,214,.35)" stroke-width="1" stroke-dasharray="4 4"/>
@@ -1218,17 +1220,17 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="340" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">2025 上</text>
             <text x="526" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">2025 下</text>
 
-            <circle cx="140" cy="200" r="9" fill="#94A3B8" stroke="#fff" stroke-width="2"/>
+            <circle cx="140" cy="200" r="20" fill="rgba(148,163,184,.16)"/><circle cx="140" cy="200" r="9" fill="#94A3B8" stroke="#fff" stroke-width="2"/>
             <text x="158" y="196" fill="#334155" font-size="12.5" font-weight="800">古法老手</text>
             <text x="158" y="213" fill="#64748B" font-size="10.5">底层强、AI 用得少</text>
 
-            <circle cx="505" cy="180" r="8.5" fill="#B7BECD" stroke="#fff" stroke-width="2"/>
-            <text x="523" y="176" fill="#334155" font-size="12.5" font-weight="800">AI-Native 新手</text>
-            <text x="523" y="193" fill="#64748B" font-size="10.5">默认用 AI</text>
+            <circle cx="505" cy="180" r="18" fill="rgba(56,189,248,.18)"/><circle cx="505" cy="180" r="8.5" fill="#38BDF8" stroke="#fff" stroke-width="2"/>
+            <text x="523" y="176" fill="#0369A1" font-size="12.5" font-weight="800">AI-Native 新手</text>
+            <text x="523" y="193" fill="#0284C7" font-size="10.5">默认用 AI</text>
 
             <path d="M512,168 C516,152 524,132 536,110" fill="none" stroke="#5B5BD6" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#p06arrow)"/>
             <text x="462" y="150" text-anchor="end" fill="#5B5BD6" font-size="10" font-weight="700">从会用到用好</text>
-            <circle cx="548" cy="95" r="9" fill="#5B5BD6" stroke="#fff" stroke-width="2"/>
+            <circle cx="548" cy="95" r="20" fill="rgba(91,91,214,.18)"/><circle cx="548" cy="95" r="9" fill="#5B5BD6" stroke="#fff" stroke-width="2"/>
             <text x="566" y="91" fill="#3730A3" font-size="12.5" font-weight="800">竞赛极客</text>
             <text x="566" y="108" fill="#5B5BD6" font-size="10.5">主动编排</text>
 
