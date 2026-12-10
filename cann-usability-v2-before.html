@@ -2353,22 +2353,42 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <rect x="114" y="166" width="333" height="12" rx="6" fill="#F05A68"/>
             <text x="616" y="176" fill="#FDA4AF" font-size="11" font-weight="800">68% 断流卡死</text>
 
-            <!-- Bottom: Engineering Reliability & UX Friction Breakdown (no duplicate score chart) -->
-            <rect x="8" y="218" width="354" height="158" rx="14" fill="#FFF1F2" stroke="#FECDD3"/>
-            <text x="26" y="244" fill="#9F1239" font-size="12.5" font-weight="800">工程可靠性落差：没做深层 Harness</text>
-            <text x="26" y="268" fill="#7F1D1D" font-size="11" font-weight="700">· CANNBot：长文件整段输出，截断即卡死 2–3h</text>
-            <text x="26" y="290" fill="#7F1D1D" font-size="11" font-weight="700">· 外部对照：Codex 自动分块写入 + 增量 Patch</text>
-            <text x="26" y="314" fill="#BE123C" font-size="10.5">→ 被一线选手一眼识破“仅拷 OpenCode 壳，缺工程底座”</text>
-            <rect x="26" y="330" width="318" height="32" rx="8" fill="#fff" stroke="#FDA4AF"/>
-            <text x="185" y="350" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="800">结果：写核心算子阶段直接弃用并切走</text>
+            <!-- Bottom: Visual Writing-Mechanism Pipeline + 1.2.x UX Friction -->
+            <defs>
+              <marker id="arr13g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker>
+              <marker id="arr13r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
+            </defs>
+            <rect x="8" y="218" width="724" height="158" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="26" y="242" fill="#16191E" font-size="12.5" font-weight="800">工程机制对比：全量覆写断流 vs 分块增量写入（决定能否写出完整算子）</text>
 
-            <rect x="378" y="218" width="354" height="158" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
-            <text x="396" y="244" fill="#16191E" font-size="12.5" font-weight="800">1.2.x 新版交互退化与模式割裂</text>
-            <text x="396" y="268" fill="#475569" font-size="11">· 流程变繁琐：新版要求先登录再建会话，打断即用节奏</text>
-            <text x="396" y="290" fill="#475569" font-size="11">· 模式形同虚设：plan 与算子模式实际体验无感知差异</text>
-            <text x="396" y="314" fill="#334155" font-size="10.5" font-weight="700">→ 仅保留在阶段①“查仓内知识 / 算理论极限”有用</text>
-            <rect x="396" y="330" width="318" height="32" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
-            <text x="555" y="350" text-anchor="middle" fill="#3730A3" font-size="11" font-weight="800">0→1 查仓 68 分 vs 冲顶写码直接失效</text>
+            <!-- Track 1: CANNBot -->
+            <text x="26" y="274" fill="#BE123C" font-size="11.5" font-weight="800">CANNBot</text>
+            <rect x="108" y="256" width="236" height="28" rx="7" fill="#FEE2E2" stroke="#F05A68"/>
+            <text x="226" y="274" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">单次整段输出 001 → 184 行</text>
+            <line x1="344" y1="270" x2="386" y2="270" stroke="#F05A68" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr13r)"/>
+            <rect x="392" y="256" width="126" height="28" rx="7" fill="#3B1D26"/>
+            <text x="455" y="274" text-anchor="middle" fill="#FDA4AF" font-size="11" font-weight="800">× 截断卡死 2–3h</text>
+            <line x1="518" y1="270" x2="554" y2="270" stroke="#F05A68" stroke-width="2" marker-end="url(#arr13r)"/>
+            <rect x="560" y="256" width="154" height="28" rx="7" fill="#FFF1F2" stroke="#FDA4AF"/>
+            <text x="637" y="274" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="800">直接弃用切走</text>
+
+            <!-- Track 2: Codex / External Harness -->
+            <text x="26" y="314" fill="#065F46" font-size="11.5" font-weight="800">外部工程壳</text>
+            <rect x="108" y="296" width="116" height="28" rx="7" fill="#D1FAE5" stroke="#10B981"/>
+            <text x="166" y="314" text-anchor="middle" fill="#065F46" font-size="11" font-weight="700">Chunk 1 分块</text>
+            <line x1="224" y1="310" x2="244" y2="310" stroke="#10B981" stroke-width="2" marker-end="url(#arr13g)"/>
+            <rect x="250" y="296" width="116" height="28" rx="7" fill="#D1FAE5" stroke="#10B981"/>
+            <text x="308" y="314" text-anchor="middle" fill="#065F46" font-size="11" font-weight="700">Chunk 2 续写</text>
+            <line x1="366" y1="310" x2="386" y2="310" stroke="#10B981" stroke-width="2" marker-end="url(#arr13g)"/>
+            <rect x="392" y="296" width="126" height="28" rx="7" fill="#D1FAE5" stroke="#10B981"/>
+            <text x="455" y="314" text-anchor="middle" fill="#065F46" font-size="11" font-weight="700">Patch 增量校验</text>
+            <line x1="518" y1="310" x2="554" y2="310" stroke="#10B981" stroke-width="2" marker-end="url(#arr13g)"/>
+            <rect x="560" y="296" width="154" height="28" rx="7" fill="#065F46"/>
+            <text x="637" y="314" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">✓ 完整算子跑通</text>
+
+            <!-- Bottom inline strip: 1.2.x friction -->
+            <line x1="26" y1="338" x2="714" y2="338" stroke="#E2E8F0"/>
+            <text x="26" y="359" fill="#475569" font-size="11" font-weight="700">1.2.x 新版额外摩擦：先登录 → 再建会话（流程变繁琐）  |  plan 模式 ≈ 算子模式（无感知差异）</text>
           </svg>
         </div>
         <div class="voice-stack">
@@ -2437,30 +2457,44 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <defs>
               <marker id="arr13bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker>
             </defs>
-            <!-- Top: Actual Developer Bypass & Paid Outflow (no duplicate score chart) -->
+            <!-- Top: Visual Outflow / Diversion Flow Diagram -->
+            <defs>
+              <marker id="arr13br" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F05A68"/></marker>
+              <marker id="arr13bs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
+            </defs>
             <rect x="8" y="8" width="724" height="174" rx="14" fill="#181C24"/>
-            <text x="26" y="34" fill="#FDA4AF" font-size="13" font-weight="800">1. 基模能力代差面前，“免费内置”留不住主力——高阶全员自费外流</text>
+            <text x="26" y="34" fill="#FDA4AF" font-size="13" font-weight="800">1. 实测分流路径：能力代差下，“免费内置”留不住主力开发者</text>
 
-            <rect x="24" y="50" width="222" height="114" rx="10" fill="#2A1D24" stroke="#F05A68" stroke-width="1.2"/>
-            <text x="38" y="72" fill="#FDA4AF" font-size="11.5" font-weight="800">① 宁愿自费双开 $100 Pro</text>
-            <text x="38" y="94" fill="#E2E8F0" font-size="10.5">即便比赛提供免费内置工具，</text>
-            <text x="38" y="112" fill="#E2E8F0" font-size="10.5">冲顶选手仍自费双开 $100 Pro</text>
-            <text x="38" y="130" fill="#E2E8F0" font-size="10.5">买强基模配额 [受访 01 · 02:55]</text>
-            <text x="38" y="152" fill="#FECDD3" font-size="10" font-weight="700">“能力代差面前免费留不住人”</text>
+            <!-- Source box -->
+            <rect x="26" y="58" width="164" height="96" rx="12" fill="#232936" stroke="#475569"/>
+            <text x="108" y="92" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="800">官方免费内置</text>
+            <text x="108" y="112" text-anchor="middle" fill="#94A3B8" font-size="10.5">封闭绑定弱基模</text>
+            <text x="108" y="132" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="700">无外部模型入口</text>
 
-            <rect x="259" y="50" width="222" height="114" rx="10" fill="#232936" stroke="#64748B" stroke-width="1.2"/>
-            <text x="273" y="72" fill="#FDE68A" font-size="11.5" font-weight="800">② 强弱混编 + 内部中转</text>
-            <text x="273" y="94" fill="#E2E8F0" font-size="10.5">外部强基模做 Commander，</text>
-            <text x="273" y="112" fill="#E2E8F0" font-size="10.5">甚至将内部 API 中转接入</text>
-            <text x="273" y="130" fill="#E2E8F0" font-size="10.5">DeepSeek Harness [算子 03]</text>
-            <text x="273" y="152" fill="#93C5FD" font-size="10" font-weight="700">拒绝死守封闭内置弱模型</text>
+            <!-- Upper branch: Main outflow (thick red bezier) -->
+            <path d="M190,88 C236,88 236,68 278,68" fill="none" stroke="#F05A68" stroke-width="3" marker-end="url(#arr13br)"/>
+            <path d="M190,104 C236,104 236,112 278,112" fill="none" stroke="#F05A68" stroke-width="2.4" marker-end="url(#arr13br)"/>
+            <!-- Lower branch: Minor stay -->
+            <path d="M190,132 C236,132 236,152 278,152" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr13bs)"/>
 
-            <rect x="494" y="50" width="222" height="114" rx="10" fill="#1F2430" stroke="#475569" stroke-width="1.2"/>
-            <text x="508" y="72" fill="#C4B5FD" font-size="11.5" font-weight="800">③ 封闭绑定反致两头脱节</text>
-            <text x="508" y="94" fill="#E2E8F0" font-size="10.5">既接不上外部轮换的最强基模，</text>
-            <text x="508" y="112" fill="#E2E8F0" font-size="10.5">又没有开放式工程壳能力，</text>
-            <text x="508" y="130" fill="#E2E8F0" font-size="10.5">冲顶期即被全部高阶队伍弃用</text>
-            <text x="508" y="152" fill="#A5B4FC" font-size="10" font-weight="700">→ 跑分代差实测详见 #7</text>
+            <!-- Flow targets -->
+            <rect x="286" y="48" width="234" height="36" rx="8" fill="#3B1D26" stroke="#F05A68"/>
+            <text x="403" y="70" text-anchor="middle" fill="#FECDD3" font-size="11" font-weight="800">自费双开 $100 Pro 追强基模 [01]</text>
+
+            <rect x="286" y="94" width="234" height="36" rx="8" fill="#2A2438" stroke="#818CF8"/>
+            <text x="403" y="116" text-anchor="middle" fill="#C7D2FE" font-size="11" font-weight="800">内部 API 中转接 DeepSeek 壳 [03]</text>
+
+            <rect x="286" y="138" width="234" height="28" rx="7" fill="#1F2430"/>
+            <text x="403" y="156" text-anchor="middle" fill="#94A3B8" font-size="10.5">仅入门查仓停留（冲顶前即切走）</text>
+
+            <!-- Result node -->
+            <path d="M520,66 C544,66 544,96 566,96" fill="none" stroke="#F05A68" stroke-width="2.4" marker-end="url(#arr13br)"/>
+            <path d="M520,112 C544,112 544,96 566,96" fill="none" stroke="#F05A68" stroke-width="2" marker-end="url(#arr13br)"/>
+            <rect x="574" y="54" width="142" height="100" rx="12" fill="#4C0519" stroke="#F05A68" stroke-width="1.4"/>
+            <text x="645" y="88" text-anchor="middle" fill="#FDA4AF" font-size="12.5" font-weight="800">主力外流</text>
+            <text x="645" y="110" text-anchor="middle" fill="#FECDD3" font-size="10.5">封闭弱模型</text>
+            <text x="645" y="128" text-anchor="middle" fill="#FECDD3" font-size="10.5">留不住冲顶队伍</text>
+            <text x="645" y="144" text-anchor="middle" fill="#93C5FD" font-size="9.5">跑分对比见 #7</text>
 
             <!-- Bottom: Carrier 1 Open BYOK Architecture -->
             <rect x="8" y="196" width="724" height="180" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
