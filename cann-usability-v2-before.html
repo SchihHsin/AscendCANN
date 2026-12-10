@@ -3495,7 +3495,54 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
       <div class="verdict"><span class="vk">改进方向</span><span class="vv">三件事：<b>文档加一层 AI 可读的结构化索引</b>，<b>仓库按比赛与型号建索引</b>，<b>PR 走合入流并标版本</b>。</span></div>
-      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%"><defs><marker id="ln" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker></defs><rect x="20" y="20" width="90" height="66" rx="10" fill="#5B5BD614" stroke="#5B5BD655"/><text x="65" y="50" text-anchor="middle" fill="#5B5BD6" font-size="12.5" font-weight="800">文档</text><text x="65" y="68" text-anchor="middle" fill="#5B5BD6" font-size="9.5">P0</text><rect x="130" y="20" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="46" fill="#475569" font-size="11.5" font-weight="800">官网页面（SPA）</text><text x="146" y="66" fill="#94A3B8" font-size="10">Agent 抓不到、搜不到</text><line x1="434" y1="53" x2="466" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="20" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="46" fill="#065F46" font-size="11.5" font-weight="800">加结构化层</text><text x="490" y="66" fill="#047857" font-size="10">每页 markdown / llms.txt / 索引</text><line x1="728" y1="53" x2="760" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="20" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="46" fill="#16191E" font-size="11.5" font-weight="800">AI 能直读</text><text x="784" y="66" fill="#64748B" font-size="10">按问题直接定位到页</text><rect x="20" y="110" width="90" height="66" rx="10" fill="#0EA5E914" stroke="#0EA5E955"/><text x="65" y="140" text-anchor="middle" fill="#0EA5E9" font-size="12.5" font-weight="800">仓库</text><text x="65" y="158" text-anchor="middle" fill="#0EA5E9" font-size="9.5">P0</text><rect x="130" y="110" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="136" fill="#475569" font-size="11.5" font-weight="800">GitCode 英文仓名</text><text x="146" y="156" fill="#94A3B8" font-size="10">不知道仓名、按型号分不开</text><line x1="434" y1="143" x2="466" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="110" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="136" fill="#065F46" font-size="11.5" font-weight="800">比赛 / 型号索引</text><text x="490" y="156" fill="#047857" font-size="10">比赛名 · 年份 · 芯片型号三个维度</text><line x1="728" y1="143" x2="760" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="110" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="136" fill="#16191E" font-size="11.5" font-weight="800">按型号找得到</text><text x="784" y="156" fill="#64748B" font-size="10">选 910C 就能列出历届仓</text><rect x="20" y="200" width="90" height="66" rx="10" fill="#10B98114" stroke="#10B98155"/><text x="65" y="230" text-anchor="middle" fill="#10B981" font-size="12.5" font-weight="800">PR</text><text x="65" y="248" text-anchor="middle" fill="#10B981" font-size="9.5">P1</text><rect x="130" y="200" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="226" fill="#475569" font-size="11.5" font-weight="800">散在各家 PR</text><text x="146" y="246" fill="#94A3B8" font-size="10">冲突、未合入、流水线没过</text><line x1="434" y1="233" x2="466" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="200" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="226" fill="#065F46" font-size="11.5" font-weight="800">合入流 + 版本标注</text><text x="490" y="246" fill="#047857" font-size="10">CI 通过才进主干，PR 标型号</text><line x1="728" y1="233" x2="760" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="200" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="226" fill="#16191E" font-size="11.5" font-weight="800">可复用代码</text><text x="784" y="246" fill="#64748B" font-size="10">拿来就能跑，不用拼</text></svg></div>
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 540" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
+    <marker id="a3r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#E5484D"/></marker>
+  </defs>
+
+  <!-- 消费层 -->
+  <rect x="300" y="26" width="230" height="70" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="415" y="56" text-anchor="middle" fill="#3730A3" font-size="14" font-weight="800">AI Agent</text>
+  <text x="415" y="78" text-anchor="middle" fill="#5B5BD6" font-size="10.5">直接读、直接检索</text>
+
+  <rect x="590" y="26" width="230" height="70" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="705" y="56" text-anchor="middle" fill="#334155" font-size="14" font-weight="800">人</text>
+  <text x="705" y="78" text-anchor="middle" fill="#64748B" font-size="10.5">按问题找到页</text>
+
+  <!-- 索引层 -->
+  <rect x="180" y="180" width="760" height="120" rx="16" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="204" y="212" fill="#065F46" font-size="15" font-weight="800">统一索引层（新增）</text>
+  <text x="204" y="238" fill="#047857" font-size="11.5">文档：每页 markdown / llms.txt / 结构化目录，AI 能整段抓取</text>
+  <text x="204" y="260" fill="#047857" font-size="11.5">仓库：比赛 · 年份 · 芯片型号 三个维度建索引，910C 一键筛出历届仓</text>
+  <text x="204" y="282" fill="#047857" font-size="11.5">PR：合入状态与型号标注进索引，能区分“已合入 / 冲突 / 未过流水线”</text>
+
+  <!-- 资产层 -->
+  <rect x="80" y="380" width="280" height="80" rx="12" fill="#FFFFFF" stroke="#D4D8DF"/>
+  <text x="100" y="410" fill="#16191E" font-size="13.5" font-weight="800">官网文档</text>
+  <text x="100" y="432" fill="#64748B" font-size="10.5">SPA 渲染，Agent 抓不到</text>
+
+  <rect x="420" y="380" width="280" height="80" rx="12" fill="#FFFFFF" stroke="#D4D8DF"/>
+  <text x="440" y="410" fill="#16191E" font-size="13.5" font-weight="800">GitCode 仓库</text>
+  <text x="440" y="432" fill="#64748B" font-size="10.5">英文仓名，按型号分不开</text>
+
+  <rect x="760" y="380" width="280" height="80" rx="12" fill="#FFFFFF" stroke="#D4D8DF"/>
+  <text x="780" y="410" fill="#16191E" font-size="13.5" font-weight="800">各队 PR</text>
+  <text x="780" y="432" fill="#64748B" font-size="10.5">散落、冲突、未合入</text>
+
+  <line x1="220" y1="378" x2="300" y2="304" stroke="#94A3B8" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="560" y1="378" x2="560" y2="304" stroke="#94A3B8" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="900" y1="378" x2="820" y2="304" stroke="#94A3B8" stroke-width="2" marker-end="url(#a3)"/>
+
+  <line x1="440" y1="178" x2="415" y2="100" stroke="#94A3B8" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="680" y1="178" x2="705" y2="100" stroke="#94A3B8" stroke-width="2" marker-end="url(#a3)"/>
+
+  <text x="1000" y="212" fill="#E5484D" font-size="11" font-weight="800">现在断在这</text>
+  <text x="1000" y="232" fill="#94A3B8" font-size="10">资产 → 消费之间</text>
+  <text x="1000" y="250" fill="#94A3B8" font-size="10">没有索引层</text>
+
+  <text x="80" y="500" fill="#868F9C" font-size="11">改造不是重做官网，而是在“资产”和“消费”之间补一层索引：让 AI 抓得到、让人按型号找得到。</text>
+</svg></div>
       <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965"><span style="font-weight:800;color:#E5484D">P0</span> 文档索引 · 仓库索引 <span style="font-weight:800;color:#B45309;margin-left:12px">P1</span> PR 合入流 <span style="font-weight:800;color:#64748B;margin-left:12px">P2</span> 变更通知</div>
     </div>
   </section>
@@ -3892,8 +3939,51 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
       <div class="verdict"><span class="vk">改进方向</span><span class="vv">四段都能变成命令：<b>装完即验收</b>、<b>headless 提交</b>、<b>口径对齐</b>、<b>卡池可预期</b>。</span></div>
-      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 410" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%"><defs><marker id="ln" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker></defs><rect x="20" y="20" width="90" height="66" rx="10" fill="#5B5BD614" stroke="#5B5BD655"/><text x="65" y="50" text-anchor="middle" fill="#5B5BD6" font-size="12.5" font-weight="800">环境</text><text x="65" y="68" text-anchor="middle" fill="#5B5BD6" font-size="9.5">P0</text><rect x="130" y="20" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="46" fill="#475569" font-size="11.5" font-weight="800">装驱动 / 镜像 / 版本</text><text x="146" y="66" fill="#94A3B8" font-size="10">四步手搓，装完不知道通没通</text><line x1="434" y1="53" x2="466" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="20" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="46" fill="#065F46" font-size="11.5" font-weight="800">doctor + 一键拉起</text><text x="490" y="66" fill="#047857" font-size="10">体检 → 拉起 → hello world</text><line x1="728" y1="53" x2="760" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="20" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="46" fill="#16191E" font-size="11.5" font-weight="800">装完即验收</text><text x="784" y="66" fill="#64748B" font-size="10">缺哪环直接报出来</text><rect x="20" y="110" width="90" height="66" rx="10" fill="#0EA5E914" stroke="#0EA5E955"/><text x="65" y="140" text-anchor="middle" fill="#0EA5E9" font-size="12.5" font-weight="800">提交</text><text x="65" y="158" text-anchor="middle" fill="#0EA5E9" font-size="9.5">P0</text><rect x="130" y="110" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="136" fill="#475569" font-size="11.5" font-weight="800">网页 IDE / 手动上传</text><text x="146" y="156" fill="#94A3B8" font-size="10">卡顿、断联、排队不可预期</text><line x1="434" y1="143" x2="466" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="110" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="136" fill="#065F46" font-size="11.5" font-weight="800">headless CLI</text><text x="490" y="156" fill="#047857" font-size="10">cann-lab submit --watch --json</text><line x1="728" y1="143" x2="760" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="110" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="136" fill="#16191E" font-size="11.5" font-weight="800">无头执行</text><text x="784" y="156" fill="#64748B" font-size="10">本地写完直接提交，零网页摩擦</text><rect x="20" y="200" width="90" height="66" rx="10" fill="#10B98114" stroke="#10B98155"/><text x="65" y="230" text-anchor="middle" fill="#10B981" font-size="12.5" font-weight="800">评测</text><text x="65" y="248" text-anchor="middle" fill="#10B981" font-size="9.5">P1</text><rect x="130" y="200" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="226" fill="#475569" font-size="11.5" font-weight="800">本地与评测机不一致</text><text x="146" y="246" fill="#94A3B8" font-size="10">同一份代码两套结果</text><line x1="434" y1="233" x2="466" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="200" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="226" fill="#065F46" font-size="11.5" font-weight="800">微基准校准</text><text x="490" y="246" fill="#047857" font-size="10">同一套 task set + 方差口径</text><line x1="728" y1="233" x2="760" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="200" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="226" fill="#16191E" font-size="11.5" font-weight="800">同一口径</text><text x="784" y="246" fill="#64748B" font-size="10">本地能预判评测结果</text><rect x="20" y="290" width="90" height="66" rx="10" fill="#F59E0B14" stroke="#F59E0B55"/><text x="65" y="320" text-anchor="middle" fill="#F59E0B" font-size="12.5" font-weight="800">卡池</text><text x="65" y="338" text-anchor="middle" fill="#F59E0B" font-size="9.5">P1</text><rect x="130" y="290" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="316" fill="#475569" font-size="11.5" font-weight="800">950 抢不到、申请排队</text><text x="146" y="336" fill="#94A3B8" font-size="10">验证窗口不可预期</text><line x1="434" y1="323" x2="466" y2="323" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="290" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="316" fill="#065F46" font-size="11.5" font-weight="800">卡池透明 + 申请流程</text><text x="490" y="336" fill="#047857" font-size="10">排队时长、可用卡型可见</text><line x1="728" y1="323" x2="760" y2="323" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="290" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="316" fill="#16191E" font-size="11.5" font-weight="800">可预期</text><text x="784" y="336" fill="#64748B" font-size="10">申请前就知道等多久</text></svg></div>
-      <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965"><span style="font-weight:800;color:#E5484D">P0</span> 环境 · 提交 <span style="font-weight:800;color:#B45309;margin-left:12px">P1</span> 评测 · 卡池 <span style="font-weight:800;color:#64748B;margin-left:12px">P2</span> 云端 IDE 替代</div>
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
+  <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
+  <marker id="a4g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker></defs>
+
+  <rect x="40" y="60" width="200" height="84" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="60" y="90" fill="#334155" font-size="14" font-weight="800">本地（12 并发）</text>
+  <text x="60" y="114" fill="#64748B" font-size="10.5">Cursor / 多 Agent 并行</text>
+
+  <rect x="300" y="60" width="200" height="84" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="320" y="90" fill="#3730A3" font-size="14" font-weight="800">headless 提交</text>
+  <text x="320" y="114" fill="#5B5BD6" font-size="10.5">cann-lab submit --json</text>
+
+  <rect x="560" y="60" width="200" height="84" rx="12" fill="#E0F2FE" stroke="#BAE6FD"/>
+  <text x="580" y="90" fill="#0369A1" font-size="14" font-weight="800">队列 / 评测机</text>
+  <text x="580" y="114" fill="#0284C7" font-size="10.5">排队时长可见</text>
+
+  <rect x="820" y="60" width="240" height="84" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="840" y="90" fill="#065F46" font-size="14" font-weight="800">结果 JSON</text>
+  <text x="840" y="114" fill="#047857" font-size="10.5">分数 · 分项 · 日志路径</text>
+
+  <line x1="242" y1="102" x2="296" y2="102" stroke="#94A3B8" stroke-width="2" marker-end="url(#a4)"/>
+  <line x1="502" y1="102" x2="556" y2="102" stroke="#94A3B8" stroke-width="2" marker-end="url(#a4)"/>
+  <line x1="762" y1="102" x2="816" y2="102" stroke="#94A3B8" stroke-width="2" marker-end="url(#a4)"/>
+
+  <path d="M940,146 L940,220 L140,220 L140,148" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a4g)"/>
+  <text x="540" y="212" text-anchor="middle" fill="#047857" font-size="10.5">结果直接回本地，下一轮不用再登录网页</text>
+
+  <rect x="40" y="270" width="330" height="96" rx="12" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="60" y="298" fill="#92400E" font-size="13.5" font-weight="800">入口：装完即验收</text>
+  <text x="60" y="322" fill="#B45309" font-size="11">驱动 / 镜像 / 版本一次体检，缺哪环直接报；</text>
+  <text x="60" y="342" fill="#B45309" font-size="11">跑通 hello world 才算装好。</text>
+
+  <rect x="395" y="270" width="330" height="96" rx="12" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="415" y="298" fill="#92400E" font-size="13.5" font-weight="800">卡池：可预期</text>
+  <text x="415" y="322" fill="#B45309" font-size="11">950 / 910B / 910C 的排队时长与可用卡型可见，</text>
+  <text x="415" y="342" fill="#B45309" font-size="11">申请前就知道要等多久。</text>
+
+  <rect x="750" y="270" width="330" height="96" rx="12" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="770" y="298" fill="#92400E" font-size="13.5" font-weight="800">口径：本地可预判</text>
+  <text x="770" y="322" fill="#B45309" font-size="11">同一套 task set + 方差口径，本地跑分可以直接</text>
+  <text x="770" y="342" fill="#B45309" font-size="11">预判评测机结果。</text>
+
+  <text x="40" y="410" fill="#868F9C" font-size="11">把“网页里等”改成“命令里跑”：环境、提交、评测、卡池四段都能被脚本化。</text>
+</svg></div>
+      <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965"><span style="font-weight:800;color:#E5484D">P0</span> 环境 · 提交 <span style="font-weight:800;color:#B45309;margin-left:12px">P1</span> 评测 · 卡池</div>
     </div>
   </section>
 
@@ -4349,8 +4439,51 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
     <div class="body-area">
       <div class="verdict"><span class="vk">改进方向</span><span class="vv">封装没有错，错在<b>封装不给出路</b>：下探要留开关、事实要随包、版本要对照、路线要给判据。</span></div>
-      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 410" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%"><defs><marker id="ln" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker></defs><rect x="20" y="20" width="90" height="66" rx="10" fill="#5B5BD614" stroke="#5B5BD655"/><text x="65" y="50" text-anchor="middle" fill="#5B5BD6" font-size="12.5" font-weight="800">封装</text><text x="65" y="68" text-anchor="middle" fill="#5B5BD6" font-size="9.5">P0</text><rect x="130" y="20" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="46" fill="#475569" font-size="11.5" font-weight="800">高层 API 一键生成</text><text x="146" y="66" fill="#94A3B8" font-size="10">冲顶时想下探却没有入口</text><line x1="434" y1="53" x2="466" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="20" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="46" fill="#065F46" font-size="11.5" font-weight="800">留可下探开关</text><text x="490" y="66" fill="#047857" font-size="10">高层 API 之下保留原子操作与指令层</text><line x1="728" y1="53" x2="760" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="20" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="46" fill="#16191E" font-size="11.5" font-weight="800">能上能下</text><text x="784" y="66" fill="#64748B" font-size="10">需要时随时切到原子操作</text><rect x="20" y="110" width="90" height="66" rx="10" fill="#0EA5E914" stroke="#0EA5E955"/><text x="65" y="140" text-anchor="middle" fill="#0EA5E9" font-size="12.5" font-weight="800">事实</text><text x="65" y="158" text-anchor="middle" fill="#0EA5E9" font-size="9.5">P0</text><rect x="130" y="110" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="136" fill="#475569" font-size="11.5" font-weight="800">反汇编 / 边界值不全</text><text x="146" y="156" fill="#94A3B8" font-size="10">只能靠盲猜与探针反推</text><line x1="434" y1="143" x2="466" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="110" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="136" fill="#065F46" font-size="11.5" font-weight="800">事实随包提供</text><text x="490" y="156" fill="#047857" font-size="10">反汇编 + 指令边界 + 理论性能</text><line x1="728" y1="143" x2="760" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="110" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="136" fill="#16191E" font-size="11.5" font-weight="800">有据可依</text><text x="784" y="156" fill="#64748B" font-size="10">优化不靠猜</text><rect x="20" y="200" width="90" height="66" rx="10" fill="#10B98114" stroke="#10B98155"/><text x="65" y="230" text-anchor="middle" fill="#10B981" font-size="12.5" font-weight="800">版本</text><text x="65" y="248" text-anchor="middle" fill="#10B981" font-size="9.5">P1</text><rect x="130" y="200" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="226" fill="#475569" font-size="11.5" font-weight="800">torch_npu / CANN / driver</text><text x="146" y="246" fill="#94A3B8" font-size="10">配套关系不透明，排查成本高</text><line x1="434" y1="233" x2="466" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="200" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="226" fill="#065F46" font-size="11.5" font-weight="800">版本矩阵</text><text x="490" y="246" fill="#047857" font-size="10">一张表查前后端配套</text><line x1="728" y1="233" x2="760" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="200" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="226" fill="#16191E" font-size="11.5" font-weight="800">一表对照</text><text x="784" y="246" fill="#64748B" font-size="10">装完就知道配不配</text><rect x="20" y="290" width="90" height="66" rx="10" fill="#F59E0B14" stroke="#F59E0B55"/><text x="65" y="320" text-anchor="middle" fill="#F59E0B" font-size="12.5" font-weight="800">路线</text><text x="65" y="338" text-anchor="middle" fill="#F59E0B" font-size="9.5">P1</text><rect x="130" y="290" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="316" fill="#475569" font-size="11.5" font-weight="800">Ascend C / PyPTO / Triton 并行</text><text x="146" y="336" fill="#94A3B8" font-size="10">不知道什么场景用哪条</text><line x1="434" y1="323" x2="466" y2="323" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="290" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="316" fill="#065F46" font-size="11.5" font-weight="800">选择树</text><text x="490" y="336" fill="#047857" font-size="10">按任务类型给判据与迁移路径</text><line x1="728" y1="323" x2="760" y2="323" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="290" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="316" fill="#16191E" font-size="11.5" font-weight="800">有判据</text><text x="784" y="336" fill="#64748B" font-size="10">按场景选路线</text></svg></div>
-      <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965"><span style="font-weight:800;color:#E5484D">P0</span> 下探开关 · 事实随包 <span style="font-weight:800;color:#B45309;margin-left:12px">P1</span> 版本矩阵 · 路线选择树</div>
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
+        <defs>
+          <marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker>
+          <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#E5484D"/></marker>
+        </defs>
+
+        <rect x="60" y="30" width="520" height="96" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
+        <text x="82" y="60" fill="#3730A3" font-size="15" font-weight="800">高层 API（Ascend C 封装 / PyPTO）</text>
+        <text x="82" y="84" fill="#5B5BD6" font-size="11.5">一键生成、开箱即用；冲顶时想再往下，默认没有入口</text>
+
+        <rect x="60" y="150" width="520" height="96" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+        <text x="82" y="180" fill="#334155" font-size="15" font-weight="800">原子操作 / 指令层</text>
+        <text x="82" y="204" fill="#64748B" font-size="11.5">指令边界、同步、内存布局——优化真正发生的地方</text>
+
+        <rect x="60" y="270" width="520" height="96" rx="14" fill="#0F172A"/>
+        <text x="82" y="300" fill="#E2E8F0" font-size="15" font-weight="800">硬件（910B / 910C / 950）</text>
+        <text x="82" y="324" fill="#94A3B8" font-size="11.5">算力上限、UB / L2、指令吞吐</text>
+
+        <line x1="320" y1="126" x2="320" y2="146" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#r)"/>
+        <text x="334" y="143" fill="#E5484D" font-size="10.5">默认走不下去</text>
+        <line x1="320" y1="246" x2="320" y2="266" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="334" y="263" fill="#94A3B8" font-size="10.5">硬件行为只能猜</text>
+
+        <rect x="660" y="30" width="400" height="96" rx="14" fill="#ECFDF5" stroke="#6EE7B7"/>
+        <text x="682" y="60" fill="#065F46" font-size="14" font-weight="800">① 留可下探开关</text>
+        <text x="682" y="84" fill="#047857" font-size="11">高层 API 之下保留原子操作入口，需要时随时切下去，不用换工程。</text>
+        <path d="M580,78 C620,78 620,78 656,78" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#g)"/>
+
+        <rect x="660" y="150" width="400" height="96" rx="14" fill="#ECFDF5" stroke="#6EE7B7"/>
+        <text x="682" y="180" fill="#065F46" font-size="14" font-weight="800">② 事实随包提供</text>
+        <text x="682" y="204" fill="#047857" font-size="11">反汇编、指令边界、理论性能随版本发布，优化不靠盲猜与探针反推。</text>
+        <path d="M580,198 C620,198 620,198 656,198" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#g)"/>
+
+        <rect x="660" y="270" width="400" height="96" rx="14" fill="#FEF3C7" stroke="#FCD34D"/>
+        <text x="682" y="300" fill="#92400E" font-size="14" font-weight="800">③ 版本矩阵 + ④ 路线判据</text>
+        <text x="682" y="324" fill="#B45309" font-size="11">torch_npu / CANN / driver 一表对照；Ascend C / PyPTO / Triton 按场景给判据。</text>
+        <path d="M580,318 C620,318 620,318 656,318" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#g)"/>
+
+        <text x="60" y="404" fill="#868F9C" font-size="11">现状：封装把三层压成了“一层”，下面两层既没有入口，也没有可对照的事实。</text>
+        <text x="60" y="428" fill="#868F9C" font-size="11">目标：三层都能到——能上能下、有据可依、版本和路线都有判据。</text>
+      </svg></div>
+      <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965">
+        <span style="font-weight:800;color:#E5484D">P0</span> 下探开关 · 事实随包
+        <span style="font-weight:800;color:#B45309;margin-left:12px">P1</span> 版本矩阵 · 路线判据
+      </div>
     </div>
   </section>
 
@@ -4568,9 +4701,40 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span><span data-go="s3">03 落地节奏与验证</span></div><div class="sub-tabs" aria-label="二级板块"><span data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p17">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span class="active" data-go="p19c">MindStudio</span><span data-go="p27kb">KernelBench</span></div></div>
     </div>
     <div class="body-area">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">把 MindStudio 从<b>一个人看的客户端</b>改成<b>一套可被调用的诊断能力</b>：指标外露、探针内置、按场景索引、Agent 可调。</span></div>
-      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 410" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%"><defs><marker id="ln" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker></defs><rect x="20" y="20" width="90" height="66" rx="10" fill="#5B5BD614" stroke="#5B5BD655"/><text x="65" y="50" text-anchor="middle" fill="#5B5BD6" font-size="12.5" font-weight="800">指标</text><text x="65" y="68" text-anchor="middle" fill="#5B5BD6" font-size="9.5">P0</text><rect x="130" y="20" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="46" fill="#475569" font-size="11.5" font-weight="800">指标锁在桌面客户端</text><text x="146" y="66" fill="#94A3B8" font-size="10">导出靠人肉，AI 读不到</text><line x1="434" y1="53" x2="466" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="20" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="46" fill="#065F46" font-size="11.5" font-weight="800">结构化外露</text><text x="490" y="66" fill="#047857" font-size="10">JSON / CSV + CLI，字段有 schema</text><line x1="728" y1="53" x2="760" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="20" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="46" fill="#16191E" font-size="11.5" font-weight="800">AI 可读</text><text x="784" y="66" fill="#64748B" font-size="10">Agent 能直接分析</text><rect x="20" y="110" width="90" height="66" rx="10" fill="#0EA5E914" stroke="#0EA5E955"/><text x="65" y="140" text-anchor="middle" fill="#0EA5E9" font-size="12.5" font-weight="800">探针</text><text x="65" y="158" text-anchor="middle" fill="#0EA5E9" font-size="9.5">P0</text><rect x="130" y="110" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="136" fill="#475569" font-size="11.5" font-weight="800">缺微基准与 UB/L2 全量诊断</text><text x="146" y="156" fill="#94A3B8" font-size="10">只能手打几百个消融探针</text><line x1="434" y1="143" x2="466" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="110" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="136" fill="#065F46" font-size="11.5" font-weight="800">内置探针</text><text x="490" y="156" fill="#047857" font-size="10">一键跑全量 UB/L2/带宽诊断</text><line x1="728" y1="143" x2="760" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="110" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="136" fill="#16191E" font-size="11.5" font-weight="800">免手搓</text><text x="784" y="156" fill="#64748B" font-size="10">探针标准化，结果可对比</text><rect x="20" y="200" width="90" height="66" rx="10" fill="#10B98114" stroke="#10B98155"/><text x="65" y="230" text-anchor="middle" fill="#10B981" font-size="12.5" font-weight="800">索引</text><text x="65" y="248" text-anchor="middle" fill="#10B981" font-size="9.5">P1</text><rect x="130" y="200" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="226" fill="#475569" font-size="11.5" font-weight="800">工具多，不知道用哪个</text><text x="146" y="246" fill="#94A3B8" font-size="10">实际只剩 msprof 在用</text><line x1="434" y1="233" x2="466" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="200" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="226" fill="#065F46" font-size="11.5" font-weight="800">按场景索引</text><text x="490" y="246" fill="#047857" font-size="10">按症状推荐工具与参数</text><line x1="728" y1="233" x2="760" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="200" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="226" fill="#16191E" font-size="11.5" font-weight="800">找得到</text><text x="784" y="246" fill="#64748B" font-size="10">输入现象就给出工具</text><rect x="20" y="290" width="90" height="66" rx="10" fill="#F59E0B14" stroke="#F59E0B55"/><text x="65" y="320" text-anchor="middle" fill="#F59E0B" font-size="12.5" font-weight="800">Agent</text><text x="65" y="338" text-anchor="middle" fill="#F59E0B" font-size="9.5">P1</text><rect x="130" y="290" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="316" fill="#475569" font-size="11.5" font-weight="800">与 Agent 割裂</text><text x="146" y="336" fill="#94A3B8" font-size="10">数据要人工搬进对话</text><line x1="434" y1="323" x2="466" y2="323" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="290" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="316" fill="#065F46" font-size="11.5" font-weight="800">MCP / CLI 集成</text><text x="490" y="336" fill="#047857" font-size="10">暴露为 MCP 服务或命令</text><line x1="728" y1="323" x2="760" y2="323" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="290" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="316" fill="#16191E" font-size="11.5" font-weight="800">可被调用</text><text x="784" y="336" fill="#64748B" font-size="10">Agent 自己跑诊断</text></svg></div>
-      <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965"><span style="font-weight:800;color:#E5484D">P0</span> 指标外露 · 内置探针 <span style="font-weight:800;color:#B45309;margin-left:12px">P1</span> 场景索引 · Agent 集成</div>
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">把 MindStudio 从<b>一个人看的客户端</b>改成<b>一套可被调用的诊断能力</b>：指标外露、探针内置、按症状选工具、Agent 可调。</span></div>
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
+  <defs>
+    <marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
+    <marker id="a6g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker>
+  </defs>
+  <rect x="40" y="40" width="220" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/><text x="58" y="70" fill="#334155" font-size="14" font-weight="800">① 编辑</text><text x="58" y="92" fill="#64748B" font-size="11">写 kernel / tiling</text><rect x="300" y="40" width="220" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/><text x="318" y="70" fill="#334155" font-size="14" font-weight="800">② 编译</text><text x="318" y="92" fill="#64748B" font-size="11">bisheng / 本地构建</text><rect x="560" y="40" width="220" height="80" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/><text x="578" y="70" fill="#334155" font-size="14" font-weight="800">③ 调优</text><text x="578" y="92" fill="#64748B" font-size="11">改参数 / 换策略</text><rect x="820" y="40" width="220" height="80" rx="12" fill="#0F172A" stroke="#0F172A"/><text x="838" y="70" fill="#E2E8F0" font-size="14" font-weight="800">④ 观测</text><text x="838" y="92" fill="#94A3B8" font-size="11">跑分 / profiling</text>
+  <line x1="262" y1="80" x2="296" y2="80" stroke="#94A3B8" stroke-width="2" marker-end="url(#a6)"/>
+  <line x1="522" y1="80" x2="556" y2="80" stroke="#94A3B8" stroke-width="2" marker-end="url(#a6)"/>
+  <line x1="782" y1="80" x2="816" y2="80" stroke="#94A3B8" stroke-width="2" marker-end="url(#a6)"/>
+
+  <path d="M930,124 L930,210 L150,210 L150,126" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a6)"/>
+  <text x="540" y="200" text-anchor="middle" fill="#64748B" font-size="10.5">结果回写 → 下一轮（现在这一步靠人搬）</text>
+
+  <rect x="560" y="250" width="480" height="86" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="580" y="278" fill="#065F46" font-size="14" font-weight="800">① 指标外露：JSON / CSV + CLI</text>
+  <text x="580" y="302" fill="#047857" font-size="11">跑分、profiling 字段有 schema，人和 Agent 都能直接读，不用截图搬运。</text>
+  <path d="M930,214 L930,246" stroke="#10B981" stroke-width="2" marker-end="url(#a6g)"/>
+
+  <rect x="560" y="352" width="480" height="86" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="580" y="380" fill="#065F46" font-size="14" font-weight="800">② 内置探针：UB / L2 / 带宽全量诊断</text>
+  <text x="580" y="404" fill="#047857" font-size="11">一键跑全量诊断，不再手打几百个消融探针；结果标准化、可对比。</text>
+
+  <rect x="40" y="250" width="480" height="86" rx="12" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="60" y="278" fill="#92400E" font-size="14" font-weight="800">③ 按症状选工具</text>
+  <text x="60" y="302" fill="#B45309" font-size="11">输入“带宽上不去 / UB 不够 / L2 冲突”，直接给工具与参数，不用自己翻。</text>
+
+  <rect x="40" y="352" width="480" height="86" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="60" y="380" fill="#3730A3" font-size="14" font-weight="800">④ Agent 可调用：MCP / CLI</text>
+  <text x="60" y="404" fill="#5B5BD6" font-size="11">把观测与探针暴露成服务，Agent 自己跑诊断、拿数据、给结论。</text>
+
+  <text x="560" y="480" fill="#868F9C" font-size="11">目标：把“人看客户端”改成“客户端能被调用”，一环扣一环。</text>
+</svg></div>
+      <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965"><span style="font-weight:800;color:#E5484D">P0</span> 指标外露 · 内置探针 <span style="font-weight:800;color:#B45309;margin-left:12px">P1</span> 症状索引 · Agent 集成</div>
     </div>
   </section>
 
@@ -4699,8 +4863,30 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span><span data-go="s3">03 落地节奏与验证</span></div><div class="sub-tabs" aria-label="二级板块"><span data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p17">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span><span class="active" data-go="p27kb">KernelBench</span></div></div>
     </div>
     <div class="body-area">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">榜单不是终点：<b>任务集可复现、分数可比较、结果可被 AI 读、评测能回流</b>，才转得起来。</span></div>
-      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 410" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%"><defs><marker id="ln" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker></defs><rect x="20" y="20" width="90" height="66" rx="10" fill="#5B5BD614" stroke="#5B5BD655"/><text x="65" y="50" text-anchor="middle" fill="#5B5BD6" font-size="12.5" font-weight="800">任务</text><text x="65" y="68" text-anchor="middle" fill="#5B5BD6" font-size="9.5">P0</text><rect x="130" y="20" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="46" fill="#475569" font-size="11.5" font-weight="800">没有公开任务集与基线</text><text x="146" y="66" fill="#94A3B8" font-size="10">只能各家自己出题</text><line x1="434" y1="53" x2="466" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="20" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="46" fill="#065F46" font-size="11.5" font-weight="800">官方任务集 + 基线</text><text x="490" y="66" fill="#047857" font-size="10">固定 shape、固定基线、固定评测</text><line x1="728" y1="53" x2="760" y2="53" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="20" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="46" fill="#16191E" font-size="11.5" font-weight="800">可复现</text><text x="784" y="66" fill="#64748B" font-size="10">同一题同一基线</text><rect x="20" y="110" width="90" height="66" rx="10" fill="#0EA5E914" stroke="#0EA5E955"/><text x="65" y="140" text-anchor="middle" fill="#0EA5E9" font-size="12.5" font-weight="800">评测</text><text x="65" y="158" text-anchor="middle" fill="#0EA5E9" font-size="9.5">P0</text><rect x="130" y="110" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="136" fill="#475569" font-size="11.5" font-weight="800">方差大、口径不一</text><text x="146" y="156" fill="#94A3B8" font-size="10">同一代码两次分数不可比</text><line x1="434" y1="143" x2="466" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="110" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="136" fill="#065F46" font-size="11.5" font-weight="800">重复次数 + 方差口径</text><text x="490" y="156" fill="#047857" font-size="10">跑 N 次取中位数，公开方差</text><line x1="728" y1="143" x2="760" y2="143" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="110" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="136" fill="#16191E" font-size="11.5" font-weight="800">可比</text><text x="784" y="156" fill="#64748B" font-size="10">分数能横向比较</text><rect x="20" y="200" width="90" height="66" rx="10" fill="#10B98114" stroke="#10B98155"/><text x="65" y="230" text-anchor="middle" fill="#10B981" font-size="12.5" font-weight="800">榜单</text><text x="65" y="248" text-anchor="middle" fill="#10B981" font-size="9.5">P1</text><rect x="130" y="200" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="226" fill="#475569" font-size="11.5" font-weight="800">结果只有图片</text><text x="146" y="246" fill="#94A3B8" font-size="10">人要转文字，AI 拿不到</text><line x1="434" y1="233" x2="466" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="200" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="226" fill="#065F46" font-size="11.5" font-weight="800">结构化结果</text><text x="490" y="246" fill="#047857" font-size="10">JSON + 分项归因 + 提交记录</text><line x1="728" y1="233" x2="760" y2="233" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="200" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="226" fill="#16191E" font-size="11.5" font-weight="800">AI 可读</text><text x="784" y="246" fill="#64748B" font-size="10">Agent 直接读榜</text><rect x="20" y="290" width="90" height="66" rx="10" fill="#F59E0B14" stroke="#F59E0B55"/><text x="65" y="320" text-anchor="middle" fill="#F59E0B" font-size="12.5" font-weight="800">反馈</text><text x="65" y="338" text-anchor="middle" fill="#F59E0B" font-size="9.5">P1</text><rect x="130" y="290" width="300" height="66" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/><text x="146" y="316" fill="#475569" font-size="11.5" font-weight="800">赛后无沉淀</text><text x="146" y="336" fill="#94A3B8" font-size="10">经验散在个人</text><line x1="434" y1="323" x2="466" y2="323" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="474" y="290" width="250" height="66" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/><text x="490" y="316" fill="#065F46" font-size="11.5" font-weight="800">飞轮回写</text><text x="490" y="336" fill="#047857" font-size="10">结果回流到知识仓与模型</text><line x1="728" y1="323" x2="760" y2="323" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#ln)"/><rect x="768" y="290" width="330" height="66" rx="10" fill="#FFFFFF" stroke="#D4D8DF"/><text x="784" y="316" fill="#16191E" font-size="11.5" font-weight="800">越跑越强</text><text x="784" y="336" fill="#64748B" font-size="10">下一届起步更高</text></svg></div>
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">榜单不是终点：<b>任务集可复现、分数可比较、结果可被 AI 读、评测能回流</b>，四件事补齐才转得起来。</span></div>
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 1120 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
+  <defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
+  <marker id="a7g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker></defs>
+  <rect x="40" y="50" width="230" height="86" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/><text x="58" y="80" fill="#3730A3" font-size="14" font-weight="800">① 任务集</text><text x="58" y="102" fill="#5B5BD6" font-size="10.5">官方任务集 + 基线</text><rect x="310" y="50" width="230" height="86" rx="12" fill="#E0F2FE" stroke="#BAE6FD"/><text x="328" y="80" fill="#0369A1" font-size="14" font-weight="800">② 评测</text><text x="328" y="102" fill="#0284C7" font-size="10.5">N 次中位数 + 方差口径</text><rect x="580" y="50" width="230" height="86" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/><text x="598" y="80" fill="#065F46" font-size="14" font-weight="800">③ 榜单</text><text x="598" y="102" fill="#047857" font-size="10.5">结构化 JSON + 分项归因</text><rect x="850" y="50" width="230" height="86" rx="12" fill="#FEF3C7" stroke="#FCD34D"/><text x="868" y="80" fill="#92400E" font-size="14" font-weight="800">④ 反馈</text><text x="868" y="102" fill="#B45309" font-size="10.5">结果回流知识 / 模型</text>
+  <line x1="272" y1="93" x2="306" y2="93" stroke="#94A3B8" stroke-width="2" marker-end="url(#a7)"/>
+  <line x1="542" y1="93" x2="576" y2="93" stroke="#94A3B8" stroke-width="2" marker-end="url(#a7)"/>
+  <line x1="812" y1="93" x2="846" y2="93" stroke="#94A3B8" stroke-width="2" marker-end="url(#a7)"/>
+
+  <path d="M965,140 L965,210 L155,210 L155,140" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a7g)"/>
+  <text x="560" y="200" text-anchor="middle" fill="#047857" font-size="10.5">飞轮：这一届的结果，成为下一届的起点</text>
+
+  <rect x="40" y="260" width="500" height="90" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="62" y="290" fill="#16191E" font-size="13" font-weight="800">现状：赛后无沉淀</text>
+  <text x="62" y="314" fill="#64748B" font-size="11">榜单只公布一次，经验散在个人；下一届从零开始。</text>
+  <text x="62" y="336" fill="#94A3B8" font-size="10.5">→ 目标：结果进知识仓与模型，下一届起步更高</text>
+
+  <rect x="580" y="260" width="500" height="90" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="602" y="290" fill="#16191E" font-size="13" font-weight="800">现状：分数不可比、AI 读不到</text>
+  <text x="602" y="314" fill="#64748B" font-size="11">同一份代码两次分数不同；榜单只有图片，人要转文字。</text>
+  <text x="602" y="336" fill="#94A3B8" font-size="10.5">→ 目标：跑 N 次取中位数，结果以 JSON 提供分项归因</text>
+
+  <text x="40" y="392" fill="#868F9C" font-size="11">四个环节各自要补一件事：任务可复现、分数可比、结果可读、经验可回流。</text>
+</svg></div>
       <div style="display:flex;align-items:center;gap:18px;margin-top:.2vh;font-size:11px;color:#525965"><span style="font-weight:800;color:#E5484D">P0</span> 任务集 · 评测口径 <span style="font-weight:800;color:#B45309;margin-left:12px">P1</span> 结构化榜单 · 飞轮回写</div>
     </div>
   </section>
