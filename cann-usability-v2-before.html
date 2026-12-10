@@ -2629,38 +2629,38 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <circle cx="922" cy="308" r="15" fill="#F59E0B"/><text x="922" y="313" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">③</text>
             <circle cx="922" cy="410" r="15" fill="#10B981"/><text x="922" y="415" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">④</text>
           </svg></div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:9px"><div style="background:#fff;border:1px solid #E2E8F0;border-left:4px solid #7C3AED;border-radius:12px;padding:12px 14px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:9px"><div style="border-left:3px solid #7C3AED;padding:2px 0 12px 14px">
           <div style="display:flex;align-items:center;gap:8px">
             <span style="width:20px;height:20px;border-radius:50%;background:#7C3AED;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">①</span>
             <span style="font-size:12.5px;font-weight:800;color:#16191E">模型可换 · BYOK（Bring Your Own Key）</span>
             <span style="margin-left:auto;font-size:9px;font-weight:800;color:#E5484D">P0</span>
           </div>
           <div style="margin-top:5px;font-size:10.5px;color:#525965;line-height:1.55">不绑死内置基模：用户填自己的 Key，工具 / 知识 / 评测三层与模型解耦，换模型不改工作流。</div>
-          <div style="margin-top:6px;background:#0F172A;border-radius:8px;padding:6px 9px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#E2E8F0">model: gemini-3.1-pro   key: ${USER_KEY}</div>
-        </div><div style="background:#fff;border:1px solid #E2E8F0;border-left:4px solid #5B5BD6;border-radius:12px;padding:12px 14px">
+          <div style="margin-top:7px;display:inline-block;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#334155">model: gemini-3.1-pro   key: ${USER_KEY}</div>
+        </div><div style="border-left:3px solid #5B5BD6;padding:2px 0 12px 14px">
           <div style="display:flex;align-items:center;gap:8px">
             <span style="width:20px;height:20px;border-radius:50%;background:#5B5BD6;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">②</span>
             <span style="font-size:12.5px;font-weight:800;color:#16191E">入口 CLI 化</span>
             <span style="margin-left:auto;font-size:9px;font-weight:800;color:#E5484D">P0</span>
           </div>
           <div style="margin-top:5px;font-size:10.5px;color:#525965;line-height:1.55">起环境、提交、取评测、拿反汇编都做成一条命令，可被任意 harness 调用；网页与 IDE 只是可选壳。</div>
-          <div style="margin-top:6px;background:#0F172A;border-radius:8px;padding:6px 9px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#E2E8F0">$ cannbot run --task op --json</div>
-        </div><div style="background:#fff;border:1px solid #E2E8F0;border-left:4px solid #F59E0B;border-radius:12px;padding:12px 14px">
+          <div style="margin-top:7px;display:inline-block;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#334155">$ cannbot run --task op --json</div>
+        </div><div style="border-left:3px solid #F59E0B;padding:2px 0 12px 14px">
           <div style="display:flex;align-items:center;gap:8px">
             <span style="width:20px;height:20px;border-radius:50%;background:#F59E0B;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">③</span>
             <span style="font-size:12.5px;font-weight:800;color:#16191E">知识可审计（cann/cannbot-skills）</span>
             <span style="margin-left:auto;font-size:9px;font-weight:800;color:#B45309">P1</span>
           </div>
           <div style="margin-top:5px;font-size:10.5px;color:#525965;line-height:1.55">237 个 SKILL 过三关：实测（CI 反证）、去重合并（矛盾规则只留一条）、版本标注（过时条目下线）；外部 AI 只读通过校验的条目。</div>
-          <div style="margin-top:6px;background:#0F172A;border-radius:8px;padding:6px 9px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#E2E8F0">$ skill-audit --ci  →  下线 42 · 合并 8</div>
-        </div><div style="background:#fff;border:1px solid #E2E8F0;border-left:4px solid #10B981;border-radius:12px;padding:12px 14px">
+          <div style="margin-top:7px;display:inline-block;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#334155">$ skill-audit --ci  →  下线 42 · 合并 8</div>
+        </div><div style="border-left:3px solid #10B981;padding:2px 0 12px 14px">
           <div style="display:flex;align-items:center;gap:8px">
             <span style="width:20px;height:20px;border-radius:50%;background:#10B981;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">④</span>
             <span style="font-size:12.5px;font-weight:800;color:#16191E">评测可回写</span>
             <span style="margin-left:auto;font-size:9px;font-weight:800;color:#B45309">P1</span>
           </div>
           <div style="margin-top:5px;font-size:10.5px;color:#525965;line-height:1.55">跑分、探针、消融结果变成 AI 可读信号，回流成新知识；评测不再是终点，而是知识生产的一环。</div>
-          <div style="margin-top:6px;background:#0F172A;border-radius:8px;padding:6px 9px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#E2E8F0">$ probe run --case 12 --json  →  写回知识仓</div>
+          <div style="margin-top:7px;display:inline-block;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;line-height:1.5;color:#334155">$ probe run --case 12 --json  →  写回知识仓</div>
         </div></div>
       </div>
       <div style="display:flex;align-items:center;gap:18px;margin-top:.3vh;font-size:11px;color:#525965">
