@@ -1187,34 +1187,48 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
 
         <div class="svg-box" style="order:1;justify-content:center">
-          <svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" style="width:100%">
-            <line x1="80" y1="40" x2="80" y2="330" stroke="#CBD5E1"/>
-            <line x1="80" y1="330" x2="680" y2="330" stroke="#CBD5E1"/>
-            <text x="54" y="185" transform="rotate(-90 54 185)" text-anchor="middle" fill="#64748B" font-size="11.5">AI 工程化程度</text>
-            <text x="380" y="378" text-anchor="middle" fill="#64748B" font-size="11.5">入场时间</text>
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+            <defs>
+              <linearGradient id="p06band" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(91,91,214,.10)"/><stop offset="100%" stop-color="rgba(91,91,214,.02)"/></linearGradient>
+            </defs>
 
-            <text x="70" y="96" text-anchor="end" fill="#94A3B8" font-size="10.5">高</text>
-            <text x="70" y="190" text-anchor="end" fill="#94A3B8" font-size="10.5">中</text>
-            <text x="70" y="296" text-anchor="end" fill="#94A3B8" font-size="10.5">低</text>
+            <rect x="470" y="40" width="112" height="290" fill="url(#p06band)"/>
+            <line x1="470" y1="40" x2="470" y2="330" stroke="rgba(91,91,214,.35)" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="582" y1="40" x2="582" y2="330" stroke="rgba(91,91,214,.35)" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="526" y="30" text-anchor="middle" fill="#5B5BD6" font-size="11" font-weight="800">同一代入场 · 2–6 个月</text>
 
-            <text x="150" y="354" text-anchor="middle" fill="#64748B" font-size="11">2024 前</text>
-            <text x="370" y="354" text-anchor="middle" fill="#64748B" font-size="11">2025 上</text>
-            <text x="550" y="354" text-anchor="middle" fill="#64748B" font-size="11">2025 下</text>
+            <line x1="70" y1="90" x2="600" y2="90" stroke="#E8EDF3"/>
+            <line x1="70" y1="190" x2="600" y2="190" stroke="#E8EDF3"/>
+            <line x1="70" y1="290" x2="600" y2="290" stroke="#E8EDF3"/>
 
-            <ellipse cx="540" cy="190" rx="86" ry="138" fill="none" stroke="#5B5BD6" stroke-width="1.6" stroke-dasharray="5 4" opacity=".65"/>
-            <text x="540" y="24" text-anchor="middle" fill="#5B5BD6" font-size="11.5" font-weight="800">同一代入场（2–6 个月）</text>
+            <line x1="70" y1="40" x2="70" y2="330" stroke="#CBD5E1"/>
+            <line x1="70" y1="330" x2="600" y2="330" stroke="#CBD5E1"/>
+            <text x="30" y="185" transform="rotate(-90 30 185)" text-anchor="middle" fill="#64748B" font-size="11">AI 工程化程度</text>
+            <text x="335" y="380" text-anchor="middle" fill="#64748B" font-size="11">入场时间</text>
 
-            <circle cx="150" cy="190" r="8.5" fill="#64748B"/>
-            <text x="170" y="186" fill="#334155" font-size="12.5" font-weight="800">古法老手</text>
-            <text x="170" y="203" fill="#64748B" font-size="10.5">底层强、工程化中</text>
+            <text x="60" y="94" text-anchor="end" fill="#94A3B8" font-size="10">高</text>
+            <text x="60" y="194" text-anchor="end" fill="#94A3B8" font-size="10">中</text>
+            <text x="60" y="294" text-anchor="end" fill="#94A3B8" font-size="10">低</text>
 
-            <circle cx="520" cy="290" r="8.5" fill="#94A3B8"/>
-            <text x="538" y="286" fill="#334155" font-size="12.5" font-weight="800">AI-Native 新手</text>
-            <text x="538" y="303" fill="#64748B" font-size="10.5">被动用 AI</text>
+            <text x="140" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">2024 前</text>
+            <text x="340" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">2025 上</text>
+            <text x="526" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">2025 下</text>
 
-            <circle cx="560" cy="90" r="8.5" fill="#5B5BD6"/>
-            <text x="578" y="86" fill="#3730A3" font-size="12.5" font-weight="800">竞赛极客</text>
-            <text x="578" y="103" fill="#5B5BD6" font-size="10.5">主动编排 AI</text>
+            <circle cx="140" cy="200" r="9" fill="#94A3B8" stroke="#fff" stroke-width="2"/>
+            <text x="158" y="196" fill="#334155" font-size="12.5" font-weight="800">古法老手</text>
+            <text x="158" y="213" fill="#64748B" font-size="10.5">底层强、工程化中</text>
+
+            <circle cx="505" cy="290" r="8.5" fill="#B7BECD" stroke="#fff" stroke-width="2"/>
+            <text x="523" y="286" fill="#334155" font-size="12.5" font-weight="800">AI-Native 新手</text>
+            <text x="523" y="303" fill="#64748B" font-size="10.5">被动用 AI</text>
+
+            <circle cx="548" cy="95" r="9" fill="#5B5BD6" stroke="#fff" stroke-width="2"/>
+            <text x="566" y="91" fill="#3730A3" font-size="12.5" font-weight="800">竞赛极客</text>
+            <text x="566" y="108" fill="#5B5BD6" font-size="10.5">主动编排 AI</text>
+
+            <path d="M515,262 C520,220 528,170 540,122" fill="none" stroke="#5B5BD6" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#p06arrow)"/>
+            <defs><marker id="p06arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker></defs>
+            <text x="470" y="200" text-anchor="end" fill="#5B5BD6" font-size="10" font-weight="700">把 AI 变成工程</text>
           </svg>
         </div>
       </div>
