@@ -3206,13 +3206,16 @@ body.overview #panel,body.overview #toggle{display:none!important}
     <div class="body-area">
       <div class="verdict"><span class="vk">改进方向</span><span class="vv">LearningHub 的问题不是内容少，是<b>学完接不上</b>：环境起不来、报错看不懂、台阶断了、作业拿不走。</span></div>
       <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-content:center">
-        <div style="grid-column:1 / 3;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:flex;flex-direction:column">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:22px;height:22px;border-radius:50%;background:#0EA5E9;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center">①</span>
-            <span style="font-size:13px;font-weight:800;color:#16191E">一键上板</span>
-            <span style="margin-left:auto;font-size:9px;color:#94A3B8">验收：首次跑通 ≤ 30 分钟</span>
+        <div style="grid-column:1 / 3;position:relative;overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column">
+          <div style="position:absolute;top:-10px;right:12px;font-size:66px;font-weight:800;color:rgba(22,25,30,.05);line-height:1;z-index:0;font-family:'Inter',sans-serif">01</div>
+          <div style="position:relative;z-index:1;display:flex;gap:10px;align-items:flex-start">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:#16191E">一键上板</div>
+              <div style="margin-top:4px;font-size:9.5px;color:#525965;line-height:1.5">把驱动、镜像、版本收敛成一条命令：开机先体检，缺哪一环直接报错；装好后一键拉起，直接进 hello world 样例。</div>
+            </div>
           </div>
-          <div style="flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;display:flex;align-items:stretch;gap:10px">
+          <div style="position:relative;z-index:1;flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;display:flex;align-items:stretch;gap:10px">
             <div style="flex:1.05;display:flex;flex-direction:column;gap:5px">
               <div style="font-size:8.5px;font-weight:800;color:#E5484D">现在：4 步手搓 ≈ 1 天</div>
               <div style="background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:4px 7px;font-size:8.5px;color:#334155;line-height:1.4">① 装驱动 <span style="color:#E5484D">40min</span></div>
@@ -3228,18 +3231,20 @@ body.overview #panel,body.overview #toggle{display:none!important}
               <div><span style="color:#34D399">✓</span> hello_world PASS</div>
             </div>
           </div></div>
-          <div style="margin-top:6px;font-size:9.5px;color:#525965;line-height:1.5">把驱动、镜像、版本收敛成一条命令：开机先体检，缺哪一环直接报错；装好后一键拉起，直接进 hello world 样例。</div>
-        <div style="margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
+          <div style="position:relative;z-index:1;margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
             <span style="display:inline-block;font-size:9px;font-weight:800;color:#E5484D;border:1px solid #E5484D33;background:#E5484D0F;border-radius:4px;padding:1px 5px;margin-right:5px">原声</span>「弄个 hello world 都很困难……把一键部署弄好，对新人友好很多」
-            <div style="margin-top:2px;font-size:8.5px;color:#94A3B8">参赛开发者2 · 06:54</div>
+            <div style="display:flex;justify-content:space-between;margin-top:2px;font-size:8.5px;color:#94A3B8"><span>参赛开发者2 · 06:54</span><span>验收：首次跑通 ≤ 30 分钟</span></div>
           </div>
-        </div><div style="grid-column:3 / 5;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:flex;flex-direction:column">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:22px;height:22px;border-radius:50%;background:#10B981;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center">②</span>
-            <span style="font-size:13px;font-weight:800;color:#16191E">报错兜底</span>
-            <span style="margin-left:auto;font-size:9px;color:#94A3B8">验收：卡点自助解决率</span>
+        </div><div style="grid-column:3 / 5;position:relative;overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column">
+          <div style="position:absolute;top:-10px;right:12px;font-size:66px;font-weight:800;color:rgba(22,25,30,.05);line-height:1;z-index:0;font-family:'Inter',sans-serif">02</div>
+          <div style="position:relative;z-index:1;display:flex;gap:10px;align-items:flex-start">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:#16191E">报错兜底</div>
+              <div style="margin-top:4px;font-size:9.5px;color:#525965;line-height:1.5">课程页内嵌错误解释：报错出现时，当场给出「改哪行、改成什么、预期结果」，不用跳出课程去翻文档。</div>
+            </div>
           </div>
-          <div style="flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;background:#fff">
+          <div style="position:relative;z-index:1;flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;background:#fff">
             <div style="background:#F1F5F9;padding:4px 8px;display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#E2E8F0;display:inline-block"></span><span style="width:6px;height:6px;border-radius:50%;background:#E2E8F0;display:inline-block;margin-left:3px"></span><span style="width:6px;height:6px;border-radius:50%;background:#E2E8F0;display:inline-block;margin-left:3px"></span><span style="margin-left:4px;font-size:7px;color:#64748B">cann-learning-hub / step-2</span></div>
             <div style="padding:7px 8px;display:flex;gap:8px">
               <div style="flex:1.05">
@@ -3254,18 +3259,20 @@ body.overview #panel,body.overview #toggle{display:none!important}
               </div>
             </div>
           </div></div>
-          <div style="margin-top:6px;font-size:9.5px;color:#525965;line-height:1.5">课程页内嵌错误解释：报错出现时，当场给出「改哪行、改成什么、预期结果」，不用跳出课程去翻文档。</div>
-        <div style="margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
+          <div style="position:relative;z-index:1;margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
             <span style="display:inline-block;font-size:9px;font-weight:800;color:#E5484D;border:1px solid #E5484D33;background:#E5484D0F;border-radius:4px;padding:1px 5px;margin-right:5px">原声</span>「明明跟着教程一步步走，它还是报错……也不知道怎么解决」
-            <div style="margin-top:2px;font-size:8.5px;color:#94A3B8">录音笔 14:22 · 01:41</div>
+            <div style="display:flex;justify-content:space-between;margin-top:2px;font-size:8.5px;color:#94A3B8"><span>录音笔 14:22 · 01:41</span><span>验收：卡点自助解决率</span></div>
           </div>
-        </div><div style="grid-column:5 / 7;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:flex;flex-direction:column">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:22px;height:22px;border-radius:50%;background:#5B5BD6;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center">③</span>
-            <span style="font-size:13px;font-weight:800;color:#16191E">坡度矩阵</span>
-            <span style="margin-left:auto;font-size:9px;color:#94A3B8">验收：第 1→2 课留存率</span>
+        </div><div style="grid-column:5 / 7;position:relative;overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column">
+          <div style="position:absolute;top:-10px;right:12px;font-size:66px;font-weight:800;color:rgba(22,25,30,.05);line-height:1;z-index:0;font-family:'Inter',sans-serif">03</div>
+          <div style="position:relative;z-index:1;display:flex;gap:10px;align-items:flex-start">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#5B5BD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:#16191E">坡度矩阵</div>
+              <div style="margin-top:4px;font-size:9.5px;color:#525965;line-height:1.5">每档配一个可跑 case：能跑通 → 能改 → 能调，档间加一节过渡课，别从加法直接跳到 DeepSeek。</div>
+            </div>
           </div>
-          <div style="flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;display:flex;flex-direction:column;gap:9px;font-size:8.5px">
+          <div style="position:relative;z-index:1;flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;display:flex;flex-direction:column;gap:9px;font-size:8.5px">
             <div style="display:flex;align-items:center;gap:6px">
               <span style="width:30px;font-weight:800;color:#E5484D">现状</span>
               <div style="background:#F1F5F9;border:1px solid #E2E8F0;border-radius:6px;padding:4px 7px;font-size:8.5px;color:#334155;line-height:1.4">课 1 · 加法</div><div style="color:#CBD5E1">—</div>
@@ -3281,18 +3288,20 @@ body.overview #panel,body.overview #toggle{display:none!important}
             </div>
             <div style="font-size:8px;color:#64748B">每档一个可跑 case，档间坡度 ≈ 一节课</div>
           </div></div>
-          <div style="margin-top:6px;font-size:9.5px;color:#525965;line-height:1.5">每档配一个可跑 case：能跑通 → 能改 → 能调，档间加一节过渡课，别从加法直接跳到 DeepSeek。</div>
-        <div style="margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
+          <div style="position:relative;z-index:1;margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
             <span style="display:inline-block;font-size:9px;font-weight:800;color:#E5484D;border:1px solid #E5484D33;background:#E5484D0F;border-radius:4px;padding:1px 5px;margin-right:5px">原声</span>「第二堂课直接跳到 DeepSeek……其实学不到什么东西」
-            <div style="margin-top:2px;font-size:8.5px;color:#94A3B8">录音笔 12:00 · 11:16</div>
+            <div style="display:flex;justify-content:space-between;margin-top:2px;font-size:8.5px;color:#94A3B8"><span>录音笔 12:00 · 11:16</span><span>验收：第 1→2 课留存率</span></div>
           </div>
-        </div><div style="grid-column:2 / 4;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:flex;flex-direction:column">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:22px;height:22px;border-radius:50%;background:#F59E0B;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center">④</span>
-            <span style="font-size:13px;font-weight:800;color:#16191E">课程 AI 化</span>
-            <span style="margin-left:auto;font-size:9px;color:#94A3B8">验收：AI 代读任务完成率</span>
+        </div><div style="grid-column:2 / 4;position:relative;overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column">
+          <div style="position:absolute;top:-10px;right:12px;font-size:66px;font-weight:800;color:rgba(22,25,30,.05);line-height:1;z-index:0;font-family:'Inter',sans-serif">04</div>
+          <div style="position:relative;z-index:1;display:flex;gap:10px;align-items:flex-start">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:#16191E">课程 AI 化</div>
+              <div style="margin-top:4px;font-size:9.5px;color:#525965;line-height:1.5">课程每步拆成「命令 / 预期 / 检查点」三栏，Agent 可直接读取并执行，人也能照着判断做没做对。</div>
+            </div>
           </div>
-          <div style="flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;display:flex;background:#fff">
+          <div style="position:relative;z-index:1;flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;display:flex;background:#fff">
             <div style="flex:1.15;border-right:1px solid #E2E8F0">
               <div style="background:#F1F5F9;padding:4px 8px;display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#E2E8F0;display:inline-block"></span><span style="width:6px;height:6px;border-radius:50%;background:#E2E8F0;display:inline-block;margin-left:3px"></span><span style="width:6px;height:6px;border-radius:50%;background:#E2E8F0;display:inline-block;margin-left:3px"></span><span style="margin-left:4px;font-size:7px;color:#64748B">cann-learning-hub / step-3</span></div>
               <div style="padding:7px 8px;font-size:8px;line-height:1.7;color:#334155">
@@ -3307,18 +3316,20 @@ body.overview #panel,body.overview #toggle{display:none!important}
               <div>&nbsp; "check": "logs/test.txt" }</div>
             </div>
           </div></div>
-          <div style="margin-top:6px;font-size:9.5px;color:#525965;line-height:1.5">课程每步拆成「命令 / 预期 / 检查点」三栏，Agent 可直接读取并执行，人也能照着判断做没做对。</div>
-        <div style="margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
+          <div style="position:relative;z-index:1;margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
             <span style="display:inline-block;font-size:9px;font-weight:800;color:#94A3B8;border:1px solid #94A3B833;background:#94A3B80F;border-radius:4px;padding:1px 5px;margin-right:5px">观察</span>「我会让 AI 先扫一遍，从简到难列一下该看哪个」——用户自发行为
-            <div style="margin-top:2px;font-size:8.5px;color:#94A3B8">UCD 8 · 02:54</div>
+            <div style="display:flex;justify-content:space-between;margin-top:2px;font-size:8.5px;color:#94A3B8"><span>UCD 8 · 02:54</span><span>验收：AI 代读任务完成率</span></div>
           </div>
-        </div><div style="grid-column:4 / 6;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:13px;display:flex;flex-direction:column">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="width:22px;height:22px;border-radius:50%;background:#E5484D;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center">⑤</span>
-            <span style="font-size:13px;font-weight:800;color:#16191E">可迁移到本地</span>
-            <span style="margin-left:auto;font-size:9px;color:#94A3B8">验收：课后继续开发率</span>
+        </div><div style="grid-column:4 / 6;position:relative;overflow:hidden;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px;display:flex;flex-direction:column">
+          <div style="position:absolute;top:-10px;right:12px;font-size:66px;font-weight:800;color:rgba(22,25,30,.05);line-height:1;z-index:0;font-family:'Inter',sans-serif">05</div>
+          <div style="position:relative;z-index:1;display:flex;gap:10px;align-items:flex-start">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E5484D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3 3 3-3"/></svg>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:800;color:#16191E">可迁移到本地</div>
+              <div style="margin-top:4px;font-size:9.5px;color:#525965;line-height:1.5">课程作业一键导出为完整项目：含源码、构建脚本与测试，学完直接接着改，不用从零搭工程。</div>
+            </div>
           </div>
-          <div style="flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;display:flex;align-items:center;gap:5px;font-size:8.5px">
+          <div style="position:relative;z-index:1;flex:1;display:flex;align-items:center;margin-top:9px"><div style="width:100%;display:flex;align-items:center;gap:5px;font-size:8.5px">
             <div style="flex:1"><div style="font-size:8px;color:#94A3B8;margin-bottom:2px">课程</div><div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 8px;text-align:center;color:#334155;line-height:1.45">Step 3 作业</div></div>
             <div style="color:#94A3B8;font-size:11px">→</div>
             <div style="flex:1"><div style="font-size:8px;color:#94A3B8;margin-bottom:2px">导出</div><div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 8px;text-align:center;color:#334155;line-height:1.45">本地项目</div></div>
@@ -3327,10 +3338,9 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <div style="color:#94A3B8;font-size:11px">→</div>
             <div style="flex:1.1"><div style="font-size:8px;color:#94A3B8;margin-bottom:2px">继续</div><div style="background:#ECFDF5;border:1px solid #6EE7B7;border-radius:8px;padding:7px 8px;text-align:center;color:#047857;line-height:1.45">改 · 跑 ✓</div></div>
           </div></div>
-          <div style="margin-top:6px;font-size:9.5px;color:#525965;line-height:1.5">课程作业一键导出为完整项目：含源码、构建脚本与测试，学完直接接着改，不用从零搭工程。</div>
-        <div style="margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
+          <div style="position:relative;z-index:1;margin-top:7px;padding-top:7px;border-top:1px dashed #E2E8F0;font-size:9.5px;line-height:1.5;color:#525965">
             <span style="display:inline-block;font-size:9px;font-weight:800;color:#E5484D;border:1px solid #E5484D33;background:#E5484D0F;border-radius:4px;padding:1px 5px;margin-right:5px">原声</span>「有一个 0→1 的实现……后续用 AI 迭代，我知道该优化哪个 kernel」
-            <div style="margin-top:2px;font-size:8.5px;color:#94A3B8">UCD 10 · 19:05</div>
+            <div style="display:flex;justify-content:space-between;margin-top:2px;font-size:8.5px;color:#94A3B8"><span>UCD 10 · 19:05</span><span>验收：课后继续开发率</span></div>
           </div>
         </div>
       </div>
