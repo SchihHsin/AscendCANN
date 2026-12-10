@@ -3990,31 +3990,34 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="587" y="108" text-anchor="middle" fill="#7F1D1D" font-size="10.5">读不到文件、吃不到结构化指标</text>
             <text x="587" y="128" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="700">× 无法跑起自动化多轮调优</text>
 
-            <!-- Bottom: CLI + JSON Terminal Mockup -->
+            <!-- Bottom: CLI + Detailed Profiling Metrics Terminal Mockup -->
             <rect x="8" y="194" width="724" height="182" rx="14" fill="#181C24"/>
-            <text x="26" y="220" fill="#A7F3D0" font-size="13" font-weight="800">载体 ⑥ P0 改造：CLI 一行输出结构化 JSON，直连 Agent 迭代闭环</text>
+            <text x="26" y="218" fill="#A7F3D0" font-size="12.5" font-weight="800">载体 ⑥ P0 改造：CLI 直吐算子耗时、流水占比、Cache 冲突与行级热点</text>
 
-            <rect x="26" y="236" width="440" height="124" rx="10" fill="#0F131A" stroke="#334155"/>
-            <text x="40" y="256" fill="#6EE7B7" font-size="10.5" font-family="monospace">$ msprof-cli --op flash_attn --format json</text>
-            <text x="40" y="276" fill="#93C5FD" font-size="10" font-family="monospace">{</text>
-            <text x="56" y="292" fill="#E2E8F0" font-size="10" font-family="monospace">"bound": "MTE2_MEMORY_BOUND",</text>
-            <text x="56" y="308" fill="#E2E8F0" font-size="10" font-family="monospace">"ratio": { "mte2": 0.62, "vector": 0.28, "stall": 0.10 },</text>
-            <text x="56" y="324" fill="#FDE68A" font-size="10" font-family="monospace">"hotspot_line": "kernel.cpp:142 (DataCopy unaligned)"</text>
-            <text x="40" y="342" fill="#93C5FD" font-size="10" font-family="monospace">}</text>
+            <rect x="24" y="232" width="462" height="132" rx="10" fill="#0F131A" stroke="#334155"/>
+            <text x="36" y="250" fill="#6EE7B7" font-size="10" font-family="monospace">$ msprof-cli --op flash_attn --format json</text>
+            <text x="36" y="266" fill="#E2E8F0" font-size="9.8" font-family="monospace">{ "duration_us": 48.6, "bound": "MTE2_MEMORY_BOUND",</text>
+            <text x="36" y="282" fill="#93C5FD" font-size="9.8" font-family="monospace">  "pipe_us": { "mte2": 30.1, "vector": 13.6, "stall": 4.9 },</text>
+            <text x="36" y="298" fill="#E2E8F0" font-size="9.8" font-family="monospace">  "cache": { "icache_miss": 0.14, "ub_bank_conflict": 128 },</text>
+            <text x="36" y="314" fill="#E2E8F0" font-size="9.8" font-family="monospace">  "core_skew": { "min_us": 41.2, "max_us": 48.6 },</text>
+            <text x="36" y="330" fill="#FDE68A" font-size="9.8" font-family="monospace">  "hotspot": "kernel.cpp:142 (DataCopy unaligned)" }</text>
+            <text x="36" y="352" fill="#94A3B8" font-size="9.5">含：总耗时 · MTE/Vector/Stall 占比 · 缓存冲突 · 核波倾斜 · 源码行</text>
 
-            <line x1="472" y1="298" x2="516" y2="298" stroke="#10B981" stroke-width="2.6" marker-end="url(#arr19cg)"/>
+            <line x1="490" y1="298" x2="526" y2="298" stroke="#10B981" stroke-width="2.6" marker-end="url(#arr19cg)"/>
 
-            <rect x="524" y="244" width="190" height="108" rx="10" fill="#065F46"/>
-            <text x="619" y="276" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">Agent 自动消费</text>
-            <text x="619" y="298" text-anchor="middle" fill="#A7F3D0" font-size="10.5">直接定位瓶颈代码行</text>
-            <text x="619" y="318" text-anchor="middle" fill="#A7F3D0" font-size="10.5">自动触发下一轮改写</text>
-            <text x="619" y="338" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="800">✓ 零人工搬运</text>
+            <rect x="534" y="234" width="182" height="128" rx="10" fill="#065F46"/>
+            <text x="625" y="260" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">Agent 直读 4 类信号</text>
+            <text x="548" y="282" fill="#D1FAE5" font-size="10">· 算子总耗时与流水占比</text>
+            <text x="548" y="300" fill="#D1FAE5" font-size="10">· Pipe Stall 等待时长</text>
+            <text x="548" y="318" fill="#D1FAE5" font-size="10">· I-cache/UB 冲突次数</text>
+            <text x="548" y="336" fill="#D1FAE5" font-size="10">· 核波倾斜 + 热点代码行</text>
+            <text x="625" y="354" text-anchor="middle" fill="#6EE7B7" font-size="9.8" font-weight="800">✓ 零人工搬运自动调优</text>
           </svg>
         </div>
         <div class="voice-stack">
           <div class="verdict">
             <span class="vk">断点 ①</span>
-            <span class="vv">MindStudio 的 Profiling 指标仍<b>锁在桌面客户端弹窗里给人看</b>，外部 Agent 无法通过 CLI/JSON 直读，选手被迫人工截图或抄录再喂给 AI。</span>
+            <span class="vv">MindStudio 的核心指标（<b>算子总耗时、MTE2/Vector 占比、Pipe Stall 等待、I-cache/UB 冲突与源码热点行</b>）仍锁在桌面客户端弹窗里，外部 AI 读不到只能人工截图或抄录。</span>
           </div>
           
       <div class="voice-strip">
