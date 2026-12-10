@@ -2353,27 +2353,22 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <rect x="114" y="166" width="333" height="12" rx="6" fill="#F05A68"/>
             <text x="616" y="176" fill="#FDA4AF" font-size="11" font-weight="800">68% 断流卡死</text>
 
-            <!-- Bottom: Horizontal Bar Chart (Operator Score Comparison) -->
-            <rect x="8" y="218" width="724" height="158" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
-            <text x="26" y="244" fill="#16191E" font-size="13" font-weight="800">同一算子冲顶实测得分对比（工程可靠性直接决定产出）</text>
+            <!-- Bottom: Engineering Reliability & UX Friction Breakdown (no duplicate score chart) -->
+            <rect x="8" y="218" width="354" height="158" rx="14" fill="#FFF1F2" stroke="#FECDD3"/>
+            <text x="26" y="244" fill="#9F1239" font-size="12.5" font-weight="800">工程可靠性落差：没做深层 Harness</text>
+            <text x="26" y="268" fill="#7F1D1D" font-size="11" font-weight="700">· CANNBot：长文件整段输出，截断即卡死 2–3h</text>
+            <text x="26" y="290" fill="#7F1D1D" font-size="11" font-weight="700">· 外部对照：Codex 自动分块写入 + 增量 Patch</text>
+            <text x="26" y="314" fill="#BE123C" font-size="10.5">→ 被一线选手一眼识破“仅拷 OpenCode 壳，缺工程底座”</text>
+            <rect x="26" y="330" width="318" height="32" rx="8" fill="#fff" stroke="#FDA4AF"/>
+            <text x="185" y="350" text-anchor="middle" fill="#BE123C" font-size="11" font-weight="800">结果：写核心算子阶段直接弃用并切走</text>
 
-            <!-- Bar 1: CANNBot -->
-            <text x="26" y="278" fill="#9F1239" font-size="11.5" font-weight="800">CANNBot (官方内置)</text>
-            <rect x="184" y="264" width="430" height="20" rx="6" fill="#E2E8F0"/>
-            <rect x="184" y="264" width="24" height="20" rx="6" fill="#F05A68"/>
-            <text x="218" y="278" fill="#BE123C" font-size="11.5" font-weight="800">未跑通（代码截断写不出）</text>
-
-            <!-- Bar 2: Codex -->
-            <text x="26" y="314" fill="#475569" font-size="11.5" font-weight="800">Codex (弱基模对照)</text>
-            <rect x="184" y="300" width="430" height="20" rx="6" fill="#E2E8F0"/>
-            <rect x="184" y="300" width="110" height="20" rx="6" fill="#64748B"/>
-            <text x="304" y="314" fill="#334155" font-size="11.5" font-weight="800">+10 分（耗时 5 天 · 局部打转）</text>
-
-            <!-- Bar 3: Gemini / Antigravity -->
-            <text x="26" y="350" fill="#3730A3" font-size="11.5" font-weight="800">Gemini / Antigravity</text>
-            <rect x="184" y="336" width="526" height="20" rx="6" fill="#E2E8F0"/>
-            <rect x="184" y="336" width="516" height="20" rx="6" fill="#5B5BD6"/>
-            <text x="442" y="350" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">+40 分（仅 1 天 · 4× 提分）</text>
+            <rect x="378" y="218" width="354" height="158" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="396" y="244" fill="#16191E" font-size="12.5" font-weight="800">1.2.x 新版交互退化与模式割裂</text>
+            <text x="396" y="268" fill="#475569" font-size="11">· 流程变繁琐：新版要求先登录再建会话，打断即用节奏</text>
+            <text x="396" y="290" fill="#475569" font-size="11">· 模式形同虚设：plan 与算子模式实际体验无感知差异</text>
+            <text x="396" y="314" fill="#334155" font-size="10.5" font-weight="700">→ 仅保留在阶段①“查仓内知识 / 算理论极限”有用</text>
+            <rect x="396" y="330" width="318" height="32" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+            <text x="555" y="350" text-anchor="middle" fill="#3730A3" font-size="11" font-weight="800">0→1 查仓 68 分 vs 冲顶写码直接失效</text>
           </svg>
         </div>
         <div class="voice-stack">
@@ -2442,26 +2437,30 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <defs>
               <marker id="arr13bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#10B981"/></marker>
             </defs>
-            <!-- Top: Model Capability Gap Bar Chart -->
+            <!-- Top: Actual Developer Bypass & Paid Outflow (no duplicate score chart) -->
             <rect x="8" y="8" width="724" height="174" rx="14" fill="#181C24"/>
-            <text x="26" y="34" fill="#FDA4AF" font-size="13" font-weight="800">1. 基模能力代差面前，“免费内置”留不住主力开发者</text>
+            <text x="26" y="34" fill="#FDA4AF" font-size="13" font-weight="800">1. 基模能力代差面前，“免费内置”留不住主力——高阶全员自费外流</text>
 
-            <text x="26" y="68" fill="#CBD5E1" font-size="11.5" font-weight="700">CANNBot (免费内置)</text>
-            <rect x="188" y="54" width="518" height="20" rx="6" fill="#2A303D"/>
-            <rect x="188" y="54" width="24" height="20" rx="6" fill="#F05A68"/>
-            <text x="222" y="68" fill="#FDA4AF" font-size="11" font-weight="800">未跑通（封闭弱基模留不住冲顶主力）</text>
+            <rect x="24" y="50" width="222" height="114" rx="10" fill="#2A1D24" stroke="#F05A68" stroke-width="1.2"/>
+            <text x="38" y="72" fill="#FDA4AF" font-size="11.5" font-weight="800">① 宁愿自费双开 $100 Pro</text>
+            <text x="38" y="94" fill="#E2E8F0" font-size="10.5">即便比赛提供免费内置工具，</text>
+            <text x="38" y="112" fill="#E2E8F0" font-size="10.5">冲顶选手仍自费双开 $100 Pro</text>
+            <text x="38" y="130" fill="#E2E8F0" font-size="10.5">买强基模配额 [受访 01 · 02:55]</text>
+            <text x="38" y="152" fill="#FECDD3" font-size="10" font-weight="700">“能力代差面前免费留不住人”</text>
 
-            <text x="26" y="102" fill="#CBD5E1" font-size="11.5" font-weight="700">Codex (弱基模对照)</text>
-            <rect x="188" y="88" width="518" height="20" rx="6" fill="#2A303D"/>
-            <rect x="188" y="88" width="128" height="20" rx="6" fill="#64748B"/>
-            <text x="326" y="102" fill="#E2E8F0" font-size="11" font-weight="700">+10 分（耗时 5 天 · 局部死循环）</text>
+            <rect x="259" y="50" width="222" height="114" rx="10" fill="#232936" stroke="#64748B" stroke-width="1.2"/>
+            <text x="273" y="72" fill="#FDE68A" font-size="11.5" font-weight="800">② 强弱混编 + 内部中转</text>
+            <text x="273" y="94" fill="#E2E8F0" font-size="10.5">外部强基模做 Commander，</text>
+            <text x="273" y="112" fill="#E2E8F0" font-size="10.5">甚至将内部 API 中转接入</text>
+            <text x="273" y="130" fill="#E2E8F0" font-size="10.5">DeepSeek Harness [算子 03]</text>
+            <text x="273" y="152" fill="#93C5FD" font-size="10" font-weight="700">拒绝死守封闭内置弱模型</text>
 
-            <text x="26" y="136" fill="#CBD5E1" font-size="11.5" font-weight="700">Gemini (外部强基模)</text>
-            <rect x="188" y="122" width="518" height="20" rx="6" fill="#2A303D"/>
-            <rect x="188" y="122" width="508" height="20" rx="6" fill="#5B5BD6"/>
-            <text x="442" y="136" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">+40 分 · 仅 1 天（学生自费两个 $100 Pro 套餐）</text>
-
-            <text x="26" y="166" fill="#FDE68A" font-size="10.5" font-weight="700">→ 封闭绑定外部强模型不可用，导致高阶开发者直接流失到外部框架</text>
+            <rect x="494" y="50" width="222" height="114" rx="10" fill="#1F2430" stroke="#475569" stroke-width="1.2"/>
+            <text x="508" y="72" fill="#C4B5FD" font-size="11.5" font-weight="800">③ 封闭绑定反致两头脱节</text>
+            <text x="508" y="94" fill="#E2E8F0" font-size="10.5">既接不上外部轮换的最强基模，</text>
+            <text x="508" y="112" fill="#E2E8F0" font-size="10.5">又没有开放式工程壳能力，</text>
+            <text x="508" y="130" fill="#E2E8F0" font-size="10.5">冲顶期即被全部高阶队伍弃用</text>
+            <text x="508" y="152" fill="#A5B4FC" font-size="10" font-weight="700">→ 跑分代差实测详见 #7</text>
 
             <!-- Bottom: Carrier 1 Open BYOK Architecture -->
             <rect x="8" y="196" width="724" height="180" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
