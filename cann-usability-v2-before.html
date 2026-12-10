@@ -3204,60 +3204,61 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span><span data-go="s3">03 落地节奏与验证</span></div><div class="sub-tabs" aria-label="二级板块"><span data-go="p14">7大载体总览</span><span data-go="p13">CANNBot&Skill</span><span class="active" data-go="p20">LearningHub</span><span data-go="p17">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span><span data-go="p27kb">KernelBench</span></div></div>
     </div>
     <div class="body-area">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">把 0→1 的五个台阶<b>压平</b>，把课程变成 <b>AI 可调用的知识</b>，把报错翻译成<b>可执行的下一步</b>。</span></div>
-      <div style="flex:1;min-height:0;display:flex;gap:2vw;align-items:stretch">
-        <div class="svg-box" style="flex:1.2;justify-content:center"><svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" style="width:100%">
-            <defs>
-              <linearGradient id="lhfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E5484D" stop-opacity=".10"/><stop offset="100%" stop-color="#E5484D" stop-opacity="0"/></linearGradient>
-            </defs>
-            <line x1="70" y1="60" x2="70" y2="330" stroke="#CBD5E1"/>
-            <line x1="70" y1="330" x2="670" y2="330" stroke="#CBD5E1"/>
-            <text x="36" y="200" transform="rotate(-90 36 200)" text-anchor="middle" fill="#64748B" font-size="11">上手难度</text>
-            <text x="90" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">环境</text>
-            <text x="230" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">第一课</text>
-            <text x="370" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">第二课</text>
-            <text x="510" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">调参</text>
-            <text x="640" y="352" text-anchor="middle" fill="#64748B" font-size="10.5">冲顶</text>
-
-            <path d="M90,300 L230,280 L370,110 L510,95 L640,85" fill="none" stroke="#94A3B8" stroke-width="2.4"/>
-            <path d="M230,280 L370,110 L370,300 L230,300 Z" fill="url(#lhfill)"/>
-            <path d="M230,280 L370,110" stroke="#E5484D" stroke-width="3"/>
-            <text x="300" y="205" text-anchor="middle" fill="#E5484D" font-size="10.5" font-weight="800">第二课断崖</text>
-
-            <path d="M90,300 L230,250 L370,195 L510,140 L640,95" fill="none" stroke="#5B5BD6" stroke-width="2.2" stroke-dasharray="6 4"/>
-            <text x="455" y="238" text-anchor="middle" fill="#5B5BD6" font-size="10.5" font-weight="800">目标：五级缓坡</text>
-
-            <circle cx="90" cy="300" r="6" fill="#5B5BD6"/><text x="90" y="286" text-anchor="middle" fill="#3730A3" font-size="10" font-weight="800">①</text>
-            <circle cx="230" cy="250" r="6" fill="#5B5BD6"/><text x="230" y="236" text-anchor="middle" fill="#3730A3" font-size="10" font-weight="800">③</text>
-            <circle cx="370" cy="195" r="6" fill="#5B5BD6"/><text x="370" y="181" text-anchor="middle" fill="#3730A3" font-size="10" font-weight="800">④</text>
-            <circle cx="510" cy="140" r="6" fill="#5B5BD6"/><text x="510" y="126" text-anchor="middle" fill="#3730A3" font-size="10" font-weight="800">②</text>
-
-            <line x1="90" y1="60" x2="120" y2="60" stroke="#94A3B8" stroke-width="2.4"/><text x="128" y="64" fill="#64748B" font-size="10">现状</text>
-            <line x1="180" y1="60" x2="210" y2="60" stroke="#5B5BD6" stroke-width="2.2" stroke-dasharray="6 4"/><text x="218" y="64" fill="#5B5BD6" font-size="10">目标</text>
-          </svg></div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:9px;justify-content:center">
-          <div style="display:flex;gap:12px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px">
-          <div style="flex:none;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:800;color:#0EA5E9;padding-top:1px">①</div>
-          <div style="flex:1"><div style="font-size:12.5px;font-weight:800;color:#16191E">一键上板 <span style="font-weight:700;color:#E5484D;font-size:10px;margin-left:4px">P0</span></div><div style="margin-top:3px;font-size:11.5px;color:#525965;line-height:1.5">910B 环境一条命令起好，含驱动、镜像、版本矩阵提示。</div></div>
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">四条改造各自的<b>具体做法</b>与<b>验收口径</b>：从“补环境”到“补台阶”，再到“让 AI 读得动”。</span></div>
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px">
+        <div style="display:flex;align-items:center;gap:16px;padding:0 16px 2px;font-size:10px;letter-spacing:.08em;color:#94A3B8">
+          <div style="width:26px"></div><div style="width:190px">改造点 / 现状</div><div style="flex:1">具体做法</div><div style="width:180px;text-align:right">验收口径</div>
         </div>
-          <div style="display:flex;gap:12px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px">
-          <div style="flex:none;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:800;color:#10B981;padding-top:1px">②</div>
-          <div style="flex:1"><div style="font-size:12.5px;font-weight:800;color:#16191E">报错翻译 <span style="font-weight:700;color:#E5484D;font-size:10px;margin-left:4px">P0</span></div><div style="margin-top:3px;font-size:11.5px;color:#525965;line-height:1.5">编译/运行报错 → 可执行指令，而不是贴一段日志。</div></div>
-        </div>
-          <div style="display:flex;gap:12px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px">
-          <div style="flex:none;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:800;color:#5B5BD6;padding-top:1px">③</div>
-          <div style="flex:1"><div style="font-size:12.5px;font-weight:800;color:#16191E">坡度矩阵 <span style="font-weight:700;color:#B45309;font-size:10px;margin-left:4px">P1</span></div><div style="margin-top:3px;font-size:11.5px;color:#525965;line-height:1.5">课程按「能跑通 / 能改 / 能调」分档，补齐第二课台阶。</div></div>
-        </div>
-          <div style="display:flex;gap:12px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px">
-          <div style="flex:none;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:800;color:#F59E0B;padding-top:1px">④</div>
-          <div style="flex:1"><div style="font-size:12.5px;font-weight:800;color:#16191E">课程 AI 化 <span style="font-weight:700;color:#B45309;font-size:10px;margin-left:4px">P1</span></div><div style="margin-top:3px;font-size:11.5px;color:#525965;line-height:1.5">每节课产出 AI 可读的步骤卡，供 Agent 代读规划。</div></div>
-        </div>
+        <div style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #0EA5E9;border-radius:12px;padding:20px 18px">
+          <div style="flex:none;width:26px;height:26px;border-radius:50%;background:#0EA5E9;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center">①</div>
+          <div style="flex:none;width:190px">
+            <div style="font-size:13px;font-weight:800;color:#16191E">一键上板</div>
+            <div style="margin-top:3px;font-size:11px;color:#868F9C;line-height:1.4">驱动 / 镜像 / 版本坑，环境一天起不来</div>
+          </div>
+          <div style="flex:1;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">固化镜像</span><span style="color:#94A3B8;font-size:11px">→</span><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">预检脚本</span><span style="color:#94A3B8;font-size:11px">→</span><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">版本矩阵提示</span></div>
+          <div style="flex:none;width:180px;text-align:right">
+            <div style="font-size:10px;color:#94A3B8">验收</div>
+            <div style="margin-top:2px;font-size:11.5px;font-weight:800;color:#047857">首次跑通 ≤ 30 分钟</div>
+          </div>
+        </div><div style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #10B981;border-radius:12px;padding:20px 18px">
+          <div style="flex:none;width:26px;height:26px;border-radius:50%;background:#10B981;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center">②</div>
+          <div style="flex:none;width:190px">
+            <div style="font-size:13px;font-weight:800;color:#16191E">报错翻译</div>
+            <div style="margin-top:3px;font-size:11px;color:#868F9C;line-height:1.4">编译与运行报错是日志，不是下一步</div>
+          </div>
+          <div style="flex:1;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">错误码库</span><span style="color:#94A3B8;font-size:11px">→</span><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">映射可执行指令</span><span style="color:#94A3B8;font-size:11px">→</span><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">结构化输出给 AI</span></div>
+          <div style="flex:none;width:180px;text-align:right">
+            <div style="font-size:10px;color:#94A3B8">验收</div>
+            <div style="margin-top:2px;font-size:11.5px;font-weight:800;color:#047857">Top 20 报错可解释率 100%</div>
+          </div>
+        </div><div style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #5B5BD6;border-radius:12px;padding:20px 18px">
+          <div style="flex:none;width:26px;height:26px;border-radius:50%;background:#5B5BD6;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center">③</div>
+          <div style="flex:none;width:190px">
+            <div style="font-size:13px;font-weight:800;color:#16191E">坡度矩阵</div>
+            <div style="margin-top:3px;font-size:11px;color:#868F9C;line-height:1.4">第一课简单、第二课直接跳到 DeepSeek</div>
+          </div>
+          <div style="flex:1;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">按能力分三档</span><span style="color:#94A3B8;font-size:11px">→</span><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">补第二课台阶</span><span style="color:#94A3B8;font-size:11px">→</span><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">每档一个可跑 case</span></div>
+          <div style="flex:none;width:180px;text-align:right">
+            <div style="font-size:10px;color:#94A3B8">验收</div>
+            <div style="margin-top:2px;font-size:11.5px;font-weight:800;color:#047857">第 1→2 课留存率</div>
+          </div>
+        </div><div style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #F59E0B;border-radius:12px;padding:20px 18px">
+          <div style="flex:none;width:26px;height:26px;border-radius:50%;background:#F59E0B;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center">④</div>
+          <div style="flex:none;width:190px">
+            <div style="font-size:13px;font-weight:800;color:#16191E">课程 AI 化</div>
+            <div style="margin-top:3px;font-size:11px;color:#868F9C;line-height:1.4">课程写给人看，Agent 读不动</div>
+          </div>
+          <div style="flex:1;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">步骤卡结构化</span><span style="color:#94A3B8;font-size:11px">→</span><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">挂知识仓 / MCP</span><span style="color:#94A3B8;font-size:11px">→</span><span style="background:#F1F5F9;border-radius:6px;padding:5px 9px;font-size:11px;color:#334155;white-space:nowrap">AI 可代读规划</span></div>
+          <div style="flex:none;width:180px;text-align:right">
+            <div style="font-size:10px;color:#94A3B8">验收</div>
+            <div style="margin-top:2px;font-size:11.5px;font-weight:800;color:#047857">AI 代读任务完成率</div>
+          </div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:16px;margin-top:.6vh;font-size:11px;color:#525965">
-        <span style="font-weight:800;color:#E5484D">P0</span> ① · ②
-        <span style="font-weight:800;color:#B45309;margin-left:8px">P1</span> ③ · ④
-        <span style="font-weight:800;color:#64748B;margin-left:8px">P2</span> 高校/教师侧课程包
+      <div style="display:flex;align-items:center;gap:18px;margin-top:.4vh;font-size:11px;color:#525965">
+        <span style="font-weight:800;color:#E5484D">P0</span> ① ②
+        <span style="font-weight:800;color:#B45309;margin-left:10px">P1</span> ③ ④
+        <span style="font-weight:800;color:#64748B;margin-left:10px">P2</span> 高校 / 教师侧课程包
       </div>
     </div>
   </section>
