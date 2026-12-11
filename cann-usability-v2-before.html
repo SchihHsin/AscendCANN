@@ -424,6 +424,9 @@ body.overview #panel,body.overview #toggle{display:none!important}
 <style>
   #p22d b{font-weight:800;color:#1F2937;background:none;padding:0}
 </style>
+<style>
+  #p09b .pts-row{grid-template-columns:1fr auto}
+</style>
 </head>
 <body>
 <div class="deck" id="deck">
@@ -1302,15 +1305,13 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <span class="vv">高智商基模配额稀缺且单价高，头部队伍普遍采用<b>“强基模主代理定方向 + 便宜/免费子代理跑执行”</b>的异构混编策略，甚至将内部 API 中转接入外部框架。</span>
       </div>
       <!-- Explanation Points directly under Verdict (Frameless 1-row-per-point) -->
-      <div class="pts-list">
+      <div class="pts-list" style="display:flex;flex-direction:column">
         <div class="pts-row">
-          <div class="pts-k"><span class="ev-num blue">1</span>强弱分工保思考配额</div>
-          <div class="pts-v">“最聪明的 Gemini 负责想清楚往哪改，便宜/免费的 DeepSeek 负责批量改代码和跑编译”，显著延长主代理有效作战时间。</div>
+          <div class="pts-v" style="display:flex;gap:.55vw;align-items:flex-start"><span class="ev-num blue" style="flex:none">1</span><span style="flex:1">“最聪明的 Gemini 负责想清楚往哪改，便宜/免费的 DeepSeek 负责批量改代码和跑编译”，显著延长主代理有效作战时间。</span></div>
           <span class="src-tag">[受访选手 04 · 00:21–00:47]</span>
         </div>
         <div class="pts-row">
-          <div class="pts-k"><span class="ev-num teal">2</span>工程框架比模型更粘人</div>
-          <div class="pts-v">即便使用官方内部 API，选手仍倾向中转接入自己熟悉的 Harness，说明<b>“开放底座 + 自带编排”</b>才是高阶真实使用形态。</div>
+          <div class="pts-v" style="display:flex;gap:.55vw;align-items:flex-start"><span class="ev-num teal" style="flex:none">2</span><span style="flex:1">即便使用官方内部 API，选手仍倾向中转接入自己熟悉的 Harness，说明<b>“开放底座 + 自带编排”</b>才是高阶真实使用形态。</span></div>
           <span class="src-tag">[算子03 · 05:03]</span>
         </div>
       </div>
