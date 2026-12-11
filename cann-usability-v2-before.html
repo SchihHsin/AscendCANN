@@ -2492,30 +2492,19 @@ body.overview #panel,body.overview #toggle{display:none!important}
     <div class="body-area">
       <div class="verdict"><span class="vk">改进方向</span><span class="vv">CANNBot 本身已经是<b>可被不同 Harness 调用的 Agent</b>（MCP 已有试点），卡点不在形态，而在<b>内容与绑定</b>：内置模型弱、Skill 不可审计、评测结果出不来。四个改造点——<b>模型可换</b>、<b>入口完全开放</b>、<b>知识可审计</b>、<b>评测可回写</b>。</span></div>
       <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
-        <svg viewBox="0 -33 1240 680" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
+        <svg viewBox="0 148 1240 456" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
             <defs>
               <linearGradient id="p15cModel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B5BD6"/></linearGradient>
               <marker id="p15cArw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
               <marker id="p15cArwV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7C3AED"/></marker>
             </defs>
 
-            <rect x="1030" y="30" width="180" height="90" rx="14" fill="#E2E8F0" stroke="#CBD5E1"/>
-            <text x="1120" y="64" text-anchor="middle" fill="#334155" font-size="16.8" font-weight="800">外部最强模型</text>
-            <text x="1120" y="88" text-anchor="middle" fill="#64748B" font-size="12.9">Gemini / Codex / Claude</text>
-            <text x="1120" y="108" text-anchor="middle" fill="#94A3B8" font-size="11.2">用户自己带 Key</text>
-
-            <rect x="520" y="30" width="470" height="110" rx="14" fill="url(#p15cModel)"/>
-            <text x="542" y="58" fill="#fff" font-size="17.4" font-weight="800">模型层 · BYOK（Bring Your Own Key）</text>
-            <text x="542" y="82" fill="rgba(255,255,255,.9)" font-size="12.9">用户填自己的 Key，CANNBot 不绑死内置模型；</text>
-            <text x="542" y="102" fill="rgba(255,255,255,.9)" font-size="12.9">换模型不用改工作流，外部强模型即插即用。</text>
-            <text x="542" y="125" fill="#C7D2FE" font-size="11.8" font-family="'JetBrains Mono',monospace">model: gemini-3.1-pro　key: ${USER_KEY}</text>
-            <circle cx="962" cy="60" r="14" fill="#7C3AED" stroke="#C4B5FD" stroke-width="1.2"/><text x="962" y="65" text-anchor="middle" fill="#fff" font-size="13.4" font-weight="800">①</text>
-            
-      <path d="M992 300 H1152 V128" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#p15cArwV)"/>
-      <text x="1160" y="212" fill="#7C3AED" font-size="12" font-weight="700">调用</text>
-      <line x1="1026" y1="72" x2="997" y2="72" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#p15cArwV)"/>
-            <line x1="755" y1="140" x2="755" y2="156" stroke="#7C3AED" stroke-width="2" marker-end="url(#p15cArwV)"/>
-            <text x="767" y="154" fill="#7C3AED" font-size="11.8">驱动</text>
+            <line x1="992" y1="344" x2="1030" y2="344" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#p15cArwV)"/>
+            <rect x="1036" y="292" width="196" height="104" rx="14" fill="#E2E8F0" stroke="#CBD5E1"/>
+            <text x="1134" y="322" text-anchor="middle" fill="#334155" font-size="16.8" font-weight="800">外部最强模型</text>
+            <text x="1134" y="346" text-anchor="middle" fill="#64748B" font-size="12.9">Gemini / Codex / Claude</text>
+            <text x="1134" y="366" text-anchor="middle" fill="#94A3B8" font-size="11.2">用户自己带 Key</text>
+            <circle cx="1208" cy="310" r="12" fill="#7C3AED"/><text x="1208" y="315" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">①</text>
 
             <rect x="520" y="160" width="470" height="424" rx="18" fill="#FFFFFF" stroke="#D4D8DF"/>
             <text x="542" y="194" fill="#16191E" font-size="15.7" font-weight="800">CANNBot 内核</text>
