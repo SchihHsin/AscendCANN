@@ -4120,43 +4120,53 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span><span data-go="s3">03 落地节奏与验证</span></div><div class="sub-tabs" aria-label="二级板块"><span data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p17">官网&GitCode</span><span class="active" data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span><span data-go="p27kb">KernelBench</span></div></div>
     </div>
     <div class="body-area" style="justify-content:center">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">前面四个问题不是四件事，是<b>同一个平台缺了四层</b>：算力、环境、入口、口径。补齐这四层，Lab 才既是能写代码的地方，也是唯一可信的评分口径。</span></div>
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">前面四个问题不是四件事，是<b>同一个平台缺了四层</b>：算力、环境、入口、口径。四层各自补一个能力，合成一套 Lab。</span></div>
 
-      <div style="margin-top:1vh;border:1px solid #E2E8F0;border-radius:16px;background:rgba(255,255,255,.74);box-shadow:0 10px 30px rgba(31,41,55,.07);padding:16px 18px;display:flex;flex-direction:column;gap:10px">
-
-        <div style="display:flex;align-items:center;gap:16px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:12px;padding:14px 18px">
-            <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#5B5BD6;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">1</span>
-            <span style="flex:none;width:96px;font-size:14px;font-weight:800;color:#5B5BD6">接入层</span>
-            <span style="flex:1;font-size:11.5px;color:#334155;line-height:1.55">CLI 一等公民：submit / watch / result 全可脚本化；托管 MCP 兜底；Web 只做可选外壳</span>
-            <span style="flex:none;font-size:9px;font-weight:800;color:#64748B;background:#E0E7FF;border-radius:20px;padding:3px 9px">解决 · 网页慢、烧 token</span>
+      <div style="display:flex;align-items:stretch;gap:8px;margin-top:1.2vh">
+        <div style="flex:1;display:flex;flex-direction:column;gap:9px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:14px;padding:14px 15px;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:22px;height:22px;border-radius:50%;background:#5B5BD6;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">1</span>
+              <span style="font-size:14px;font-weight:800;color:#5B5BD6">接入层</span>
+            </div>
+            <div style="font-size:10.5px;color:#334155;line-height:1.55;min-height:44px">CLI 一等公民，submit / watch / result 全可脚本化；托管 MCP 兜底，Web 只做外壳</div>
+            <div style="flex:1;background:#0F172A;border-radius:9px;padding:9px 10px;font-family:'JetBrains Mono',monospace;font-size:8.8px;line-height:1.65;color:#E2E8F0;display:flex;flex-direction:column;justify-content:center;gap:2px"><div><span style="color:#64748B">$</span> cann-lab submit --chip 910C --watch --json</div><div style="color:#34D399">✓ 排队 2 人 · 预计 6 分钟</div></div>
+            <div style="font-size:9px;color:#94A3B8">解决 · 网页慢、烧 token</div>
           </div>
-        <div style="text-align:center;color:#94A3B8;font-size:14px;line-height:1">↓</div>
-        <div style="display:flex;align-items:center;gap:16px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px 18px">
-            <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#B45309;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">2</span>
-            <span style="flex:none;width:96px;font-size:14px;font-weight:800;color:#B45309">评测层</span>
-            <span style="flex:1;font-size:11.5px;color:#334155;line-height:1.55">统一 task set + 微基准探针 + 方差口径；本地与评测机同镜像、同卡型，结果出 JSON</span>
-            <span style="flex:none;font-size:9px;font-weight:800;color:#64748B;background:#FEF3C7;border-radius:20px;padding:3px 9px">解决 · 本地≠评测机</span>
+        <div style="flex:none;font-size:16px;color:#CBD5E1;display:flex;align-items:center">→</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:9px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:14px 15px;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:22px;height:22px;border-radius:50%;background:#B45309;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">2</span>
+              <span style="font-size:14px;font-weight:800;color:#B45309">评测层</span>
+            </div>
+            <div style="font-size:10.5px;color:#334155;line-height:1.55;min-height:44px">同 task set、同镜像、同卡型 + 方差口径；结果直接出 JSON，人能读、AI 也能读</div>
+            <div style="flex:1;background:#0F172A;border-radius:9px;padding:9px 10px;font-family:'JetBrains Mono',monospace;font-size:8.8px;line-height:1.65;color:#E2E8F0;display:flex;flex-direction:column;justify-content:center;gap:2px"><div style="color:#FCD34D">{{"score": 1.87, "delta": "-8.8%"}}</div><div style="color:#94A3B8">重复 5 次取中位数</div></div>
+            <div style="font-size:9px;color:#94A3B8">解决 · 本地≠评测机</div>
           </div>
-        <div style="text-align:center;color:#94A3B8;font-size:14px;line-height:1">↓</div>
-        <div style="display:flex;align-items:center;gap:16px;background:#ECFDF5;border:1px solid #6EE7B7;border-radius:12px;padding:14px 18px">
-            <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#047857;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">3</span>
-            <span style="flex:none;width:96px;font-size:14px;font-weight:800;color:#047857">环境层</span>
-            <span style="flex:1;font-size:11.5px;color:#334155;line-height:1.55">子型号自动识别 + 驱动/CANN/镜像版本矩阵，doctor 一键体检；附带加法算子 0→1 最小闭环</span>
-            <span style="flex:none;font-size:9px;font-weight:800;color:#64748B;background:#D1FAE5;border-radius:20px;padding:3px 9px">解决 · 环境三重门</span>
+        <div style="flex:none;font-size:16px;color:#CBD5E1;display:flex;align-items:center">→</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:9px;background:#ECFDF5;border:1px solid #6EE7B7;border-radius:14px;padding:14px 15px;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:22px;height:22px;border-radius:50%;background:#047857;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">3</span>
+              <span style="font-size:14px;font-weight:800;color:#047857">环境层</span>
+            </div>
+            <div style="font-size:10.5px;color:#334155;line-height:1.55;min-height:44px">子型号自动识别 + 驱动/CANN/镜像版本矩阵，doctor 一键体检；带加法算子 0→1 闭环</div>
+            <div style="flex:1;background:#0F172A;border-radius:9px;padding:9px 10px;font-family:'JetBrains Mono',monospace;font-size:8.8px;line-height:1.65;color:#E2E8F0;display:flex;flex-direction:column;justify-content:center;gap:2px"><div><span style="color:#64748B">$</span> cann-lab doctor</div><div style="color:#34D399">✓ driver 24.1 ✓ CANN 9.0</div></div>
+            <div style="font-size:9px;color:#94A3B8">解决 · 环境三重门</div>
           </div>
-        <div style="text-align:center;color:#94A3B8;font-size:14px;line-height:1">↓</div>
-        <div style="display:flex;align-items:center;gap:16px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:14px 18px">
-            <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#0284C7;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">4</span>
-            <span style="flex:none;width:96px;font-size:14px;font-weight:800;color:#0284C7">资源层</span>
-            <span style="flex:1;font-size:11.5px;color:#334155;line-height:1.55">910B / 910C 保底 + 950 教练机池；排队与积分可预期；提供 910C ↔ 950 跨代适配参考实现</span>
-            <span style="flex:none;font-size:9px;font-weight:800;color:#64748B;background:#E0F2FE;border-radius:20px;padding:3px 9px">解决 · 950 抢不到</span>
+        <div style="flex:none;font-size:16px;color:#CBD5E1;display:flex;align-items:center">→</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:9px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:14px;padding:14px 15px;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:22px;height:22px;border-radius:50%;background:#0284C7;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">4</span>
+              <span style="font-size:14px;font-weight:800;color:#0284C7">资源层</span>
+            </div>
+            <div style="font-size:10.5px;color:#334155;line-height:1.55;min-height:44px">910B / 910C 保底 + 950 教练机池；排队与积分可预期；提供 910C ↔ 950 跨代参考</div>
+            <div style="flex:1;background:#0F172A;border-radius:9px;padding:9px 10px;font-family:'JetBrains Mono',monospace;font-size:8.8px;line-height:1.65;color:#E2E8F0;display:flex;flex-direction:column;justify-content:center;gap:2px"><div style="color:#7DD3FC">910C 排队 0 · 可申请</div><div style="color:#FCD34D">950 排队 2 · 教练机池</div></div>
+            <div style="font-size:9px;color:#94A3B8">解决 · 950 抢不到</div>
           </div>
-
       </div>
 
-      <div style="display:flex;gap:12px;margin-top:1vh">
+      <div style="display:flex;gap:12px;margin-top:1.2vh">
         <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 14px">
-          <div style="font-size:10px;font-weight:800;color:#94A3B8">一句话</div>
+          <div style="font-size:10px;font-weight:800;color:#94A3B8">共同底座</div>
           <div style="margin-top:3px;font-size:11px;color:#525965;line-height:1.6">四层共用一份版本矩阵与一份评测口径——环境、卡型、分数不再各说各话。</div>
         </div>
         <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 14px">
