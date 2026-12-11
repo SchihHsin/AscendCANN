@@ -2906,6 +2906,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
   #p21c .p21c-track::-webkit-scrollbar{display:none}
   #p21c .p21c-card{height:420px;opacity:.42;transform:scale(.975);transition:opacity .28s ease,transform .28s ease;pointer-events:auto}
   #p21c .p21c-card.is-active{opacity:1;transform:scale(1)}
+  #p21c .body-area{position:relative}
+  #p21c .p21c-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #E2E8F0;background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(31,41,55,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6;color:#334155;transition:opacity .2s,transform .2s}
+  #p21c .p21c-nav:hover{transform:translateY(-50%) scale(1.06);color:#4338CA}
+  #p21c .p21c-nav:disabled{opacity:.3;cursor:default;transform:translateY(-50%)}
+  #p21c .p21c-prev{left:calc(50% - 346px)}
+  #p21c .p21c-next{right:calc(50% - 346px)}
 </style>
     <div class="body-area">
       <div class="verdict"><span class="vk">改进方向</span><span class="vv">LearningHub 的问题不是内容少，是<b>学完接不上</b>：环境起不来、报错看不懂、台阶断了、作业拿不走。</span></div>
@@ -3065,6 +3071,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
           </div>
         </div>
         </div>
+      <button class="p21c-nav p21c-prev" type="button" aria-label="上一张">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="p21c-nav p21c-next" type="button" aria-label="下一张">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
     </div>
   </section>
   <script>
@@ -3072,11 +3084,23 @@ body.overview #panel,body.overview #toggle{display:none!important}
     var sec=document.getElementById('p21c'); if(!sec)return;
     var track=sec.querySelector('[data-carousel]'); if(!track)return;
     var cards=[].slice.call(track.children);
+    var cur=0;
+    var prev=sec.querySelector('.p21c-prev'), next=sec.querySelector('.p21c-next');
+    function centerOf(c){return c.offsetLeft-(track.clientWidth-c.offsetWidth)/2;}
     function update(){
       var mid=track.scrollLeft+track.clientWidth/2, best=0, bd=1e9;
       cards.forEach(function(c,i){var l=c.offsetLeft+c.offsetWidth/2,d=Math.abs(l-mid); if(d<bd){bd=d;best=i;}});
+      cur=best;
       cards.forEach(function(c,i){c.classList.toggle('is-active',i===best);});
+      if(prev) prev.disabled = best<=0;
+      if(next) next.disabled = best>=cards.length-1;
     }
+    function go(dir){
+      var i=Math.min(cards.length-1,Math.max(0,cur+dir));
+      track.scrollTo({left:centerOf(cards[i]),behavior:'smooth'});
+    }
+    if(prev) prev.addEventListener('click',function(){go(-1);});
+    if(next) next.addEventListener('click',function(){go(1);});
     track.addEventListener('scroll',function(){requestAnimationFrame(update);},{passive:true});
     addEventListener('resize',update);
     setTimeout(function(){
