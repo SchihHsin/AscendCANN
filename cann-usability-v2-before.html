@@ -2497,13 +2497,13 @@ body.overview #panel,body.overview #toggle{display:none!important}
   <section id="p15c" class="slide s-gray">
     <div class="head">
       <div class="head-l">
-        <div class="brand"><span class="ttl">CANNBot：从内置助手改成开放协作底座</span></div>
+        <div class="brand"><span class="ttl">CANNBot：从封闭内置 Agent 改成开放协作底座</span></div>
         <div class="subttl">Part 02 · 载体 ① CANNBot &amp; Skill <span class="stage-chip">改进方向</span></div>
       </div>
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span></div><div class="sub-tabs" aria-label="二级板块"><span class="active" data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p17">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span><span data-go="p27kb">KernelBench</span></div></div>
     </div>
     <div class="body-area">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">四个改造点：<b>模型可换</b>、<b>入口可脚本化</b>、<b>知识可审计</b>、<b>评测可回写</b>——把 CANNBot 从“绑死内置模型、只能靠人在 IDE 里对话驱动”改成“任意模型都能驱动、可被 Agent 调用的开放底座”。</span></div>
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">CANNBot 本身已经是<b>可被不同 Harness 调用的 Agent</b>（MCP 已有试点），卡点不在形态，而在<b>内容与绑定</b>：内置模型弱、Skill 不可审计、评测结果出不来。四个改造点——<b>模型可换</b>、<b>入口完全开放</b>、<b>知识可审计</b>、<b>评测可回写</b>。</span></div>
       <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
         <svg viewBox="0 -33 1240 680" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
             <defs>
@@ -2558,8 +2558,8 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
             <rect x="200" y="310" width="280" height="110" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
             <text x="240" y="338" fill="#3730A3" font-size="16.8" font-weight="800">入口层</text>
-            <text x="218" y="362" fill="#5B5BD6" font-size="12.3">起环境、提交、取评测都能一条命令完成，</text>
-            <text x="218" y="382" fill="#5B5BD6" font-size="12.3">任何 agent 都能直接调，网页只是可选外壳。</text>
+            <text x="218" y="362" fill="#5B5BD6" font-size="12.3">MCP 试点转正，任何 Harness 都能直接调；</text>
+            <text x="218" y="382" fill="#5B5BD6" font-size="12.3">起环境、提交、取评测一条命令完成。</text>
             <text x="218" y="406" fill="#3730A3" font-size="11.2" font-family="'JetBrains Mono',monospace">$ cannbot run --task op --json</text>
             <circle cx="462" cy="328" r="13" fill="#5B5BD6"/><text x="462" y="333" text-anchor="middle" fill="#fff" font-size="12.3" font-weight="800">②</text>
 
