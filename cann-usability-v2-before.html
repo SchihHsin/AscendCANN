@@ -3708,7 +3708,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
                   <div style="font-size:9.5px;color:#B45309">按 芯片型号 + 关键词 返回结论，不返回整篇</div>
                 </div>
               </div>
-              <div style="margin-top:8px;font-size:10.4px;color:#334155;line-height:1.65">每条片段只写「症状 → 原因 → 怎么改」，并带 <b>repro 脚本</b>和 <b>verified 版本</b>；发版时 CI 重跑，跑不过标「过期」并降权。返回 3 条精简片段（约 180 token），不是整篇文档。</div>
+              <div style="margin-top:8px;font-size:10.4px;color:#334155;line-height:1.65">每条片段写明「症状 → 原因 → 怎么改」，并带 <b>repro 脚本</b>和 <b>verified 版本</b>；发版时 CI 重跑，跑不过就降权标「过期」。返回的是 精简片段（约 180 token），不是文档。</div>
             </div>
             <div style="flex:1;background:#0F172A;border-radius:10px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:9.2px;line-height:1.7;color:#E2E8F0;display:flex;flex-direction:column;justify-content:center;min-width:0">
               <div><span style="color:#64748B">$</span> pitfall search --chip 910C --q "DataCopy 对齐"</div>
