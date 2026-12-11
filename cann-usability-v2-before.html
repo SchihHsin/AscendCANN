@@ -4373,14 +4373,14 @@ body.overview #panel,body.overview #toggle{display:none!important}
   <section id="p19b" class="slide s-gray">
     <div class="head">
       <div class="head-l">
-        <div class="brand"><span class="ttl">9.0 上反汇编不了：选手自己装 9.2.0 才拿到汇编视图</span></div>
+        <div class="brand"><span class="ttl">Ascend C 封装决定了向量化与流水，想自证就得下探到指令——9.0 却反汇编不了</span></div>
         <div class="subttl">Part 02 · 载体 ⑤ Ascend C / PyPTO <span class="stage-chip">高频发生于：阶段③ 极限冲顶</span></div>
       </div>
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span><span data-go="s3">03 落地节奏与验证</span></div><div class="sub-tabs" aria-label="二级板块"><span data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p17">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span class="active" data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span><span data-go="p27kb">KernelBench</span></div></div>
     </div>
     <div class="body-area">
 
-      <div class="verdict"><span class="vk">核心症结</span><span class="vv">冲顶要看机器指令，但选手手上 <b>9.0 的环境反汇编不了</b>——只能自己装 9.2.0 去搞；官方工具其实有，但<b>入口散在文档各处</b>。 <span style="font-size:10px;color:#94A3B8">[昇腾CANN开发体验调研访谈 · 28:06–28:36]</span></span></div>
+      <div class="verdict"><span class="vk">核心症结</span><span class="vv">用 Ascend C 写 kernel，<b>向量化、流水、分块都由封装替你做决定</b>；冲顶时要下探到指令层自证，但 <b>9.0 上反汇编跑不了</b>，只能自己装 9.2.0，工具入口还散在文档各处。<span style="font-size:10px;color:#94A3B8">[昇腾CANN开发体验调研访谈 · 28:06–28:36]</span></span></div>
       <div class="svg-box" style="flex:1;min-height:0">
         <svg viewBox="0 0 1160 270" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -4393,13 +4393,13 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <text x="103" y="84" text-anchor="middle" fill="#FFE4E6" font-size="11">主赛 / 存量环境</text>
 
           <rect x="200" y="34" width="206" height="70" rx="10" fill="#fff" stroke="#FECDD3"/>
-          <text x="303" y="62" text-anchor="middle" fill="#16191E" font-size="12.5" font-weight="800">AI 改写 Ascend C 代码</text>
-          <text x="303" y="84" text-anchor="middle" fill="#525965" font-size="11">尝试向量化与循环展开</text>
+          <text x="303" y="62" text-anchor="middle" fill="#16191E" font-size="12.5" font-weight="800">Ascend C 封装</text>
+          <text x="303" y="84" text-anchor="middle" fill="#525965" font-size="11">向量化 / 流水 / 分块由封装决定</text>
           <line x1="406" y1="69" x2="442" y2="69" stroke="#F05A68" stroke-width="2.2" marker-end="url(#arr19br)"/>
 
           <rect x="450" y="34" width="232" height="70" rx="10" fill="#FFE4E6" stroke="#F05A68" stroke-width="1.5" stroke-dasharray="5 3"/>
-          <text x="566" y="62" text-anchor="middle" fill="#BE123C" font-size="12.5" font-weight="800">× 9.0 上反汇编不了</text>
-          <text x="566" y="84" text-anchor="middle" fill="#9F1239" font-size="11">看不到实际汇编与指令发射</text>
+          <text x="566" y="62" text-anchor="middle" fill="#BE123C" font-size="12.5" font-weight="800">× 封装不告诉你指令发了没</text>
+          <text x="566" y="84" text-anchor="middle" fill="#9F1239" font-size="11">9.0 上反汇编跑不了，看不到实际指令</text>
           <line x1="682" y1="69" x2="718" y2="69" stroke="#F05A68" stroke-width="2.2" marker-end="url(#arr19br)"/>
 
           <rect x="726" y="34" width="400" height="70" rx="10" fill="#fff" stroke="#FECDD3"/>
