@@ -2077,15 +2077,18 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
   </section>
   
-    <section id="c1" class="slide s-glow chapter-cover" data-chapter="2">
-    <div class="glow-white"></div><div class="glow"></div>
-    <div class="chrome"><div>PART 02 · CARRIER ①</div><div>CANN Usability Study · 2026</div></div>
-    <div class="inner">
-      <div class="cover-block">
-        <div class="ch-no">①</div>
-        <h1 class="ch-cover-title">CANNBot &amp; Skill</h1>
-        <p class="ch-cover-sub">入门能打 6–8 分，冲顶却写不出核心算子</p>
-        <div class="ch-tags"><span>断流</span><span>Skill 过拟合</span><span>仓内条目脏</span><span>弱基模 + 封闭</span></div>
+    <section id="c1" class="slide s-gray">
+    <div class="chrome" style="display:flex;justify-content:space-between;padding:2.4vh 3vw 0;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#94A3B8">
+      <div>PART 02 · CARRIER ①</div><div>CANN USABILITY STUDY · 2026</div>
+    </div>
+    <div class="body-area" style="justify-content:center;padding:0 6vw">
+      <div style="display:flex;align-items:flex-end;gap:30px">
+        <span style="font-size:150px;font-weight:800;line-height:.8;color:#E3E8FF;letter-spacing:-4px">01</span>
+        <div style="padding-bottom:6px">
+          <h1 style="margin:0;font-size:46px;font-weight:800;color:#16191E;letter-spacing:-.5px">CANNBot &amp; Skill</h1>
+          <p style="margin:12px 0 0;font-size:16px;color:#64748B;line-height:1.5">入门能打 6–8 分，冲顶却写不出核心算子</p>
+          <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap"><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">断流</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">Skill 过拟合</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">仓内条目脏</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">弱基模 + 封闭</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -2593,78 +2596,72 @@ body.overview #panel,body.overview #toggle{display:none!important}
     <div class="body-area">
       <div class="verdict"><span class="vk">改进方向</span><span class="vv">四个改造点：<b>模型可换</b>、<b>入口可脚本化</b>、<b>知识可审计</b>、<b>评测可回写</b>——把 CANNBot 从“会聊天的助手”改成“任意模型都能驱动的工作台”。</span></div>
       <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
-        <svg viewBox="0 0 1240 680" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
-            <defs>
-              <linearGradient id="p15cModel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B5BD6"/></linearGradient>
-              <marker id="p15cArw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
-              <marker id="p15cArwV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7C3AED"/></marker>
-            </defs>
+        <div style="flex:none;width:100%;height:400px;display:flex;flex-direction:column;gap:14px">
 
-            <rect x="1030" y="30" width="180" height="90" rx="14" fill="#E2E8F0" stroke="#CBD5E1"/>
-            <text x="1120" y="64" text-anchor="middle" fill="#334155" font-size="15" font-weight="800">外部最强模型</text>
-            <text x="1120" y="88" text-anchor="middle" fill="#64748B" font-size="11.5">Gemini / Codex / Claude</text>
-            <text x="1120" y="108" text-anchor="middle" fill="#94A3B8" font-size="10">用户自己带 Key</text>
+        <div style="display:flex;gap:12px;align-items:stretch">
+          <div style="flex:1;background:linear-gradient(90deg,#7C3AED,#5B5BD6);border-radius:14px;padding:16px 20px">
+            <div style="font-size:15px;font-weight:800;color:#fff">模型层 · BYOK（Bring Your Own Key）</div>
+            <div style="margin-top:6px;font-size:11.5px;color:rgba(255,255,255,.92);line-height:1.55">用户填自己的 Key，CANNBot 不绑死内置模型；换模型不用改工作流，外部强模型即插即用。</div>
+            <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#C7D2FE">model: gemini-3.1-pro　key: ${USER_KEY}</div>
+          </div>
+          <div style="flex:none;width:210px;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:13px;font-weight:800;color:#334155">外部最强模型</div>
+            <div style="margin-top:6px;font-size:10.5px;color:#64748B;line-height:1.5">Gemini / Codex / Claude<br>用户自己带 Key</div>
+          </div>
+        </div>
 
-            <rect x="520" y="30" width="470" height="110" rx="14" fill="url(#p15cModel)"/>
-            <text x="542" y="58" fill="#fff" font-size="15.5" font-weight="800">模型层 · BYOK（Bring Your Own Key）</text>
-            <text x="542" y="82" fill="rgba(255,255,255,.9)" font-size="11.5">用户填自己的 Key，CANNBot 不绑死内置模型；</text>
-            <text x="542" y="102" fill="rgba(255,255,255,.9)" font-size="11.5">换模型不用改工作流，外部强模型即插即用。</text>
-            <text x="542" y="125" fill="#C7D2FE" font-size="10.5" font-family="'JetBrains Mono',monospace">model: gemini-3.1-pro　key: ${USER_KEY}</text>
-            <circle cx="962" cy="60" r="14" fill="#7C3AED" stroke="#C4B5FD" stroke-width="1.2"/><text x="962" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">①</text>
-            <line x1="1026" y1="72" x2="997" y2="72" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#p15cArwV)"/>
-            <line x1="755" y1="140" x2="755" y2="156" stroke="#7C3AED" stroke-width="2" marker-end="url(#p15cArwV)"/>
-            <text x="767" y="154" fill="#7C3AED" font-size="10.5">驱动</text>
+        <div style="flex:1;min-height:0;display:flex;gap:14px">
 
-            <rect x="520" y="160" width="470" height="500" rx="18" fill="#FFFFFF" stroke="#D4D8DF"/>
-            <text x="542" y="194" fill="#16191E" font-size="14" font-weight="800">CANNBot 内核</text>
+          <div style="flex:none;width:220px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;align-items:center;gap:7px"><span style="width:20px;height:20px;border-radius:50%;background:#5B5BD6;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center">②</span><span style="font-size:14px;font-weight:800;color:#3730A3">入口层</span></div>
+            <div style="font-size:11px;color:#5B5BD6;line-height:1.6">起环境、提交、取评测、拿反汇编都能一条命令完成，任何 agent 都能直接调，网页只是可选外壳。</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#3730A3;background:#fff;border:1px solid #C7D2FE;border-radius:6px;padding:5px 8px">$ cannbot run --task op --json</div>
+          </div>
 
-            <rect x="540" y="208" width="430" height="96" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
-            <text x="560" y="236" fill="#3730A3" font-size="13.5" font-weight="800">工具层 · 原子操作</text>
-            <text x="560" y="260" fill="#5B5BD6" font-size="11">把编译、跑 judge、采数据、拿反汇编都做成命令，</text>
-            <text x="560" y="280" fill="#5B5BD6" font-size="11">模型按需组合调用，人不用再一个个点界面。</text>
+          <div style="flex:1;min-width:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:13px;font-weight:800;color:#16191E">CANNBot 内核</div>
+            <div style="flex:1;display:flex;gap:12px;min-height:0">
 
-            <rect x="540" y="318" width="430" height="140" rx="12" fill="#FEF3C7" stroke="#FCD34D"/>
-            <text x="560" y="346" fill="#92400E" font-size="13.5" font-weight="800">知识层 · 可审计 Skill（cann/cannbot-skills）</text>
-            <text x="560" y="370" fill="#B45309" font-size="11">237 个 SKILL 先过三关：真机实测过、互相不打架、</text>
-            <text x="560" y="390" fill="#B45309" font-size="11">版本标清楚；没过的条目下线，AI 只读剩下的。</text>
-            <text x="560" y="416" fill="#92400E" font-size="10.5" font-family="'JetBrains Mono',monospace">$ skill-audit --ci → 下线 42 · 合并 8</text>
-            <circle cx="948" cy="336" r="13" fill="#F59E0B"/><text x="948" y="341" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">③</text>
+              <div style="flex:1;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;gap:7px">
+                <div style="font-size:13px;font-weight:800;color:#3730A3">工具层 · 原子操作</div>
+                <div style="font-size:10.8px;color:#5B5BD6;line-height:1.6">把编译、跑 judge、采数据、拿反汇编都做成命令，模型按需组合调用。</div>
+                <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:9px;color:#3730A3;background:#fff;border:1px solid #C7D2FE;border-radius:6px;padding:5px 8px">$ cannbot tool judge</div>
+              </div>
 
-            <rect x="540" y="472" width="430" height="140" rx="12" fill="#D1FAE5" stroke="#6EE7B7"/>
-            <text x="560" y="500" fill="#065F46" font-size="13.5" font-weight="800">评测层 · 跑分与探针</text>
-            <text x="560" y="524" fill="#047857" font-size="11">跑分、探针、消融结果不再锁在工具里，而是变成</text>
-            <text x="560" y="544" fill="#047857" font-size="11">AI 能直接读的 JSON，回流成下一轮的知识。</text>
-            <text x="560" y="570" fill="#065F46" font-size="10.5" font-family="'JetBrains Mono',monospace">$ probe run --case 12 --json → 写回知识仓</text>
-            <circle cx="948" cy="490" r="13" fill="#10B981"/><text x="948" y="495" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">④</text>
+              <div style="flex:1;background:#FEF3C7;border:1px solid #FCD34D;border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;gap:7px">
+                <div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px;font-weight:800;color:#92400E">知识层 · 可审计 Skill</span><span style="width:16px;height:16px;border-radius:50%;background:#F59E0B;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center">③</span></div>
+                <div style="font-size:10.8px;color:#B45309;line-height:1.6">237 个 SKILL 先过三关：实测、去重合并、版本标注；没过的下线。</div>
+                <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:9px;color:#92400E;background:#fff;border:1px solid #FCD34D;border-radius:6px;padding:5px 8px">$ skill-audit --ci</div>
+              </div>
 
-            <rect x="20" y="310" width="170" height="110" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
-            <text x="105" y="352" text-anchor="middle" fill="#334155" font-size="15" font-weight="800">开发者（人）</text>
-            <text x="105" y="376" text-anchor="middle" fill="#64748B" font-size="11">定目标 · 给方向 · 验收</text>
+              <div style="flex:1;background:#D1FAE5;border:1px solid #6EE7B7;border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center;gap:7px">
+                <div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px;font-weight:800;color:#065F46">评测层 · 跑分与探针</span><span style="width:16px;height:16px;border-radius:50%;background:#10B981;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center">④</span></div>
+                <div style="font-size:10.8px;color:#047857;line-height:1.6">跑分、探针、消融结果变成 AI 能直接读的 JSON，回流成下一轮知识。</div>
+                <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:9px;color:#065F46;background:#fff;border:1px solid #6EE7B7;border-radius:6px;padding:5px 8px">$ probe run --case 12</div>
+              </div>
 
-            <rect x="220" y="310" width="300" height="110" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
-            <text x="240" y="338" fill="#3730A3" font-size="15" font-weight="800">入口层</text>
-            <text x="240" y="362" fill="#5B5BD6" font-size="11">起环境、提交、取评测都能一条命令完成，</text>
-            <text x="240" y="382" fill="#5B5BD6" font-size="11">任何 agent 都能直接调，网页只是可选外壳。</text>
-            <text x="240" y="406" fill="#3730A3" font-size="10" font-family="'JetBrains Mono',monospace">$ cannbot run --task op --json</text>
-            <circle cx="498" cy="328" r="13" fill="#5B5BD6"/><text x="498" y="333" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">②</text>
+            </div>
+          </div>
 
-            <line x1="190" y1="365" x2="214" y2="365" stroke="#94A3B8" stroke-width="2" marker-end="url(#p15cArw)"/>
-            <line x1="520" y1="365" x2="534" y2="365" stroke="#94A3B8" stroke-width="2" marker-end="url(#p15cArw)"/>
-          </svg>
+        </div>
+      </div>
       </div>
     </div>
   </section>
 
 
-    <section id="c2" class="slide s-glow chapter-cover" data-chapter="2">
-    <div class="glow-white"></div><div class="glow"></div>
-    <div class="chrome"><div>PART 02 · CARRIER ②</div><div>CANN Usability Study · 2026</div></div>
-    <div class="inner">
-      <div class="cover-block">
-        <div class="ch-no">②</div>
-        <h1 class="ch-cover-title">LearningHub</h1>
-        <p class="ch-cover-sub">课程只在“起步看懂”和“卡死兜底”被打开</p>
-        <div class="ch-tags"><span>4 个时刻</span><span>坡度跳跃</span><span>使用者视角</span></div>
+    <section id="c2" class="slide s-gray">
+    <div class="chrome" style="display:flex;justify-content:space-between;padding:2.4vh 3vw 0;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#94A3B8">
+      <div>PART 02 · CARRIER ②</div><div>CANN USABILITY STUDY · 2026</div>
+    </div>
+    <div class="body-area" style="justify-content:center;padding:0 6vw">
+      <div style="display:flex;align-items:flex-end;gap:30px">
+        <span style="font-size:150px;font-weight:800;line-height:.8;color:#E3E8FF;letter-spacing:-4px">02</span>
+        <div style="padding-bottom:6px">
+          <h1 style="margin:0;font-size:46px;font-weight:800;color:#16191E;letter-spacing:-.5px">LearningHub</h1>
+          <p style="margin:12px 0 0;font-size:16px;color:#64748B;line-height:1.5">课程只在“起步看懂”和“卡死兜底”被打开</p>
+          <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap"><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">4 个时刻</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">坡度跳跃</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">使用者视角</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3193,15 +3190,18 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
 
   
-    <section id="c3" class="slide s-glow chapter-cover" data-chapter="2">
-    <div class="glow-white"></div><div class="glow"></div>
-    <div class="chrome"><div>PART 02 · CARRIER ③</div><div>CANN Usability Study · 2026</div></div>
-    <div class="inner">
-      <div class="cover-block">
-        <div class="ch-no">③</div>
-        <h1 class="ch-cover-title">官网 &amp; GitCode</h1>
-        <p class="ch-cover-sub">资产都在，但 AI 读不到、人也搜不到</p>
-        <div class="ch-tags"><span>藏得深</span><span>不上官网</span><span>PR 未合入</span><span>仓名难搜</span><span>缺错误样例</span></div>
+    <section id="c3" class="slide s-gray">
+    <div class="chrome" style="display:flex;justify-content:space-between;padding:2.4vh 3vw 0;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#94A3B8">
+      <div>PART 02 · CARRIER ③</div><div>CANN USABILITY STUDY · 2026</div>
+    </div>
+    <div class="body-area" style="justify-content:center;padding:0 6vw">
+      <div style="display:flex;align-items:flex-end;gap:30px">
+        <span style="font-size:150px;font-weight:800;line-height:.8;color:#E3E8FF;letter-spacing:-4px">03</span>
+        <div style="padding-bottom:6px">
+          <h1 style="margin:0;font-size:46px;font-weight:800;color:#16191E;letter-spacing:-.5px">官网 &amp; GitCode</h1>
+          <p style="margin:12px 0 0;font-size:16px;color:#64748B;line-height:1.5">资产都在，但 AI 读不到、人也搜不到</p>
+          <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap"><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">藏得深</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">不上官网</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">PR 未合入</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">仓名难搜</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">缺错误样例</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3776,15 +3776,18 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
 
 
-    <section id="c4" class="slide s-glow chapter-cover" data-chapter="2">
-    <div class="glow-white"></div><div class="glow"></div>
-    <div class="chrome"><div>PART 02 · CARRIER ④</div><div>CANN Usability Study · 2026</div></div>
-    <div class="inner">
-      <div class="cover-block">
-        <div class="ch-no">④</div>
-        <h1 class="ch-cover-title">CANN Lab &amp; Judge</h1>
-        <p class="ch-cover-sub">写的时候卡，写完又对不上</p>
-        <div class="ch-tags"><span>环境三重门</span><span>CLI 缺失</span><span>950 抢不到</span><span>本地≠评测机</span></div>
+    <section id="c4" class="slide s-gray">
+    <div class="chrome" style="display:flex;justify-content:space-between;padding:2.4vh 3vw 0;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#94A3B8">
+      <div>PART 02 · CARRIER ④</div><div>CANN USABILITY STUDY · 2026</div>
+    </div>
+    <div class="body-area" style="justify-content:center;padding:0 6vw">
+      <div style="display:flex;align-items:flex-end;gap:30px">
+        <span style="font-size:150px;font-weight:800;line-height:.8;color:#E3E8FF;letter-spacing:-4px">04</span>
+        <div style="padding-bottom:6px">
+          <h1 style="margin:0;font-size:46px;font-weight:800;color:#16191E;letter-spacing:-.5px">CANN Lab &amp; Judge</h1>
+          <p style="margin:12px 0 0;font-size:16px;color:#64748B;line-height:1.5">写的时候卡，写完又对不上</p>
+          <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap"><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">环境三重门</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">CLI 缺失</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">950 抢不到</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">本地≠评测机</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4273,15 +4276,18 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
   </section>
 
-    <section id="c5" class="slide s-glow chapter-cover" data-chapter="2">
-    <div class="glow-white"></div><div class="glow"></div>
-    <div class="chrome"><div>PART 02 · CARRIER ⑤</div><div>CANN Usability Study · 2026</div></div>
-    <div class="inner">
-      <div class="cover-block">
-        <div class="ch-no">⑤</div>
-        <h1 class="ch-cover-title">Ascend C / PyPTO</h1>
-        <p class="ch-cover-sub">封装替你做了决定，冲顶时这些决定成为上限</p>
-        <div class="ch-tags"><span>三个决定</span><span>CCE 无出口</span><span>反汇编缺失</span><span>版本靠猜</span><span>多路线并行</span></div>
+    <section id="c5" class="slide s-gray">
+    <div class="chrome" style="display:flex;justify-content:space-between;padding:2.4vh 3vw 0;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#94A3B8">
+      <div>PART 02 · CARRIER ⑤</div><div>CANN USABILITY STUDY · 2026</div>
+    </div>
+    <div class="body-area" style="justify-content:center;padding:0 6vw">
+      <div style="display:flex;align-items:flex-end;gap:30px">
+        <span style="font-size:150px;font-weight:800;line-height:.8;color:#E3E8FF;letter-spacing:-4px">05</span>
+        <div style="padding-bottom:6px">
+          <h1 style="margin:0;font-size:46px;font-weight:800;color:#16191E;letter-spacing:-.5px">Ascend C / PyPTO</h1>
+          <p style="margin:12px 0 0;font-size:16px;color:#64748B;line-height:1.5">封装替你做了决定，冲顶时这些决定成为上限</p>
+          <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap"><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">三个决定</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">CCE 无出口</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">反汇编缺失</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">版本靠猜</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">多路线并行</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -4805,15 +4811,18 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
   </section>
 
-    <section id="c6" class="slide s-glow chapter-cover" data-chapter="2">
-    <div class="glow-white"></div><div class="glow"></div>
-    <div class="chrome"><div>PART 02 · CARRIER ⑥</div><div>CANN Usability Study · 2026</div></div>
-    <div class="inner">
-      <div class="cover-block">
-        <div class="ch-no">⑥</div>
-        <h1 class="ch-cover-title">MindStudio</h1>
-        <p class="ch-cover-sub">能力都在，但锁在桌面客户端里</p>
-        <div class="ch-tags"><span>指标锁 GUI</span><span>缺微基准探针</span><span>只能人肉搬运</span></div>
+    <section id="c6" class="slide s-gray">
+    <div class="chrome" style="display:flex;justify-content:space-between;padding:2.4vh 3vw 0;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#94A3B8">
+      <div>PART 02 · CARRIER ⑥</div><div>CANN USABILITY STUDY · 2026</div>
+    </div>
+    <div class="body-area" style="justify-content:center;padding:0 6vw">
+      <div style="display:flex;align-items:flex-end;gap:30px">
+        <span style="font-size:150px;font-weight:800;line-height:.8;color:#E3E8FF;letter-spacing:-4px">06</span>
+        <div style="padding-bottom:6px">
+          <h1 style="margin:0;font-size:46px;font-weight:800;color:#16191E;letter-spacing:-.5px">MindStudio</h1>
+          <p style="margin:12px 0 0;font-size:16px;color:#64748B;line-height:1.5">能力都在，但锁在桌面客户端里</p>
+          <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap"><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">指标锁 GUI</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">缺微基准探针</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">只能人肉搬运</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -5064,15 +5073,18 @@ body.overview #panel,body.overview #toggle{display:none!important}
     </div>
   </section>
 
-    <section id="c7" class="slide s-glow chapter-cover" data-chapter="2">
-    <div class="glow-white"></div><div class="glow"></div>
-    <div class="chrome"><div>PART 02 · CARRIER ⑦</div><div>CANN Usability Study · 2026</div></div>
-    <div class="inner">
-      <div class="cover-block">
-        <div class="ch-no">⑦</div>
-        <h1 class="ch-cover-title">CANN KernelBench</h1>
-        <p class="ch-cover-sub">没有官方基准，赛后也留不下东西</p>
-        <div class="ch-tags"><span>无题库</span><span>分数不可比</span><span>无回流</span></div>
+    <section id="c7" class="slide s-gray">
+    <div class="chrome" style="display:flex;justify-content:space-between;padding:2.4vh 3vw 0;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#94A3B8">
+      <div>PART 02 · CARRIER ⑦</div><div>CANN USABILITY STUDY · 2026</div>
+    </div>
+    <div class="body-area" style="justify-content:center;padding:0 6vw">
+      <div style="display:flex;align-items:flex-end;gap:30px">
+        <span style="font-size:150px;font-weight:800;line-height:.8;color:#E3E8FF;letter-spacing:-4px">07</span>
+        <div style="padding-bottom:6px">
+          <h1 style="margin:0;font-size:46px;font-weight:800;color:#16191E;letter-spacing:-.5px">CANN KernelBench</h1>
+          <p style="margin:12px 0 0;font-size:16px;color:#64748B;line-height:1.5">没有官方基准，赛后也留不下东西</p>
+          <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap"><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">无题库</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">分数不可比</span><span style="font-size:11.5px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:5px 13px;color:#475569">无回流</span></div>
+        </div>
       </div>
     </div>
   </section>
