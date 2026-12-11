@@ -4653,22 +4653,36 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div style="display:flex;align-items:center;gap:16px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:10px;padding:13px 16px">
             <span style="flex:none;width:72px;font-size:12.5px;font-weight:800;color:#5B5BD6">路线层</span>
             <span style="flex:1;font-size:10.6px;color:#334155;line-height:1.55">默认一条主线（框架开发者走 torch_npu + 融合算子）；冲顶再按场景切 Ascend C / PyPTO，不给低频需求维护多套 DSL。</span>
-            <span style="flex:none;width:250px;font-family:'JetBrains Mono',monospace;font-size:8.8px;color:#525965;line-height:1.5;text-align:right">默认 torch_npu<br>冲顶 · 按场景给判据</span>
+            <span style="flex:none;width:300px;display:flex;flex-direction:column;gap:5px">
+            <span style="display:flex;align-items:center;gap:6px;font-size:9px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:6px;padding:4px 8px;color:#3730A3">默认 · torch_npu + 融合算子</span>
+            <span style="display:flex;align-items:center;gap:6px;font-size:9px;background:#fff;border:1px solid #E2E8F0;border-radius:6px;padding:4px 8px;color:#475569">冲顶 · Ascend C / PyPTO 按场景选</span>
+          </span>
           </div>
           <div style="display:flex;align-items:center;gap:16px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:10px;padding:13px 16px">
             <span style="flex:none;width:72px;font-size:12.5px;font-weight:800;color:#4338CA">版本层</span>
             <span style="flex:1;font-size:10.6px;color:#334155;line-height:1.55">CANN / GE / AF / torch_npu 一张配套矩阵，文档随 PR 同步更新，不再靠社区猜。</span>
-            <span style="flex:none;width:250px;font-family:'JetBrains Mono',monospace;font-size:8.8px;color:#525965;line-height:1.5;text-align:right">910B/C · CANN 9.0 · GE 9.0<br>950 · CANN 9.2 · AF 9.2</span>
+            <span style="flex:none;width:300px;font-family:'JetBrains Mono',monospace;font-size:8.4px;line-height:1.7;display:flex;flex-direction:column;gap:4px">
+            <span style="display:flex;gap:6px;background:#fff;border:1px solid #E2E8F0;border-radius:5px;padding:3px 7px"><b style="color:#4338CA;font-weight:700">910B/C</b><span style="color:#64748B">CANN 9.0</span><span style="color:#64748B">GE 9.0</span><span style="color:#64748B">2.5.1</span></span>
+            <span style="display:flex;gap:6px;background:#fff;border:1px solid #E2E8F0;border-radius:5px;padding:3px 7px"><b style="color:#4338CA;font-weight:700">950</b><span style="color:#64748B">CANN 9.2</span><span style="color:#64748B">AF 9.2</span><span style="color:#64748B">2.6.0</span></span>
+          </span>
           </div>
           <div style="display:flex;align-items:center;gap:16px;background:#F5F3FF;border:1px solid #E9D5FF;border-radius:10px;padding:13px 16px">
             <span style="flex:none;width:72px;font-size:12.5px;font-weight:800;color:#6D28D9">事实层</span>
             <span style="flex:1;font-size:10.6px;color:#334155;line-height:1.55">反汇编与指令清单随包提供，9.0 也能跑；结果是纯文本，AI 可以直接读、直接对照。</span>
-            <span style="flex:none;width:250px;font-family:'JetBrains Mono',monospace;font-size:8.8px;color:#525965;line-height:1.5;text-align:right">VADD.FP16 V0,V1,V2<br>共 30 条 · 其中等待 4 次</span>
+            <span style="flex:none;width:300px;background:#0F172A;border-radius:8px;padding:7px 10px;font-family:'JetBrains Mono',monospace;font-size:8.4px;line-height:1.6;color:#E2E8F0">
+            <div><span style="color:#64748B">$</span> ccec --dump-asm add.o</div>
+            <div style="color:#34D399">VADD.FP16 V0, V1, V2</div>
+            <div style="color:#94A3B8">LD.UB R3,[R1] · 共 30 条 · 等 4 次</div>
+          </span>
           </div>
           <div style="display:flex;align-items:center;gap:16px;background:#F5F3FF;border:1px solid #E9D5FF;border-radius:10px;padding:13px 16px">
             <span style="flex:none;width:72px;font-size:12.5px;font-weight:800;color:#7C3AED">抽象层</span>
             <span style="flex:1;font-size:10.6px;color:#334155;line-height:1.55">高层封装之外保留原子操作与指令视图：默认用高层，需要时能直接下探，不必重写工程。</span>
-            <span style="flex:none;width:250px;font-family:'JetBrains Mono',monospace;font-size:8.8px;color:#525965;line-height:1.5;text-align:right">高层 API → 原子操作 → 指令<br>逐层可下探</span>
+            <span style="flex:none;width:300px;display:flex;flex-direction:column;gap:4px;font-size:8.8px">
+            <span style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:5px;padding:3px 7px;color:#3730A3">高层 API · Add/Mul</span>
+            <span style="background:#F5F3FF;border:1px solid #E9D5FF;border-radius:5px;padding:3px 7px;color:#6D28D9">原子操作 · DataCopy / SetFlag</span>
+            <span style="background:#fff;border:1px solid #E2E8F0;border-radius:5px;padding:3px 7px;color:#475569">指令 · VADD / LD.UB</span>
+          </span>
           </div>
         </div>
       </div>
@@ -4906,21 +4920,21 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <span style="flex:none;width:56px;font-size:12.5px;font-weight:800;color:#16191E">指标</span>
             <div style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FECDD3;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#7F1D1D;line-height:1.5">只能打开桌面 GUI 看百分比，AI 读不到；要人截图或抄数字。</div>
             <span style="flex:none;color:#7C8798"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-            <div style="flex:1.25;min-width:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#334155;line-height:1.5">msprof-cli 直吐 JSON：dur 48.6 / mte2 30.1 / vec 13.6，人和 Agent 都能读。</div>
+            <div style="flex:1.25;min-width:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#334155;line-height:1.5">msprof-cli 直吐 JSON：dur 48.6 / mte2 30.1 / vec 13.6，人和 Agent 都能读。<div style="margin-top:7px"><div style="background:#0F172A;border-radius:6px;padding:6px 9px;font-family:'JetBrains Mono',monospace;font-size:8.2px;line-height:1.55;color:#E2E8F0"><div><span style="color:#64748B">$</span> msprof-cli --op flash_attn --json</div><div style="color:#34D399">{"dur":48.6,"mte2":30.1,"vec":13.6}</div></div></div></div>
             <span style="flex:none;font-size:8.8px;color:#94A3B8;width:74px;text-align:right">指标外露</span>
           </div>
         <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 16px">
             <span style="flex:none;width:56px;font-size:12.5px;font-weight:800;color:#16191E">探针</span>
             <div style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FECDD3;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#7F1D1D;line-height:1.5">官方只给单一数据的 Demo 回放；硬件特性靠选手手打几百个消融探针去摸。</div>
             <span style="flex:none;color:#7C8798"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-            <div style="flex:1.25;min-width:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#334155;line-height:1.5">官方 microbench 探针集：核间带宽、尾波、启动开销，UB/L2 全量诊断一次跑完。</div>
+            <div style="flex:1.25;min-width:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#334155;line-height:1.5">官方 microbench 探针集：核间带宽、尾波、启动开销，UB/L2 全量诊断一次跑完。<div style="margin-top:7px"><div style="display:flex;flex-direction:column;gap:3px;font-size:8.4px;color:#334155"><div style="display:flex;justify-content:space-between"><span>20 核</span><span style="color:#5B5BD6">1.87 ms</span></div><div style="display:flex;justify-content:space-between"><span>16 核</span><span>2.05 ms</span></div><div style="display:flex;justify-content:space-between"><span>8 核</span><span>2.41 ms</span></div></div></div></div>
             <span style="flex:none;font-size:8.8px;color:#94A3B8;width:74px;text-align:right">探针内置</span>
           </div>
         <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px 16px">
             <span style="flex:none;width:56px;font-size:12.5px;font-weight:800;color:#16191E">调用</span>
             <div style="flex:1;min-width:0;background:#FEF2F2;border:1px solid #FECDD3;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#7F1D1D;line-height:1.5">诊断结果出不了客户端，只能人肉贴进对话框，Agent 无法自己取数。</div>
             <span style="flex:none;color:#7C8798"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-            <div style="flex:1.25;min-width:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#334155;line-height:1.5">指标与探针暴露为 MCP / CLI：profiling.get、probe.run、cache.conflict 直接调。</div>
+            <div style="flex:1.25;min-width:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 11px;font-size:9.8px;color:#334155;line-height:1.5">指标与探针暴露为 MCP / CLI：profiling.get、probe.run、cache.conflict 直接调。<div style="margin-top:7px"><div style="display:flex;gap:5px;flex-wrap:wrap;font-size:8.4px"><span style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:20px;padding:2px 8px;color:#3730A3">profiling.get</span><span style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:20px;padding:2px 8px;color:#3730A3">probe.run</span><span style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:2px 8px;color:#475569">cache.conflict</span></div></div></div>
             <span style="flex:none;font-size:8.8px;color:#94A3B8;width:74px;text-align:right">Agent 可调</span>
           </div>
       </div>
