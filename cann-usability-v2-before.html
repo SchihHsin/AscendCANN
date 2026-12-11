@@ -427,6 +427,16 @@ body.overview #panel,body.overview #toggle{display:none!important}
 <style>
   #p09b .pts-row{grid-template-columns:1fr auto}
 </style>
+<style>
+  /* 大屏（≥1700px）下 LearningHub 坡度页的左栏随视口等比放大 */
+  @media (min-width:1700px){
+    #p21 .verdict .vv{font-size:clamp(18px,1.15vw,24px)}
+    #p21 .voice-stack .voice-txt{font-size:clamp(13px,.95vw,20px)}
+    #p21 .voice-role{font-size:clamp(12.5px,.85vw,18px)}
+    #p21 .voice-src{font-size:clamp(10.5px,.7vw,15px)}
+    #p21 .voice-stack .voice-strip{padding:1.2vh 1.25vw;border-radius:15px}
+  }
+</style>
 </head>
 <body>
 <div class="deck" id="deck">
