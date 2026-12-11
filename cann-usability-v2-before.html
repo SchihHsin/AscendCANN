@@ -5400,7 +5400,23 @@ syncFsIcon();
 
 function applyOverviewScale(){if(!document.body.classList.contains('overview'))return;const cellW=slides[0].getBoundingClientRect().width,scale=cellW/window.innerWidth;slides.forEach(s=>{s.style.height=(window.innerHeight*scale)+'px';const inner=s.querySelector(':scope>.slide-inner');if(inner)inner.style.transform='scale('+scale+')';});}
 function enterOverview(){slides.forEach(s=>{if(!s.querySelector(':scope>.slide-inner')){const w=document.createElement('div');w.className='slide-inner';while(s.firstChild)w.appendChild(s.firstChild);s.appendChild(w);}});document.body.classList.add('overview');requestAnimationFrame(applyOverviewScale);}
-function exitOverview(){slides.forEach(s=>{const w=s.querySelector(':scope>.slide-inner');if(w){while(w.firstChild)s.insertBefore(w.firstChild,w);w.remove();}s.style.height='';});document.body.classList.remove('overview');balanceHeads();if(CTRL){setActive(idx);}else setTimeout(()=>reanchor(),20);}
+function jumpToSlide(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  const html=document.documentElement, se=document.scrollingElement||html;
+  const prevSnap=html.style.scrollSnapType;
+  const prevBeh=html.style.scrollBehavior;
+  html.style.scrollSnapType='none'; html.style.scrollBehavior='auto';
+  idx=i;
+  se.scrollTop=slides[i].offsetTop;
+  requestAnimationFrame(()=>{
+    se.scrollTop=slides[i].offsetTop;
+    requestAnimationFrame(()=>{
+      html.style.scrollSnapType=prevSnap; html.style.scrollBehavior=prevBeh;
+      updateCurrent(i);
+    });
+  });
+}
+function exitOverview(){slides.forEach(s=>{const w=s.querySelector(':scope>.slide-inner');if(w){while(w.firstChild)s.insertBefore(w.firstChild,w);w.remove();}s.style.height='';});document.body.classList.remove('overview');balanceHeads();if(CTRL){setActive(idx);updateCurrent(idx);}else setTimeout(()=>jumpToSlide(idx),20);}
 function toggleOverview(){document.body.classList.contains('overview')?exitOverview():enterOverview();}
 ovBtn.onclick=toggleOverview;
 document.body.addEventListener('click',e=>{if(!document.body.classList.contains('overview'))return;const sl=e.target.closest('.slide');if(sl){const i=slides.indexOf(sl);if(i>=0){idx=i;exitOverview();}}});
