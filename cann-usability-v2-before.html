@@ -4129,14 +4129,13 @@ body.overview #panel,body.overview #toggle{display:none!important}
               <span style="font-size:14px;font-weight:800;color:#5B5BD6">接入层</span>
             </div>
             <div style="font-size:10.5px;color:#334155;line-height:1.65;min-height:60px">提交、排队、取分都做成命令。代码写完一条命令交上去，Agent 也能自己调；网页只留给偶尔想点两下的人。</div>
-            <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px"><div style="display:flex;align-items:center;gap:6px">
-              <span style="flex:1;text-align:center;font-size:9px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:6px;padding:6px 0;color:#3730A3;font-weight:800">提交</span>
-              <span style="color:#C7D2FE">→</span>
-              <span style="flex:1;text-align:center;font-size:9px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:6px;padding:6px 0;color:#3730A3;font-weight:800">排队 3</span>
-              <span style="color:#C7D2FE">→</span>
-              <span style="flex:1;text-align:center;font-size:9px;background:#ECFDF5;border:1px solid #6EE7B7;border-radius:6px;padding:6px 0;color:#065F46;font-weight:800">结果</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;font-size:9px;color:#64748B"><span style="width:8px;height:8px;border-radius:50%;background:#5B5BD6"></span>1 条命令 · 全程不打开网页</div></div>
+            <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px"><div style="background:#0F172A;border-radius:9px;padding:9px 10px;font-family:'JetBrains Mono',monospace;font-size:8.3px;line-height:1.7;color:#E2E8F0">
+              <div><span style="color:#64748B">$</span> cann-lab submit --chip 910C ./add.py</div>
+              <div style="color:#34D399">✓ 已提交 · 队列第 3 位 · 预计 6 分钟</div>
+              <div style="color:#34D399">✓ 编译通过 42s · 精度通过</div>
+              <div><span style="color:#64748B">$</span> cann-lab result --json</div>
+              <div style="color:#FCD34D">{"score": 1.87, "baseline": 2.05}</div>
+            </div></div>
             <div style="font-size:9px;color:#94A3B8">解决 · 网页慢、烧 token</div>
           </div>
         <div style="flex:none;display:flex;align-items:center;justify-content:center;color:#7C8798"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
