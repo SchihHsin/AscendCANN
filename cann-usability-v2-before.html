@@ -5516,7 +5516,7 @@ document.addEventListener('fullscreenchange',()=>{syncFsIcon();setTimeout(reanch
 syncFsIcon();
 
 function applyOverviewScale(){if(!document.body.classList.contains('overview'))return;const cellW=slides[0].getBoundingClientRect().width,scale=cellW/window.innerWidth;slides.forEach(s=>{s.style.height=(window.innerHeight*scale)+'px';const inner=s.querySelector(':scope>.slide-inner');if(inner)inner.style.transform='scale('+scale+')';});}
-function enterOverview(){slides.forEach(s=>{if(!s.querySelector(':scope>.slide-inner')){const w=document.createElement('div');w.className='slide-inner';while(s.firstChild)w.appendChild(s.firstChild);s.appendChild(w);}});document.body.classList.add('overview');requestAnimationFrame(applyOverviewScale);}
+function enterOverview(){slides.forEach(s=>{if(!s.querySelector(':scope>.slide-inner')){const w=document.createElement('div');w.className='slide-inner';while(s.firstChild)w.appendChild(s.firstChild);s.appendChild(w);}});document.body.classList.add('overview');requestAnimationFrame(function(){applyOverviewScale();requestAnimationFrame(function(){var t=slides[Math.max(0,Math.min(slides.length-1,idx))],se=document.scrollingElement||document.documentElement;if(t){se.scrollTop=Math.max(0,t.offsetTop-(window.innerHeight-t.offsetHeight)/2);}else{se.scrollTop=0;}});});}
 function jumpToSlide(i){
   i=Math.max(0,Math.min(slides.length-1,i));
   const html=document.documentElement, se=document.scrollingElement||html;
@@ -5533,10 +5533,10 @@ function jumpToSlide(i){
     });
   });
 }
-function exitOverview(){slides.forEach(s=>{const w=s.querySelector(':scope>.slide-inner');if(w){while(w.firstChild)s.insertBefore(w.firstChild,w);w.remove();}s.style.height='';});document.body.classList.remove('overview');balanceHeads();if(CTRL){setActive(idx);updateCurrent(idx);}else setTimeout(()=>jumpToSlide(idx),20);}
+function exitOverview(target){const tgt=(typeof target==='number')?target:idx;idx=tgt;slides.forEach(s=>{const w=s.querySelector(':scope>.slide-inner');if(w){while(w.firstChild)s.insertBefore(w.firstChild,w);w.remove();}s.style.height='';});document.body.classList.remove('overview');balanceHeads();if(CTRL){setActive(tgt);updateCurrent(tgt);}else setTimeout(()=>jumpToSlide(tgt),20);}
 function toggleOverview(){document.body.classList.contains('overview')?exitOverview():enterOverview();}
 ovBtn.onclick=toggleOverview;
-document.body.addEventListener('click',e=>{if(!document.body.classList.contains('overview'))return;const sl=e.target.closest('.slide');if(sl){const i=slides.indexOf(sl);if(i>=0){idx=i;exitOverview();}}});
+document.body.addEventListener('click',e=>{if(!document.body.classList.contains('overview'))return;const sl=e.target.closest('.slide');if(sl){const i=slides.indexOf(sl);if(i>=0){exitOverview(i);}}});
 addEventListener('resize',()=>{if(document.body.classList.contains('overview'))applyOverviewScale();else reanchor();balanceHeads();});
 
 function balanceHeads(){
