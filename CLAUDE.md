@@ -1132,6 +1132,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 ## 推送权限（2026-12-14 更新）
 
-- `~/.ssh` 已对本会话开放：`ssh -o BatchMode=yes -T git@github.com` 返回 `Hi SchihHsin!`，`git push origin main` 可直接执行，无需再中断转本地终端手动推送
+- **目录授权按会话独立生效，不可跨会话假设已打通**。同一台机器上两个会话的结论可能相反：本会话（`session-a81398ba`，工作区 `AscendCANN`）实测可读 `/Users/hsin/.ssh`（`ls` 列出密钥、`head` 读出 known_hosts、`ssh -T` 返回 `Hi SchihHsin!`）；而只连接 `report-ppt-skill` 的会话实测 `git push` 报 `/Users/hsin/.ssh/known_hosts: Operation not permitted`
+- 判断推送是否真的成功，**以 `git ls-remote https://github.com/SchihHsin/AscendCANN.git refs/heads/main` 为准**：走 HTTPS，不经 SSH，不受本限制影响
+- 默认流程：精准 `git add` + `git commit` 先行；push 被拦时提交留在本地，由用户在本地终端执行 `git push origin main`，无需额外授权
 - 推送方式仍按原约定**精准 `git add`**：工作区常驻上百个未跟踪的临时文件（`outputs/`、`.tmp-chrome/`、`_src/*.mjs`、预览截图），禁止 `git add -A`
 - 含大图的提交上传耗时较长（本次 1.6 MB + 5.7 MB 约 5 分钟），push 须给足超时或置于后台任务运行
