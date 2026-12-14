@@ -669,41 +669,45 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <marker id="loopArrV2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
               <path d="M0,1.2 L9,5 L0,8.8 z" fill="#64748B"/>
             </marker>
-            <!-- Soft Broad Translucent Glass-Ribbon Gradients for Semantic Inter-Layer Flows -->
+            <!-- Soft Broad Translucent Glass-Ribbon Gradients for Side-Bay Semantic Arrows -->
             <filter id="softRibGlow" x="-25%" y="-25%" width="150%" height="150%">
-              <feGaussianBlur stdDeviation="2.2" result="blur"/>
+              <feGaussianBlur stdDeviation="2.0" result="blur"/>
               <feMerge>
                 <feMergeNode in="blur"/>
                 <feMergeNode in="SourceGraphic"/>
               </feMerge>
             </filter>
-            <!-- L4 -> L3: Soft violet-to-indigo downward broad arrow -->
+            <!-- Left Downward Bay Arrows -->
             <linearGradient id="ribL4L3" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#A855F7" stop-opacity="0"/>
-              <stop offset="35%" stop-color="#8B5CF6" stop-opacity=".22"/>
-              <stop offset="78%" stop-color="#6366F1" stop-opacity=".38"/>
-              <stop offset="100%" stop-color="#4F46E5" stop-opacity=".50"/>
+              <stop offset="0%" stop-color="#A855F7" stop-opacity=".02"/>
+              <stop offset="32%" stop-color="#8B5CF6" stop-opacity=".18"/>
+              <stop offset="76%" stop-color="#6366F1" stop-opacity=".30"/>
+              <stop offset="100%" stop-color="#4F46E5" stop-opacity=".42"/>
             </linearGradient>
-            <!-- L3 -> L2 (Left broad arc): Indigo-to-blue soft translucent fade-in -->
             <linearGradient id="ribL3L2Down" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#818CF8" stop-opacity="0"/>
-              <stop offset="28%" stop-color="#6366F1" stop-opacity=".20"/>
-              <stop offset="75%" stop-color="#3B82F6" stop-opacity=".34"/>
-              <stop offset="100%" stop-color="#2563EB" stop-opacity=".48"/>
+              <stop offset="0%" stop-color="#818CF8" stop-opacity=".02"/>
+              <stop offset="32%" stop-color="#6366F1" stop-opacity=".18"/>
+              <stop offset="76%" stop-color="#3B82F6" stop-opacity=".30"/>
+              <stop offset="100%" stop-color="#2563EB" stop-opacity=".42"/>
             </linearGradient>
-            <!-- L2 -> L3 (Right broad arc): Cyan-to-indigo soft translucent fade-in -->
+            <linearGradient id="ribL2L1Down" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity=".02"/>
+              <stop offset="32%" stop-color="#0EA5E9" stop-opacity=".18"/>
+              <stop offset="76%" stop-color="#14B8A6" stop-opacity=".30"/>
+              <stop offset="100%" stop-color="#0D9488" stop-opacity=".42"/>
+            </linearGradient>
+            <!-- Right Upward Bay Arrows -->
             <linearGradient id="ribL2L3Up" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
-              <stop offset="28%" stop-color="#38BDF8" stop-opacity=".20"/>
-              <stop offset="75%" stop-color="#60A5FA" stop-opacity=".34"/>
-              <stop offset="100%" stop-color="#6366F1" stop-opacity=".48"/>
+              <stop offset="0%" stop-color="#2DD4BF" stop-opacity=".02"/>
+              <stop offset="32%" stop-color="#38BDF8" stop-opacity=".18"/>
+              <stop offset="76%" stop-color="#60A5FA" stop-opacity=".30"/>
+              <stop offset="100%" stop-color="#6366F1" stop-opacity=".42"/>
             </linearGradient>
-            <!-- L2 -> L1: Soft blue-to-teal downward broad convergence arrow -->
-            <linearGradient id="ribL2L1" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-              <stop offset="35%" stop-color="#22D3EE" stop-opacity=".22"/>
-              <stop offset="78%" stop-color="#14B8A6" stop-opacity=".38"/>
-              <stop offset="100%" stop-color="#0D9488" stop-opacity=".50"/>
+            <linearGradient id="ribL1L2Up" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#14B8A6" stop-opacity=".02"/>
+              <stop offset="32%" stop-color="#2DD4BF" stop-opacity=".18"/>
+              <stop offset="76%" stop-color="#38BDF8" stop-opacity=".30"/>
+              <stop offset="100%" stop-color="#0284C7" stop-opacity=".42"/>
             </linearGradient>
             <!-- 4 Distinct Frosted Tinted Glass Gradients for L3 Cards -->
             <linearGradient id="l3c1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -724,30 +728,32 @@ body.overview #panel,body.overview #toggle{display:none!important}
             </linearGradient>
           </defs>
 
-          <!-- ===== SANDWICH LAYER 1 (BEHIND 3D PNG): Soft Broad Arc Tails Emerging from Behind L3/L2 ===== -->
-          <g class="iso-back-arcs" pointer-events="none">
-            <!-- Left L3->L2 soft broad ribbon tail tucked behind L3 left rim -->
-            <path d="M474,280 C456,286 444,296 440,312 L454,316 C458,303 468,295 480,290 Z" fill="#818CF8" opacity=".10"/>
-            <!-- Right L2->L3 soft broad ribbon tail tucked behind L2 right rim -->
-            <path d="M846,426 C864,420 876,410 880,394 L866,390 C862,403 852,411 840,416 Z" fill="#2DD4BF" opacity=".10"/>
-          </g>
-
-          <!-- ===== SANDWICH LAYER 2 (MIDDLE): Untouched Lossless Transparent 3D Crystal Stack ===== -->
+          <!-- ===== SANDWICH LAYER 1 (MIDDLE): Untouched Lossless Transparent 3D Crystal Stack ===== -->
           <image x="453.7" y="10" width="412.6" height="660" href="assets/arch-3d-stack.png?v=2" preserveAspectRatio="xMidYMid meet"/>
 
-          <!-- ===== SANDWICH LAYER 3 (IN FRONT OF 3D PNG): Broad, Airy, Soft-Translucent Semantic Arrows ===== -->
-          <g class="iso-front-flows" pointer-events="none" filter="url(#softRibGlow)">
-            <!-- 1) L4 -> L3: Single Broad Downward Soft Gradient Arrow (Strategic Direction) -->
-            <path d="M645,198 L675,198 L675,216 L689,216 Q692,216 690,219 L662,240 Q660,242 658,240 L630,219 Q628,216 631,216 L645,216 Z" fill="url(#ribL4L3)"/>
+          <!-- ===== SANDWICH LAYER 2 (SIDE BAYS): Broad Soft-Translucent Curved Arrows with Semantic Labels ===== -->
+          <g class="iso-front-flows" pointer-events="none">
+            <g filter="url(#softRibGlow)">
+              <!-- LEFT BAY 1: L4 -> L3 (Downward Strategic Direction) -->
+              <path d="M474,158 C450,188 450,224 468,246 L461,252 Q458,254 461,256 L486,262 Q489,263 488,259 L487,233 Q487,230 484,232 L478,237 C465,220 465,190 486,164 Z" fill="url(#ribL4L3)"/>
+              <!-- LEFT BAY 2: L3 -> L2 (Downward Agent Invocation of Ecosystem) -->
+              <path d="M474,302 C450,332 450,368 468,390 L461,396 Q458,398 461,400 L486,406 Q489,407 488,403 L487,377 Q487,374 484,376 L478,381 C465,364 465,334 486,308 Z" fill="url(#ribL3L2Down)"/>
+              <!-- LEFT BAY 3: L2 -> L1 (Downward Empirical Trace & Data沉淀) -->
+              <path d="M474,446 C450,476 450,512 468,534 L461,540 Q458,542 461,544 L486,550 Q489,551 488,547 L487,521 Q487,518 484,520 L478,525 C465,508 465,478 486,452 Z" fill="url(#ribL2L1Down)"/>
 
-            <!-- 2) L3 <-> L2: Pair of Broad Curved Soft Gradient Ribbons Hugging Left & Right (Live Bidirectional Harness) -->
-            <!-- Left Broad Curve (L3 -> L2 Downward: Agent invokes 5 Ecosystem Standards) -->
-            <path d="M454,292 C434,328 434,376 452,404 L444,410 Q441,412 444,414 L471,422 Q474,423 473,419 L472,391 Q472,388 469,390 L463,395 C450,372 450,331 466,299 Z" fill="url(#ribL3L2Down)"/>
-            <!-- Right Broad Curve (L2 -> L3 Upward: Real-Machine Feedback & Context Back to Agent) -->
-            <path d="M866,414 C886,378 886,330 868,302 L876,296 Q879,294 876,292 L849,284 Q846,283 847,287 L848,315 Q848,318 851,316 L857,311 C870,334 870,375 854,407 Z" fill="url(#ribL2L3Up)"/>
+              <!-- RIGHT BAY 2: L2 -> L3 (Upward Real-Time Feedback into Harness UX) -->
+              <path d="M846,404 C870,374 870,338 852,316 L859,310 Q862,308 859,306 L834,300 Q831,299 832,303 L833,329 Q833,332 836,330 L842,325 C855,342 855,372 834,398 Z" fill="url(#ribL2L3Up)"/>
+              <!-- RIGHT BAY 3: L1 -> L2 (Upward KPI & Principles Validation) -->
+              <path d="M846,548 C870,518 870,482 852,460 L859,454 Q862,452 859,450 L834,444 Q831,443 832,447 L833,473 Q833,476 836,474 L842,469 C855,486 855,516 834,542 Z" fill="url(#ribL1L2Up)"/>
+            </g>
 
-            <!-- 3) L2 -> L1: Single Broad Downward Soft Convergence Arrow (Empirical Trace & Validation Foundation) -->
-            <path d="M645,486 L675,486 L675,504 L689,504 Q692,504 690,507 L662,528 Q660,530 658,528 L630,507 Q628,504 631,504 L645,504 Z" fill="url(#ribL2L1)"/>
+            <!-- Crisp Color-Harmonized Semantic Labels on Each Arrow -->
+            <text x="466" y="211" text-anchor="middle" fill="#5B21B6" font-size="10.2" font-weight="700" class="iso-lbl-halo">范式牵引</text>
+            <text x="466" y="355" text-anchor="middle" fill="#2546A6" font-size="10.2" font-weight="700" class="iso-lbl-halo">调用底座</text>
+            <text x="466" y="499" text-anchor="middle" fill="#0F6670" font-size="10.2" font-weight="700" class="iso-lbl-halo">实证沉淀</text>
+
+            <text x="854" y="355" text-anchor="middle" fill="#1E4E8C" font-size="10.2" font-weight="700" class="iso-lbl-halo">实时反馈</text>
+            <text x="854" y="499" text-anchor="middle" fill="#0F6670" font-size="10.2" font-weight="700" class="iso-lbl-halo">指标校验</text>
           </g>
 
           <!-- ===== OUTER DASHED REUSE FEEDBACK LOOP (Crisp Vector on Gray) ===== -->
