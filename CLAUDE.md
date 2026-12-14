@@ -1127,3 +1127,11 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 3. **要图不要卡片**：架构图 / 前后对照 / 终端 / 条形 / 容量条；一页一个主视觉，白+浅灰底、蓝紫点缀，不堆绿红。
 4. **版式**：Verdict 在最上、原声卡紧随其后；左右布局时左列放 Verdict+原声（上下排），右列放图；不放 P0/P1 条。
 5. **文案**：完整句子、去口语化、保留工程细节；原声逐字，加粗只落在数字与判断上。
+
+---
+
+## 推送权限（2026-12-14 更新）
+
+- `~/.ssh` 已对本会话开放：`ssh -o BatchMode=yes -T git@github.com` 返回 `Hi SchihHsin!`，`git push origin main` 可直接执行，无需再中断转本地终端手动推送
+- 推送方式仍按原约定**精准 `git add`**：工作区常驻上百个未跟踪的临时文件（`outputs/`、`.tmp-chrome/`、`_src/*.mjs`、预览截图），禁止 `git add -A`
+- 含大图的提交上传耗时较长（本次 1.6 MB + 5.7 MB 约 5 分钟），push 须给足超时或置于后台任务运行
