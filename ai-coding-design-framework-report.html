@@ -669,58 +669,42 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <marker id="loopArrV2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
               <path d="M0,1.2 L9,5 L0,8.8 z" fill="#64748B"/>
             </marker>
-            <!-- Soft Holographic Glow for Sandwich 3D Orbital Ribbons -->
-            <filter id="arcGlow" x="-30%" y="-15%" width="160%" height="130%">
-              <feGaussianBlur stdDeviation="3.2" result="blur"/>
+            <!-- Soft Broad Translucent Glass-Ribbon Gradients for Semantic Inter-Layer Flows -->
+            <filter id="softRibGlow" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="2.2" result="blur"/>
               <feMerge>
                 <feMergeNode in="blur"/>
                 <feMergeNode in="SourceGraphic"/>
               </feMerge>
             </filter>
-            <linearGradient id="gradDown" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#9333EA" stop-opacity=".85"/>
-              <stop offset="35%" stop-color="#6366F1" stop-opacity=".9"/>
-              <stop offset="70%" stop-color="#2563EB" stop-opacity=".9"/>
-              <stop offset="100%" stop-color="#14B8A6" stop-opacity=".95"/>
+            <!-- L4 -> L3: Soft violet-to-indigo downward broad arrow -->
+            <linearGradient id="ribL4L3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#A855F7" stop-opacity="0"/>
+              <stop offset="35%" stop-color="#8B5CF6" stop-opacity=".22"/>
+              <stop offset="78%" stop-color="#6366F1" stop-opacity=".38"/>
+              <stop offset="100%" stop-color="#4F46E5" stop-opacity=".50"/>
             </linearGradient>
-            <linearGradient id="gradUp" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#14B8A6" stop-opacity=".85"/>
-              <stop offset="35%" stop-color="#0EA5E9" stop-opacity=".9"/>
-              <stop offset="70%" stop-color="#6366F1" stop-opacity=".9"/>
-              <stop offset="100%" stop-color="#9333EA" stop-opacity=".95"/>
+            <!-- L3 -> L2 (Left broad arc): Indigo-to-blue soft translucent fade-in -->
+            <linearGradient id="ribL3L2Down" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#818CF8" stop-opacity="0"/>
+              <stop offset="28%" stop-color="#6366F1" stop-opacity=".20"/>
+              <stop offset="75%" stop-color="#3B82F6" stop-opacity=".34"/>
+              <stop offset="100%" stop-color="#2563EB" stop-opacity=".48"/>
             </linearGradient>
-            <linearGradient id="streamIndigo" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#8B5CF6" stop-opacity=".2"/>
-              <stop offset="50%" stop-color="#6366F1" stop-opacity=".85"/>
-              <stop offset="100%" stop-color="#4F46E5" stop-opacity=".95"/>
+            <!-- L2 -> L3 (Right broad arc): Cyan-to-indigo soft translucent fade-in -->
+            <linearGradient id="ribL2L3Up" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
+              <stop offset="28%" stop-color="#38BDF8" stop-opacity=".20"/>
+              <stop offset="75%" stop-color="#60A5FA" stop-opacity=".34"/>
+              <stop offset="100%" stop-color="#6366F1" stop-opacity=".48"/>
             </linearGradient>
-            <linearGradient id="streamCyanUp" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#0EA5E9" stop-opacity=".2"/>
-              <stop offset="50%" stop-color="#06B6D4" stop-opacity=".85"/>
-              <stop offset="100%" stop-color="#2563EB" stop-opacity=".95"/>
+            <!-- L2 -> L1: Soft blue-to-teal downward broad convergence arrow -->
+            <linearGradient id="ribL2L1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+              <stop offset="35%" stop-color="#22D3EE" stop-opacity=".22"/>
+              <stop offset="78%" stop-color="#14B8A6" stop-opacity=".38"/>
+              <stop offset="100%" stop-color="#0D9488" stop-opacity=".50"/>
             </linearGradient>
-            <linearGradient id="streamTealDown" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity=".2"/>
-              <stop offset="50%" stop-color="#0D9488" stop-opacity=".85"/>
-              <stop offset="100%" stop-color="#14B8A6" stop-opacity=".95"/>
-            </linearGradient>
-            <linearGradient id="streamTealUp" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#14B8A6" stop-opacity=".2"/>
-              <stop offset="50%" stop-color="#0EA5E9" stop-opacity=".85"/>
-              <stop offset="100%" stop-color="#0284C7" stop-opacity=".95"/>
-            </linearGradient>
-            <marker id="arrTeal" viewBox="0 0 12 12" refX="8.5" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
-              <path d="M1.5,1.8 L10.5,6 L1.5,10.2 L3.8,6 z" fill="#14B8A6"/>
-            </marker>
-            <marker id="arrViolet" viewBox="0 0 12 12" refX="8.5" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
-              <path d="M1.5,1.8 L10.5,6 L1.5,10.2 L3.8,6 z" fill="#9333EA"/>
-            </marker>
-            <marker id="arrIndigo" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M1,1.5 L9,5 L1,8.5 L3.2,5 z" fill="#6366F1"/>
-            </marker>
-            <marker id="arrCyan" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M1,1.5 L9,5 L1,8.5 L3.2,5 z" fill="#0EA5E9"/>
-            </marker>
             <!-- 4 Distinct Frosted Tinted Glass Gradients for L3 Cards -->
             <linearGradient id="l3c1" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#EEF0FF" stop-opacity=".82"/>
@@ -740,57 +724,30 @@ body.overview #panel,body.overview #toggle{display:none!important}
             </linearGradient>
           </defs>
 
-          <!-- ===== SANDWICH LAYER 1 (BEHIND 3D PNG): Back-Occluded Orbital Ribbon Tails ===== -->
-          <g class="iso-back-arcs" opacity=".78">
-            <!-- Left downward arc emerging from behind L4 upper-left rim -->
-            <path d="M510,108 C472,118 450,130 447,150" fill="none" stroke="url(#gradDown)" stroke-width="5.5" stroke-linecap="round" opacity=".26"/>
-            <path d="M510,108 C472,118 450,130 447,150" fill="none" stroke="url(#gradDown)" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- Right upward arc emerging from behind L1 lower-right rim -->
-            <path d="M810,594 C848,584 870,572 873,552" fill="none" stroke="url(#gradUp)" stroke-width="5.5" stroke-linecap="round" opacity=".26"/>
-            <path d="M810,594 C848,584 870,572 873,552" fill="none" stroke="url(#gradUp)" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- ===== SANDWICH LAYER 1 (BEHIND 3D PNG): Soft Broad Arc Tails Emerging from Behind L3/L2 ===== -->
+          <g class="iso-back-arcs" pointer-events="none">
+            <!-- Left L3->L2 soft broad ribbon tail tucked behind L3 left rim -->
+            <path d="M474,280 C456,286 444,296 440,312 L454,316 C458,303 468,295 480,290 Z" fill="#818CF8" opacity=".10"/>
+            <!-- Right L2->L3 soft broad ribbon tail tucked behind L2 right rim -->
+            <path d="M846,426 C864,420 876,410 880,394 L866,390 C862,403 852,411 840,416 Z" fill="#2DD4BF" opacity=".10"/>
           </g>
 
           <!-- ===== SANDWICH LAYER 2 (MIDDLE): Untouched Lossless Transparent 3D Crystal Stack ===== -->
           <image x="453.7" y="10" width="412.6" height="660" href="assets/arch-3d-stack.png?v=2" preserveAspectRatio="xMidYMid meet"/>
 
-          <!-- ===== SANDWICH LAYER 3 (IN FRONT OF 3D PNG): Holographic Orbital Ribbons & Inter-Layer Flows ===== -->
-          <g class="iso-front-flows" pointer-events="none">
-            <!-- LEFT OUTER ORBITAL CASCADE (L4 -> L3 -> L2 -> L1: Top-Down Execution) -->
-            <path d="M447,150 C442,235 442,475 447,550 C449,572 468,586 496,593" fill="none" stroke="url(#gradDown)" stroke-width="6.5" stroke-linecap="round" opacity=".18" filter="url(#arcGlow)"/>
-            <path d="M447,150 C442,235 442,475 447,550 C449,572 468,586 496,593" fill="none" stroke="url(#gradDown)" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrTeal)"/>
-            <path d="M447,150 C442,235 442,475 447,550 C449,572 468,586 490,591" fill="none" stroke="#FFFFFF" stroke-width=".85" stroke-linecap="round" opacity=".52"/>
-            <!-- Subtle inward branch taps into L3 & L2 rims + directional chevrons -->
-            <path d="M443.5,279.7 L456,279.7" fill="none" stroke="#6366F1" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
-            <circle cx="443.5" cy="279.7" r="2.8" fill="#6366F1" stroke="#FFFFFF" stroke-width="1"/>
-            <path d="M443.5,426.2 L456,426.2" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
-            <circle cx="443.5" cy="426.2" r="2.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
-            <path d="M440.5,208 L444.2,214 L447.9,208" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
-            <path d="M440.5,351 L444.2,357 L447.9,351" fill="none" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
-            <path d="M440.5,494 L444.2,500 L447.9,494" fill="none" stroke="#0EA5E9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+          <!-- ===== SANDWICH LAYER 3 (IN FRONT OF 3D PNG): Broad, Airy, Soft-Translucent Semantic Arrows ===== -->
+          <g class="iso-front-flows" pointer-events="none" filter="url(#softRibGlow)">
+            <!-- 1) L4 -> L3: Single Broad Downward Soft Gradient Arrow (Strategic Direction) -->
+            <path d="M645,198 L675,198 L675,216 L689,216 Q692,216 690,219 L662,240 Q660,242 658,240 L630,219 Q628,216 631,216 L645,216 Z" fill="url(#ribL4L3)"/>
 
-            <!-- RIGHT OUTER ORBITAL FEEDBACK (L1 -> L2 -> L3 -> L4: Bottom-Up Validation) -->
-            <path d="M873,552 C878,465 878,225 873,150 C871,128 852,114 824,107" fill="none" stroke="url(#gradUp)" stroke-width="6.5" stroke-linecap="round" opacity=".18" filter="url(#arcGlow)"/>
-            <path d="M873,552 C878,465 878,225 873,150 C871,128 852,114 824,107" fill="none" stroke="url(#gradUp)" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrViolet)"/>
-            <path d="M873,552 C878,465 878,225 873,150 C871,128 852,114 830,109" fill="none" stroke="#FFFFFF" stroke-width=".85" stroke-linecap="round" opacity=".52"/>
-            <!-- Subtle inward branch taps + upward chevrons -->
-            <path d="M864,426.2 L876.5,426.2" fill="none" stroke="#0EA5E9" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
-            <circle cx="876.5" cy="426.2" r="2.8" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1"/>
-            <path d="M864,279.7 L876.5,279.7" fill="none" stroke="#6366F1" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
-            <circle cx="876.5" cy="279.7" r="2.8" fill="#6366F1" stroke="#FFFFFF" stroke-width="1"/>
-            <path d="M872.1,498 L875.8,492 L879.5,498" fill="none" stroke="#14B8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
-            <path d="M872.1,355 L875.8,349 L879.5,355" fill="none" stroke="#0EA5E9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
-            <path d="M872.1,212 L875.8,206 L879.5,212" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+            <!-- 2) L3 <-> L2: Pair of Broad Curved Soft Gradient Ribbons Hugging Left & Right (Live Bidirectional Harness) -->
+            <!-- Left Broad Curve (L3 -> L2 Downward: Agent invokes 5 Ecosystem Standards) -->
+            <path d="M454,292 C434,328 434,376 452,404 L444,410 Q441,412 444,414 L471,422 Q474,423 473,419 L472,391 Q472,388 469,390 L463,395 C450,372 450,331 466,299 Z" fill="url(#ribL3L2Down)"/>
+            <!-- Right Broad Curve (L2 -> L3 Upward: Real-Machine Feedback & Context Back to Agent) -->
+            <path d="M866,414 C886,378 886,330 868,302 L876,296 Q879,294 876,292 L849,284 Q846,283 847,287 L848,315 Q848,318 851,316 L857,311 C870,334 870,375 854,407 Z" fill="url(#ribL2L3Up)"/>
 
-            <!-- INTER-LAYER LUMINOUS DIRECTIONAL FLOWS (aligned to existing pale vertical beams) -->
-            <!-- L4 -> L3: Strategic direction into Harness UX -->
-            <line x1="600" y1="205" x2="600" y2="229" stroke="url(#streamIndigo)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrIndigo)" opacity=".82"/>
-            <line x1="720" y1="205" x2="720" y2="229" stroke="url(#streamIndigo)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrIndigo)" opacity=".82"/>
-            <!-- L3 <-> L2: Bidirectional Agent Invocation & Ecosystem Context -->
-            <line x1="598" y1="348" x2="598" y2="375" stroke="url(#streamIndigo)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrIndigo)" opacity=".85"/>
-            <line x1="722" y1="377" x2="722" y2="350" stroke="url(#streamCyanUp)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrCyan)" opacity=".85"/>
-            <!-- L2 <-> L1: Telemetry/Trace Down & Empirical Validation Up -->
-            <line x1="538" y1="494" x2="538" y2="520" stroke="url(#streamTealDown)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrTeal)" opacity=".85"/>
-            <line x1="782" y1="522" x2="782" y2="496" stroke="url(#streamTealUp)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrCyan)" opacity=".85"/>
+            <!-- 3) L2 -> L1: Single Broad Downward Soft Convergence Arrow (Empirical Trace & Validation Foundation) -->
+            <path d="M645,486 L675,486 L675,504 L689,504 Q692,504 690,507 L662,528 Q660,530 658,528 L630,507 Q628,504 631,504 L645,504 Z" fill="url(#ribL2L1)"/>
           </g>
 
           <!-- ===== OUTER DASHED REUSE FEEDBACK LOOP (Crisp Vector on Gray) ===== -->
@@ -807,7 +764,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="42" y="141" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">04</text>
             <text x="78" y="142" fill="#0F172A" font-size="20" font-weight="800">L4 战略与范式层（定方向）</text>
             <text x="78" y="167" fill="#475569" font-size="14" font-weight="500">AI-Native 时代的用户与生态变迁</text>
-            <path d="M432,92 Q418,92 418,106 L418,132 Q418,144 404,144 Q418,144 418,156 L418,184 Q418,198 432,198" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M424,92 Q412,92 412,106 L412,132 Q412,144 400,144 Q412,144 412,156 L412,184 Q412,198 424,198" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
 
             <!-- Harmonized Violet-Indigo Labels INSIDE L4 -->
             <text x="564" y="84" text-anchor="middle" fill="#635B88" font-size="11.2" font-weight="600" class="iso-lbl-halo-soft">领域深度</text>
@@ -816,7 +773,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="764" y="142" text-anchor="middle" fill="#312E81" font-size="11.8" font-weight="700" class="iso-lbl-halo">开放原子底座</text>
             <text x="0" y="0" text-anchor="middle" fill="#635B88" font-size="10.8" font-weight="600" class="iso-lbl-halo-soft" transform="translate(546,204) rotate(26)">AI 编排度</text>
 
-            <line x1="886" y1="144" x2="916" y2="144" stroke="#8A94A6" stroke-width="1.6"/>
+            <line x1="894" y1="144" x2="918" y2="144" stroke="#8A94A6" stroke-width="1.6"/>
             <circle cx="914" cy="144" r="3.8" fill="#64748B"/>
             <text x="930" y="140" fill="#1E293B" font-size="14.5" font-weight="600">指导 B 端与开发者产品线体验战略转型，避免封</text>
             <text x="930" y="162" fill="#1E293B" font-size="14.5" font-weight="600">闭外壳。</text>
@@ -828,7 +785,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="42" y="281" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">03</text>
             <text x="78" y="282" fill="#0F172A" font-size="20" font-weight="800">L3 交互与架构层（定规范）</text>
             <text x="78" y="307" fill="#475569" font-size="14" font-weight="500">Agent 协作全生命周期交互框架（Harness UX）</text>
-            <path d="M432,232 Q418,232 418,246 L418,272 Q418,284 404,284 Q418,284 418,296 L418,324 Q418,338 432,338" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M424,232 Q412,232 412,246 L412,272 Q412,284 400,284 Q412,284 412,296 L412,324 Q412,338 424,338" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
 
             <!-- 4 Clean Frameless Color-Harmonized Labels INSIDE L3 -->
             <text x="548" y="242" text-anchor="middle" fill="#4C1D95" font-size="11.5" font-weight="700" class="iso-lbl-halo">并发监控</text>
@@ -836,7 +793,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="546" y="328" text-anchor="middle" fill="#3730A3" font-size="11.5" font-weight="700" class="iso-lbl-halo">开局纠偏</text>
             <text x="772" y="328" text-anchor="middle" fill="#115E59" font-size="11.5" font-weight="700" class="iso-lbl-halo">实证归并</text>
 
-            <line x1="886" y1="284" x2="916" y2="284" stroke="#8A94A6" stroke-width="1.6"/>
+            <line x1="894" y1="284" x2="918" y2="284" stroke="#8A94A6" stroke-width="1.6"/>
             <circle cx="914" cy="284" r="3.8" fill="#64748B"/>
             <text x="930" y="280" fill="#1E293B" font-size="14.5" font-weight="600">沉淀部门级《AI Coding / Agent 交互设计规范》，</text>
             <text x="930" y="302" fill="#1E293B" font-size="14.5" font-weight="600">复用于 IDE / CLI / Web Agent。</text>
@@ -848,7 +805,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="42" y="419" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">02</text>
             <text x="78" y="420" fill="#0F172A" font-size="20" font-weight="800">L2 生态与信息层（定标准）</text>
             <text x="78" y="445" fill="#475569" font-size="14" font-weight="500">AI-Friendly 生态体验 5 项标准</text>
-            <path d="M432,370 Q418,370 418,384 L418,410 Q418,422 404,422 Q418,422 418,434 L418,462 Q418,476 432,476" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M424,370 Q412,370 412,384 L412,410 Q412,422 400,422 Q412,422 412,434 L412,462 Q412,476 424,476" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
 
             <!-- Concise 5-Standard Anchor Labels INSIDE L2 (aligned to 5 crystal sockets) -->
             <text x="527" y="446" text-anchor="middle" fill="#293A7A" font-size="10.8" font-weight="600" class="iso-lbl-halo">轻量 CLI</text>
@@ -857,7 +814,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="721" y="484" text-anchor="middle" fill="#164E6E" font-size="10.8" font-weight="600" class="iso-lbl-halo">真机指标</text>
             <text x="788" y="446" text-anchor="middle" fill="#115868" font-size="10.8" font-weight="600" class="iso-lbl-halo">确定环境</text>
 
-            <line x1="886" y1="422" x2="916" y2="422" stroke="#8A94A6" stroke-width="1.6"/>
+            <line x1="894" y1="422" x2="918" y2="422" stroke="#8A94A6" stroke-width="1.6"/>
             <circle cx="914" cy="422" r="3.8" fill="#64748B"/>
             <text x="930" y="418" fill="#1E293B" font-size="14.5" font-weight="600">指导文档中心、开发者社区与可观测性平台的信息</text>
             <text x="930" y="440" fill="#1E293B" font-size="14.5" font-weight="600">架构重构。</text>
@@ -869,7 +826,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="42" y="558" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">01</text>
             <text x="78" y="559" fill="#0F172A" font-size="20" font-weight="800">L1 度量与方法层（定资产·核心壁垒）</text>
             <text x="78" y="584" fill="#475569" font-size="14" font-weight="500">AI 时代 UCD 体验研究与度量体系</text>
-            <path d="M432,509 Q418,509 418,523 L418,549 Q418,561 404,561 Q418,561 418,573 L418,601 Q418,615 432,615" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M424,509 Q412,509 412,523 L412,549 Q412,561 400,561 Q412,561 412,573 L412,601 Q412,615 424,615" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
 
             <!-- Concise 3-Pillar Anchor Labels INSIDE L1 -->
             <text x="556" y="568" text-anchor="middle" fill="#2A3B75" font-size="10.5" font-weight="600" class="iso-lbl-halo">双轨实证</text>
@@ -878,7 +835,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="660" y="624" text-anchor="middle" fill="#174D66" font-size="10.5" font-weight="700" class="iso-lbl-halo">根因矩阵</text>
             <text x="758" y="578" text-anchor="middle" fill="#0F5A68" font-size="10.5" font-weight="600" class="iso-lbl-halo">原则与 KPI</text>
 
-            <line x1="886" y1="561" x2="916" y2="561" stroke="#8A94A6" stroke-width="1.6"/>
+            <line x1="894" y1="561" x2="918" y2="561" stroke="#8A94A6" stroke-width="1.6"/>
             <circle cx="914" cy="561" r="3.8" fill="#64748B"/>
             <text x="930" y="557" fill="#1E293B" font-size="14.5" font-weight="600">团队核心护城河：沉淀可复用研究 Skill 与 AI 体验</text>
             <text x="930" y="579" fill="#1E293B" font-size="14.5" font-weight="600">度量标准，提升科学话语权。</text>
