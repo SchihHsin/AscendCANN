@@ -589,8 +589,14 @@ body.overview #panel,body.overview #toggle{display:none!important}
 }
 #arch .iso-lbl-halo {
   paint-order: stroke fill;
-  stroke: rgba(255,255,255,.92);
-  stroke-width: 3.5px;
+  stroke: rgba(244,247,255,.86);
+  stroke-width: 2.3px;
+  stroke-linejoin: round;
+}
+#arch .iso-lbl-halo-soft {
+  paint-order: stroke fill;
+  stroke: rgba(244,247,255,.78);
+  stroke-width: 2.0px;
   stroke-linejoin: round;
 }
 #arch .iso-hit {
@@ -654,15 +660,32 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <div class="arch-iso-card">
         <svg class="arch-iso-svg" viewBox="0 0 1320 680" xmlns="http://www.w3.org/2000/svg" font-family="HarmonyOS Sans SC, PingFang SC, Inter, -apple-system, BlinkMacSystemFont, sans-serif">
           <defs>
-            <filter id="cardSh" x="-12%" y="-18%" width="124%" height="145%">
-              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1E293B" flood-opacity=".11"/>
+            <filter id="cardSh" x="-14%" y="-20%" width="128%" height="150%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#312E81" flood-opacity=".08"/>
             </filter>
             <filter id="pillSh" x="-10%" y="-20%" width="120%" height="150%">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity=".10"/>
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#334155" flood-opacity=".09"/>
             </filter>
             <marker id="loopArrV2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
               <path d="M0,1.2 L9,5 L0,8.8 z" fill="#64748B"/>
             </marker>
+            <!-- 4 Distinct Frosted Tinted Glass Gradients for L3 Cards -->
+            <linearGradient id="l3c1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EEF0FF" stop-opacity=".82"/>
+              <stop offset="100%" stop-color="#E2E6FF" stop-opacity=".68"/>
+            </linearGradient>
+            <linearGradient id="l3c2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F5EEFF" stop-opacity=".82"/>
+              <stop offset="100%" stop-color="#EAE2FF" stop-opacity=".68"/>
+            </linearGradient>
+            <linearGradient id="l3c3" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EAF4FF" stop-opacity=".82"/>
+              <stop offset="100%" stop-color="#DCF0FF" stop-opacity=".68"/>
+            </linearGradient>
+            <linearGradient id="l3c4" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E6FBF7" stop-opacity=".82"/>
+              <stop offset="100%" stop-color="#DCF5FC" stop-opacity=".68"/>
+            </linearGradient>
           </defs>
 
           <!-- ===== BASE LAYER: Lossless Transparent No-Text 3D Crystal Stack ===== -->
@@ -672,113 +695,105 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <path d="M756,612 L756,642 Q756,654 770,654 L908,654" fill="none" stroke="#7C8698" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#loopArrV2)"/>
           <path d="M1222,654 L1272,654 Q1286,654 1286,640 L1286,158 Q1286,144 1272,144 L1246,144" fill="none" stroke="#7C8698" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#loopArrV2)"/>
           <g filter="url(#pillSh)">
-            <rect x="914" y="639" width="308" height="30" rx="15" fill="rgba(255,255,255,.94)" stroke="#94A3B8" stroke-width="1.2"/>
+            <rect x="914" y="639" width="308" height="30" rx="15" fill="rgba(248,250,255,.92)" stroke="#94A3B8" stroke-width="1.15"/>
             <text x="1068" y="658.5" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="800" letter-spacing=".02em">CROSS-BUSINESS REUSE LOOP · 跨业务持续复用闭环</text>
           </g>
 
-          <!-- ==================== L4 战略与范式层 (y ≈ 144) ==================== -->
+          <!-- ==================== L4 战略与范式层 (Violet-Indigo Palette) ==================== -->
           <g class="iso-hit" data-go="p06b">
-            <!-- Left Badge + Title -->
             <rect x="18" y="122" width="48" height="28" rx="7" fill="#9333EA"/>
             <text x="42" y="141" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">04</text>
             <text x="78" y="142" fill="#0F172A" font-size="20" font-weight="800">L4 战略与范式层（定方向）</text>
             <text x="78" y="167" fill="#475569" font-size="14" font-weight="500">AI-Native 时代的用户与生态变迁</text>
-            <!-- Left Curly Brace -->
             <path d="M442,92 Q428,92 428,106 L428,132 Q428,144 414,144 Q428,144 428,156 L428,184 Q428,198 442,198" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
 
-            <!-- Vector Labels INSIDE 3D L4 Layer -->
-            <text x="564" y="84" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700" class="iso-lbl-halo">领域深度</text>
-            <text x="660" y="92" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="800" class="iso-lbl-halo">AI 默认入口</text>
-            <text x="556" y="137" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="600" class="iso-lbl-halo">封闭全家桶</text>
-            <text x="764" y="142" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="800" class="iso-lbl-halo">开放原子底座</text>
-            <text x="0" y="0" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" class="iso-lbl-halo" transform="translate(546,204) rotate(26)">AI 编排度</text>
+            <!-- Harmonized Violet-Indigo Labels INSIDE L4 -->
+            <text x="564" y="84" text-anchor="middle" fill="#635B88" font-size="11.2" font-weight="600" class="iso-lbl-halo-soft">领域深度</text>
+            <text x="660" y="92" text-anchor="middle" fill="#3B1E7A" font-size="12.2" font-weight="800" class="iso-lbl-halo">AI 默认入口</text>
+            <text x="556" y="137" text-anchor="middle" fill="#828BA1" font-size="11.2" font-weight="500" class="iso-lbl-halo-soft">封闭全家桶</text>
+            <text x="764" y="142" text-anchor="middle" fill="#312E81" font-size="11.8" font-weight="700" class="iso-lbl-halo">开放原子底座</text>
+            <text x="0" y="0" text-anchor="middle" fill="#635B88" font-size="10.8" font-weight="600" class="iso-lbl-halo-soft" transform="translate(546,204) rotate(26)">AI 编排度</text>
 
-            <!-- Right Leader + Text -->
             <line x1="872" y1="144" x2="914" y2="144" stroke="#8A94A6" stroke-width="1.6"/>
             <circle cx="914" cy="144" r="3.8" fill="#64748B"/>
             <text x="930" y="140" fill="#1E293B" font-size="14.5" font-weight="600">指导 B 端与开发者产品线体验战略转型，避免封</text>
             <text x="930" y="162" fill="#1E293B" font-size="14.5" font-weight="600">闭外壳。</text>
           </g>
 
-          <!-- ==================== L3 交互与架构层 (y ≈ 284) ==================== -->
+          <!-- ==================== L3 交互与架构层 (4 Distinct Tinted Frosted Cards) ==================== -->
           <g class="iso-hit" data-go="p12">
-            <!-- Left Badge + Title -->
             <rect x="18" y="262" width="48" height="28" rx="7" fill="#4F46E5"/>
             <text x="42" y="281" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">03</text>
             <text x="78" y="282" fill="#0F172A" font-size="20" font-weight="800">L3 交互与架构层（定规范）</text>
             <text x="78" y="307" fill="#475569" font-size="14" font-weight="500">Agent 协作全生命周期交互框架（Harness UX）</text>
-            <!-- Left Curly Brace -->
             <path d="M442,232 Q428,232 428,246 L428,272 Q428,284 414,284 Q428,284 428,296 L428,324 Q428,338 442,338" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
 
-            <!-- 4 Crisp Vector Glass Cards INSIDE 3D L3 Layer -->
+            <!-- 4 Distinct Frosted Tinted Glass Cards matching 3D Crystal Spectrum -->
             <g filter="url(#cardSh)">
-              <rect x="502" y="218" width="98" height="38" rx="8" fill="rgba(255,255,255,.94)" stroke="#C7D2FE" stroke-width="1.1"/>
-              <text x="551" y="235" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">② 并发监控</text>
-              <text x="551" y="249" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="500">多任务状态坞</text>
+              <!-- ② 并发监控 (Soft Violet Glass) -->
+              <rect x="506" y="220" width="92" height="35" rx="9" fill="url(#l3c2)" stroke="rgba(167,139,250,.48)" stroke-width="1"/>
+              <text x="552" y="236" text-anchor="middle" fill="#4C1D95" font-size="11.2" font-weight="700">② 并发监控</text>
+              <text x="552" y="249" text-anchor="middle" fill="#6D5B97" font-size="9.2" font-weight="500">多任务状态坞</text>
 
-              <rect x="718" y="218" width="102" height="38" rx="8" fill="rgba(255,255,255,.94)" stroke="#C7D2FE" stroke-width="1.1"/>
-              <text x="769" y="235" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">③ 上下文记忆</text>
-              <text x="769" y="249" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="500">结构化 Handoff</text>
+              <!-- ③ 上下文记忆 (Soft Ice-Blue Glass) -->
+              <rect x="720" y="220" width="98" height="35" rx="9" fill="url(#l3c3)" stroke="rgba(96,165,250,.48)" stroke-width="1"/>
+              <text x="769" y="236" text-anchor="middle" fill="#1E40AF" font-size="11.2" font-weight="700">③ 上下文记忆</text>
+              <text x="769" y="249" text-anchor="middle" fill="#4A6B9C" font-size="9.2" font-weight="500">结构化 Handoff</text>
 
-              <rect x="498" y="308" width="104" height="38" rx="8" fill="rgba(255,255,255,.94)" stroke="#A5B4FC" stroke-width="1.1"/>
-              <text x="550" y="325" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">① 开局引导</text>
-              <text x="550" y="339" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="500">动态纠偏 Steering</text>
+              <!-- ① 开局引导 (Soft Indigo Glass) -->
+              <rect x="502" y="309" width="98" height="35" rx="9" fill="url(#l3c1)" stroke="rgba(129,140,248,.48)" stroke-width="1"/>
+              <text x="551" y="325" text-anchor="middle" fill="#3730A3" font-size="11.2" font-weight="700">① 开局引导</text>
+              <text x="551" y="338" text-anchor="middle" fill="#5A6296" font-size="9.2" font-weight="500">动态纠偏 Steering</text>
 
-              <rect x="718" y="308" width="102" height="38" rx="8" fill="rgba(255,255,255,.94)" stroke="#99F6E4" stroke-width="1.1"/>
-              <text x="769" y="325" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">④ 验收归并</text>
-              <text x="769" y="339" text-anchor="middle" fill="#64748B" font-size="9.5" font-weight="500">Diff / 真机跑分</text>
+              <!-- ④ 验收归并 (Soft Mint-Teal Glass) -->
+              <rect x="720" y="309" width="98" height="35" rx="9" fill="url(#l3c4)" stroke="rgba(45,212,191,.48)" stroke-width="1"/>
+              <text x="769" y="325" text-anchor="middle" fill="#115E59" font-size="11.2" font-weight="700">④ 验收归并</text>
+              <text x="769" y="338" text-anchor="middle" fill="#3F7B78" font-size="9.2" font-weight="500">Diff / 真机跑分</text>
             </g>
 
-            <!-- Right Leader + Text -->
             <line x1="872" y1="284" x2="914" y2="284" stroke="#8A94A6" stroke-width="1.6"/>
             <circle cx="914" cy="284" r="3.8" fill="#64748B"/>
             <text x="930" y="280" fill="#1E293B" font-size="14.5" font-weight="600">沉淀部门级《AI Coding / Agent 交互设计规范》，</text>
             <text x="930" y="302" fill="#1E293B" font-size="14.5" font-weight="600">复用于 IDE / CLI / Web Agent。</text>
           </g>
 
-          <!-- ==================== L2 生态与信息层 (y ≈ 422) ==================== -->
+          <!-- ==================== L2 生态与信息层 (Ice-Blue to Cyan-Teal Palette) ==================== -->
           <g class="iso-hit" data-go="p16">
-            <!-- Left Badge + Title -->
             <rect x="18" y="400" width="48" height="28" rx="7" fill="#2563EB"/>
             <text x="42" y="419" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">02</text>
             <text x="78" y="420" fill="#0F172A" font-size="20" font-weight="800">L2 生态与信息层（定标准）</text>
             <text x="78" y="445" fill="#475569" font-size="14" font-weight="500">AI-Friendly 生态体验 5 项标准</text>
-            <!-- Left Curly Brace -->
             <path d="M442,370 Q428,370 428,384 L428,410 Q428,422 414,422 Q428,422 428,434 L428,462 Q428,476 442,476" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
 
-            <!-- 5 Crisp Vector Labels INSIDE 3D L2 Layer -->
-            <text x="536" y="424" text-anchor="middle" fill="#0F172A" font-size="10.2" font-weight="700" class="iso-lbl-halo">CLI &gt; MCP &gt; 网页</text>
-            <text x="596" y="458" text-anchor="middle" fill="#0F172A" font-size="10.2" font-weight="700" class="iso-lbl-halo">代码资产 &gt; 文档</text>
-            <text x="660" y="416" text-anchor="middle" fill="#0F172A" font-size="10.2" font-weight="700" class="iso-lbl-halo">避坑库 &gt; 理想做法</text>
-            <text x="724" y="458" text-anchor="middle" fill="#0F172A" font-size="10.2" font-weight="700" class="iso-lbl-halo">真机指标 &gt; 图表</text>
-            <text x="784" y="424" text-anchor="middle" fill="#0F172A" font-size="10.2" font-weight="700" class="iso-lbl-halo">确定性环境 &gt; 排障</text>
-            <text x="660" y="492" text-anchor="middle" fill="#1E293B" font-size="10.2" font-weight="700" class="iso-lbl-halo">人×AI×底座画像</text>
+            <!-- Harmonized Deep-Blue/Teal Labels INSIDE L2 -->
+            <text x="536" y="425" text-anchor="middle" fill="#293A7A" font-size="10" font-weight="600" class="iso-lbl-halo">CLI &gt; MCP &gt; 网页</text>
+            <text x="596" y="458" text-anchor="middle" fill="#1E4078" font-size="10" font-weight="600" class="iso-lbl-halo">代码资产 &gt; 文档</text>
+            <text x="660" y="420" text-anchor="middle" fill="#31377A" font-size="10" font-weight="600" class="iso-lbl-halo">避坑库 &gt; 理想做法</text>
+            <text x="724" y="458" text-anchor="middle" fill="#164E6E" font-size="10" font-weight="600" class="iso-lbl-halo">真机指标 &gt; 图表</text>
+            <text x="784" y="425" text-anchor="middle" fill="#115868" font-size="10" font-weight="600" class="iso-lbl-halo">确定性环境 &gt; 排障</text>
+            <text x="660" y="493" text-anchor="middle" fill="#1B466C" font-size="10" font-weight="700" class="iso-lbl-halo">人×AI×底座画像</text>
 
-            <!-- Right Leader + Text -->
             <line x1="872" y1="422" x2="914" y2="422" stroke="#8A94A6" stroke-width="1.6"/>
             <circle cx="914" cy="422" r="3.8" fill="#64748B"/>
             <text x="930" y="418" fill="#1E293B" font-size="14.5" font-weight="600">指导文档中心、开发者社区与可观测性平台的信息</text>
             <text x="930" y="440" fill="#1E293B" font-size="14.5" font-weight="600">架构重构。</text>
           </g>
 
-          <!-- ==================== L1 度量与方法层 (y ≈ 561) ==================== -->
+          <!-- ==================== L1 度量与方法层 (Deep Cyan-Teal Palette) ==================== -->
           <g class="iso-hit" data-go="l1-1">
-            <!-- Left Badge + Title -->
             <rect x="18" y="539" width="48" height="28" rx="7" fill="#14B8A6"/>
             <text x="42" y="558" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">01</text>
             <text x="78" y="559" fill="#0F172A" font-size="20" font-weight="800">L1 度量与方法层（定资产·核心壁垒）</text>
             <text x="78" y="584" fill="#475569" font-size="14" font-weight="500">AI 时代 UCD 体验研究与度量体系</text>
-            <!-- Left Curly Brace -->
             <path d="M442,509 Q428,509 428,523 L428,549 Q428,561 414,561 Q428,561 428,573 L428,601 Q428,615 442,615" fill="none" stroke="#8A94A6" stroke-width="1.6" stroke-linecap="round"/>
 
-            <!-- Crisp Vector Labels INSIDE 3D L1 Layer -->
-            <text x="554" y="566" text-anchor="middle" fill="#0F172A" font-size="10.2" font-weight="700" class="iso-lbl-halo">过程回放 + 万级 Trace</text>
-            <text x="625" y="606" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" class="iso-lbl-halo">x</text>
-            <text x="696" y="606" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" class="iso-lbl-halo">y</text>
-            <text x="660" y="624" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800" class="iso-lbl-halo">阶段×三层根因矩阵</text>
-            <text x="760" y="576" text-anchor="middle" fill="#0F172A" font-size="10.2" font-weight="700" class="iso-lbl-halo">Do/Don&apos;t → 原型与 KPI</text>
+            <!-- Harmonized Deep-Indigo/Cyan Labels INSIDE L1 -->
+            <text x="554" y="566" text-anchor="middle" fill="#2A3B75" font-size="10" font-weight="600" class="iso-lbl-halo">过程回放 + 万级 Trace</text>
+            <text x="625" y="606" text-anchor="middle" fill="#56748E" font-size="10.2" font-weight="600" class="iso-lbl-halo-soft">x</text>
+            <text x="696" y="606" text-anchor="middle" fill="#56748E" font-size="10.2" font-weight="600" class="iso-lbl-halo-soft">y</text>
+            <text x="660" y="624" text-anchor="middle" fill="#174D66" font-size="10.2" font-weight="700" class="iso-lbl-halo">阶段×三层根因矩阵</text>
+            <text x="760" y="576" text-anchor="middle" fill="#0F5A68" font-size="10" font-weight="600" class="iso-lbl-halo">Do/Don&apos;t → 原型与 KPI</text>
 
-            <!-- Right Leader + Text -->
             <line x1="872" y1="561" x2="914" y2="561" stroke="#8A94A6" stroke-width="1.6"/>
             <circle cx="914" cy="561" r="3.8" fill="#64748B"/>
             <text x="930" y="557" fill="#1E293B" font-size="14.5" font-weight="600">团队核心护城河：沉淀可复用研究 Skill 与 AI 体验</text>
