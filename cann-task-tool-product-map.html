@@ -74,7 +74,7 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
   </div>
 
   <div class="canvas">
-    <svg id="archSvg" viewBox="0 0 1600 772" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+    <svg id="archSvg" viewBox="0 0 1600 716" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
       <defs>
         <filter id="ds" x="-6%" y="-8%" width="112%" height="122%">
           <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E2846" flood-opacity="0.09"/>
@@ -180,10 +180,10 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       <text x="48" y="468" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800">或NaN</text>
       <text x="48" y="488" text-anchor="middle" fill="#9F1239" font-size="10">回退查</text>
 
-      <!-- 绿色回流环 -->
+      <!-- 绿色回流环（就地融入 27·RSI 自闭环徽标） -->
       <path d="M 210 652 L 210 684 L 78 684 L 78 190 L 98 190" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arGreen)"/>
-      <rect x="60" y="671" width="128" height="24" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
-      <text x="124" y="687" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">✓ 达标回流知识/Skill</text>
+      <rect x="44" y="670" width="174" height="25" rx="12.5" fill="#ECFDF5" stroke="#6EE7B7"/>
+      <text x="131" y="687" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">✓ 27·RSI 自闭环：达标回流</text>
 
       <!-- Step 1 -->
       <g class="node" data-id="S1" data-scenes="challenge industrial" filter="url(#ds)">
@@ -207,11 +207,13 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       <rect x="386" y="200" width="166" height="26" rx="7" fill="#EEF2FF" stroke="#C7D2FE"/>
       <text x="469" y="217" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="700">80→100%：源码 / 错例库</text>
 
-      <!-- Step 3 -->
+      <!-- Step 3（右上角轻贴 27·万卡支撑） -->
       <g class="node" data-id="S3" data-scenes="challenge industrial" filter="url(#ds)">
         <rect x="106" y="256" width="220" height="64" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
         <text x="216" y="284" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">3. 采集数据与定位瓶颈</text>
         <text x="216" y="304" text-anchor="middle" fill="#64748B" font-size="11">慢卡/热点算子 · 精度/NaN 根因</text>
+        <rect x="252" y="246" width="66" height="18" rx="9" fill="#FFE4E6" stroke="#FDA4AF"/>
+        <text x="285" y="259" text-anchor="middle" fill="#BE123C" font-size="9.5" font-weight="800">27·万卡</text>
         <circle cx="326" cy="288" r="4.5" fill="#2563EB"/>
       </g>
 
@@ -283,8 +285,10 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       <g class="node" data-id="T5" data-scenes="industrial" filter="url(#ds)">
         <rect x="676" y="436" width="280" height="66" rx="13" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
         <circle cx="676" cy="468" r="4.5" fill="#D97706"/><circle cx="956" cy="468" r="4.5" fill="#D97706"/>
-        <text x="816" y="464" text-anchor="middle" fill="#B45309" font-size="14" font-weight="800">仿真建模沙箱（2027 重点）</text>
+        <text x="816" y="464" text-anchor="middle" fill="#B45309" font-size="14" font-weight="800">仿真建模沙箱</text>
         <text x="816" y="485" text-anchor="middle" fill="#92400E" font-size="11.5">内存/并行/算子仿真，预判方案收益</text>
+        <rect x="876" y="426" width="70" height="18" rx="9" fill="#FEF3C7" stroke="#F59E0B"/>
+        <text x="911" y="439" text-anchor="middle" fill="#B45309" font-size="9.5" font-weight="800">27·仿真</text>
       </g>
 
       <g class="node" data-id="T6" data-scenes="challenge industrial" filter="url(#ds)">
@@ -331,14 +335,18 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
         <rect x="1086" y="240" width="470" height="34" rx="9" fill="#FFFFFF" stroke="#A5F3FC"/>
         <circle cx="1086" cy="257" r="4" fill="#0E7490"/>
         <text x="1100" y="262" fill="#0E7490" font-size="12.5" font-weight="800">msProf &amp; 算子探针</text>
-        <text x="1226" y="262" fill="#334155" font-size="11.5">二十万卡轻量化采集 · 算子指标外露与微基准探针</text>
+        <text x="1224" y="262" fill="#334155" font-size="11.5">二十万卡轻量化采集 · 指标外露</text>
+        <rect x="1484" y="248" width="64" height="18" rx="9" fill="#FFE4E6" stroke="#FDA4AF"/>
+        <text x="1516" y="260" text-anchor="middle" fill="#BE123C" font-size="9.5" font-weight="800">27·万卡</text>
       </g>
 
       <g class="node" data-id="P_MSPROBE" data-scenes="industrial" filter="url(#ds)">
         <rect x="1086" y="282" width="470" height="34" rx="9" fill="#FFFFFF" stroke="#A5F3FC"/>
         <circle cx="1086" cy="299" r="4" fill="#0E7490"/>
         <text x="1100" y="304" fill="#0E7490" font-size="12.5" font-weight="800">msProbe</text>
-        <text x="1174" y="304" fill="#334155" font-size="11.5">低精对齐 / RL 一致性 / 跑飞 NaN 分层采集与定位</text>
+        <text x="1172" y="304" fill="#334155" font-size="11.5">高低精对齐 / RL 一致性 / NaN 定位</text>
+        <rect x="1484" y="290" width="64" height="18" rx="9" fill="#E0F2FE" stroke="#7DD3FC"/>
+        <text x="1516" y="302" text-anchor="middle" fill="#0369A1" font-size="9.5" font-weight="800">27·低精</text>
       </g>
 
       <g class="node" data-id="P_INSIGHT" data-scenes="challenge industrial" filter="url(#ds)">
@@ -352,7 +360,9 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
         <rect x="1086" y="366" width="470" height="34" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
         <circle cx="1086" cy="383" r="4" fill="#D97706"/>
         <text x="1100" y="388" fill="#B45309" font-size="12.5" font-weight="800">msModeling</text>
-        <text x="1194" y="388" fill="#92400E" font-size="11.5">训练内存 / 并行 / 算子仿真建模（2027 仿真重点）</text>
+        <text x="1194" y="388" fill="#92400E" font-size="11.5">训练内存 / 并行 / 算子仿真建模</text>
+        <rect x="1484" y="374" width="64" height="18" rx="9" fill="#FEF3C7" stroke="#F59E0B"/>
+        <text x="1516" y="386" text-anchor="middle" fill="#B45309" font-size="9.5" font-weight="800">27·仿真</text>
       </g>
 
       <!-- 版块 C：编程与训推框架 -->
@@ -367,7 +377,9 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
         <rect x="1086" y="482" width="470" height="34" rx="9" fill="#FFFFFF" stroke="#BFDBFE"/>
         <circle cx="1086" cy="499" r="4" fill="#2563EB"/>
         <text x="1100" y="504" fill="#1E40AF" font-size="12.5" font-weight="800">PyPTO3 · FSDP-Turbo · MindSpeed</text>
-        <text x="1328" y="504" fill="#334155" font-size="11.5">训推跨层级 E2E 与低精算子</text>
+        <text x="1326" y="504" fill="#334155" font-size="11.5">训推跨层级 E2E 与低精算子</text>
+        <rect x="1484" y="490" width="64" height="18" rx="9" fill="#E0F2FE" stroke="#7DD3FC"/>
+        <text x="1516" y="502" text-anchor="middle" fill="#0369A1" font-size="9.5" font-weight="800">27·低精</text>
       </g>
 
       <!-- 版块 D：生态 Agent 与评测平台 -->
@@ -390,22 +402,14 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
         <circle cx="1086" cy="666" r="4" fill="#059669"/>
         <text x="1100" y="671" fill="#065F46" font-size="12.5" font-weight="800">CANN Bench</text>
         <text x="1196" y="671" fill="#334155" font-size="11.5">“模型 × Skill”评测与优胜代码回流飞轮</text>
+        <rect x="1484" y="657" width="64" height="18" rx="9" fill="#FEF3C7" stroke="#FBBF24"/>
+        <text x="1516" y="669" text-anchor="middle" fill="#B45309" font-size="9.5" font-weight="800">27·RSI</text>
       </g>
-
-      <!-- ======================================================================= -->
-      <!-- 底部 2027 四大业务重点承接条                                               -->
-      <!-- ======================================================================= -->
-      <rect x="16" y="718" width="1568" height="44" rx="12" fill="#181C24"/>
-      <text x="38" y="745" fill="#94A3B8" font-size="12" font-weight="800">2027 四大重点方向：</text>
-      <text x="192" y="745" fill="#FDA4AF" font-size="12.5" font-weight="800">● 万卡支撑（msProf 轻量化 + 二十万卡分析）</text>
-      <text x="536" y="745" fill="#FDE68A" font-size="12.5" font-weight="800">● RSI（整套流程自闭环迭代与 Skill 回流）</text>
-      <text x="874" y="745" fill="#BAE6FD" font-size="12.5" font-weight="800">● 低精训练（高低精/RL 对齐 + 量化算子）</text>
-      <text x="1206" y="745" fill="#A7F3D0" font-size="12.5" font-weight="800">● 仿真建模（msModeling 先算后跑）</text>
     </svg>
   </div>
 
   <div class="foot">
-    <span><b>研发整体观：</b>右侧四大产品线构成统一底座，不存在“上篇产品/下篇产品”割裂；右上角仅用于高亮不同调研场景实际命中的产品子集。</span>
+    <span><b>研发整体观：</b>右侧四大产品线构成统一底座，右上角按业务场景高亮命中子集；节点角标 <b>27·万卡 / RSI / 低精 / 仿真</b> 为 2027 重点方向就地落点。</span>
     <span>已对齐最新 cann-usability-v2-before.html</span>
   </div>
 </section>
