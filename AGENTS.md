@@ -9890,3 +9890,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 验证：1440×900 桌面视口单页核验 `#p05`，确认零内部空腹、零裁切、零报错，且三页共享同一套 CSS 自动同步生效。
 - 保留 `cann-harness-architecture-v2.html`（含方案 C）不动，同步核对最新 `cann-usability-v2-before.html` 的三项更新口径（`CANNBot` 定位为跨平台 Infra Agent、`PyPTO` 在算子赛极限冲顶暂非首选而 `PyPTO3` 发力模型训推 E2E、`KernelBench` 升级为 `CANN Bench`）。
 - 新增独立交互式三段连线映射图 `cann-task-tool-product-map.html`：左区展现带主线、真实分支（0→80% vs 冲顶、万卡仿真预判、未达标红环回退、达标绿环回流）的开发任务流程图；中区列出过程中调用的 7 类 Harness 工具与机制；右区按上篇挑战赛 7 大载体与下篇万卡训推工具链分组，与中间工具建立清晰贝塞尔连线对应关系，支持悬停任意节点高亮完整三段链路及右上角一键切换“全景 / 上篇 / 下篇”视角。
+
+### 2026-12-17（用户画像板块间距再加宽）
+
+- 依用户要求进一步放大 `cann-usability-v2-persona.html` 中各板块间的呼吸间距：左右主区 `2vw → 3vw`、右区三层 `2.8vh → 4.2vh`、金句与协同横带 `1.15vh → 1.7vh`、特征刻度与核心诉求 `2.5vh → 3.8vh`、双栏虚线左右留白 `2vw → 2.6vw`；板块内部保持紧凑，基于上轮 1440×900 实测高度预留充裕余量无溢出。
