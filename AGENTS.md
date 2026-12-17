@@ -9852,3 +9852,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-10（排查 ascend-doc Pages 连接错误）
 
 - 用户截图中的 `PR_END_OF_FILE_ERROR` 发生在 HTTPS TLS 握手阶段。GitHub API 显示 `SchihHsin/ascend-doc` Pages 状态 `built`，2026-11-26 最新部署 workflow 成功；本机经 `127.0.0.1:7890` 代理访问 `github.com` 返回 200，但访问 `schihhsin.github.io` 在 TLS ClientHello 后被断开，未收到 HTTP 响应。当前证据指向本机代理 / 网络至 `github.io` 域名的链路问题，不能据此判断站点页面或构建故障。未改网站或页面序列，未影响 Agent 分层边界。
+
+
+### 2026-12-17（挑战赛易用性调研与精度性能研究衔接：3 版架构图对照页）
+
+- 围绕 `cann-usability-v2-before.html`（20 场挑战赛易用性调研）与 `精度与性能场景用户研究/精度与性能场景研究汇报_V1.0.pptx`（14 位一线支撑与万卡训练专家研究）的衔接，用户确认采用方案 A（双样本互证式：“高校先锋 × 工业实战”），并要求先做出三种架构图视觉形态对照、同时讨论挑战赛报告整体是否从“按 7 大产品载体组织”改为“按架构抽象层级组织”。
+- 新增独立对照页 `cann-architecture-options.html`（未改动 `cann-usability-v2-before.html` 原稿），以 `report-ppt-skill` 视觉体系呈现 3 种 16:9 架构图方案：① 四层横向叠层 + 右侧回流飞轮；② 三端中枢图（延续 `p07b` 开发者×AI 中介 ↔ CANN 开放底座四支柱）；③ 端到端双轨任务流水线（4 阶段 × 人机双轨）。三版均同步映射挑战赛 7 大载体与精度/性能场景延伸落点，供用户直接对比选型。
