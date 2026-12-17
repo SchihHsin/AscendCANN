@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>流程与产品映射图 · 3 套视觉样式方案对照</title>
+  <style>
+:root{
+  --fs-h1:clamp(19px,1.55vw,26px);
+  --fs-sm:clamp(11.5px,.8vw,13.5px);
+  --fs-xs:clamp(10px,.68vw,11.5px);
+  --paper:#E9EBEE;
+  --ink:#16191e; --ink-2:#525965; --ink-3:#868f9c;
+  --g-ink:linear-gradient(140deg,#22262F,#14171C);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-x:hidden;background:#0c0a0b}
+body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
+  font-family:'HarmonyOS Sans SC','Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+#deck{position:relative;width:100vw;display:block}
+.slide{position:relative;width:100vw;height:100vh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;
+  padding:2.8vh 3vw 2.2vh;display:flex;flex-direction:column;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cpath d='M0 320 C 380 250 760 330 1080 195 C 1280 140 1380 185 1440 130 L1440 480 L0 480 Z' fill='%237e8696' fill-opacity='0.07'/%3E%3Cpath d='M0 372 C 430 305 820 405 1180 245 C 1340 198 1402 240 1440 190 L1440 480 L0 480 Z' fill='%23949bab' fill-opacity='0.08'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(120,128,145,.05),transparent 50%);
+  background-position:bottom center,0 0;background-size:100% 50%,100% 100%;background-repeat:no-repeat,no-repeat}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5vw;flex:0 0 auto;margin-bottom:.9vh}
+.head-l{display:flex;flex-direction:column-reverse;gap:.3vh;min-width:0}
+.ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.18;color:var(--ink)}
+.subttl{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2);display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;background:rgba(91,91,214,.12);color:#5B5BD6}
+.chip.dark{background:rgba(24,28,36,.12);color:#181C24}
+.chip.slate{background:rgba(71,85,105,.13);color:#334155}
+
+.head-r{display:flex;align-items:center;gap:.6vw;flex:0 0 auto}
+.pill-bar{display:flex;align-items:center;gap:4px;padding:.35vh .4vw;border:1px solid rgba(127,137,157,.24);border-radius:999px;background:rgba(255,255,255,.78)}
+.pill-bar a,.pill-bar button{text-decoration:none;border:0;background:transparent;cursor:pointer;padding:.36vh .74vw;border-radius:999px;
+  font:700 var(--fs-xs)/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;color:var(--ink-2);white-space:nowrap;transition:all .15s}
+.pill-bar a:hover:not(.active),.pill-bar button:hover:not(.active){background:rgba(15,23,42,.06);color:var(--ink)}
+.pill-bar a.active,.pill-bar button.active{background:var(--g-ink);color:#fff}
+
+.canvas{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.canvas svg{width:100%;height:100%;max-height:100%;display:block}
+
+/* 通用交互高亮 */
+.node{cursor:pointer;transition:opacity .2s ease}
+.wire{transition:opacity .2s ease,stroke-width .2s ease,stroke .2s ease}
+svg.has-focus .node{opacity:.2}
+svg.has-focus .wire{opacity:.06}
+svg.has-focus .node.lit{opacity:1}
+svg.has-focus .wire.lit{opacity:.95;stroke-width:3px}
+svg.scope-challenge .node.dim-c,svg.scope-challenge .wire.dim-c{opacity:.14}
+svg.scope-industrial .node.dim-i,svg.scope-industrial .wire.dim-i{opacity:.14}
+  </style>
+</head>
+<body>
+<div id="deck">
+
+  <!-- ==================== 样式方案 A：开放画布 + 同色系柔光叠色 ==================== -->
+  <section id="styleA" class="slide">
+    <div class="head">
+      <div class="head-l">
+        <div class="ttl">样式 A · 开放画布 + 同色系柔光叠色（与第 1 页完全同源）</div>
+        <div class="subttl">
+          <span class="chip">方案 A / 3 · 推荐</span>
+          <span>拆掉三栏外层大套娃框；全部节点改用柔和同色系浅底 + 实心主题色圆章图标，告别刺眼纯白</span>
+        </div>
+      </div>
+      <div class="head-r">
+        <div class="pill-bar scope-bar" data-target="svgA">
+          <button class="active" data-scope="all">完整矩阵</button>
+          <button data-scope="challenge">单算子挑战赛</button>
+          <button data-scope="industrial">万卡精度与性能</button>
+        </div>
+        <div class="pill-bar">
+          <a href="#styleA" class="active">A · 柔光叠色</a>
+          <a href="#styleB">B · 深色中枢</a>
+          <a href="#styleC">C · 极简灰调</a>
+        </div>
+      </div>
+    </div>
+    <div class="canvas"><svg id="svgA" viewBox="0 0 1600 712" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  </section>
+
+  <!-- ==================== 样式方案 B：深色中枢工具柱 + 轻磨砂双翼 ==================== -->
+  <section id="styleB" class="slide">
+    <div class="head">
+      <div class="head-l">
+        <div class="ttl">样式 B · 深色中枢工具柱 + 轻柔磨砂双翼（突出 Harness 核心枢纽）</div>
+        <div class="subttl">
+          <span class="chip dark">方案 B / 3</span>
+          <span>去掉左右大外框，将中间「Harness 工具列」做成深空灰黑中枢柱，左右任务流与产品矩阵柔和承接</span>
+        </div>
+      </div>
+      <div class="head-r">
+        <div class="pill-bar scope-bar" data-target="svgB">
+          <button class="active" data-scope="all">完整矩阵</button>
+          <button data-scope="challenge">单算子挑战赛</button>
+          <button data-scope="industrial">万卡精度与性能</button>
+        </div>
+        <div class="pill-bar">
+          <a href="#styleA">A · 柔光叠色</a>
+          <a href="#styleB" class="active">B · 深色中枢</a>
+          <a href="#styleC">C · 极简灰调</a>
+        </div>
+      </div>
+    </div>
+    <div class="canvas"><svg id="svgB" viewBox="0 0 1600 712" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  </section>
+
+  <!-- ==================== 样式方案 C：极简冷灰无框 + 精准点缀色 ==================== -->
+  <section id="styleC" class="slide">
+    <div class="head">
+      <div class="head-l">
+        <div class="ttl">样式 C · 极简冷灰无框 + 精准点缀色（零套娃，Linear 级克制感）</div>
+        <div class="subttl">
+          <span class="chip slate">方案 C / 3</span>
+          <span>彻底移除所有外框与分组大框，仅靠左侧色条分组；常规节点用极柔和冷灰底，悬停时点亮主题色链路</span>
+        </div>
+      </div>
+      <div class="head-r">
+        <div class="pill-bar scope-bar" data-target="svgC">
+          <button class="active" data-scope="all">完整矩阵</button>
+          <button data-scope="challenge">单算子挑战赛</button>
+          <button data-scope="industrial">万卡精度与性能</button>
+        </div>
+        <div class="pill-bar">
+          <a href="#styleA">A · 柔光叠色</a>
+          <a href="#styleB">B · 深色中枢</a>
+          <a href="#styleC" class="active">C · 极简灰调</a>
+        </div>
+      </div>
+    </div>
+    <div class="canvas"><svg id="svgC" viewBox="0 0 1600 712" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  </section>
+
+</div>
+
+<script>
+const FONT = "'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif";
+
+// Lucide 线性图标路径
+const ICONS = {
+  plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  term: '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+  eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  code: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+  check: '<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>'
+};
+
+const TOOLS = [
+  {id:'T1', y:66,  icon:'plug',  color:'#4F46E5', tint:'#EEF2FF', border:'#C7D2FE', title:'开放入口 · MCP 协议接入', sub:'被外部强基模与客户平台直接调用', scenes:'challenge industrial'},
+  {id:'T2', y:158, icon:'book',  color:'#5B5BD6', tint:'#F3F0FF', border:'#DDD6FE', title:'Rules · Skill · 知识检索', sub:'案例 / 错例 / 底层事实 / 硬件亲和', scenes:'challenge industrial'},
+  {id:'T3', y:250, icon:'term',  color:'#0284C7', tint:'#E6F4FE', border:'#BAE6FD', title:'轻量 CLI 采集与原子探针', sub:'命令行上板、轻量化采集与指标外露', scenes:'challenge industrial'},
+  {id:'T4', y:342, icon:'eye',   color:'#0E7490', tint:'#E4F7FA', border:'#A5F3FC', title:'可视化视图 ↔ Agent 双向桥', sub:'选区发起分析、结论回跳视图与源码', scenes:'challenge industrial'},
+  {id:'T5', y:434, icon:'gauge', color:'#D97706', tint:'#FEF5DF', border:'#FCD34D', title:'仿真建模沙箱', sub:'内存/并行/算子仿真，预判方案收益', scenes:'industrial'},
+  {id:'T6', y:526, icon:'code',  color:'#7C3AED', tint:'#F3EEFF', border:'#DDD6FE', title:'多 Agent 改码 · 隔离与下探', sub:'并发调度、文件隔离、反汇编与跨层改码', scenes:'challenge industrial'},
+  {id:'T7', y:618, icon:'check', color:'#059669', tint:'#E4F8EF', border:'#A7F3D0', title:'真机 Eval · Hook · 归档回流', sub:'统一口径评测、现场保留与 RSI 沉淀', scenes:'challenge industrial'},
+];
+
+const GROUPS = [
+  {key:'A', y:58,  h:102, title:'知识与社区资产', color:'#6D28D9', bg:'#EFEAFF', border:'#DDD6FE'},
+  {key:'B', y:170, h:232, title:'调优与仿真工具链（MindStudio 家族）', color:'#0E7490', bg:'#E6F7FA', border:'#A5F3FC'},
+  {key:'C', y:412, h:106, title:'编程与训推框架（算子底座 + 训练开发部）', color:'#1D4ED8', bg:'#E8F1FF', border:'#BFDBFE'},
+  {key:'D', y:528, h:158, title:'生态 Agent 与评测平台', color:'#047857', bg:'#E4F8EF', border:'#A7F3D0'},
+];
+
+const PRODUCTS = [
+  {id:'P_LEARN',   g:'A', y:82,  h:34, name:'LearningHub', desc:'AI 可读陪跑教练 · 起步建概念与卡死兜底', nx:1196, color:'#6D28D9', tint:'#F3EEFF', border:'#DDD6FE', scenes:'challenge'},
+  {id:'P_GIT',     g:'A', y:122, h:34, name:'官网 & GitCode', desc:'AI 可检索索引 · Readme · PR 精华 · 报错样例库', nx:1208, color:'#6D28D9', tint:'#F3EEFF', border:'#DDD6FE', scenes:'challenge industrial'},
+
+  {id:'P_MSAGENT', g:'B', y:196, h:34, name:'msAgent', desc:'嵌入客户平台与 IDE · 多 Skill 调度与改码闭环', nx:1174, color:'#0E7490', tint:'#E6F7FA', border:'#A5F3FC', scenes:'industrial'},
+  {id:'P_MSPROF',  g:'B', y:238, h:34, name:'msProf & 算子探针', desc:'二十万卡轻量化采集 · 算子指标外露与微基准探针', nx:1226, color:'#0E7490', tint:'#E6F7FA', border:'#A5F3FC', scenes:'challenge industrial'},
+  {id:'P_MSPROBE', g:'B', y:280, h:34, name:'msProbe', desc:'高低精对齐 / RL 一致性 / 跑飞 NaN 分层采集与定位', nx:1174, color:'#0E7490', tint:'#E6F7FA', border:'#A5F3FC', scenes:'industrial'},
+  {id:'P_INSIGHT', g:'B', y:322, h:34, name:'msInsight 2.0', desc:'深度定位视图 · 选区与 Agent 结论双向跳转核查', nx:1198, color:'#0E7490', tint:'#E6F7FA', border:'#A5F3FC', scenes:'challenge industrial'},
+  {id:'P_MODELING',g:'B', y:364, h:34, name:'msModeling', desc:'训练内存 / 并行关系 / 模型与算子仿真建模', nx:1194, color:'#B45309', tint:'#FEF5DF', border:'#FCD34D', scenes:'industrial'},
+
+  {id:'P_ASCENDC', g:'C', y:438, h:34, name:'Ascend C / torch_npu', desc:'单算子硬件原生 · 反汇编下探与版本配套透明', nx:1246, color:'#1D4ED8', tint:'#E8F1FF', border:'#BFDBFE', scenes:'challenge'},
+  {id:'P_TRAIN',   g:'C', y:478, h:34, name:'PyPTO3 · FSDP-Turbo · MindSpeed', desc:'训推跨层级 E2E 与低精算子', nx:1328, color:'#1D4ED8', tint:'#E8F1FF', border:'#BFDBFE', scenes:'industrial'},
+
+  {id:'P_CANNBOT', g:'D', y:554, h:36, name:'CANNBot', desc:'跨平台 Infra Agent · 原子能力与两阶段 Skill 供给', nx:1178, color:'#047857', tint:'#E4F8EF', border:'#A7F3D0', scenes:'challenge'},
+  {id:'P_LAB',     g:'D', y:598, h:36, name:'CANN Lab & Judge', desc:'轻量 CLI 上板自检 · 统一口径自动化评测与 950 算力', nx:1228, color:'#047857', tint:'#E4F8EF', border:'#A7F3D0', scenes:'challenge'},
+  {id:'P_BENCH',   g:'D', y:642, h:36, name:'CANN Bench', desc:'“模型 × Skill”评测与优胜代码回流飞轮', nx:1196, color:'#047857', tint:'#E4F8EF', border:'#A7F3D0', scenes:'challenge industrial'},
+];
+
+const WIRES = [
+  // 左 -> 中
+  ['S1','T1','M 326 96 C 480 96, 540 99, 674 99','#6366F1','challenge industrial'],
+  ['S2','T2','M 326 188 C 480 188, 540 191, 674 191','#6366F1','challenge industrial'],
+  ['S3','T3','M 326 284 C 480 284, 540 283, 674 283','#0284C7','challenge industrial'],
+  ['S3','T4','M 326 296 C 490 296, 540 375, 674 375','#0E7490','challenge industrial'],
+  ['S4','T5','M 548 396 C 600 396, 622 467, 674 467','#D97706','industrial'],
+  ['S4','T6','M 326 396 C 480 396, 540 553, 674 553','#7C3AED','challenge industrial'],
+  ['S5','T6','M 326 504 C 480 504, 540 561, 674 561','#7C3AED','challenge industrial'],
+  ['S6','T7','M 326 612 C 480 612, 540 651, 674 651','#059669','challenge industrial'],
+  // 中 -> 右
+  ['T2','P_LEARN','M 956 185 C 1014 185, 1024 99, 1086 99','#7C3AED','challenge'],
+  ['T2','P_GIT','M 956 195 C 1014 195, 1024 139, 1086 139','#7C3AED','challenge industrial'],
+  ['T1','P_MSAGENT','M 956 97 C 1018 97, 1024 213, 1086 213','#0E7490','industrial'],
+  ['T6','P_MSAGENT','M 956 545 C 1028 545, 1032 221, 1086 221','#0E7490','industrial'],
+  ['T3','P_MSPROF','M 956 279 C 1014 279, 1024 255, 1086 255','#0E7490','challenge industrial'],
+  ['T3','P_MSPROBE','M 956 291 C 1014 291, 1024 297, 1086 297','#0E7490','industrial'],
+  ['T7','P_MSPROBE','M 956 639 C 1032 639, 1036 305, 1086 305','#0E7490','industrial'],
+  ['T4','P_INSIGHT','M 956 375 C 1014 375, 1024 339, 1086 339','#0E7490','challenge industrial'],
+  ['T5','P_MODELING','M 956 467 C 1014 467, 1024 381, 1086 381','#D97706','industrial'],
+  ['T6','P_ASCENDC','M 956 553 C 1014 553, 1024 455, 1086 455','#2563EB','challenge'],
+  ['T6','P_TRAIN','M 956 563 C 1014 563, 1024 495, 1086 495','#2563EB','industrial'],
+  ['T1','P_CANNBOT','M 956 107 C 1038 107, 1042 570, 1086 570','#059669','challenge'],
+  ['T2','P_CANNBOT','M 956 203 C 1034 203, 1038 578, 1086 578','#059669','challenge'],
+  ['T3','P_LAB','M 956 299 C 1030 299, 1034 614, 1086 614','#059669','challenge'],
+  ['T7','P_LAB','M 956 649 C 1014 649, 1024 620, 1086 620','#059669','challenge'],
+  ['T7','P_BENCH','M 956 659 C 1014 659, 1024 660, 1086 660','#059669','challenge industrial'],
+];
+
+function renderMap(svgId, theme) {
+  const svg = document.getElementById(svgId);
+  const isA = theme === 'A';
+  const isB = theme === 'B';
+  const isC = theme === 'C';
+
+  let out = `
+  <defs>
+    <filter id="sh_${theme}" x="-6%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E2846" flood-opacity="${isC ? '0.05' : '0.09'}"/>
+    </filter>
+    <marker id="arF_${theme}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+    <marker id="arR_${theme}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/></marker>
+    <marker id="arG_${theme}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+  </defs>`;
+
+  // 1. 顶部三栏轻量栏标（彻底去掉三栏套娃大框；仅方案 B 保留中间深色中枢柱）
+  out += `
+    <text x="26" y="34" fill="#16191E" font-family="${FONT}" font-size="13" font-weight="800">01 真实开发任务流程</text>
+    <line x1="168" y1="30" x2="554" y2="30" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="1086" y="34" fill="#16191E" font-family="${FONT}" font-size="13" font-weight="800">03 昇腾产品矩阵（四大研发版块）</text>
+    <line x1="1312" y1="30" x2="1564" y2="30" stroke="#CBD5E1" stroke-width="1.2"/>
+  `;
+  if (isB) {
+    out += `
+      <rect x="646" y="10" width="338" height="694" rx="22" fill="#181C24" filter="url(#sh_${theme})"/>
+      <text x="815" y="42" text-anchor="middle" fill="#A5B4FC" font-family="${FONT}" font-size="12.5" font-weight="800" letter-spacing="0.8">02 HARNESS 工具中枢</text>
+    `;
+  } else {
+    out += `
+      <text x="676" y="34" fill="#4F46E5" font-family="${FONT}" font-size="13" font-weight="800">02 调用的 Harness 工具</text>
+      <line x1="836" y1="30" x2="956" y2="30" stroke="#C7D2FE" stroke-width="1.2"/>
+    `;
+  }
+
+  // 2. 右区分组背景（A：极淡无硬框浅底；B：极淡磨砂底；C：彻底无大框，仅左侧竖色条！）
+  GROUPS.forEach(g => {
+    if (isA) {
+      out += `<rect x="1072" y="${g.y}" width="496" height="${g.h}" rx="14" fill="${g.bg}" fill-opacity="0.45"/>`;
+      out += `<text x="1086" y="${g.y + 18}" fill="${g.color}" font-family="${FONT}" font-size="11" font-weight="800">${g.title}</text>`;
+    } else if (isB) {
+      out += `<rect x="1072" y="${g.y}" width="496" height="${g.h}" rx="14" fill="#FFFFFF" fill-opacity="0.42" stroke="#FFFFFF" stroke-opacity="0.7"/>`;
+      out += `<text x="1086" y="${g.y + 18}" fill="${g.color}" font-family="${FONT}" font-size="11" font-weight="800">${g.title}</text>`;
+    } else {
+      out += `<rect x="1072" y="${g.y + 4}" width="3.5" height="${g.h - 8}" rx="2" fill="${g.color}" fill-opacity="0.65"/>`;
+      out += `<text x="1086" y="${g.y + 17}" fill="#475569" font-family="${FONT}" font-size="11" font-weight="800">${g.title}</text>`;
+    }
+  });
+
+  // 3. 连线层
+  out += `<g class="wires">`;
+  WIRES.forEach(([from, to, d, color, sc]) => {
+    const stroke = isC ? '#94A3B8' : color;
+    const op = isC ? '0.32' : (isB ? '0.42' : '0.38');
+    out += `<path class="wire" data-from="${from}" data-to="${to}" data-color="${color}" data-scenes="${sc}" d="${d}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-opacity="${op}"/>`;
+  });
+  out += `</g>`;
+
+  // 4. 左区流程节点（柔和叠色，告别刺眼白）
+  const sBg = isA ? ['#181C24','#EEF2FF','#E6F4FE','#FEF5DF','#F3EEFF','#E4F8EF']
+            : isB ? ['#181C24','rgba(255,255,255,0.72)','rgba(255,255,255,0.72)','#FEF6E4','rgba(255,255,255,0.72)','#E8F9F1']
+            : ['#181C24','#F3F5F8','#F3F5F8','#FEF7E6','#F3F5F8','#ECF8F2'];
+  const sBd = isA ? ['none','#C7D2FE','#BAE6FD','#F59E0B','#DDD6FE','#34D399']
+            : isB ? ['none','#C7D2FE','#BAE6FD','#F59E0B','#DDD6FE','#34D399']
+            : ['none','#D4D8E0','#D4D8E0','#F59E0B','#D4D8E0','#10B981'];
+
+  // 主干箭头与红绿回环
+  out += `
+    <line x1="210" y1="124" x2="210" y2="152" stroke="#64748B" stroke-width="2.2" marker-end="url(#arF_${theme})"/>
+    <line x1="210" y1="218" x2="210" y2="248" stroke="#64748B" stroke-width="2.2" marker-end="url(#arF_${theme})"/>
+    <line x1="210" y1="318" x2="210" y2="354" stroke="#64748B" stroke-width="2.2" marker-end="url(#arF_${theme})"/>
+    <line x1="210" y1="434" x2="210" y2="470" stroke="#64748B" stroke-width="2.2" marker-end="url(#arF_${theme})"/>
+    <line x1="210" y1="536" x2="210" y2="570" stroke="#64748B" stroke-width="2.2" marker-end="url(#arF_${theme})"/>
+
+    <path d="M 106 612 L 42 612 L 42 286 L 98 286" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arR_${theme})"/>
+    <rect x="20" y="424" width="44" height="70" rx="10" fill="#FFE4E6" stroke="#FDA4AF" stroke-opacity="0.7"/>
+    <text x="42" y="446" text-anchor="middle" fill="#BE123C" font-family="${FONT}" font-size="10.5" font-weight="800">未达标</text>
+    <text x="42" y="464" text-anchor="middle" fill="#BE123C" font-family="${FONT}" font-size="10.5" font-weight="800">或NaN</text>
+    <text x="42" y="483" text-anchor="middle" fill="#9F1239" font-family="${FONT}" font-size="10">回退查</text>
+
+    <path d="M 210 650 L 210 682 L 74 682 L 74 188 L 98 188" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arG_${theme})"/>
+    <rect x="54" y="669" width="144" height="24" rx="12" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.75"/>
+    <text x="126" y="685" text-anchor="middle" fill="#065F46" font-family="${FONT}" font-size="10.5" font-weight="800">✓ 达标回流知识 / Skill</text>
+
+    <!-- S1 -->
+    <g class="node" data-id="S1" data-scenes="challenge industrial" filter="url(#sh_${theme})">
+      <rect x="106" y="66" width="220" height="58" rx="29" fill="${sBg[0]}"/>
+      <text x="216" y="92" text-anchor="middle" fill="#FFFFFF" font-family="${FONT}" font-size="14" font-weight="800">1. 明确任务与接入环境</text>
+      <text x="216" y="111" text-anchor="middle" fill="#93C5FD" font-family="${FONT}" font-size="11">在外部强基模/惯用平台启动</text>
+      <circle cx="326" cy="96" r="4.5" fill="#6366F1"/>
+    </g>
+
+    <!-- S2 + 分支 -->
+    <g class="node" data-id="S2" data-scenes="challenge industrial" filter="url(#sh_${theme})">
+      <rect x="106" y="158" width="220" height="60" rx="14" fill="${sBg[1]}" stroke="${sBd[1]}" stroke-width="1.5"/>
+      <text x="216" y="184" text-anchor="middle" fill="#1E1B4B" font-family="${FONT}" font-size="14" font-weight="800">2. 获取知识与上下文</text>
+      <text x="216" y="204" text-anchor="middle" fill="#525965" font-family="${FONT}" font-size="11">环境版本 · 案例 · 底层事实</text>
+      <circle cx="326" cy="188" r="4.5" fill="#6366F1"/>
+    </g>
+    <path d="M 326 176 L 368 176 L 368 160 L 386 160" fill="none" stroke="#94A3B8" stroke-width="1.4"/>
+    <path d="M 326 200 L 368 200 L 368 212 L 386 212" fill="none" stroke="#94A3B8" stroke-width="1.4"/>
+    <rect x="386" y="146" width="166" height="26" rx="13" fill="${isC ? '#EAECEF' : '#E4E7FF'}" stroke="#C7D2FE" stroke-opacity="0.7"/>
+    <text x="469" y="163" text-anchor="middle" fill="#3730A3" font-family="${FONT}" font-size="11" font-weight="700">0→80%：Skill / 最小案例</text>
+    <rect x="386" y="198" width="166" height="26" rx="13" fill="${isC ? '#EAECEF' : '#E4E7FF'}" stroke="#C7D2FE" stroke-opacity="0.7"/>
+    <text x="469" y="215" text-anchor="middle" fill="#3730A3" font-family="${FONT}" font-size="11" font-weight="700">80→100%：源码 / 错例库</text>
+
+    <!-- S3 -->
+    <g class="node" data-id="S3" data-scenes="challenge industrial" filter="url(#sh_${theme})">
+      <rect x="106" y="254" width="220" height="64" rx="14" fill="${sBg[2]}" stroke="${sBd[2]}" stroke-width="1.5"/>
+      <text x="216" y="282" text-anchor="middle" fill="#0C4A6E" font-family="${FONT}" font-size="14" font-weight="800">3. 采集数据与定位瓶颈</text>
+      <text x="216" y="302" text-anchor="middle" fill="#525965" font-family="${FONT}" font-size="11">慢卡/热点算子 · 精度/NaN 根因</text>
+      <circle cx="326" cy="286" r="4.5" fill="#0284C7"/>
+    </g>
+
+    <!-- S4 + 仿真分支 -->
+    <g class="node" data-id="S4" data-scenes="challenge industrial" filter="url(#sh_${theme})">
+      <polygon points="210,358 324,396 210,434 96,396" fill="${sBg[3]}" stroke="${sBd[3]}" stroke-width="1.8"/>
+      <text x="210" y="392" text-anchor="middle" fill="#92400E" font-family="${FONT}" font-size="13" font-weight="800">4. 方案规划</text>
+      <text x="210" y="410" text-anchor="middle" fill="#B45309" font-family="${FONT}" font-size="11" font-weight="700">万卡高成本？</text>
+      <circle cx="324" cy="396" r="4.5" fill="#D97706"/>
+    </g>
+    <line x1="324" y1="396" x2="386" y2="396" stroke="#D97706" stroke-width="1.8" marker-end="url(#arF_${theme})"/>
+    <text x="355" y="388" text-anchor="middle" fill="#B45309" font-family="${FONT}" font-size="10.5" font-weight="800">是</text>
+    <g class="node" data-id="S4" data-scenes="industrial" filter="url(#sh_${theme})">
+      <rect x="392" y="368" width="156" height="56" rx="14" fill="${sBg[3]}" stroke="${sBd[3]}" stroke-width="1.5"/>
+      <text x="470" y="392" text-anchor="middle" fill="#92400E" font-family="${FONT}" font-size="12.5" font-weight="800">仿真建模预判</text>
+      <text x="470" y="411" text-anchor="middle" fill="#B45309" font-family="${FONT}" font-size="10.5">无效方案直接剪枝</text>
+      <circle cx="548" cy="396" r="4.5" fill="#D97706"/>
+    </g>
+    <path d="M 470 424 L 470 454 L 210 454" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="224" y="448" fill="#64748B" font-family="${FONT}" font-size="10.5" font-weight="700">否（单算子直接并发试探）</text>
+
+    <!-- S5 -->
+    <g class="node" data-id="S5" data-scenes="challenge industrial" filter="url(#sh_${theme})">
+      <rect x="106" y="474" width="220" height="62" rx="14" fill="${sBg[4]}" stroke="${sBd[4]}" stroke-width="1.5"/>
+      <text x="216" y="501" text-anchor="middle" fill="#4C1D95" font-family="${FONT}" font-size="14" font-weight="800">5. 修改代码与编译</text>
+      <text x="216" y="521" text-anchor="middle" fill="#525965" font-family="${FONT}" font-size="11">单算子下探 │ 训推 E2E &amp; 低精</text>
+      <circle cx="326" cy="504" r="4.5" fill="#7C3AED"/>
+    </g>
+
+    <!-- S6 -->
+    <g class="node" data-id="S6" data-scenes="challenge industrial" filter="url(#sh_${theme})">
+      <polygon points="210,574 324,612 210,650 96,612" fill="${sBg[5]}" stroke="${sBd[5]}" stroke-width="1.8"/>
+      <text x="210" y="608" text-anchor="middle" fill="#065F46" font-family="${FONT}" font-size="13" font-weight="800">6. 真机验收</text>
+      <text x="210" y="626" text-anchor="middle" fill="#047857" font-family="${FONT}" font-size="11" font-weight="700">速度/精度达标？</text>
+      <circle cx="324" cy="612" r="4.5" fill="#059669"/>
+    </g>
+  `;
+
+  // 5. 中区：7 类 Harness 工具（带实心圆章图标 + 柔和底色）
+  TOOLS.forEach(t => {
+    const bg = isA ? t.tint : (isB ? 'rgba(255,255,255,0.07)' : '#F3F5F8');
+    const bd = isA ? t.border : (isB ? 'rgba(255,255,255,0.16)' : '#D4D8E0');
+    const ttlC = isB ? '#FFFFFF' : (isC ? '#16191E' : t.color);
+    const subC = isB ? '#94A3B8' : '#64748B';
+    const iconBg = isC ? '#E2E8F0' : t.color;
+    const iconStroke = isC ? t.color : '#FFFFFF';
+    out += `
+      <g class="node" data-id="${t.id}" data-scenes="${t.scenes}" filter="url(#sh_${theme})">
+        <rect x="674" y="${t.y}" width="282" height="66" rx="16" fill="${bg}" stroke="${bd}" stroke-width="1.4"/>
+        <circle cx="674" cy="${t.y+33}" r="4" fill="${t.color}"/>
+        <circle cx="956" cy="${t.y+33}" r="4" fill="${t.color}"/>
+        <circle cx="705" cy="${t.y+33}" r="18" fill="${iconBg}"/>
+        <svg x="696" y="${t.y+24}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${iconStroke}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICONS[t.icon]}</svg>
+        <text x="734" y="${t.y+28}" fill="${ttlC}" font-family="${FONT}" font-size="13.5" font-weight="800">${t.title}</text>
+        <text x="734" y="${t.y+48}" fill="${subC}" font-family="${FONT}" font-size="11">${t.sub}</text>
+      </g>
+    `;
+  });
+
+  // 6. 右区：12 个昇腾产品（柔和同色叠色 / 轻磨砂 / 极简冷灰）
+  PRODUCTS.forEach(p => {
+    const bg = isA ? p.tint : (isB ? 'rgba(255,255,255,0.72)' : '#F3F5F8');
+    const bd = isA ? p.border : (isB ? p.border : '#D8DDE6');
+    const nameC = isC ? '#16191E' : p.color;
+    out += `
+      <g class="node" data-id="${p.id}" data-scenes="${p.scenes}" filter="url(#sh_${theme})">
+        <rect x="1086" y="${p.y}" width="470" height="${p.h}" rx="10" fill="${bg}" stroke="${bd}" stroke-width="1.2"/>
+        <circle cx="1086" cy="${p.y + p.h/2}" r="4" fill="${p.color}"/>
+        <text x="1100" y="${p.y + p.h/2 + 4.5}" fill="${nameC}" font-family="${FONT}" font-size="12.5" font-weight="800">${p.name}</text>
+        <text x="${p.nx}" y="${p.y + p.h/2 + 4.5}" fill="#475569" font-family="${FONT}" font-size="11.5">${p.desc}</text>
+      </g>
+    `;
+  });
+
+  svg.innerHTML = out;
+  bindInteractions(svg, isC);
+}
+
+function bindInteractions(svg, isC) {
+  const nodes = [...svg.querySelectorAll('.node')];
+  const wires = [...svg.querySelectorAll('.wire')];
+  const adj = {};
+  wires.forEach(w => {
+    const a = w.dataset.from, b = w.dataset.to;
+    (adj[a] ||= []).push({to:b, w});
+    (adj[b] ||= []).push({to:a, w});
+  });
+
+  function applyScope(scope) {
+    svg.classList.remove('scope-challenge','scope-industrial');
+    if (scope === 'challenge') svg.classList.add('scope-challenge');
+    if (scope === 'industrial') svg.classList.add('scope-industrial');
+    nodes.forEach(n => {
+      const sc = (n.dataset.scenes || '').split(' ');
+      n.classList.toggle('dim-c', !sc.includes('challenge'));
+      n.classList.toggle('dim-i', !sc.includes('industrial'));
+    });
+    wires.forEach(w => {
+      const sc = (w.dataset.scenes || '').split(' ');
+      w.classList.toggle('dim-c', !sc.includes('challenge'));
+      w.classList.toggle('dim-i', !sc.includes('industrial'));
+    });
+  }
+  svg._applyScope = applyScope;
+  applyScope('all');
+
+  nodes.forEach(n => {
+    n.addEventListener('mouseenter', () => {
+      const id = n.dataset.id;
+      svg.classList.add('has-focus');
+      const litN = new Set([id]), litW = new Set();
+      (adj[id] || []).forEach(({to, w}) => {
+        litN.add(to); litW.add(w);
+        if (id.startsWith('S') && to.startsWith('T')) {
+          (adj[to] || []).forEach(({to:t2, w:w2}) => { if (t2.startsWith('P_')) { litN.add(t2); litW.add(w2); } });
+        } else if (id.startsWith('P_') && to.startsWith('T')) {
+          (adj[to] || []).forEach(({to:t2, w:w2}) => { if (t2.startsWith('S')) { litN.add(t2); litW.add(w2); } });
+        }
+      });
+      nodes.forEach(x => x.classList.toggle('lit', litN.has(x.dataset.id)));
+      wires.forEach(w => {
+        const hit = litW.has(w);
+        w.classList.toggle('lit', hit);
+        if (isC) w.setAttribute('stroke', hit ? w.dataset.color : '#94A3B8');
+      });
+    });
+    n.addEventListener('mouseleave', () => {
+      svg.classList.remove('has-focus');
+      nodes.forEach(x => x.classList.remove('lit'));
+      wires.forEach(w => {
+        w.classList.remove('lit');
+        if (isC) w.setAttribute('stroke', '#94A3B8');
+      });
+    });
+  });
+}
+
+renderMap('svgA', 'A');
+renderMap('svgB', 'B');
+renderMap('svgC', 'C');
+
+document.querySelectorAll('.scope-bar').forEach(bar => {
+  const target = document.getElementById(bar.dataset.target);
+  bar.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      bar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      target._applyScope(btn.dataset.scope);
+    });
+  });
+});
+</script>
+</body>
+</html>
