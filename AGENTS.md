@@ -9910,3 +9910,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户意见精修 `cann-bridge-architecture.html` 第 1 页闭环机理图：① 去掉 ①–⑥ 数字序号，替换为对应语义的 Lucide 线性图标（`BookOpen`、`Activity`、`Gauge`、`Code2`、`CircleCheckBig`、`Archive`）；② 为右侧三个环形节点补充与描边呼应的浅色底色（浅紫 `#F5F3FF`、浅绿 `#ECFDF5`、浅玫红 `#FFF1F2`），消除纯白底割裂感。
 - 将 `cann-bridge-architecture.html` 第 1 页顶部绿色回流胶囊前的字符图标 `↺` 替换为 Lucide `RotateCcw` 线性图标。
 - 按用户要求将 `cann-bridge-architecture.html` 第 1 页「客户已有 Skill」改为「客户自建 Skill」。
+- 按用户选定的方案 1（圆章图标 + 胶囊组件化）重做 `cann-bridge-architecture.html` 第 1 页闭环机理图：① 左侧漏斗三段采用居中顶置玻璃圆章图标 + 标题 + 淡色机制副标 + 白底圆角小胶囊，消除居中散字与边距拥挤；② 右侧三个环形节点采用左端同心圆图标徽章 + 标题左对齐 + 双小胶囊结构化排版；③ 同步校准顶部绿色回流胶囊内图标与文字的水平居中。
