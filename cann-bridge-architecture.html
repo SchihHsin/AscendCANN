@@ -80,7 +80,7 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
   </div>
 
   <div class="canvas">
-    <svg viewBox="0 0 1560 660" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+    <svg viewBox="0 0 1584 660" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
       <defs>
         <filter id="shC1" x="-8%" y="-8%" width="116%" height="122%">
           <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.13"/>
@@ -180,33 +180,33 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       <text x="1186" y="356" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="800">真机自迭代</text>
       <text x="1186" y="382" text-anchor="middle" fill="#94A3B8" font-size="12">改码 → 实测 → 经验复用</text>
 
-      <!-- 顶部节点（左端同心圆章 + 标题 + 2 个结构化胶囊） -->
+      <!-- 顶部节点（适度拓宽至 484px，拉宽内部 Tag 左右留白） -->
       <g filter="url(#shC1)">
-        <rect x="966" y="82" width="440" height="86" rx="43" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4"/>
+        <rect x="944" y="82" width="484" height="86" rx="43" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4"/>
       </g>
-      <circle cx="1009" cy="125" r="28" fill="#7C3AED"/>
-      <svg x="998" y="114" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="987" cy="125" r="28" fill="#7C3AED"/>
+      <svg x="976" y="114" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
       </svg>
-      <text x="1052" y="114" text-anchor="start" fill="#5B21B6" font-size="14.5" font-weight="800">算子与框架改码</text>
-      <rect x="1052" y="125" width="116" height="26" rx="13" fill="#EDE9FE" stroke="#C4B5FD" stroke-opacity="0.7"/>
-      <text x="1110" y="142" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="700">单算子 · Ascend C</text>
-      <rect x="1176" y="125" width="208" height="26" rx="13" fill="#E0F2FE" stroke="#7DD3FC" stroke-opacity="0.7"/>
-      <text x="1280" y="142" text-anchor="middle" fill="#0C4A6E" font-size="10.8" font-weight="700">训推 · PyPTO3 / FSDP-Turbo / MindSpeed</text>
+      <text x="1030" y="114" text-anchor="start" fill="#5B21B6" font-size="14.5" font-weight="800">算子与框架改码</text>
+      <rect x="1030" y="125" width="128" height="26" rx="13" fill="#EDE9FE" stroke="#C4B5FD" stroke-opacity="0.7"/>
+      <text x="1094" y="142" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="700">单算子 · Ascend C</text>
+      <rect x="1166" y="125" width="244" height="26" rx="13" fill="#E0F2FE" stroke="#7DD3FC" stroke-opacity="0.7"/>
+      <text x="1288" y="142" text-anchor="middle" fill="#0C4A6E" font-size="10.8" font-weight="700">训推 · PyPTO3 / FSDP-Turbo / MindSpeed</text>
 
-      <!-- 右侧节点（左端同心圆章 + 标题 + 2 个结构化胶囊） -->
+      <!-- 右侧节点（微向左移并加宽 Tag 留白，右侧让出绿色回流线通道） -->
       <g filter="url(#shC1)">
-        <rect x="1266" y="310" width="278" height="90" rx="45" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
+        <rect x="1250" y="310" width="286" height="90" rx="45" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
       </g>
-      <circle cx="1311" cy="355" r="28" fill="#059669"/>
-      <svg x="1300" y="344" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="1294" cy="355" r="28" fill="#059669"/>
+      <svg x="1283" y="344" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>
       </svg>
-      <text x="1352" y="343" text-anchor="start" fill="#065F46" font-size="14.5" font-weight="800">真机实测与回归</text>
-      <rect x="1352" y="355" width="84" height="26" rx="13" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.7"/>
-      <text x="1394" y="372" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">Judge / 万卡</text>
-      <rect x="1442" y="355" width="84" height="26" rx="13" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.7"/>
-      <text x="1484" y="372" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">性能与精度</text>
+      <text x="1335" y="343" text-anchor="start" fill="#065F46" font-size="14.5" font-weight="800">真机实测与回归</text>
+      <rect x="1335" y="355" width="90" height="26" rx="13" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.7"/>
+      <text x="1380" y="372" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">Judge / 万卡</text>
+      <rect x="1433" y="355" width="84" height="26" rx="13" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.7"/>
+      <text x="1475" y="372" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">性能与精度</text>
 
       <!-- 底部节点（左端同心圆章 + 标题 + 2 个结构化胶囊） -->
       <g filter="url(#shC1)">
@@ -226,8 +226,8 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       <path d="M 1016 584 L 436 584 L 436 504" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arCR1)"/>
       <text x="610" y="610" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">✕ 未达标或异常（NaN）：保留现场，回退重新定位</text>
 
-      <!-- 顶部绿色沉淀回流线（精准居中图标+文字） -->
-      <path d="M 1405 310 L 1405 40 L 232 40 L 232 138" fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#arCG1)"/>
+      <!-- 顶部绿色沉淀回流线（从绿色节点右侧引出，彻底远离紫色节点） -->
+      <path d="M 1536 355 L 1560 355 Q 1568 355 1568 347 L 1568 48 Q 1568 40 1560 40 L 232 40 L 232 138" fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#arCG1)"/>
       <rect x="556" y="22" width="496" height="34" rx="17" fill="#065F46"/>
       <svg x="612" y="31.5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A7F3D0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>

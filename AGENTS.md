@@ -9918,3 +9918,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 验证：1440×900 桌面视口单页核验 `#p04`，确认 `p04-voxel.jpg` HTTP 200 加载正常、无硬边缘接缝、5 枚错落贴纸零遮挡人物面部、三栏信息无裁切。
 - 按用户选定的色彩方案 1（同色系通透叠色 Tonal Tint）统一优化 `cann-bridge-architecture.html` 第 1 页：将左漏斗 3 个图标圆章与全部小 Tag 的亮白底改为柔和同色半透叠色（靛紫 / 天蓝 / 琥珀），右侧 3 个节点内的小 Tag 同步改用同色系浅底（`#EDE9FE` / `#E0F2FE` / `#D1FAE5` / `#FFE4E6`），消除白色贴纸感。
 - 按用户建议将 `cann-bridge-architecture.html` 第 1 页 6 个图标圆章升级为深色实心主题色底（`#4F46E5` / `#0284C7` / `#D97706` / `#7C3AED` / `#059669` / `#E11D48`）+ 白色线性图标，与下方浅色 Tag 胶囊拉开清晰主次层次。
+- 按用户建议调整 `cann-bridge-architecture.html` 第 1 页右侧结构：① 顶部绿色回流线改为从「真机实测与回归」节点右侧引出（`x=1536 -> 1568`），彻底远离紫色「算子与框架改码」节点；② 紫色节点拓宽至 `484px`，其内部「单算子 · Ascend C」与「训推 · PyPTO3 / FSDP-Turbo / MindSpeed」两枚 Tag 分别扩宽至 `128px` 与 `244px`（并同步微调绿色节点 Tag 宽度），留足左右内边距。
