@@ -9938,3 +9938,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户要求将 `cann-bridge-architecture.html` 第 2 页第一栏外层大卡片升级为 `report-ppt-skill` 标准 `.card` 玻璃折射透白卡样式（`rgba(255,255,255,.64)` + `backdrop-filter: blur(15px) saturate(1.4)` + 高光内描边与柔和投影，经 `<foreignObject>` 精确对齐至 SVG 坐标 `x=16, y=48, 562×656`）。
 - 按用户要求将 `cann-bridge-architecture.html` 第 2 页第一栏透白玻璃卡拉齐至 `y=10..704`（`height=694px, rx=22`），与第二栏黑卡完全等高齐平；并将「01 真实开发任务流程」标题移入透白卡内部顶部居中（`y=42`），与「02 HARNESS 工具中枢」水平对齐。
 - 按用户要求统一 `cann-bridge-architecture.html` 第 2 页细节：① 将中间「仿真建模沙箱」卡片的特殊橙色描边与黄色副标改回统一的半透中性灰描边与浅灰副标（与其余 6 张暗卡完全一致）；② 去掉右栏四个分组标题中的「版块 A/B/C/D · 」前缀，只保留分类名称。
+- 按用户建议将 `cann-bridge-architecture.html` 第 2 页第二栏（7 个 Harness 工具）与第三栏（四大产品分组、12 个产品行及对应连线）统一为同一冷色系的连续色相渐变：自上而下由紫罗兰→靛蓝→钴蓝→天蓝→青绿平滑过渡（`#7C3AED` → `#6366F1` → `#4F46E5` → `#2563EB` → `#0284C7` → `#0891B2` → `#0D9488`），第三栏 4 条竖线同步采用对应的纵向线性渐变（`gBarA`–`gBarD`）。
+
+### 2026-12-17（用户画像人物上下距题目/卡片精确等距微调）
+
+- 基于 1440×900 实测像素间距（`.head` 下缘 `y=79.6px`、底卡上缘 `y=738.5px`），移除多余 `padding-bottom` 并设置 `.pr-toy-img { transform: translateY(-10px); }`，使人物头顶到题目底缘与脚底到下方卡片顶缘的距离精确等距（均约 `100px`）。
