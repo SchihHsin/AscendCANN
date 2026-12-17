@@ -418,9 +418,9 @@ body.overview #panel,body.overview #toggle{display:none!important}
 .audit-code{font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.45;color:#CBD5E1;display:flex;flex-direction:column;gap:2px}
 .audit-cue{display:flex;align-items:center;justify-content:center;gap:.4vw;padding:.75vh 1vw;border-radius:10px;background:rgba(91,91,214,.08);border:1px dashed rgba(91,91,214,.32);color:#3730A3;font-size:11.5px;font-weight:800}
 
-/* ============ 用户画像改版（参考图 2 开放版式 + 参考图 1 彩色 3D 潮玩公仔）============ */
+/* ============ 用户画像改版（参考图 2 开放底面 + 横向可视化路径图 + 彩色 3D 潮玩公仔）============ */
 .slide.is-persona-ref2{
-  padding:2.8vh 3.8vw 4.2vh !important;
+  padding:2.8vh 3.6vw 3.8vh !important;
   isolation:isolate;
 }
 .slide.is-persona-ref2#p03{ background:linear-gradient(125deg,#F3F7FF 0%,#E5EEFF 52%,#EDF3FF 100%); }
@@ -429,7 +429,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
 .slide.is-persona-ref2 .head{
   position:relative;
   z-index:4;
-  margin-bottom:1.4vh;
+  margin-bottom:1.1vh;
 }
 .slide.is-persona-ref2 .body-area{
   position:relative;
@@ -451,12 +451,12 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   min-height:0;
   min-width:0;
   display:grid;
-  grid-template-columns:28.5% 1fr;
-  gap:2.2vw;
+  grid-template-columns:26.5% 1fr;
+  gap:2vw;
   align-items:stretch;
 }
 
-/* 开放底面极淡超大水印大字（呼应参考图 2 背景排印质感） */
+/* 开放底面极淡超大水印大字 */
 .pr-watermark{
   position:absolute;
   inset:-2vh -3vw;
@@ -466,128 +466,82 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  padding:2vh 0 1vh 14vw;
+  padding:1vh 0 0 12vw;
   user-select:none;
 }
 .pr-watermark span{
   font-family:'Inter','HarmonyOS Sans SC',sans-serif;
-  font-size:clamp(88px,8.8vw,136px);
+  font-size:clamp(84px,8.5vw,132px);
   font-weight:900;
   letter-spacing:.04em;
   line-height:.92;
-  color:rgba(var(--pr-rgb),.048);
+  color:rgba(var(--pr-rgb),.044);
   white-space:nowrap;
 }
 .pr-watermark span:last-child{
   align-self:flex-end;
-  padding-right:4vw;
+  padding-right:3vw;
 }
 
-/* ===== 左栏：3D 潮玩公仔 + 悬浮胶囊 + 半透明主题色身份贴片 ===== */
+/* ===== 左栏：挺拔 3D 潮玩公仔 + 肩旁悬浮胶囊 + 轻盈 3 行身份贴片 ===== */
 .pr-left{
   position:relative;
   z-index:2;
   display:flex;
   flex-direction:column;
+  justify-content:center;
   min-height:0;
   min-width:0;
 }
-.pr-badge-row{
-  flex:0 0 auto;
-  display:flex;
-  align-items:center;
-  gap:.55vw;
-  margin-bottom:.4vh;
-}
-.pr-vbar{
-  width:7px;
-  height:24px;
-  border-radius:2px;
-  background:var(--pr);
-  display:inline-block;
-}
-.pr-badge-txt{
-  font-family:'Inter','JetBrains Mono',sans-serif;
-  font-size:clamp(16px,1.35vw,21px);
-  font-weight:900;
-  letter-spacing:.12em;
-  color:var(--pr);
-}
-
 .pr-hero-zone{
   position:relative;
-  flex:1 1 auto;
-  min-height:0;
+  flex:0 0 auto;
+  height:52vh;
   display:flex;
   align-items:flex-end;
   justify-content:flex-start;
-  padding-bottom:.6vh;
 }
 .pr-toy-stage{
   position:relative;
   height:100%;
-  max-height:48vh;
-  width:72%;
+  width:76%;
   display:flex;
   align-items:flex-end;
   justify-content:center;
 }
 .pr-toy-glow{
   position:absolute;
-  bottom:6px;
+  bottom:8px;
   left:50%;
   transform:translateX(-50%);
-  width:74%;
-  height:22px;
+  width:72%;
+  height:24px;
   border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(var(--pr-rgb),.28) 0%, rgba(var(--pr-rgb),0) 72%);
-  filter:blur(4px);
+  background:radial-gradient(ellipse at center, rgba(var(--pr-rgb),.26) 0%, rgba(var(--pr-rgb),0) 72%);
+  filter:blur(5px);
 }
 .pr-toy-img{
   position:relative;
   z-index:2;
-  max-height:47vh;
+  max-height:58vh;
   max-width:100%;
   width:auto;
   height:auto;
   object-fit:contain;
-  filter:drop-shadow(0 14px 20px rgba(var(--pr-rgb),.18));
-  transform:translateY(6px);
+  filter:drop-shadow(0 16px 22px rgba(var(--pr-rgb),.18));
+  transform:translateY(10px);
 }
-/* P04 极客肩旁多 Agent 悬浮节点装饰 */
-.pr-geek-orbs{
-  position:absolute;
-  inset:0;
-  z-index:3;
-  pointer-events:none;
-}
-.pr-geek-orbs .orb{
-  position:absolute;
-  border-radius:10px;
-  padding:3px 7px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;
-  font-weight:800;
-  color:#fff;
-  background:linear-gradient(135deg,#6366F1,#7C3AED);
-  box-shadow:0 8px 18px -4px rgba(79,70,229,.52), inset 0 1px 0 rgba(255,255,255,.45);
-  border:1px solid rgba(255,255,255,.4);
-}
-.pr-geek-orbs .orb-1{ top:12%; right:-6px; transform:rotate(6deg); }
-.pr-geek-orbs .orb-2{ top:36%; right:-14px; background:linear-gradient(135deg,#818CF8,#4F46E5); transform:rotate(-5deg); }
-.pr-geek-orbs .orb-3{ top:24%; left:2px; font-size:9px; background:rgba(49,46,129,.86); transform:rotate(-7deg); }
 
-/* 人物右侧悬浮主题色胶囊（参考图 2 的 Professional skills / Self-esteem） */
+/* 肩旁干练悬浮胶囊（不再与任何元素打架） */
 .pr-float-pills{
   position:absolute;
-  right:-.4vw;
-  top:26%;
+  right:-.5vw;
+  top:20%;
   z-index:4;
   display:flex;
   flex-direction:column;
   align-items:flex-end;
-  gap:.9vh;
-  max-width:48%;
+  gap:1vh;
 }
 .pr-pill{
   display:inline-flex;
@@ -599,39 +553,34 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   font-size:clamp(10.5px,.76vw,12.5px);
   font-weight:700;
   letter-spacing:.01em;
-  box-shadow:0 8px 18px -6px rgba(var(--pr-rgb),.48);
+  box-shadow:0 8px 18px -6px rgba(var(--pr-rgb),.46);
   white-space:nowrap;
 }
 .pr-pill:nth-child(2){
-  transform:translateX(.5vw);
+  transform:translateX(.45vw);
   background:linear-gradient(135deg,var(--pr),var(--pr-soft));
 }
 .pr-pill:nth-child(3){
-  transform:translateX(-.3vw);
+  transform:translateX(-.2vw);
   background:var(--pr-deep);
 }
 
-/* 人物下方半透明主题色渐变身份贴片（复刻参考图 2 左下角半透明蓝块） */
+/* 轻盈 3 行半透明主题色身份贴片（复刻参考图 2 左下角比例） */
 .pr-id-patch{
   position:relative;
   z-index:5;
   flex:0 0 auto;
-  margin-top:-1.4vh;
-  padding:1.25vh 1.15vw;
+  margin-top:-1.2vh;
+  padding:1.3vh 1.15vw;
   border-radius:10px;
   background:linear-gradient(145deg, rgba(var(--pr-rgb),.78) 0%, rgba(var(--pr-rgb),.58) 100%);
   -webkit-backdrop-filter:blur(14px) saturate(1.3);
   backdrop-filter:blur(14px) saturate(1.3);
   color:#fff;
-  box-shadow:0 16px 32px -14px rgba(var(--pr-rgb),.44), inset 0 1px 0 rgba(255,255,255,.32);
+  box-shadow:0 16px 32px -14px rgba(var(--pr-rgb),.42), inset 0 1px 0 rgba(255,255,255,.32);
   display:flex;
   flex-direction:column;
-  gap:.62vh;
-}
-.pr-id-head{
-  display:flex;
-  flex-direction:column;
-  gap:.4vh;
+  gap:.48vh;
 }
 .pr-id-name,
 .pr-id-role,
@@ -639,7 +588,7 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   display:flex;
   align-items:flex-start;
   gap:.48vw;
-  line-height:1.35;
+  line-height:1.36;
 }
 .pr-ico{
   width:14px;
@@ -649,7 +598,7 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   opacity:.9;
 }
 .pr-id-name{
-  font-size:clamp(14px,1.08vw,17px);
+  font-size:clamp(14.5px,1.1vw,17.5px);
   font-weight:800;
   letter-spacing:-.01em;
 }
@@ -663,38 +612,13 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   color:rgba(255,255,255,.88);
 }
 .pr-id-sample b{ color:#fff; font-weight:700; }
-.pr-id-divider{
-  height:1px;
-  background:rgba(255,255,255,.24);
-  margin:.1vh 0;
-}
-.pr-id-coop{
-  display:flex;
-  flex-direction:column;
-  gap:.3vh;
-}
-.pr-id-row{
-  display:grid;
-  grid-template-columns:4.3vw 1fr;
-  gap:.4vw;
-  font-size:clamp(10.5px,.73vw,12px);
-  line-height:1.35;
-  align-items:baseline;
-}
-.pr-id-k{
-  font-weight:800;
-  color:rgba(255,255,255,.82);
-  white-space:nowrap;
-}
-.pr-id-v{
-  color:rgba(255,255,255,.95);
-}
-.pr-id-v b{ color:#fff; font-weight:800; }
 .pr-mini-pills{
   display:flex;
   flex-wrap:wrap;
   gap:4px;
-  margin-top:.2vh;
+  margin-top:.25vh;
+  padding-top:.45vh;
+  border-top:1px solid rgba(255,255,255,.22);
 }
 .pr-mini-pill{
   font-size:9.8px;
@@ -706,64 +630,79 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   padding:1.5px 7px;
 }
 
-/* ===== 右区：大引号通栏金句 + 虚线分隔双栏 ===== */
+/* ===== 右区：上(金句+协同横带) · 中(可视化路径图) · 下(对齐双栏) ===== */
 .pr-main{
   position:relative;
   z-index:2;
   display:flex;
   flex-direction:column;
-  gap:1.5vh;
+  justify-content:center;
+  gap:2.8vh;
   min-height:0;
   min-width:0;
 }
 
-/* 大引号通栏原声（复刻参考图 2 顶部） */
-.pr-quote-banner{
+/* Layer 1: 大引号原声（闭引号紧跟句尾，零孤字）+ 极简协同分工横带 */
+.pr-top-band{
   flex:0 0 auto;
   display:flex;
-  align-items:flex-start;
-  gap:.85vw;
-  padding:.3vh .2vw .5vh .2vw;
+  flex-direction:column;
+  gap:1.15vh;
 }
-.pr-q-open,
-.pr-q-close{
+.pr-quote-banner{
+  display:flex;
+  align-items:flex-start;
+  gap:.7vw;
+}
+.pr-q-open{
   font-family:Georgia,'Times New Roman',serif;
-  font-size:clamp(42px,3.6vw,58px);
+  font-size:clamp(38px,3.2vw,52px);
   font-weight:900;
-  line-height:.72;
+  line-height:.74;
   color:var(--pr);
   flex:0 0 auto;
+  margin-top:3px;
   user-select:none;
 }
-.pr-q-open{ margin-top:4px; }
-.pr-q-close{ align-self:flex-end; margin-bottom:-6px; }
 .pr-q-body{
   flex:1;
   min-width:0;
   display:flex;
   flex-direction:column;
-  gap:.45vh;
+  gap:.38vh;
 }
 .pr-q-text{
-  font-size:clamp(15px,1.18vw,19px);
+  font-size:clamp(14.5px,1.12vw,18px);
   font-weight:700;
   font-style:italic;
   line-height:1.42;
   color:var(--pr-deep);
+  text-wrap:balance;
 }
 .pr-q-text b{ font-weight:900; color:#0f172a; font-style:normal; }
 .pr-q-text .pr-hl{
   font-style:italic;
   font-weight:900;
   color:var(--pr-deep);
-  background:linear-gradient(transparent 52%, rgba(250,232,96,.85) 52%, rgba(250,232,96,.85) 95%, transparent 95%);
+  background:linear-gradient(transparent 50%, rgba(250,232,96,.85) 50%, rgba(250,232,96,.85) 95%, transparent 95%);
   padding:0 4px;
+}
+.pr-q-close-inline{
+  font-family:Georgia,'Times New Roman',serif;
+  font-style:normal;
+  font-size:1.45em;
+  font-weight:900;
+  line-height:0;
+  color:var(--pr);
+  margin-left:5px;
+  vertical-align:-.14em;
+  user-select:none;
 }
 .pr-q-subrow{
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  gap:5px 10px;
+  gap:4px 10px;
 }
 .pr-qextra{
   display:inline-flex;
@@ -778,70 +717,88 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   opacity:.78;
 }
 .pr-qextra span:not(.pr-qextra-k){
-  font-size:9.8px;
+  font-size:9.6px;
   font-weight:700;
   color:var(--pr-deep);
-  background:rgba(var(--pr-rgb),.1);
+  background:rgba(var(--pr-rgb),.09);
   border:1px solid rgba(var(--pr-rgb),.22);
   border-radius:999px;
-  padding:1.5px 7px;
+  padding:1px 7px;
 }
 .pr-q-src{
   font-family:'JetBrains Mono',monospace;
-  font-size:9.8px;
-  color:rgba(30,41,59,.55);
+  font-size:9.6px;
+  color:rgba(30,41,59,.54);
 }
 
-/* 右区双栏（中间主题色虚线竖线分隔，参考图 2 核心特征） */
-.pr-cols{
-  flex:1 1 auto;
-  min-height:0;
-  display:grid;
-  grid-template-columns:1.12fr 1fr;
-  gap:0;
-}
-.pr-col-mid{
+/* 极简无框 3 列协同分工横带 */
+.pr-coop-strip{
   display:flex;
-  flex-direction:column;
-  gap:1.55vh;
-  padding-right:1.8vw;
-  min-height:0;
+  align-items:center;
+  gap:1.1vw;
+  padding:.62vh .1vw;
+  border-top:1px dashed rgba(var(--pr-rgb),.28);
+  border-bottom:1px dashed rgba(var(--pr-rgb),.28);
+}
+.pr-coop-badge{
+  flex:0 0 auto;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  font-weight:800;
+  color:var(--pr-deep);
+  background:rgba(var(--pr-rgb),.1);
+  padding:3px 8px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.pr-coop-cell{
+  flex:1 1 0;
   min-width:0;
+  display:flex;
+  align-items:baseline;
+  gap:.38vw;
+  font-size:clamp(10.5px,.74vw,12px);
+  line-height:1.3;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
-.pr-col-right{
+.pr-coop-k{
+  font-weight:800;
+  color:var(--pr);
+  flex:0 0 auto;
+}
+.pr-coop-v{
+  color:#334155;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pr-coop-v b{ color:#0f172a; font-weight:800; }
+
+/* Layer 2: 通栏横向 4 步可视化路径图（开放底面，无笨重大白卡） */
+.pr-path-band{
+  flex:0 0 auto;
   display:flex;
   flex-direction:column;
-  gap:1.55vh;
-  padding-left:1.8vw;
-  border-left:1.5px dashed rgba(var(--pr-rgb),.38);
-  min-height:0;
-  min-width:0;
-}
-.pr-sec{
-  display:flex;
-  flex-direction:column;
-  gap:.78vh;
-  min-height:0;
+  gap:.72vh;
 }
 .pr-sec-head{
   display:flex;
   align-items:baseline;
   gap:.65vw;
 }
-.pr-head-wrap{
+.pr-head-split{
   justify-content:space-between;
-  flex-wrap:wrap;
-  gap:.45vh .6vw;
+  align-items:center;
+  gap:.5vw;
 }
-
-/* 参考图 2 标志性荧光黄高亮笔小标题 */
 .pr-hl-title{
   display:inline-block;
-  font-size:clamp(14.5px,1.1vw,17.5px);
+  font-size:clamp(14px,1.06vw,17px);
   font-weight:900;
   color:var(--pr-deep);
   letter-spacing:.01em;
-  line-height:1.25;
+  line-height:1.22;
   white-space:nowrap;
   padding:0 5px 1px 3px;
   background:linear-gradient(transparent 44%, rgba(253,238,108,.86) 44%, rgba(253,238,108,.86) 94%, transparent 94%);
@@ -851,35 +808,150 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   font-weight:700;
   font-size:.82em;
   margin-left:3px;
-  opacity:.84;
+  opacity:.82;
 }
 .pr-sec-sub{
-  font-size:clamp(10.5px,.73vw,12px);
+  font-size:clamp(10.8px,.75vw,12.2px);
   color:#475569;
   font-weight:600;
 }
 
-/* 核心卡点：透明细圆角描边线框（参考图 2 的 Frustration） */
-.pr-outline-box{
+.pr-path-flow{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;
+  align-items:stretch;
+  gap:.45vw;
+}
+.pr-pnode{
   display:flex;
   flex-direction:column;
-  gap:.62vh;
-  padding:1.15vh 1.15vw;
-  border-radius:16px;
+  justify-content:center;
+  gap:.4vh;
+  padding:.95vh .85vw;
+  border-radius:12px;
+  background:rgba(255,255,255,.46);
+  border:1.5px solid rgba(var(--pr-rgb),.34);
+  min-width:0;
+}
+.pr-pnode-top{
+  display:flex;
+  align-items:center;
+  gap:.4vw;
+}
+.pr-pno{
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:var(--pr);
+  color:#fff;
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.8px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+}
+.pr-pttl{
+  font-size:clamp(11.5px,.82vw,13.4px);
+  font-weight:800;
+  color:var(--pr-deep);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pr-pdesc{
+  font-size:clamp(10.5px,.73vw,12px);
+  line-height:1.38;
+  color:#334155;
+}
+.pr-pdesc b{ color:#0f172a; font-weight:800; }
+
+.pr-pnode.is-warn{
+  background:rgba(255,241,242,.66);
+  border-color:rgba(225,29,72,.45);
+}
+.pr-pnode.is-warn .pr-pno{ background:#E11D48; }
+.pr-pnode.is-warn .pr-pttl{ color:#BE123C; }
+.pr-pnode.is-warn .pr-pdesc{ color:#881337; }
+
+.pr-pnode.is-amber{
+  background:rgba(255,247,237,.72);
+  border-color:rgba(234,88,12,.45);
+}
+.pr-pnode.is-amber .pr-pno{ background:#EA580C; }
+.pr-pnode.is-amber .pr-pttl{ color:#C2410C; }
+.pr-pnode.is-amber .pr-pdesc{ color:#7C2D12; }
+
+.pr-pnode.is-dark{
+  background:linear-gradient(140deg,#1E2433,#131722);
+  border-color:rgba(15,23,42,.85);
+}
+.pr-pnode.is-dark .pr-pno{ background:var(--pr-soft); color:#0f172a; }
+.pr-pnode.is-dark .pr-pttl{ color:#fff; }
+.pr-pnode.is-dark .pr-pdesc{ color:rgba(226,232,240,.9); }
+
+.pr-parrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;
+  color:var(--pr);
+  opacity:.72;
+  flex:0 0 auto;
+}
+.pr-parrow svg{ width:18px; height:12px; display:block; }
+
+/* Layer 3: 底部虚线分隔双栏（组内紧凑、组外疏朗，零内部空腹） */
+.pr-cols{
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:1fr 1.06fr;
+  gap:0;
+  align-items:start;
+}
+.pr-col-mid{
+  display:flex;
+  flex-direction:column;
+  gap:.85vh;
+  padding-right:2vw;
+  min-height:0;
+  min-width:0;
+}
+.pr-col-right{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:2.5vh;
+  padding-left:2vw;
+  border-left:1.5px dashed rgba(var(--pr-rgb),.36);
+  min-height:0;
+  min-width:0;
+}
+
+/* 核心卡点透明细描边圆角框（紧贴内容自然包裹，无内部空洞） */
+.pr-outline-box{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:1.05vh;
+  padding:1.35vh 1.2vw;
+  border-radius:14px;
   border:1.5px solid rgba(var(--pr-rgb),.46);
-  background:rgba(255,255,255,.22);
+  background:rgba(255,255,255,.26);
 }
 .pr-pain-list{
   display:flex;
   flex-direction:column;
-  gap:.58vh;
+  gap:.78vh;
 }
 .pr-pain-li{
   display:flex;
   align-items:flex-start;
   gap:.48em;
-  font-size:clamp(11.5px,.8vw,13.2px);
-  line-height:1.42;
+  font-size:clamp(11.3px,.78vw,13px);
+  line-height:1.44;
   color:#1e293b;
 }
 .pr-pain-li::before{
@@ -900,106 +972,67 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   border-radius:4px;
 }
 .pr-box-note{
-  margin-top:.2vh;
-  padding-top:.55vh;
+  padding-top:.65vh;
   border-top:1px dashed rgba(var(--pr-rgb),.28);
-  font-size:clamp(11px,.74vw,12.3px);
-  line-height:1.4;
+  font-size:clamp(10.8px,.73vw,12.2px);
+  line-height:1.42;
   color:#9F1239;
 }
 .pr-box-note b{ font-weight:800; color:#BE123C; }
 
-/* 开发/成长路径：左侧垂直虚线向下箭头（复刻参考图 2 的 Goal） */
-.pr-path-sec{
-  flex:1 1 auto;
-}
-.pr-goal-flow{
-  position:relative;
-  display:flex;
-  gap:.85vw;
-  padding-left:.45vw;
-  padding-top:.2vh;
-}
-.pr-goal-line{
-  position:relative;
-  width:2px;
+/* 右列上：特征刻度 2×2 紧凑粗圆角进度条（单行锚点不折行） */
+.pr-sec-meters{
   flex:0 0 auto;
-  border-left:1.5px dashed rgba(var(--pr-rgb),.65);
-  margin:4px 0 8px 0;
-}
-.pr-goal-line::after{
-  content:"";
-  position:absolute;
-  left:-5.5px;
-  bottom:-7px;
-  border-left:5px solid transparent;
-  border-right:5px solid transparent;
-  border-top:7px solid var(--pr);
-}
-.pr-goal-steps{
-  flex:1;
   display:flex;
   flex-direction:column;
-  gap:.72vh;
+  gap:.65vh;
 }
-.pr-step{
-  font-size:clamp(11.5px,.8vw,13.2px);
-  line-height:1.42;
-  color:#334155;
-}
-.pr-step-k{
-  font-weight:800;
-  color:var(--pr);
-}
-.pr-step-v b{ color:#0f172a; font-weight:700; }
-.pr-step.is-warn .pr-step-k{ color:#BE123C; }
-.pr-step.is-warn .pr-step-v{ color:#881337; }
-.pr-step.is-amber .pr-step-k{ color:#C2410C; }
-.pr-step.is-amber .pr-step-v{ color:#7C2D12; }
-.pr-step.is-dark .pr-step-k{ color:#0f172a; }
-
-/* 右栏上：特征刻度粗圆角进度条（复刻参考图 2 的 Motivation） */
 .pr-anchors{
   display:flex;
-  flex-wrap:wrap;
+  align-items:center;
   gap:4px;
+  flex-wrap:nowrap;
 }
 .pr-anchor{
-  font-size:10px;
+  font-size:9.8px;
   font-weight:600;
   color:var(--pr-deep);
   background:rgba(var(--pr-rgb),.09);
   border-radius:999px;
-  padding:2px 7px;
+  padding:2px 6.5px;
+  white-space:nowrap;
 }
 .pr-anchor b{ font-weight:800; }
-.pr-meters{
-  display:flex;
-  flex-direction:column;
-  gap:1vh;
+.pr-meters-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.72vh 1.4vw;
 }
 .pr-meter{
   display:flex;
   flex-direction:column;
-  gap:.38vh;
+  gap:.3vh;
 }
 .pr-meter-top{
   display:flex;
   justify-content:space-between;
   align-items:baseline;
-  gap:.5vw;
-  font-size:clamp(11.5px,.8vw,13.2px);
+  gap:.35vw;
+  font-size:clamp(10.5px,.73vw,12px);
   font-weight:700;
   color:var(--pr-deep);
+  white-space:nowrap;
 }
 .pr-meter-lvl{
-  font-size:clamp(10.5px,.73vw,12px);
+  font-size:clamp(9.6px,.67vw,11px);
   font-weight:600;
   color:#475569;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .pr-mbar{
   width:100%;
-  height:7.5px;
+  height:6.5px;
   border-radius:999px;
   background:rgba(var(--pr-rgb),.18);
   overflow:hidden;
@@ -1010,27 +1043,30 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   background:linear-gradient(90deg, var(--pr) 0%, var(--pr-soft) 100%);
 }
 
-/* 右栏下：核心诉求（复刻参考图 2 的 Needs 彩色小方块引导） */
-.pr-need-sec{
-  flex:1 1 auto;
+/* 右列下：核心诉求（组内紧密成组，消除注脚空腹） */
+.pr-sec-needs{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:.72vh;
 }
 .pr-need-list{
   display:flex;
   flex-direction:column;
-  gap:.68vh;
+  gap:.62vh;
 }
 .pr-need-li{
   display:flex;
   align-items:flex-start;
-  gap:.55vw;
-  font-size:clamp(11.5px,.8vw,13.2px);
-  line-height:1.42;
+  gap:.5vw;
+  font-size:clamp(11.2px,.77vw,12.8px);
+  line-height:1.4;
   color:#1e293b;
 }
 .pr-need-li b{ color:#0f172a; font-weight:800; }
 .pr-sq{
-  width:11px;
-  height:11px;
+  width:10px;
+  height:10px;
   border-radius:2px;
   flex:0 0 auto;
   margin-top:3.5px;
@@ -1040,27 +1076,27 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
 .pr-sq.sq-3{ background:rgba(var(--pr-rgb),.42); }
 .pr-sq.sq-4{ background:#F5D94E; }
 .pr-need-note{
-  margin-top:1.4vh;
-  padding:.55vh 0 .1vh .7vw;
+  margin-top:.55vh;
+  padding:.42vh 0 .05vh .7vw;
   border-left:2.5px solid var(--pr);
-  font-size:clamp(11px,.74vw,12.4px);
+  font-size:clamp(10.8px,.73vw,12.2px);
   line-height:1.4;
   color:var(--pr-deep);
 }
 .pr-need-note b{ font-weight:800; }
 
-/* 极简“原版对比”小胶囊（仅画像页显示，右上角低调不抢戏） */
+/* 极简“对比原版”小胶囊 */
 #pf-legacy-toggle{
   position:fixed;
-  right:3.8vw;
-  bottom:12px;
+  right:3.6vw;
+  bottom:8px;
   z-index:95;
   appearance:none;
   border:1px solid rgba(15,23,42,.15);
   background:rgba(255,255,255,.78);
   color:#334155;
-  font:700 11px/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;
-  padding:5px 11px;
+  font:700 10.5px/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;
+  padding:4px 10px;
   border-radius:999px;
   cursor:pointer;
   backdrop-filter:blur(10px);
@@ -1477,97 +1513,88 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>HARDWARE VETERAN</span>
         </div>
 
-        <!-- 左栏：3D 潮玩人物 + 悬浮胶囊标签 + 半透明彩色身份贴片 -->
+        <!-- 左栏：挺拔 3D 潮玩公仔 + 干练悬浮胶囊 + 轻盈 3 行半透明身份贴片 -->
         <div class="pr-left">
-          <div class="pr-badge-row">
-            <span class="pr-vbar"></span>
-            <span class="pr-badge-txt">PERSONA 01</span>
-          </div>
-
           <div class="pr-hero-zone">
             <div class="pr-toy-stage">
               <div class="pr-toy-glow" aria-hidden="true"></div>
               <img class="pr-toy-img" src="visual-assets/persona-open/p03-toy.png" alt="古法老手 / 底层迁移派 3D人物模型" />
-
             </div>
             <div class="pr-float-pills">
-              <span class="pr-pill">CUDA / 摩尔线程</span><span class="pr-pill">WGPU / 图形引擎</span><span class="pr-pill">FPGA</span>
+              <span class="pr-pill">CUDA / 摩尔线程</span><span class="pr-pill">CCE / 反汇编</span><span class="pr-pill">AI 辅助点拨</span>
             </div>
           </div>
 
           <div class="pr-id-patch">
-            <div class="pr-id-head">
-              <div class="pr-id-name">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
-                <span>古法老手 / 底层迁移派</span>
-              </div>
-              <div class="pr-id-role">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-                <span>接触 CANN ~1 年 · GPU / 硬件迁移背景</span>
-              </div>
-              <div class="pr-id-sample">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-                <span><b>样本：</b>8.3 老玩家、杭电迁移选手、PyPTO 交流 CPI 实习生</span>
-              </div>
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>古法老手 / 底层迁移派</span>
             </div>
-            <div class="pr-id-divider"></div>
-            <div class="pr-id-coop">
-              <div class="pr-id-row"><span class="pr-id-k">主力工具</span><span class="pr-id-v">框架模型 + AI 助手 + CCE/反汇编</span></div><div class="pr-id-row"><span class="pr-id-k">人机分工</span><span class="pr-id-v"><b>AI 写初版</b> · <b>人定底层方向</b>（如裁 I-cache）</span></div><div class="pr-id-row"><span class="pr-id-k">依赖层级</span><span class="pr-id-v"><b>L1 基础生态 + L2 底层可控性</b>（低频写算子）</span></div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>接触 CANN ~1 年 · GPU / 硬件迁移背景</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">CCE / 反汇编</span><span class="pr-mini-pill">AI 辅助点拨</span></div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>8.3 老玩家、杭电迁移选手、PyPTO 交流 CPI 实习生</span>
+            </div>
+            <div class="pr-mini-pills"><span class="pr-mini-pill">WGPU / 图形引擎</span><span class="pr-mini-pill">FPGA</span></div>
           </div>
         </div>
 
-        <!-- 右区：大引号通栏金句 + 双栏虚线分隔开放内容 -->
+        <!-- 右区：上(金句+协同横带) · 中(通栏可视化路径图) · 下(虚线对齐双栏：卡点 vs 刻度+诉求) -->
         <div class="pr-main">
-          <div class="pr-quote-banner">
-            <span class="pr-q-open" aria-hidden="true">“</span>
-            <div class="pr-q-body">
-              <div class="pr-q-text">ruby 大神他就特别强，他的那些指令我们都称为<b>神谕</b>——他<b>一句话</b>就能让你那个点提上去；<em class="pr-hl">他一句话就可以把 agent 点醒</em>。</div>
-              <div class="pr-q-subrow">
-                <div class="pr-qextra"><span class="pr-qextra-k">神谕 · 具体指哪些招：</span><span>裁剪 I-cache（超 16KB 命中率掉）</span><span>尾波按核速切开</span><span>压指令数 · 少等指令</span><span>TQue → TQueBind 自动同步</span></div>
-                <span class="pr-q-src">[UCD2 · 13:38 / 18:42；CANNBot 06 · 03:56；反馈交流 · 14:35；CANNBot 04 · 01:15]</span>
+          <!-- Layer 1: 大引号原声 + 无框 3 列协同分工横带 -->
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">ruby 大神他就特别强，他的那些指令我们都称为<b>神谕</b>——他<b>一句话</b>就能让你那个点提上去；<em class="pr-hl">他一句话就可以把 agent 点醒</em>。<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow">
+                  <div class="pr-qextra"><span class="pr-qextra-k">神谕具体招式：</span><span>裁剪 I-cache（超 16KB 命中率掉）</span><span>尾波按核速切开</span><span>压指令数 · 少等指令</span><span>TQue → TQueBind 自动同步</span></div>
+                  <span class="pr-q-src">[UCD2 · 13:38 / 18:42；CANNBot 06 · 03:56；反馈交流 · 14:35]</span>
+                </div>
               </div>
             </div>
-            <span class="pr-q-close" aria-hidden="true">”</span>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × CANN</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">框架模型 + AI 助手 + CCE/反汇编</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>AI 写初版</b> · <b>人定底层方向</b>（裁 I-cache）</span></div><div class="pr-coop-cell"><span class="pr-coop-k">依赖层级</span><span class="pr-coop-v"><b>L1 基础生态 + L2 底层可控性</b></span></div>
+            </div>
           </div>
 
-          <div class="pr-cols">
-            <!-- 中栏：核心卡点（透明细描边圆角框） + 开发/成长路径（垂直虚线箭头） -->
-            <div class="pr-col-mid">
-              <div class="pr-sec">
-                <div class="pr-sec-head">
-                  <span class="pr-hl-title">核心卡点 <em>Frustration</em></span>
-                </div>
-                <div class="pr-outline-box">
-                  <div class="pr-pain-list"><div class="pr-pain-li"><span><b>高层 API 额外开销</b>：默认加/乘接口带冗余指令（60%–70% 等指令撑爆 I-cache），逼迫顶尖选手绕过 Ascend C 调 CCE。</span></div><div class="pr-pain-li"><span><b>编译器与工具链暗坑</b>：毕昇编译器复杂代码不自动插 barrier；<b>CANN 9.0 缺反汇编</b>，无法确认真实机器指令。</span></div><div class="pr-pain-li"><span><b>版本配套靠社区盲猜</b>：一个 CANN 版本对应哪个 GE/AF 版本需翻 GitHub/博客比对，环境搭建耗时。</span></div><div class="pr-pain-li"><span><b>高校摸不到 950 卡</b>：DeepInfer/DeepSeek 开源代码仅支持 950，高校手头只有 910C 难以复现前沿工作。</span></div></div>
-                  <div class="pr-box-note"><b>关键阻碍：</b>有硬件直觉却看不到底层指令与真实开销，赛后科研易因算力与兼容摩擦回流 CUDA。</div>
-                </div>
-              </div>
+          <!-- Layer 2: 通栏横向 4 步可视化路径图 -->
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">开发路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">全面转向 AI 辅助，冲顶期主动下探至硬件指令层</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">跨生态硬件直觉</span></div>  <div class="pr-pdesc">熟悉 CUDA / 编译器 / 流水<br>认可 9.0 分包解耦进步</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">AI 辅助 + 精准点拨</span></div>  <div class="pr-pdesc">同样用 AI 写初版代码<br><b>点拨方向“裁剪 I-cache”</b></div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">下探底层遇阻</span></div>  <div class="pr-pdesc">绕开高层 API 调 CCE<br>9.0 缺反汇编 / 缺 barrier</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">跨代算力断层</span></div>  <div class="pr-pdesc">前沿工作仅支持 950<br>高校手里只有 910C</div></div></div>
+          </div>
 
-              <div class="pr-sec pr-path-sec">
-                <div class="pr-sec-head">
-                  <span class="pr-hl-title">开发路径 <em>Journey</em></span>
-                  <span class="pr-sec-sub">全面转向 AI 辅助，但冲顶期主动下探至硬件指令层</span>
-                </div>
-                <div class="pr-goal-flow">
-                  <div class="pr-goal-line" aria-hidden="true"></div>
-                  <div class="pr-goal-steps"><div class="pr-step is-normal">  <span class="pr-step-k">1. 跨生态硬件直觉：</span><span class="pr-step-v">熟悉 CUDA/编译器/流水，认可 9.0 分包解耦进步</span></div><div class="pr-step is-normal">  <span class="pr-step-k">2. AI 辅助 + 精准点拨：</span><span class="pr-step-v">同样用 AI 写初版代码，<b>能给方向点拨“裁剪 I-cache”</b></span></div><div class="pr-step is-warn">  <span class="pr-step-k">3. 下探底层遇阻：</span><span class="pr-step-v">绕开高层 API 调 CCE；9.0 缺反汇编 / 缺 barrier</span></div><div class="pr-step is-dark">  <span class="pr-step-k">4. 跨代算力断层：</span><span class="pr-step-v">前沿工作仅支持 950，高校手里只有 910C</span></div></div>
-                </div>
+          <!-- Layer 3: 底部等高虚线分隔双栏 -->
+          <div class="pr-cols">
+            <!-- 左列：核心卡点（透明细描边圆角框） -->
+            <div class="pr-col-mid">
+              <div class="pr-sec-head">
+                <span class="pr-hl-title">核心卡点 <em>Frustration</em></span>
+              </div>
+              <div class="pr-outline-box">
+                <div class="pr-pain-list"><div class="pr-pain-li"><span><b>高层 API 额外开销</b>：默认加/乘接口带冗余指令（60%–70% 等指令撑爆 I-cache），逼迫顶尖选手绕过 Ascend C 调 CCE。</span></div><div class="pr-pain-li"><span><b>编译器与工具链暗坑</b>：毕昇编译器复杂代码不自动插 barrier；<b>CANN 9.0 缺反汇编</b>，无法确认真实机器指令。</span></div><div class="pr-pain-li"><span><b>版本配套靠社区盲猜</b>：一个 CANN 版本对应哪个 GE/AF 版本需翻 GitHub/博客比对，环境搭建耗时。</span></div><div class="pr-pain-li"><span><b>高校摸不到 950 卡</b>：DeepInfer/DeepSeek 开源代码仅支持 950，高校手头只有 910C 难以复现前沿工作。</span></div></div>
+                <div class="pr-box-note"><b>关键阻碍：</b>有硬件直觉却看不到底层指令与真实开销，赛后科研易因算力与兼容摩擦回流 CUDA。</div>
               </div>
             </div>
 
-            <!-- 右栏：能力与行为特征（粗圆角进度条） + 核心诉求（色块引导列表） -->
+            <!-- 右列：特征刻度 + 核心诉求 -->
             <div class="pr-col-right">
-              <div class="pr-sec">
-                <div class="pr-sec-head pr-head-wrap">
+              <div class="pr-sec-meters">
+                <div class="pr-sec-head pr-head-split">
                   <span class="pr-hl-title">特征刻度 <em>Profile</em></span>
-                  <div class="pr-anchors"><span class="pr-anchor">接触 CANN <b>~1 年</b></span><span class="pr-anchor">核心瓶颈 <b>9.0 反汇编 / 950 卡池</b></span><span class="pr-anchor">留存关键 <b>底层可控性</b></span></div>
+                  <div class="pr-anchors"><span class="pr-anchor">接触 <b>~1 年</b></span><span class="pr-anchor">瓶颈 <b>9.0 反汇编 / 950</b></span><span class="pr-anchor">留存 <b>底层可控性</b></span></div>
                 </div>
-                <div class="pr-meters"><div class="pr-meter">  <div class="pr-meter-top"><span>并行计算与硬件基础</span><span class="pr-meter-lvl">极高（跨生态迁移）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:92%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>AI 编排依赖度</span><span class="pr-meter-lvl">中（初版辅助+人工点拨）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:52%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>底层硬件下探意愿</span><span class="pr-meter-lvl">极高（绕开高层直调 CCE）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:95%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>传统文档依赖度</span><span class="pr-meter-lvl">中低（重实测与版本表）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:38%"></div></div></div></div>
+                <div class="pr-meters-grid"><div class="pr-meter">  <div class="pr-meter-top"><span>并行计算与硬件基础</span><span class="pr-meter-lvl">极高（跨生态迁移）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:92%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>AI 编排依赖度</span><span class="pr-meter-lvl">中（初版辅助+点拨）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:52%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>底层硬件下探意愿</span><span class="pr-meter-lvl">极高（直调 CCE）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:95%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>传统文档依赖度</span><span class="pr-meter-lvl">中低（重实测与版本表）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:38%"></div></div></div></div>
               </div>
 
-              <div class="pr-sec pr-need-sec">
+              <div class="pr-sec-needs">
                 <div class="pr-sec-head">
                   <span class="pr-hl-title">核心诉求 <em>Needs</em></span>
                 </div>
@@ -1709,103 +1736,88 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>AI-NATIVE GEEK</span>
         </div>
 
-        <!-- 左栏：3D 潮玩人物 + 悬浮胶囊标签 + 半透明彩色身份贴片 -->
+        <!-- 左栏：挺拔 3D 潮玩公仔 + 干练悬浮胶囊 + 轻盈 3 行半透明身份贴片 -->
         <div class="pr-left">
-          <div class="pr-badge-row">
-            <span class="pr-vbar"></span>
-            <span class="pr-badge-txt">PERSONA 02</span>
-          </div>
-
           <div class="pr-hero-zone">
             <div class="pr-toy-stage">
               <div class="pr-toy-glow" aria-hidden="true"></div>
               <img class="pr-toy-img" src="visual-assets/persona-open/p04-toy.png" alt="AI-Native 极客 / 深用派 3D人物模型" />
-
-            <div class="pr-geek-orbs" aria-hidden="true">
-              <span class="orb orb-1">12×</span>
-              <span class="orb orb-2">AI</span>
-              <span class="orb orb-3">CLI</span>
-            </div>
-
             </div>
             <div class="pr-float-pills">
-              <span class="pr-pill">Gemini > Codex</span><span class="pr-pill">多模型混编</span><span class="pr-pill">$100×2 自费</span>
+              <span class="pr-pill">Gemini > Codex</span><span class="pr-pill">12 并发 · Handoff</span><span class="pr-pill">$100×2 自费</span>
             </div>
           </div>
 
           <div class="pr-id-patch">
-            <div class="pr-id-head">
-              <div class="pr-id-name">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
-                <span>AI-Native 极客 / 深用派</span>
-              </div>
-              <div class="pr-id-role">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-                <span>接触 CANN 仅 2–6 个月 · 推动底座 AI 化的先锋</span>
-              </div>
-              <div class="pr-id-sample">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-                <span><b>样本：</b>总决赛冠军、二等奖/第三名、前五名、受访选手 08、电科/南航团队</span>
-              </div>
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>AI-Native 极客 / 深用派</span>
             </div>
-            <div class="pr-id-divider"></div>
-            <div class="pr-id-coop">
-              <div class="pr-id-row"><span class="pr-id-k">主力工具</span><span class="pr-id-v">Gemini + DeepSeek + 自封 CLI</span></div><div class="pr-id-row"><span class="pr-id-k">人机分工</span><span class="pr-id-v"><b>人搭 Harness</b> · <b>AI 12 并发</b>打百个探针</span></div><div class="pr-id-row"><span class="pr-id-k">依赖层级</span><span class="pr-id-v"><b>L2 原子 Tools/Resources</b>（0 Skill 强绑定）</span></div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>接触 CANN 仅 2–6 个月 · 推动底座 AI 化的先锋</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">12 并发</span><span class="pr-mini-pill">Handoff</span><span class="pr-mini-pill">文件级 Git</span><span class="pr-mini-pill">本地 CLI</span></div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>总决赛冠军、二等奖/第三名、前五名、受访选手 08、电科/南航团队</span>
+            </div>
+            <div class="pr-mini-pills"><span class="pr-mini-pill">多模型混编</span><span class="pr-mini-pill">文件级 Git</span><span class="pr-mini-pill">本地 CLI</span></div>
           </div>
         </div>
 
-        <!-- 右区：大引号通栏金句 + 双栏虚线分隔开放内容 -->
+        <!-- 右区：上(金句+协同横带) · 中(通栏可视化路径图) · 下(虚线对齐双栏：卡点 vs 刻度+诉求) -->
         <div class="pr-main">
-          <div class="pr-quote-banner">
-            <span class="pr-q-open" aria-hidden="true">“</span>
-            <div class="pr-q-body">
-              <div class="pr-q-text">更多还是花在工作流上，减少 AI 的 dirty work，让 100% Token 用于思考……<em class="pr-hl">给强模型死板 Skill 反而是干扰</em>。</div>
-              <div class="pr-q-subrow">
+          <!-- Layer 1: 大引号原声 + 无框 3 列协同分工横带 -->
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">更多还是花在工作流上，减少 AI 的 dirty work，让 100% Token 用于思考……<em class="pr-hl">给强模型死板 Skill 反而是干扰</em>。<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow">
 
-                <span class="pr-q-src">[冠军选手; 昇腾CANN开发体验调研]</span>
+                  <span class="pr-q-src">[冠军选手; 昇腾CANN开发体验调研]</span>
+                </div>
               </div>
             </div>
-            <span class="pr-q-close" aria-hidden="true">”</span>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × CANN</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">Gemini + DeepSeek + 自封 CLI</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>人搭 Harness</b> · <b>AI 12 并发</b>打探针</span></div><div class="pr-coop-cell"><span class="pr-coop-k">依赖层级</span><span class="pr-coop-v"><b>L2 原子 Tools/Resources</b>（0 强绑定）</span></div>
+            </div>
           </div>
 
-          <div class="pr-cols">
-            <!-- 中栏：核心卡点（透明细描边圆角框） + 开发/成长路径（垂直虚线箭头） -->
-            <div class="pr-col-mid">
-              <div class="pr-sec">
-                <div class="pr-sec-head">
-                  <span class="pr-hl-title">核心卡点 <em>Frustration</em></span>
-                </div>
-                <div class="pr-outline-box">
-                  <div class="pr-pain-list"><div class="pr-pain-li"><span><b>Agent 自身短板</b>：900K 自动压缩导致忘记题目；12 并发同改 <code>kernel.c</code> 触发 Git 锁死。</span></div><div class="pr-pain-li"><span><b>知识获取极低效</b>：官网 SPA 不可爬、历届 910C 冠军 PR 散落各仓未合入，被迫手工考古建 Wiki。</span></div><div class="pr-pain-li"><span><b>死板 Skill 过拟合</b>：过时/理想化规则束缚强模型，Codex 接调优 Skill 最高仅冲到 60%–70%。</span></div><div class="pr-pain-li"><span><b>缺乏真机观察入口</b>：MindStudio 仅可视化给人看、无法喂给 Agent，UB/L2 冲突只能靠自打探针摸。</span></div></div>
-                  <div class="pr-box-note"><b>关键阻碍：</b>选手被迫把大量精力花在手搓 CLI、文件级 Git 与资料考古上，而非算子本身。</div>
-                </div>
-              </div>
+          <!-- Layer 2: 通栏横向 4 步可视化路径图 -->
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">工程路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">“不一定很懂底层，但极其懂 AI”——以工程化编排冲击硬件极限</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">强模型主代理 + 混编</span></div>  <div class="pr-pdesc">Gemini 主控定方向<br>DeepSeek/Codex 子代理跑活</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">手搓 Harness 工程</span></div>  <div class="pr-pdesc">12 并发 · Handoff 防失忆<br>文件级 Git · 鱼骨图捞分支</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">自建数据与工具管道</span></div>  <div class="pr-pdesc">绕开网页自封本地 CLI<br>扒历届 910C PR 建 Wiki</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">真机实测驱动</span></div>  <div class="pr-pdesc">打几百个消融探针<br>倒查日志反向学底层</div></div></div>
+          </div>
 
-              <div class="pr-sec pr-path-sec">
-                <div class="pr-sec-head">
-                  <span class="pr-hl-title">核心工程路径 <em>Journey</em></span>
-                  <span class="pr-sec-sub">“不一定很懂底层，但极其懂 AI”——以工程化编排冲击硬件极限</span>
-                </div>
-                <div class="pr-goal-flow">
-                  <div class="pr-goal-line" aria-hidden="true"></div>
-                  <div class="pr-goal-steps"><div class="pr-step is-normal">  <span class="pr-step-k">1. 强模型主代理 + 混编：</span><span class="pr-step-v">Gemini 主控定方向，DeepSeek/Codex 子代理跑活</span></div><div class="pr-step is-normal">  <span class="pr-step-k">2. 手搓 Harness 工程：</span><span class="pr-step-v">12 并发 · Handoff 防失忆；重写文件级 Git · 鱼骨图捞分支</span></div><div class="pr-step is-normal">  <span class="pr-step-k">3. 自建数据与工具管道：</span><span class="pr-step-v">绕开网页自封本地 CLI，扒历届 910C PR 建 Wiki 喂 AI</span></div><div class="pr-step is-dark">  <span class="pr-step-k">4. 真机实测驱动：</span><span class="pr-step-v">打几百个消融探针，倒查日志反向学底层</span></div></div>
-                </div>
+          <!-- Layer 3: 底部等高虚线分隔双栏 -->
+          <div class="pr-cols">
+            <!-- 左列：核心卡点（透明细描边圆角框） -->
+            <div class="pr-col-mid">
+              <div class="pr-sec-head">
+                <span class="pr-hl-title">核心卡点 <em>Frustration</em></span>
+              </div>
+              <div class="pr-outline-box">
+                <div class="pr-pain-list"><div class="pr-pain-li"><span><b>Agent 自身短板</b>：900K 自动压缩导致忘记题目；12 并发同改 <code>kernel.c</code> 触发 Git 锁死。</span></div><div class="pr-pain-li"><span><b>知识获取极低效</b>：官网 SPA 不可爬、历届 910C 冠军 PR 散落各仓未合入，被迫手工考古建 Wiki。</span></div><div class="pr-pain-li"><span><b>死板 Skill 过拟合</b>：过时/理想化规则束缚强模型，Codex 接调优 Skill 最高仅冲到 60%–70%。</span></div><div class="pr-pain-li"><span><b>缺乏真机观察入口</b>：MindStudio 仅可视化给人看、无法喂给 Agent，UB/L2 冲突只能靠自打探针摸。</span></div></div>
+                <div class="pr-box-note"><b>关键阻碍：</b>选手被迫把大量精力花在手搓 CLI、文件级 Git 与资料考古上，而非算子本身。</div>
               </div>
             </div>
 
-            <!-- 右栏：能力与行为特征（粗圆角进度条） + 核心诉求（色块引导列表） -->
+            <!-- 右列：特征刻度 + 核心诉求 -->
             <div class="pr-col-right">
-              <div class="pr-sec">
-                <div class="pr-sec-head pr-head-wrap">
+              <div class="pr-sec-meters">
+                <div class="pr-sec-head pr-head-split">
                   <span class="pr-hl-title">特征刻度 <em>Profile</em></span>
-                  <div class="pr-anchors"><span class="pr-anchor">接触 CANN <b>2–6 个月</b></span><span class="pr-anchor">工程投入 <b>$100×2 · 12 并发</b></span><span class="pr-anchor">主战场 <b>80%→极限冲顶</b></span></div>
+                  <div class="pr-anchors"><span class="pr-anchor">接触 <b>2–6 个月</b></span><span class="pr-anchor">投入 <b>$100×2 · 12 并发</b></span><span class="pr-anchor">主战场 <b>80%→极限冲顶</b></span></div>
                 </div>
-                <div class="pr-meters"><div class="pr-meter">  <div class="pr-meter-top"><span>并行计算与硬件基础</span><span class="pr-meter-lvl">中（靠探针反推规律）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:55%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>AI 编排依赖度</span><span class="pr-meter-lvl">极高（全流程 Agent 工程化）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:98%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>底层硬件下探意愿</span><span class="pr-meter-lvl">高（为冲榜主动读真机数据）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:82%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>传统文档依赖度</span><span class="pr-meter-lvl">极低（不看说明书·自建 Wiki）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:15%"></div></div></div></div>
+                <div class="pr-meters-grid"><div class="pr-meter">  <div class="pr-meter-top"><span>并行计算与硬件基础</span><span class="pr-meter-lvl">中（靠探针反推规律）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:55%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>AI 编排依赖度</span><span class="pr-meter-lvl">极高（全流程 Agent 工程）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:98%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>底层硬件下探意愿</span><span class="pr-meter-lvl">高（主动读真机数据）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:82%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>传统文档依赖度</span><span class="pr-meter-lvl">极低（不看说明书·自建 Wiki）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:15%"></div></div></div></div>
               </div>
 
-              <div class="pr-sec pr-need-sec">
+              <div class="pr-sec-needs">
                 <div class="pr-sec-head">
                   <span class="pr-hl-title">核心诉求 <em>Needs</em></span>
                 </div>
@@ -1947,18 +1959,12 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>AI-NATIVE NOVICE</span>
         </div>
 
-        <!-- 左栏：3D 潮玩人物 + 悬浮胶囊标签 + 半透明彩色身份贴片 -->
+        <!-- 左栏：挺拔 3D 潮玩公仔 + 干练悬浮胶囊 + 轻盈 3 行半透明身份贴片 -->
         <div class="pr-left">
-          <div class="pr-badge-row">
-            <span class="pr-vbar"></span>
-            <span class="pr-badge-txt">PERSONA 03</span>
-          </div>
-
           <div class="pr-hero-zone">
             <div class="pr-toy-stage">
               <div class="pr-toy-glow" aria-hidden="true"></div>
               <img class="pr-toy-img" src="visual-assets/persona-open/p05-toy.png" alt="AI-Native 新手 / 浅用派 3D人物模型" />
-
             </div>
             <div class="pr-float-pills">
               <span class="pr-pill">AI 生成初版</span><span class="pr-pill">对着代码学语法</span><span class="pr-pill">CANNBot</span>
@@ -1966,78 +1972,75 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           </div>
 
           <div class="pr-id-patch">
-            <div class="pr-id-head">
-              <div class="pr-id-name">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
-                <span>AI-Native 新手 / 浅用派</span>
-              </div>
-              <div class="pr-id-role">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-                <span>接触 CANN 1–6 个月 · 0 并行计算基础起步</span>
-              </div>
-              <div class="pr-id-sample">
-                <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-                <span><b>样本：</b>大二本科生、高校选修课/启发营学生、初入算子实习生（算子&amp;CANNBot 01/02/04、受访选手 05）</span>
-              </div>
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>AI-Native 新手 / 浅用派</span>
             </div>
-            <div class="pr-id-divider"></div>
-            <div class="pr-id-coop">
-              <div class="pr-id-row"><span class="pr-id-k">主力工具</span><span class="pr-id-v">CANNBot + 课程视频 + 在线 Lab</span></div><div class="pr-id-row"><span class="pr-id-k">人机分工</span><span class="pr-id-v"><b>AI 生成初版</b> · <b>人对着代码学语法</b></span></div><div class="pr-id-row"><span class="pr-id-k">依赖层级</span><span class="pr-id-v"><b>L1 基础生态 0→1 闭环</b> + 入门脚手架</span></div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>接触 CANN 1–6 个月 · 0 并行计算基础起步</span>
+            </div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>大二本科生、高校选修课/启发营学生、初入算子实习生（算子&amp;CANNBot 01/02/04、受访选手 05）</span>
             </div>
             <div class="pr-mini-pills"><span class="pr-mini-pill">课程视频</span><span class="pr-mini-pill">cann-learning-hub</span></div>
           </div>
         </div>
 
-        <!-- 右区：大引号通栏金句 + 双栏虚线分隔开放内容 -->
+        <!-- 右区：上(金句+协同横带) · 中(通栏可视化路径图) · 下(虚线对齐双栏：卡点 vs 刻度+诉求) -->
         <div class="pr-main">
-          <div class="pr-quote-banner">
-            <span class="pr-q-open" aria-hidden="true">“</span>
-            <div class="pr-q-body">
-              <div class="pr-q-text">我们什么都不知道就开打，完全是 AI-Native 一代……但<em class="pr-hl">第一课刚讲完简单算子，第二课直接跳到适配 DeepSeek 调参数</em>。</div>
-              <div class="pr-q-subrow">
+          <!-- Layer 1: 大引号原声 + 无框 3 列协同分工横带 -->
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">我们什么都不知道就开打，完全是 AI-Native 一代……但<em class="pr-hl">第一课刚讲完简单算子，第二课直接跳到适配 DeepSeek 调参数</em>。<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow">
 
-                <span class="pr-q-src">[AI录音笔 14:03; 12:00]</span>
+                  <span class="pr-q-src">[AI录音笔 14:03; 12:00]</span>
+                </div>
               </div>
             </div>
-            <span class="pr-q-close" aria-hidden="true">”</span>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × CANN</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">CANNBot + 课程视频 + 在线 Lab</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>AI 生成初版</b> · <b>对着代码学语法</b></span></div><div class="pr-coop-cell"><span class="pr-coop-k">依赖层级</span><span class="pr-coop-v"><b>L1 基础生态 0→1 闭环</b> + 脚手架</span></div>
+            </div>
           </div>
 
-          <div class="pr-cols">
-            <!-- 中栏：核心卡点（透明细描边圆角框） + 开发/成长路径（垂直虚线箭头） -->
-            <div class="pr-col-mid">
-              <div class="pr-sec">
-                <div class="pr-sec-head">
-                  <span class="pr-hl-title">核心卡点 <em>Frustration</em></span>
-                </div>
-                <div class="pr-outline-box">
-                  <div class="pr-pain-list"><div class="pr-pain-li"><span><b>教程偏“使用者视角”</b>：只教点运行看输出，不讲代码组织与类结构，默认开发者已有 CUDA 基础。</span></div><div class="pr-pain-li"><span><b>环境与版本门槛高</b>：910B 后缀子型号暗坑多、框架前后端版本配套不醒目，常卡死一整晚。</span></div><div class="pr-pain-li"><span><b>课程坡度骤跳断层</b>：刚讲完 Hello World / 简单加法算子，第二课直接跳到适配 DeepSeek 调参。</span></div><div class="pr-pain-li"><span><b>入门 Agent 不稳定</b>：CANNBot 写长文件触发截断卡死 2–3 小时不恢复，新版先登录再建会话更繁琐。</span></div></div>
-                  <div class="pr-box-note"><b>流失风险：</b>0→1 阶段如果前 2 小时跑不通闭环，学生与初级选手极易直接放弃 CANN 转回通用框架。</div>
-                </div>
-              </div>
+          <!-- Layer 2: 通栏横向 4 步可视化路径图 -->
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">成长路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">零基础由 AI 带入门、边干边学，极度依赖平滑 0→1 闭环</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">零基础直接开干</span></div>  <div class="pr-pdesc">不知 FP32/FP16 起步<br>不从头啃架构白皮书</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">优先试官方入门件</span></div>  <div class="pr-pdesc">试用 CANNBot / 课程视频<br>让 AI 生成初版再学语法</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">部署与坡度卡壳</span></div>  <div class="pr-pdesc">910B 环境坑 · 版本不齐<br>第二课骤跳 DeepSeek</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-amber">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">工具断流劝退</span></div>  <div class="pr-pdesc">CANNBot 写长文件<br>截断卡死 2–3 小时</div></div></div>
+          </div>
 
-              <div class="pr-sec pr-path-sec">
-                <div class="pr-sec-head">
-                  <span class="pr-hl-title">成长路径 <em>Journey</em></span>
-                  <span class="pr-sec-sub">零基础由 AI 带入门、边干边学，极度依赖平滑 0→1 闭环</span>
-                </div>
-                <div class="pr-goal-flow">
-                  <div class="pr-goal-line" aria-hidden="true"></div>
-                  <div class="pr-goal-steps"><div class="pr-step is-normal">  <span class="pr-step-k">1. 零基础直接开干：</span><span class="pr-step-v">不知 FP32/FP16 起步，不从头啃架构白皮书</span></div><div class="pr-step is-normal">  <span class="pr-step-k">2. 优先试官方入门件：</span><span class="pr-step-v">尝试 CANNBot / 课程视频，让 AI 生成初版再学语法</span></div><div class="pr-step is-warn">  <span class="pr-step-k">3. 部署与坡度卡壳：</span><span class="pr-step-v">910B 环境坑 · 版本不齐；第二课骤跳 DeepSeek</span></div><div class="pr-step is-amber">  <span class="pr-step-k">4. 工具断流劝退：</span><span class="pr-step-v">CANNBot 写长文件截断卡死 2–3 小时</span></div></div>
-                </div>
+          <!-- Layer 3: 底部等高虚线分隔双栏 -->
+          <div class="pr-cols">
+            <!-- 左列：核心卡点（透明细描边圆角框） -->
+            <div class="pr-col-mid">
+              <div class="pr-sec-head">
+                <span class="pr-hl-title">核心卡点 <em>Frustration</em></span>
+              </div>
+              <div class="pr-outline-box">
+                <div class="pr-pain-list"><div class="pr-pain-li"><span><b>教程偏“使用者视角”</b>：只教点运行看输出，不讲代码组织与类结构，默认开发者已有 CUDA 基础。</span></div><div class="pr-pain-li"><span><b>环境与版本门槛高</b>：910B 后缀子型号暗坑多、框架前后端版本配套不醒目，常卡死一整晚。</span></div><div class="pr-pain-li"><span><b>课程坡度骤跳断层</b>：刚讲完 Hello World / 简单加法算子，第二课直接跳到适配 DeepSeek 调参。</span></div><div class="pr-pain-li"><span><b>入门 Agent 不稳定</b>：CANNBot 写长文件触发截断卡死 2–3 小时不恢复，新版先登录再建会话更繁琐。</span></div></div>
+                <div class="pr-box-note"><b>流失风险：</b>0→1 阶段如果前 2 小时跑不通闭环，学生与初级选手极易直接放弃 CANN 转回通用框架。</div>
               </div>
             </div>
 
-            <!-- 右栏：能力与行为特征（粗圆角进度条） + 核心诉求（色块引导列表） -->
+            <!-- 右列：特征刻度 + 核心诉求 -->
             <div class="pr-col-right">
-              <div class="pr-sec">
-                <div class="pr-sec-head pr-head-wrap">
+              <div class="pr-sec-meters">
+                <div class="pr-sec-head pr-head-split">
                   <span class="pr-hl-title">特征刻度 <em>Profile</em></span>
-                  <div class="pr-anchors"><span class="pr-anchor">接触 CANN <b>1–6 个月</b></span><span class="pr-anchor">核心瓶颈 <b>910B 环境 / 坡度断层</b></span><span class="pr-anchor">主战场 <b>0→1 跑通闭环</b></span></div>
+                  <div class="pr-anchors"><span class="pr-anchor">接触 <b>1–6 个月</b></span><span class="pr-anchor">瓶颈 <b>910B 环境 / 坡度断层</b></span><span class="pr-anchor">主战场 <b>0→1 闭环</b></span></div>
                 </div>
-                <div class="pr-meters"><div class="pr-meter">  <div class="pr-meter-top"><span>并行计算与硬件基础</span><span class="pr-meter-lvl">极低（0 基础直接起步）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:12%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>AI 编排依赖度</span><span class="pr-meter-lvl">极高（完全由 AI 带入门）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:92%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>底层硬件下探意愿</span><span class="pr-meter-lvl">低（先求跑通看结果）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:18%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>入门教程与版本指引依赖</span><span class="pr-meter-lvl">极高（急需平滑阶梯）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:95%"></div></div></div></div>
+                <div class="pr-meters-grid"><div class="pr-meter">  <div class="pr-meter-top"><span>并行计算与硬件基础</span><span class="pr-meter-lvl">极低（0 基础直接起步）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:12%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>AI 编排依赖度</span><span class="pr-meter-lvl">极高（完全由 AI 带入门）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:92%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>底层硬件下探意愿</span><span class="pr-meter-lvl">低（先求跑通看结果）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:18%"></div></div></div><div class="pr-meter">  <div class="pr-meter-top"><span>入门教程与版本指引依赖</span><span class="pr-meter-lvl">极高（急需平滑阶梯）</span></div>  <div class="pr-mbar"><div class="pr-mfill" style="width:95%"></div></div></div></div>
               </div>
 
-              <div class="pr-sec pr-need-sec">
+              <div class="pr-sec-needs">
                 <div class="pr-sec-head">
                   <span class="pr-hl-title">核心诉求 <em>Needs</em></span>
                 </div>
@@ -3111,7 +3114,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
 <section id="p13" class="slide s-gray">
     <div class="head">
       <div class="head-l">
-        <div class="brand"><span class="ttl">CANNBot 在入门查仓获 6–8 分认可，但在长文件冲顶编码阶段易因截断中断</span></div>
+        <div class="brand"><span class="ttl">CANNBot 默认入口在入门查仓获 6–8 分认可，但在长文件冲顶编码阶段易因截断中断</span></div>
         <div class="subttl">Part 02 · 载体 ① CANNBot &amp; Skill <span class="stage-chip">高频发生于：阶段② 日常协作</span></div>
       </div>
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span></div><div class="sub-tabs" aria-label="二级板块"><span class="active" data-go="c1">CANNBot&Skill</span><span data-go="c2">LearningHub</span><span data-go="c3">官网&GitCode</span><span data-go="c4">Lab&Judge</span><span data-go="c5">Ascend C/PyPTO</span><span data-go="c6">MindStudio</span><span data-go="c7">CANN Bench</span></div></div>
@@ -3450,7 +3453,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
   <section id="p13b" class="slide s-gray">
     <div class="head">
       <div class="head-l">
-        <div class="brand"><span class="ttl">在竞赛冲顶期，封闭绑定限制了 CANNBot 承接外部强基模，开放 BYOK 可补齐高阶留存</span></div>
+        <div class="brand"><span class="ttl">冲顶选手自带外部强基模 Harness 是常态，CANNBot 应强化“跨平台可被任意调用的 Infra 能力层”</span></div>
         <div class="subttl">Part 02 · 载体 ① CANNBot &amp; Skill <span class="stage-chip">高频发生于：阶段③ 极限冲顶</span></div>
       </div>
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span></div><div class="sub-tabs" aria-label="二级板块"><span class="active" data-go="c1">CANNBot&Skill</span><span data-go="c2">LearningHub</span><span data-go="c3">官网&GitCode</span><span data-go="c4">Lab&Judge</span><span data-go="c5">Ascend C/PyPTO</span><span data-go="c6">MindStudio</span><span data-go="c7">CANN Bench</span></div></div>
@@ -3502,44 +3505,36 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
             <text x="645" y="128" text-anchor="middle" fill="#FECDD3" font-size="10.5">留不住冲顶队伍</text>
             <text x="645" y="144" text-anchor="middle" fill="#93C5FD" font-size="9.5">跑分对比见 #7</text>
 
-            <!-- Bottom: Carrier 1 Open BYOK Architecture -->
-            <rect x="8" y="196" width="724" height="180" rx="14" fill="#F4FBF8" stroke="#A7F3D0"/>
-            <text x="26" y="222" fill="#065F46" font-size="13" font-weight="800">2. 载体 ① 破局定位 · 开放 BYOK 工程壳</text>
-            <text x="716" y="222" text-anchor="end" fill="#34D399" font-size="10">放弃封闭硬拼</text>
+            <!-- Bottom: Carrier 1 Cross-Platform Infra Agent Layer -->
+            <rect x="8" y="196" width="724" height="180" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+            <text x="26" y="224" fill="#065F46" font-size="13" font-weight="800">2. 载体 ① 正确定位：不做封闭壳，强化“跨平台可被任意调用的 Infra 能力层”</text>
 
-            <rect x="26" y="238" width="212" height="96" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
-            <circle cx="44" cy="256" r="9" fill="#5B5BD6"/><text x="44" y="260" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">1</text>
-            <text x="60" y="260" fill="#3730A3" font-size="10.5" font-weight="800">模型层</text>
-            <text x="44" y="287" fill="#3730A3" font-size="12" font-weight="800">外部最强基模</text>
-            <text x="44" y="305" fill="#5B5BD6" font-size="10">BYOK：开发者自带</text>
-            <text x="44" y="321" fill="#5B5BD6" font-size="10">Gemini / Claude Key</text>
+            <rect x="26" y="244" width="206" height="82" rx="10" fill="#5B5BD6"/>
+            <text x="129" y="272" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">任意外部强基模客户端</text>
+            <text x="129" y="292" text-anchor="middle" fill="#E0E7FF" font-size="10.5">Claude Code / Codex /</text>
+            <text x="129" y="308" text-anchor="middle" fill="#E0E7FF" font-size="10.5">OpenCode / Antigravity</text>
 
-            <path d="M244,282 l8,6 l-8,6" fill="none" stroke="#34D399" stroke-width="2"/>
+            <line x1="234" y1="285" x2="270" y2="285" stroke="#10B981" stroke-width="2.4" marker-end="url(#arr13bg)"/>
 
-            <rect x="258" y="238" width="228" height="96" rx="12" fill="#FFFFFF" stroke="#6EE7B7"/>
-            <circle cx="276" cy="256" r="9" fill="#10B981"/><text x="276" y="260" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">2</text>
-            <text x="292" y="260" fill="#065F46" font-size="10.5" font-weight="800">底座层</text>
-            <text x="276" y="287" fill="#065F46" font-size="12" font-weight="800">CANNBot 工程壳</text>
-            <text x="276" y="305" fill="#047857" font-size="10">Diff 断点续写 · 实测知识</text>
-            <text x="276" y="321" fill="#047857" font-size="10">CLI 反馈 · 可被任意模型驱动</text>
+            <rect x="278" y="244" width="218" height="82" rx="10" fill="#fff" stroke="#10B981" stroke-width="1.5"/>
+            <text x="387" y="272" text-anchor="middle" fill="#065F46" font-size="12" font-weight="800">CANNBot 原子能力层</text>
+            <text x="387" y="292" text-anchor="middle" fill="#047857" font-size="10.5">通过标准 MCP / Skills / CLI</text>
+            <text x="387" y="308" text-anchor="middle" fill="#047857" font-size="10.5">提供查仓 · 直调 · 评测诊断</text>
 
-            <path d="M492,282 l8,6 l-8,6" fill="none" stroke="#34D399" stroke-width="2"/>
+            <line x1="498" y1="285" x2="534" y2="285" stroke="#10B981" stroke-width="2.4" marker-end="url(#arr13bg)"/>
 
-            <rect x="506" y="238" width="200" height="96" rx="12" fill="#065F46"/>
-            <circle cx="524" cy="256" r="9" fill="#34D399"/><text x="524" y="260" text-anchor="middle" fill="#065F46" font-size="10" font-weight="800">3</text>
-            <text x="540" y="260" fill="#A7F3D0" font-size="10.5" font-weight="800">闭环</text>
-            <text x="524" y="287" fill="#FFFFFF" font-size="12" font-weight="800">主力留存</text>
-            <text x="524" y="305" fill="#A7F3D0" font-size="10">持续轮换最强模型</text>
-            <text x="524" y="321" fill="#6EE7B7" font-size="10">把主力留在 CANN 生态</text>
+            <rect x="542" y="244" width="172" height="82" rx="10" fill="#065F46"/>
+            <text x="628" y="272" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">全平台高阶留存</text>
+            <text x="628" y="292" text-anchor="middle" fill="#A7F3D0" font-size="10.5">不绑单一打包客户端</text>
+            <text x="628" y="308" text-anchor="middle" fill="#6EE7B7" font-size="10.5">无缝承接外部强模型</text>
 
-            <rect x="196" y="344" width="348" height="24" rx="12" fill="#D1FAE5"/>
-            <text x="370" y="360" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">入门用免费内置兜底 6–8 分，进阶 BYOK 接最强模型冲顶</text>
+            <text x="370" y="356" text-anchor="middle" fill="#047857" font-size="11" font-weight="800">保住默认入口 0→1 入门价值，同时让任意外部 Agent 都能零摩擦调用 CANNBot</text>
           </svg>
         </div>
         <div class="voice-stack">
           <div class="verdict">
             <span class="vk">核心发现</span>
-            <span class="vv">在竞赛冲顶这一对基模上限高度敏感的特定场景下，高阶选手更倾向自带强基模配额（甚至自费双开 <b>$100 Pro</b>）；CANNBot 若在保留免费入门体验的同时<b>开放 BYOK 挂载外部强基模</b>，即可补齐冲顶期留存。</span>
+            <span class="vv">在竞赛冲顶这一对基模上限高度敏感的特定场景下，高阶选手普遍自带外部强基模客户端（甚至自费双开 <b>$100 Pro</b>）；CANNBot 不应与外部客户端争壳，而应强化<b>可被任意外部 Agent 零摩擦调用的 Infra 能力层</b>。</span>
           </div>
 
       <div class="voice-strip">
@@ -3591,13 +3586,13 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
   <section id="p15c" class="slide s-gray">
     <div class="head">
       <div class="head-l">
-        <div class="brand"><span class="ttl">CANNBot：从封闭内置 Agent 改成开放协作底座</span></div>
+        <div class="brand"><span class="ttl">CANNBot：立足「跨平台 Infra Agent」，把被外部调用的原子能力与知识做硬</span></div>
         <div class="subttl">Part 02 · 载体 ① CANNBot &amp; Skill <span class="stage-chip">改进方向</span></div>
       </div>
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span></div><div class="sub-tabs" aria-label="二级板块"><span class="active" data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p17">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span><span data-go="p27kb">CANN Bench</span></div></div>
     </div>
     <div class="body-area">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">CANNBot 本身已经是<b>可被不同 Harness 调用的 Agent</b>（MCP 已有试点），卡点不在形态，而在<b>内容与绑定</b>：内置模型弱、Skill 不可审计、评测结果出不来。四个改造点——<b>模型可换</b>、<b>入口完全开放</b>、<b>知识可审计</b>、<b>评测可回写</b>。</span></div>
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">CANNBot 本身已经是<b>可被不同 Harness 调用的跨平台 Agent</b>（支持 MCP / Agent Skills / CLI），卡点不在形态，而在<b>底座内容与调用体验</b>：Skill 不可审计、评测结果出不来、默认入口长文件易断流。四个改造点——<b>无缝对接外部强基模 Harness</b>、<b>入口标准化开放</b>、<b>知识可审计</b>、<b>评测可回写</b>。</span></div>
       <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
         <svg viewBox="0 148 1240 456" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
             <defs>
@@ -3608,9 +3603,9 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
 
             <line x1="992" y1="344" x2="1030" y2="344" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#p15cArwV)"/>
             <rect x="1036" y="292" width="196" height="104" rx="14" fill="#E2E8F0" stroke="#CBD5E1"/>
-            <text x="1134" y="322" text-anchor="middle" fill="#334155" font-size="16.8" font-weight="800">外部最强模型</text>
-            <text x="1134" y="346" text-anchor="middle" fill="#64748B" font-size="12.9">Gemini / Codex / Claude</text>
-            <text x="1134" y="366" text-anchor="middle" fill="#94A3B8" font-size="11.2">用户自己带 Key</text>
+            <text x="1134" y="322" text-anchor="middle" fill="#334155" font-size="16.8" font-weight="800">外部主流 Harness</text>
+            <text x="1134" y="346" text-anchor="middle" fill="#64748B" font-size="12.9">Claude Code / Codex / Cursor</text>
+            <text x="1134" y="366" text-anchor="middle" fill="#94A3B8" font-size="11.2">任意平台经 MCP/CLI 调用</text>
             <circle cx="1208" cy="310" r="12" fill="#7C3AED"/><text x="1208" y="315" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">①</text>
 
             <rect x="520" y="160" width="470" height="424" rx="18" fill="#FFFFFF" stroke="#D4D8DF"/>
