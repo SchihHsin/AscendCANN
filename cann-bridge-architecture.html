@@ -54,12 +54,6 @@ svg.scope-challenge .node.dim-c,
 svg.scope-challenge .wire.dim-c{opacity:.14}
 svg.scope-industrial .node.dim-i,
 svg.scope-industrial .wire.dim-i{opacity:.14}
-
-/* 底部悬浮切页条 */
-#controls{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(22,25,30,.78);backdrop-filter:blur(12px);color:#fff;font-size:12px;box-shadow:0 8px 24px -10px rgba(0,0,0,.45)}
-#controls a{color:rgba(255,255,255,.78);text-decoration:none;padding:3px 11px;border-radius:999px;font-weight:600;transition:all .15s}
-#controls a:hover,#controls a.on{background:rgba(255,255,255,.18);color:#fff}
-.sep{width:1px;height:12px;background:rgba(255,255,255,.22)}
   </style>
 </head>
 <body>
@@ -514,25 +508,7 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
 
 </div>
 
-<div id="controls">
-  <a href="#s1" class="on" data-t="s1">01 闭环机理（仿真剪枝 + 真机迭代）</a>
-  <span class="sep"></span>
-  <a href="#s2" data-t="s2">02 全景映射（流程 → 工具 ← 产品）</a>
-</div>
-
 <script>
-// 底部导航同步
-const navLinks = document.querySelectorAll('#controls a');
-const slides = document.querySelectorAll('.slide');
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      navLinks.forEach(a=>a.classList.toggle('on', a.dataset.t === e.target.id));
-    }
-  });
-},{threshold:0.55});
-slides.forEach(s=>io.observe(s));
-
 // 键盘上下/左右切页
 window.addEventListener('keydown', (e)=>{
   if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){

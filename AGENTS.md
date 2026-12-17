@@ -9906,3 +9906,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户要求将两张定稿架构图整合成独立双页材料 `cann-bridge-architecture.html`：① 第 1 页为原方案 C 闭环机理图（同步 `CANN Bench` 与 `CANNBot` 最新口径，去除底部 2027 徽标组与页脚小字，标题去 `AI-Native`）；② 第 2 页为三栏交互映射图（开发任务流程图 → Harness 工具 ← 按四大研发产品线归类的昇腾产品矩阵，无 2027 角标、无底部小字，保留悬停三段高亮与右上角场景命中筛选）。
 - 按用户最终选定，将 `cann-bridge-architecture.html` 第 1 页连接箭头文案改为「高价值方向」，其余文案保持；同时核对最新 `cann-usability-v2-before.html`（含 `90ac1120` 去 BYOK、`6b250a24` CANN Bench、`b2cbdb80` 竞赛范围边界），确认 `cann-bridge-architecture.html` 与 `cann-task-tool-product-map.html` 中的 `CANNBot`（跨平台 Infra Agent）、`Ascend C / PyPTO3`、`CANN Bench`、`MindStudio` 口径已全部对齐。
 - 修复 `cann-bridge-architecture.html` 第 1 页三处视觉细节（依据用户浏览器实拍截图）：① 将漏斗出口橙色竖线对齐至 `x=780`，与右向「高价值方向」箭头无缝 T 字相连；② 加宽④「算子与框架改码」胶囊至 `380px`，避免内部文字溢出边界；③ 调整「无效方案提前剪枝」与底部红色退回线间距，消除压字重叠。
+- 按用户要求移除 `cann-bridge-architecture.html` 底部悬浮切页条 `#controls`（保留顶部右上角切换与键盘/滚轮翻页）。
