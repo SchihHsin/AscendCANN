@@ -9894,3 +9894,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-17（用户画像板块间距再加宽）
 
 - 依用户要求进一步放大 `cann-usability-v2-persona.html` 中各板块间的呼吸间距：左右主区 `2vw → 3vw`、右区三层 `2.8vh → 4.2vh`、金句与协同横带 `1.15vh → 1.7vh`、特征刻度与核心诉求 `2.5vh → 3.8vh`、双栏虚线左右留白 `2vw → 2.6vw`；板块内部保持紧凑，基于上轮 1440×900 实测高度预留充裕余量无溢出。
+- 按用户确认的方式 1（研发产品线/部门视角）更新 `cann-task-tool-product-map.html`：取消右侧“上篇/下篇”产品割裂，改为统一产品矩阵下的 4 大研发版块——版块 A（知识与社区资产：LearningHub、官网 & GitCode）、版块 B（MindStudio 调优与仿真工具链家族：msAgent、msProf & 算子探针、msProbe、msInsight 2.0、msModeling）、版块 C（编程与训推框架：Ascend C / torch_npu、PyPTO3 · FSDP-Turbo · MindSpeed）、版块 D（生态 Agent 与评测平台：CANNBot、CANN Lab & Judge、CANN Bench）；右上角改为“完整产品矩阵 / 场景命中：单算子挑战赛 / 场景命中：万卡精度与性能”高亮筛选，共有产品在双场景下均亮起。
