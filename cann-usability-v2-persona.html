@@ -496,10 +496,10 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
 .pr-hero-zone{
   position:relative;
   flex:0 0 auto;
-  height:52vh;
+  height:54vh;
   display:flex;
   align-items:flex-end;
-  justify-content:flex-start;
+  justify-content:center;
 }
 .pr-toy-stage{
   position:relative;
@@ -523,7 +523,7 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
 .pr-toy-img{
   position:relative;
   z-index:2;
-  max-height:58vh;
+  max-height:52vh;
   max-width:100%;
   width:auto;
   height:auto;
@@ -532,37 +532,67 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   transform:translateY(10px);
 }
 
-/* 肩旁干练悬浮胶囊（不再与任何元素打架） */
+/* 围绕公仔错落散落的自由贴纸标签（带轻微倾角与质感节奏） */
 .pr-float-pills{
   position:absolute;
-  right:-.5vw;
-  top:20%;
+  inset:0;
   z-index:4;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  gap:1vh;
+  pointer-events:none;
 }
 .pr-pill{
+  position:absolute;
   display:inline-flex;
   align-items:center;
-  padding:.52vh .85vw;
+  padding:.48vh .82vw;
   border-radius:999px;
   background:var(--pr);
   color:#fff;
-  font-size:clamp(10.5px,.76vw,12.5px);
+  font-size:clamp(10px,.74vw,12px);
   font-weight:700;
   letter-spacing:.01em;
-  box-shadow:0 8px 18px -6px rgba(var(--pr-rgb),.46);
+  box-shadow:0 8px 18px -6px rgba(var(--pr-rgb),.42);
   white-space:nowrap;
 }
-.pr-pill:nth-child(2){
-  transform:translateX(.45vw);
+.pr-pill.sp-1{
+  right:-1.1vw;
+  top:9%;
+  transform:rotate(4.5deg);
+  font-size:clamp(10.8px,.78vw,12.8px);
+  background:var(--pr);
+}
+.pr-pill.sp-2{
+  left:-.6vw;
+  top:14%;
+  transform:rotate(-6.5deg);
+  background:rgba(255,255,255,.86);
+  color:var(--pr-deep);
+  border:1.5px solid rgba(var(--pr-rgb),.45);
+  box-shadow:0 8px 18px -8px rgba(var(--pr-rgb),.28);
+  backdrop-filter:blur(8px);
+}
+.pr-pill.sp-3{
+  right:-1.4vw;
+  top:31%;
+  transform:rotate(-3.5deg);
   background:linear-gradient(135deg,var(--pr),var(--pr-soft));
 }
-.pr-pill:nth-child(3){
-  transform:translateX(-.2vw);
+.pr-pill.sp-4{
+  left:-.8vw;
+  top:52%;
+  transform:rotate(-5deg);
+  font-size:clamp(9.8px,.7vw,11.4px);
   background:var(--pr-deep);
+  color:#fff;
+}
+.pr-pill.sp-5{
+  right:-.9vw;
+  top:55%;
+  transform:rotate(5.5deg);
+  font-size:clamp(9.8px,.7vw,11.4px);
+  background:rgba(253,238,108,.92);
+  color:#1e293b;
+  border:1px solid rgba(202,138,4,.28);
+  box-shadow:0 8px 16px -8px rgba(180,83,9,.28);
 }
 
 /* 轻盈 3 行半透明主题色身份贴片（复刻参考图 2 左下角比例） */
@@ -1521,7 +1551,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <img class="pr-toy-img" src="visual-assets/persona-open/p03-toy.png" alt="古法老手 / 底层迁移派 3D人物模型" />
             </div>
             <div class="pr-float-pills">
-              <span class="pr-pill">CUDA / 摩尔线程</span><span class="pr-pill">CCE / 反汇编</span><span class="pr-pill">AI 辅助点拨</span>
+              <span class="pr-pill sp-1">CUDA / 摩尔线程</span><span class="pr-pill sp-2">CCE / 反汇编</span><span class="pr-pill sp-3">AI 辅助点拨</span><span class="pr-pill sp-4">WGPU / 图形引擎</span><span class="pr-pill sp-5">FPGA</span>
             </div>
           </div>
 
@@ -1538,7 +1568,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>8.3 老玩家、杭电迁移选手、PyPTO 交流 CPI 实习生</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">WGPU / 图形引擎</span><span class="pr-mini-pill">FPGA</span></div>
+
           </div>
         </div>
 
@@ -1744,7 +1774,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <img class="pr-toy-img" src="visual-assets/persona-open/p04-toy.png" alt="AI-Native 极客 / 深用派 3D人物模型" />
             </div>
             <div class="pr-float-pills">
-              <span class="pr-pill">Gemini > Codex</span><span class="pr-pill">12 并发 · Handoff</span><span class="pr-pill">$100×2 自费</span>
+              <span class="pr-pill sp-1">Gemini > Codex</span><span class="pr-pill sp-2">12 并发 · Handoff</span><span class="pr-pill sp-3">$100×2 自费</span><span class="pr-pill sp-4">多模型混编</span><span class="pr-pill sp-5">文件级 Git</span>
             </div>
           </div>
 
@@ -1761,7 +1791,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>总决赛冠军、二等奖/第三名、前五名、受访选手 08、电科/南航团队</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">多模型混编</span><span class="pr-mini-pill">文件级 Git</span><span class="pr-mini-pill">本地 CLI</span></div>
+            <div class="pr-mini-pills"><span class="pr-mini-pill">本地 CLI</span></div>
           </div>
         </div>
 
@@ -1967,7 +1997,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <img class="pr-toy-img" src="visual-assets/persona-open/p05-toy.png" alt="AI-Native 新手 / 浅用派 3D人物模型" />
             </div>
             <div class="pr-float-pills">
-              <span class="pr-pill">AI 生成初版</span><span class="pr-pill">对着代码学语法</span><span class="pr-pill">CANNBot</span>
+              <span class="pr-pill sp-1">AI 生成初版</span><span class="pr-pill sp-2">对着代码学语法</span><span class="pr-pill sp-3">CANNBot</span><span class="pr-pill sp-4">课程视频</span><span class="pr-pill sp-5">cann-learning-hub</span>
             </div>
           </div>
 
@@ -1984,7 +2014,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>大二本科生、高校选修课/启发营学生、初入算子实习生（算子&amp;CANNBot 01/02/04、受访选手 05）</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">课程视频</span><span class="pr-mini-pill">cann-learning-hub</span></div>
+
           </div>
         </div>
 
