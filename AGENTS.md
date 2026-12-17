@@ -9870,3 +9870,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
   - **C 瑞士无框**：左上角柔和羽化视觉锚点 + 全页零卡片瑞士细线分栏网格。
 - 验证：通过本地 HTTP 服务在 1440×900 桌面视口对 `A+2D插画 (#p03)`、`B+3D磨砂 (#p04)`、`C+写实肖像 (#p05)` 及“原版”切换进行两轮视觉与 DOM 核验，修正首轮发现的底部切换条重叠与右栏注脚裁切问题后，二轮全部无裁切、无遮挡、9 张图 HTTP 200、0 控制台报错。
 - 结合用户补充的产品边界（单算子冲顶看硬件原生 `Ascend C`，模型训推跨层级 E2E 看 `PyPTO3`、`FSDP-Turbo`、`MindSpeed`；调优工具链含 `msInsight`、`msModeling`、`msProf`、`msProbe`）与 2027 四大业务重点方向（万卡支撑、RSI、低精训练、仿真建模），新建统一机制底图 `cann-harness-architecture.html`，以标准 Agent Harness Loop（即 RSI 诊断→优化→评估自闭环）为核心，将全栈产品直接挂接到 Skill/Knowledge、靶标分层、轻量 CLI、MCP & GUI 桥、仿真建模沙箱与真机 Eval 回流机制槽位中。
+- 按用户反馈（需给 2–4 个方案，且把环内部真实执行流程展开、不能留黑盒），将 `cann-harness-architecture.html` 升级为 3 套全流程透明执行架构对照：① 三泳道全流程（任务执行流 × Harness 机制 × 昇腾全栈产品）；② 主干执行管线 + 上下引脚插槽（上接机制、下焊产品）；③ 剖开式 RSI 内外双环（保留 RSI 宏观闭环势能，内部完整展开 5 步执行流与红/绿双闭环）。
