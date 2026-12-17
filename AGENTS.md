@@ -9956,3 +9956,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-17（用户画像能量格收敛为 5 格刻度）
 
 - 依用户反馈“10 格有点多”，将 `cann-usability-v2-persona.html` 的「特征刻度 Profile」收敛为 **5 格能量块**（`grid-template-columns: repeat(5, 1fr); gap: 6px`，精确对应 `极低 1/5`、`中低 2/5`、`中 3/5`、`高 4/5`、`极高 5/5` 五档语义）。
+
+### 2026-12-17（用户画像 5 格能量块改小并拉大 4 列间距）
+
+- 将 `cann-usability-v2-persona.html` 的 5 格能量块从全宽 `1fr` 拉伸改为固定紧凑小块（`15px × 9px`，`gap: 5px`），同时将 4 个特征刻度之间的水平列距从 `1.3vw` 放大到 `2.4vw`，避免能量块过宽过长。
