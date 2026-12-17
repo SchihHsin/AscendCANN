@@ -41,7 +41,7 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
 
 .canvas{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .canvas svg{width:100%;height:100%;max-height:100%;display:block}
-.report-glass-card{width:562px;height:656px;margin:12px 16px;background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);border:1px solid rgba(255,255,255,.82);border-radius:16px;box-shadow:0 10px 28px -16px rgba(30,40,70,.2),inset 0 1px 0 rgba(255,255,255,.92)}
+.report-glass-card{width:562px;height:694px;margin:10px 16px;background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:0 10px 28px -16px rgba(30,40,70,.2),inset 0 1px 0 rgba(255,255,255,.92)}
 
 /* 图 2 交互高亮样式 */
 .node,.group-hdr{cursor:pointer;transition:opacity .2s ease}
@@ -276,14 +276,11 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
         </marker>
       </defs>
 
-      <!-- 第一栏外层玻璃折射透白卡（严格对齐 report-ppt-skill .card 样式） -->
-      <foreignObject x="0" y="36" width="594" height="680" style="pointer-events:none">
+      <!-- 第一栏外层玻璃折射透白卡（与第二栏黑卡同高 y=10..704，标题置入卡片内顶部居中） -->
+      <foreignObject x="0" y="0" width="594" height="716" style="pointer-events:none">
         <div xmlns="http://www.w3.org/1999/xhtml" class="report-glass-card"></div>
       </foreignObject>
-
-      <!-- 顶部栏标（左/右栏极简栏标 + 中间深色中枢柱） -->
-      <text x="26" y="34" fill="#16191E" font-size="13" font-weight="800">01 真实开发任务流程</text>
-      <line x1="168" y1="30" x2="554" y2="30" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="297" y="42" text-anchor="middle" fill="#4338CA" font-size="12.5" font-weight="800" letter-spacing="0.8">01 真实开发任务流程</text>
 
       <rect x="646" y="10" width="338" height="694" rx="22" fill="#181C24" filter="url(#ds2)"/>
       <text x="815" y="42" text-anchor="middle" fill="#A5B4FC" font-size="12.5" font-weight="800" letter-spacing="0.8">02 HARNESS 工具中枢</text>
