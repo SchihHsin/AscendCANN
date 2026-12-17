@@ -483,53 +483,42 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   padding-right:3vw;
 }
 
-/* ===== 左栏：挺拔 3D 潮玩公仔 + 肩旁悬浮胶囊 + 轻盈 3 行身份贴片 ===== */
+/* ===== 左侧全高场景氛围底图（直抵左缘/底缘，从左向右平滑渐变消失） ===== */
+.pr-scene-backdrop{
+  position:absolute;
+  top:-13vh;
+  bottom:-4.2vh;
+  left:-3.6vw;
+  width:43vw;
+  z-index:1;
+  pointer-events:none;
+  background-size:cover;
+  background-position:35% 58%;
+  background-repeat:no-repeat;
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0%, #000 54%, rgba(0,0,0,.82) 70%, rgba(0,0,0,.26) 86%, transparent 100%),
+    linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.88) 14%, #000 22%, #000 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000 54%, rgba(0,0,0,.82) 70%, rgba(0,0,0,.26) 86%, transparent 100%),
+    linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.88) 14%, #000 22%, #000 100%);
+  mask-composite:intersect;
+}
+
+/* ===== 左栏：透明舞台承载错落贴纸标签 + 左下角轻盈 3 行身份贴片 ===== */
 .pr-left{
   position:relative;
   z-index:2;
   display:flex;
   flex-direction:column;
-  justify-content:center;
+  justify-content:flex-end;
   min-height:0;
   min-width:0;
 }
 .pr-hero-zone{
   position:relative;
-  flex:0 0 auto;
-  height:54vh;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-}
-.pr-toy-stage{
-  position:relative;
-  height:100%;
-  width:76%;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-}
-.pr-toy-glow{
-  position:absolute;
-  bottom:8px;
-  left:50%;
-  transform:translateX(-50%);
-  width:72%;
-  height:24px;
-  border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(var(--pr-rgb),.26) 0%, rgba(var(--pr-rgb),0) 72%);
-  filter:blur(5px);
-}
-.pr-toy-img{
-  position:relative;
-  z-index:2;
-  max-height:52vh;
-  max-width:100%;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  filter:drop-shadow(0 16px 22px rgba(var(--pr-rgb),.18));
-  transform:translateY(10px);
+  flex:1 1 auto;
+  min-height:0;
 }
 
 /* 围绕公仔错落散落的自由贴纸标签（带轻微倾角与质感节奏） */
@@ -1543,13 +1532,12 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>HARDWARE VETERAN</span>
         </div>
 
-        <!-- 左栏：挺拔 3D 潮玩公仔 + 干练悬浮胶囊 + 轻盈 3 行半透明身份贴片 -->
+        <!-- 左侧全高氛围场景底图（从左向右自然渐变消失，融入开放底面） -->
+        <div class="pr-scene-backdrop" aria-hidden="true" style="background-image:url('visual-assets/persona-open/p03-scene.jpg')"></div>
+
+        <!-- 左栏：透明舞台承载错落贴纸标签 + 左下角轻盈半透明身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
-            <div class="pr-toy-stage">
-              <div class="pr-toy-glow" aria-hidden="true"></div>
-              <img class="pr-toy-img" src="visual-assets/persona-open/p03-toy.png" alt="古法老手 / 底层迁移派 3D人物模型" />
-            </div>
             <div class="pr-float-pills">
               <span class="pr-pill sp-1">CUDA / 摩尔线程</span><span class="pr-pill sp-2">CCE / 反汇编</span><span class="pr-pill sp-3">AI 辅助点拨</span><span class="pr-pill sp-4">WGPU / 图形引擎</span><span class="pr-pill sp-5">FPGA</span>
             </div>
@@ -1766,13 +1754,12 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>AI-NATIVE GEEK</span>
         </div>
 
-        <!-- 左栏：挺拔 3D 潮玩公仔 + 干练悬浮胶囊 + 轻盈 3 行半透明身份贴片 -->
+        <!-- 左侧全高氛围场景底图（从左向右自然渐变消失，融入开放底面） -->
+        <div class="pr-scene-backdrop" aria-hidden="true" style="background-image:url('visual-assets/persona-open/p04-voxel.jpg')"></div>
+
+        <!-- 左栏：透明舞台承载错落贴纸标签 + 左下角轻盈半透明身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
-            <div class="pr-toy-stage">
-              <div class="pr-toy-glow" aria-hidden="true"></div>
-              <img class="pr-toy-img" src="visual-assets/persona-open/p04-toy.png" alt="AI-Native 极客 / 深用派 3D人物模型" />
-            </div>
             <div class="pr-float-pills">
               <span class="pr-pill sp-1">Gemini > Codex</span><span class="pr-pill sp-2">12 并发 · Handoff</span><span class="pr-pill sp-3">$100×2 自费</span><span class="pr-pill sp-4">多模型混编</span><span class="pr-pill sp-5">文件级 Git</span>
             </div>
@@ -1989,13 +1976,12 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>AI-NATIVE NOVICE</span>
         </div>
 
-        <!-- 左栏：挺拔 3D 潮玩公仔 + 干练悬浮胶囊 + 轻盈 3 行半透明身份贴片 -->
+        <!-- 左侧全高氛围场景底图（从左向右自然渐变消失，融入开放底面） -->
+        <div class="pr-scene-backdrop" aria-hidden="true" style="background-image:url('visual-assets/persona-open/p05-scene.jpg')"></div>
+
+        <!-- 左栏：透明舞台承载错落贴纸标签 + 左下角轻盈半透明身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
-            <div class="pr-toy-stage">
-              <div class="pr-toy-glow" aria-hidden="true"></div>
-              <img class="pr-toy-img" src="visual-assets/persona-open/p05-toy.png" alt="AI-Native 新手 / 浅用派 3D人物模型" />
-            </div>
             <div class="pr-float-pills">
               <span class="pr-pill sp-1">AI 生成初版</span><span class="pr-pill sp-2">对着代码学语法</span><span class="pr-pill sp-3">CANNBot</span><span class="pr-pill sp-4">课程视频</span><span class="pr-pill sp-5">cann-learning-hub</span>
             </div>
