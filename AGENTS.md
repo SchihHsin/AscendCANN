@@ -9968,3 +9968,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-17（用户画像 5 格能量块放大加厚并恢复两端对齐）
 
 - 依用户反馈将 `cann-usability-v2-persona.html` 的 5 格能量块放大加厚为 `22px × 16px`（`border-radius: 5px; gap: 6px`），同时将 `.pr-meters-row` 恢复为 `justify-content: space-between` 两端对齐拉通，与「工程路径」及底部双栏左右齐宽。
+
+### 2026-12-17（用户画像特征刻度定性说明移至能量块下方）
+
+- 依用户建议将 `cann-usability-v2-persona.html` 中「特征刻度 Profile」的定性说明小字（如 `中（靠探针反推规律）`）移至 5 格能量块下方，形成「维度标题 → 5 格能量块 → 定性说明」的三段视觉层级。
