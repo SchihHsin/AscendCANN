@@ -9964,3 +9964,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-17（用户画像 4 项特征刻度水平间距收紧居中）
 
 - 将 `cann-usability-v2-persona.html` 的 `.pr-meters-row` 由 `repeat(4, 1fr)` 改为 `display: flex; justify-content: flex-start; gap: 2.8vw`，消除小块缩短后每列右侧的空余，使 4 项刻度间距紧凑适中。
+
+### 2026-12-17（用户画像 5 格能量块放大加厚并恢复两端对齐）
+
+- 依用户反馈将 `cann-usability-v2-persona.html` 的 5 格能量块放大加厚为 `22px × 16px`（`border-radius: 5px; gap: 6px`），同时将 `.pr-meters-row` 恢复为 `justify-content: space-between` 两端对齐拉通，与「工程路径」及底部双栏左右齐宽。
