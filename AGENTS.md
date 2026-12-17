@@ -9983,3 +9983,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-17（用户画像特征刻度整行铺设轻盈斜纹底色）
 
 - 按用户澄清调整 `cann-usability-v2-persona.html`：将 45° 轻盈斜纹纹理应用为整个「特征刻度 Profile」通栏模块（`.pr-meters-band`）的底色（`padding: 1.25vh 1.3vw; border-radius: 12px`），同时将 5 颗能量块中未点亮格恢复为干净的浅主题底色。
+
+### 2026-12-17（用户画像顶部单行水印回归 + 结语改淡色圆角底块）
+
+- 依用户反馈微调 `cann-usability-v2-persona.html`：保留顶部单行极淡超大英文水印（底部留白不放），并将底部「关键阻碍 / 战略价值 / 留存关键 / 流失风险 / 基本盘意义」结语由左竖描边改为柔和的淡色圆角底块。
