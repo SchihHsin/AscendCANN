@@ -110,8 +110,8 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       <!-- 漏斗内部 3 道分割线 -->
       <line x1="322" y1="174" x2="322" y2="536" stroke="#6366F1" stroke-width="2" stroke-dasharray="6 5"/>
       <line x1="550" y1="230" x2="550" y2="480" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 5"/>
-      <!-- 金色仿真过滤线 -->
-      <line x1="762" y1="282" x2="762" y2="428" stroke="#D97706" stroke-width="6"/>
+      <!-- 金色仿真过滤线（对齐漏斗出口 x=780，与右向箭头无缝相连） -->
+      <line x1="780" y1="285" x2="780" y2="425" stroke="#D97706" stroke-width="7" stroke-linecap="round"/>
 
       <!-- 漏斗口左端：开放入口 -->
       <g filter="url(#shC1)">
@@ -145,12 +145,12 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       <text x="656" y="370" text-anchor="middle" fill="#92400E" font-size="11.5">预估内存、并行与算子开销</text>
       <text x="656" y="392" text-anchor="middle" fill="#92400E" font-size="11.5">结合量化标杆评估预期收益</text>
 
-      <!-- 剪枝掉落 -->
-      <path d="M 730 424 L 730 510" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="5 4"/>
-      <circle cx="730" cy="528" r="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
-      <text x="730" y="533" text-anchor="middle" fill="#64748B" font-size="13" font-weight="800">✕</text>
-      <text x="730" y="562" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700">无效方案提前剪枝</text>
-      <text x="730" y="582" text-anchor="middle" fill="#94A3B8" font-size="11">降低万卡真机试错成本</text>
+      <!-- 剪枝掉落（置于红线之上，避免文字交叉） -->
+      <path d="M 730 424 L 730 486" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="5 4"/>
+      <circle cx="730" cy="502" r="13" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+      <text x="730" y="507" text-anchor="middle" fill="#64748B" font-size="12.5" font-weight="800">✕</text>
+      <text x="730" y="534" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700">无效方案提前剪枝</text>
+      <text x="730" y="553" text-anchor="middle" fill="#94A3B8" font-size="11">降低万卡真机试错成本</text>
 
       <!-- ===== 连接通道 ===== -->
       <line x1="780" y1="355" x2="914" y2="355" stroke="#D97706" stroke-width="8" marker-end="url(#arC1)"/>
@@ -170,7 +170,7 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
 
       <!-- 顶部节点 -->
       <g filter="url(#shC1)">
-        <rect x="1028" y="86" width="316" height="82" rx="41" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3"/>
+        <rect x="996" y="86" width="380" height="82" rx="41" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3"/>
       </g>
       <text x="1186" y="118" text-anchor="middle" fill="#6D28D9" font-size="14" font-weight="800">④ 算子与框架改码</text>
       <text x="1186" y="142" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">单算子：Ascend C │ 训推：PyPTO3 · FSDP-Turbo · MindSpeed</text>
@@ -190,8 +190,8 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       <text x="1186" y="588" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">Hook · Handoff · 保留无收益记录</text>
 
       <!-- 底部红色退回线 -->
-      <path d="M 1044 574 L 436 574 L 436 504" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arCR1)"/>
-      <text x="610" y="602" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">✕ 未达标或异常（NaN）：保留现场，回退重新定位</text>
+      <path d="M 1044 584 L 436 584 L 436 504" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arCR1)"/>
+      <text x="610" y="610" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">✕ 未达标或异常（NaN）：保留现场，回退重新定位</text>
 
       <!-- 顶部绿色沉淀回流线 -->
       <path d="M 1409 312 L 1409 40 L 232 40 L 232 138" fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#arCG1)"/>
