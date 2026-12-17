@@ -45,16 +45,20 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
 
 /* 图 2 交互高亮样式 */
 .node,.group-hdr{cursor:pointer;transition:opacity .2s ease}
+.flow-deco{transition:opacity .2s ease}
 .wire{transition:opacity .2s ease,stroke-width .2s ease}
 svg.has-focus .node,svg.has-focus .group-hdr{opacity:.2}
+svg.has-focus .flow-deco{opacity:.14}
 svg.has-focus .wire{opacity:.06}
-svg.has-focus .node.lit,svg.has-focus .group-hdr.lit{opacity:1}
+svg.has-focus .node.lit,svg.has-focus .group-hdr.lit,svg.has-focus .flow-deco.lit{opacity:1}
 svg.has-focus .wire.lit{opacity:.95;stroke-width:3px}
 
 svg.scope-challenge .node.dim-c,
-svg.scope-challenge .wire.dim-c{opacity:.14}
+svg.scope-challenge .wire.dim-c,
+svg.scope-challenge .flow-deco.dim-c{opacity:.14}
 svg.scope-industrial .node.dim-i,
-svg.scope-industrial .wire.dim-i{opacity:.14}
+svg.scope-industrial .wire.dim-i,
+svg.scope-industrial .flow-deco.dim-i{opacity:.14}
   </style>
 </head>
 <body>
@@ -358,21 +362,25 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
       </g>
 
       <!-- 左区：开发任务流程图 -->
-      <line x1="210" y1="126" x2="210" y2="154" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
-      <line x1="210" y1="220" x2="210" y2="250" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
-      <line x1="210" y1="320" x2="210" y2="356" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
-      <line x1="210" y1="436" x2="210" y2="472" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
-      <line x1="210" y1="538" x2="210" y2="572" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
+      <line class="flow-deco" data-nodes="S1 S2" data-scenes="challenge industrial" x1="210" y1="126" x2="210" y2="154" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
+      <line class="flow-deco" data-nodes="S2 S3" data-scenes="challenge industrial" x1="210" y1="220" x2="210" y2="250" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
+      <line class="flow-deco" data-nodes="S3 S4" data-scenes="challenge industrial" x1="210" y1="320" x2="210" y2="356" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
+      <line class="flow-deco" data-nodes="S4 S5" data-scenes="challenge industrial" x1="210" y1="436" x2="210" y2="472" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
+      <line class="flow-deco" data-nodes="S5 S6" data-scenes="challenge industrial" x1="210" y1="538" x2="210" y2="572" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow2)"/>
 
-      <path d="M 106 614 L 46 614 L 46 288 L 98 288" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arRed2)"/>
-      <rect x="26" y="428" width="44" height="72" rx="8" fill="#FFF1F2" stroke="#FDA4AF"/>
-      <text x="48" y="450" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800">未达标</text>
-      <text x="48" y="468" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800">或NaN</text>
-      <text x="48" y="488" text-anchor="middle" fill="#9F1239" font-size="10">回退查</text>
+      <g class="flow-deco" data-nodes="S6 S3" data-scenes="challenge industrial">
+        <path d="M 106 614 L 46 614 L 46 288 L 98 288" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arRed2)"/>
+        <rect x="26" y="428" width="44" height="72" rx="8" fill="#FFF1F2" stroke="#FDA4AF"/>
+        <text x="48" y="450" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800">未达标</text>
+        <text x="48" y="468" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800">或NaN</text>
+        <text x="48" y="488" text-anchor="middle" fill="#9F1239" font-size="10">回退查</text>
+      </g>
 
-      <path d="M 210 652 L 210 684 L 78 684 L 78 190 L 98 190" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arGreen2)"/>
-      <rect x="56" y="670" width="144" height="25" rx="12.5" fill="#ECFDF5" stroke="#6EE7B7"/>
-      <text x="128" y="687" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">✓ 达标回流知识 / Skill</text>
+      <g class="flow-deco" data-nodes="S6 S2" data-scenes="challenge industrial">
+        <path d="M 210 652 L 210 684 L 78 684 L 78 190 L 98 190" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arGreen2)"/>
+        <rect x="56" y="670" width="144" height="25" rx="12.5" fill="#ECFDF5" stroke="#6EE7B7"/>
+        <text x="128" y="687" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">✓ 达标回流知识 / Skill</text>
+      </g>
 
       <g class="node" data-id="S1" data-scenes="challenge industrial" filter="url(#ds2)">
         <rect x="106" y="68" width="220" height="58" rx="29" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.6"/>
@@ -387,12 +395,14 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
         <text x="216" y="206" text-anchor="middle" fill="#6D28D9" font-size="11">环境版本 · 案例 · 底层事实</text>
         <circle cx="326" cy="190" r="4.5" fill="#7C3AED"/>
       </g>
-      <path d="M 326 178 L 368 178 L 368 162 L 386 162" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
-      <path d="M 326 202 L 368 202 L 368 214 L 386 214" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
-      <rect x="386" y="148" width="166" height="26" rx="13" fill="#EDE9FE" stroke="#C4B5FD" stroke-opacity="0.8"/>
-      <text x="469" y="165" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="700">0→80%：Skill / 最小案例</text>
-      <rect x="386" y="200" width="166" height="26" rx="13" fill="#EDE9FE" stroke="#C4B5FD" stroke-opacity="0.8"/>
-      <text x="469" y="217" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="700">80→100%：源码 / 错例库</text>
+      <g class="flow-deco" data-nodes="S2" data-scenes="challenge industrial">
+        <path d="M 326 178 L 368 178 L 368 162 L 386 162" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+        <path d="M 326 202 L 368 202 L 368 214 L 386 214" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+        <rect x="386" y="148" width="166" height="26" rx="13" fill="#EDE9FE" stroke="#C4B5FD" stroke-opacity="0.8"/>
+        <text x="469" y="165" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="700">0→80%：Skill / 最小案例</text>
+        <rect x="386" y="200" width="166" height="26" rx="13" fill="#EDE9FE" stroke="#C4B5FD" stroke-opacity="0.8"/>
+        <text x="469" y="217" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="700">80→100%：源码 / 错例库</text>
+      </g>
 
       <g class="node" data-id="S3" data-scenes="challenge industrial" filter="url(#ds2)">
         <rect x="106" y="256" width="220" height="64" rx="14" fill="#E6F4FE" stroke="#38BDF8" stroke-width="1.6"/>
@@ -407,16 +417,18 @@ svg.scope-industrial .wire.dim-i{opacity:.14}
         <text x="210" y="412" text-anchor="middle" fill="#B45309" font-size="11" font-weight="700">万卡高成本？</text>
         <circle cx="324" cy="398" r="4.5" fill="#D97706"/>
       </g>
-      <line x1="324" y1="398" x2="386" y2="398" stroke="#D97706" stroke-width="2" marker-end="url(#arFlow2)"/>
-      <text x="355" y="390" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="800">是</text>
+      <g class="flow-deco" data-nodes="S4" data-scenes="industrial">
+        <line x1="324" y1="398" x2="386" y2="398" stroke="#D97706" stroke-width="2" marker-end="url(#arFlow2)"/>
+        <text x="355" y="390" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="800">是</text>
+      </g>
       <g class="node" data-id="S4" data-scenes="industrial" filter="url(#ds2)">
         <rect x="392" y="370" width="156" height="56" rx="14" fill="#FEF5DF" stroke="#F59E0B" stroke-width="1.6"/>
         <text x="470" y="394" text-anchor="middle" fill="#78350F" font-size="12.5" font-weight="800">仿真建模预判</text>
         <text x="470" y="413" text-anchor="middle" fill="#B45309" font-size="10.5">无效方案直接剪枝</text>
         <circle cx="548" cy="398" r="4.5" fill="#D97706"/>
       </g>
-      <path d="M 470 426 L 470 456 L 210 456" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3"/>
-      <text x="224" y="450" fill="#64748B" font-size="10.5" font-weight="700">否（单算子直接并发试探）</text>
+      <path class="flow-deco" data-nodes="S4 S5" data-scenes="industrial" d="M 470 426 L 470 456 L 210 456" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <text class="flow-deco" data-nodes="S4 S5" data-scenes="challenge industrial" x="224" y="450" fill="#64748B" font-size="10.5" font-weight="700">否（单算子直接并发试探）</text>
 
       <g class="node" data-id="S5" data-scenes="challenge industrial" filter="url(#ds2)">
         <rect x="106" y="476" width="220" height="62" rx="14" fill="#E8F1FF" stroke="#60A5FA" stroke-width="1.6"/>
@@ -615,6 +627,7 @@ const svg = document.getElementById('archSvg');
 const nodes = [...svg.querySelectorAll('.node')];
 const wires = [...svg.querySelectorAll('.wire')];
 const groupHdrs = [...svg.querySelectorAll('.group-hdr')];
+const flowDecos = [...svg.querySelectorAll('.flow-deco')];
 
 function applyScope(scope) {
   svg.classList.remove('scope-challenge', 'scope-industrial');
@@ -629,6 +642,11 @@ function applyScope(scope) {
     const sc = (w.dataset.scenes || '').split(' ');
     w.classList.toggle('dim-c', !sc.includes('challenge'));
     w.classList.toggle('dim-i', !sc.includes('industrial'));
+  });
+  flowDecos.forEach(f => {
+    const sc = (f.dataset.scenes || '').split(' ');
+    f.classList.toggle('dim-c', !sc.includes('challenge'));
+    f.classList.toggle('dim-i', !sc.includes('industrial'));
   });
 }
 applyScope('all');
@@ -667,6 +685,10 @@ function highlight(id) {
   });
   groupHdrs.forEach(g => g.classList.toggle('lit', litGroups.has(g.dataset.group)));
   wires.forEach(w => w.classList.toggle('lit', litWires.has(w)));
+  flowDecos.forEach(f => {
+    const ns = (f.dataset.nodes || '').split(' ');
+    f.classList.toggle('lit', id.startsWith('S') && ns.includes(id));
+  });
 }
 
 function clearHighlight() {
@@ -674,6 +696,7 @@ function clearHighlight() {
   nodes.forEach(n => n.classList.remove('lit'));
   groupHdrs.forEach(g => g.classList.remove('lit'));
   wires.forEach(w => w.classList.remove('lit'));
+  flowDecos.forEach(f => f.classList.remove('lit'));
 }
 
 nodes.forEach(n => {
