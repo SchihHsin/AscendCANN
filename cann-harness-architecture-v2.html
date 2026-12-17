@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>AI-Native CANN · 纯图形化 Harness 架构（主线强化 &amp; 人话版）</title>
+  <title>AI-Native CANN · 纯图形化 Harness 架构（专业简洁版）</title>
   <style>
 :root{
   --fs-h1:clamp(19px,1.58vw,27px);
@@ -114,17 +114,17 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
       <path d="M 1408 308 L 1408 82 Q 1408 56 1380 56 L 384 56 Q 356 56 356 84 L 356 296"
             fill="none" stroke="#059669" stroke-width="2.6" stroke-dasharray="8 5" marker-end="url(#arGreen)"/>
       <rect x="698" y="42" width="388" height="28" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.3"/>
-      <text x="892" y="61" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">✓ 跑通的好办法 → 沉淀回知识库和 Skill（下次直接用 · RSI）</text>
+      <text x="892" y="61" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">✓ 验证通过的方案与错例 → 回流至知识库与公共 Skill（RSI 复用）</text>
 
-      <!-- ===== 辅助支线 2（底部轻红虚线）：没达标退回重查 ===== -->
+      <!-- ===== 辅助支线 2（底部轻红虚线）：未达标回退重新定位 ===== -->
       <path d="M 1408 388 L 1408 588 Q 1408 614 1380 614 L 614 614 Q 586 614 586 586 L 586 396"
             fill="none" stroke="#E11D48" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#arRed)"/>
       <rect x="814" y="600" width="368" height="28" rx="14" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
-      <text x="998" y="619" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="800">✕ 没达标或跑飞 → 留好现场、记下尝试，退回重查瓶颈</text>
+      <text x="998" y="619" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="800">✕ 未达标或异常（NaN）→ Hook 保留现场与归档，回退重新定位</text>
 
-      <!-- ===== 辅助支线 3（中段短灰虚线）：仿真筛掉不靠谱方案 ===== -->
+      <!-- ===== 辅助支线 3（中段短灰虚线）：仿真提前剪枝 ===== -->
       <path d="M 852 382 L 852 438 L 928 438" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arGray)"/>
-      <text x="938" y="442" fill="#64748B" font-size="11.5" font-weight="700">不靠谱的方案直接筛掉，不上真机</text>
+      <text x="938" y="442" fill="#64748B" font-size="11.5" font-weight="700">无效方案提前剪枝，降低真机试错成本</text>
 
       <!-- ======================================================================= -->
       <!-- 视觉绝对主角：一条粗壮、笔直、贯穿到底的水平主线！                          -->
@@ -166,12 +166,12 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
         <circle cx="356" cy="348" r="34" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="4.5"/>
       </g>
       <text x="356" y="354" text-anchor="middle" fill="#4F46E5" font-size="15" font-weight="900">01</text>
-      <text x="356" y="406" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">找思路和资料</text>
+      <text x="356" y="406" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">知识与上下文注入</text>
       <!-- 上：机制 -->
       <line x1="356" y1="314" x2="356" y2="210" stroke="#818CF8" stroke-width="1.5"/>
       <circle cx="356" cy="210" r="3.5" fill="#5B5BD6"/>
       <text x="356" y="176" text-anchor="middle" fill="#4338CA" font-size="12.5" font-weight="800">Rules · Skill · 知识检索</text>
-      <text x="356" y="196" text-anchor="middle" fill="#64748B" font-size="11.5">先看案例/错例，再查底层事实</text>
+      <text x="356" y="196" text-anchor="middle" fill="#64748B" font-size="11.5">前期复用案例/Skill，深水查阅底层事实</text>
       <!-- 下：产品 -->
       <line x1="356" y1="418" x2="356" y2="486" stroke="#818CF8" stroke-width="1.5"/>
       <circle cx="356" cy="486" r="3.5" fill="#5B5BD6"/>
@@ -184,7 +184,7 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
         <circle cx="586" cy="348" r="34" fill="#FFFFFF" stroke="#2563EB" stroke-width="4.5"/>
       </g>
       <text x="586" y="354" text-anchor="middle" fill="#2563EB" font-size="15" font-weight="900">02</text>
-      <text x="586" y="406" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">采数据、找瓶颈</text>
+      <text x="586" y="406" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">采集与瓶颈定位</text>
       <!-- 上：机制 -->
       <line x1="586" y1="314" x2="586" y2="210" stroke="#60A5FA" stroke-width="1.5"/>
       <circle cx="586" cy="210" r="3.5" fill="#2563EB"/>
@@ -202,12 +202,12 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
         <polygon points="852,306 894,348 852,390 810,348" fill="#FFFBEB" stroke="#D97706" stroke-width="4.5"/>
       </g>
       <text x="852" y="344" text-anchor="middle" fill="#B45309" font-size="12" font-weight="900">03</text>
-      <text x="852" y="361" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">先仿真</text>
+      <text x="852" y="361" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">仿真预判</text>
       <!-- 上：机制 -->
       <line x1="852" y1="306" x2="852" y2="210" stroke="#F59E0B" stroke-width="1.6"/>
       <circle cx="852" cy="210" r="4" fill="#D97706"/>
-      <text x="852" y="176" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">多 Agent 并发 · 仿真预判</text>
-      <text x="852" y="196" text-anchor="middle" fill="#92400E" font-size="11.5">先算内存和并行开销，避免万卡盲试</text>
+      <text x="852" y="176" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">Subagent 并发 · 仿真建模</text>
+      <text x="852" y="196" text-anchor="middle" fill="#92400E" font-size="11.5">预估内存与并行开销，减少万卡盲试</text>
       <!-- 下：产品 -->
       <line x1="852" y1="454" x2="852" y2="486" stroke="#F59E0B" stroke-width="1.5"/>
       <circle cx="852" cy="486" r="3.5" fill="#D97706"/>
@@ -220,12 +220,12 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
         <circle cx="1132" cy="348" r="34" fill="#FFFFFF" stroke="#7C3AED" stroke-width="4.5"/>
       </g>
       <text x="1132" y="354" text-anchor="middle" fill="#7C3AED" font-size="15" font-weight="900">04</text>
-      <text x="1132" y="406" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">动手改代码</text>
+      <text x="1132" y="406" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">算子与框架改码</text>
       <!-- 上：机制 -->
       <line x1="1132" y1="314" x2="1132" y2="210" stroke="#A78BFA" stroke-width="1.5"/>
       <circle cx="1132" cy="210" r="3.5" fill="#7C3AED"/>
-      <text x="1132" y="176" text-anchor="middle" fill="#6D28D9" font-size="12.5" font-weight="800">改码工具 · 文件隔离 · 反汇编</text>
-      <text x="1132" y="196" text-anchor="middle" fill="#64748B" font-size="11.5">多代理改同一文件不打架，冲顶能下探</text>
+      <text x="1132" y="176" text-anchor="middle" fill="#6D28D9" font-size="12.5" font-weight="800">Code Tool · 版本隔离 · 反汇编</text>
+      <text x="1132" y="196" text-anchor="middle" fill="#64748B" font-size="11.5">多代理并发编辑隔离，支持底层下探</text>
       <!-- 下：产品（清晰区分单算子 vs 模型训推） -->
       <line x1="1132" y1="418" x2="1132" y2="486" stroke="#A78BFA" stroke-width="1.5"/>
       <circle cx="1132" cy="486" r="3.5" fill="#7C3AED"/>
@@ -336,7 +336,7 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
       <rect x="486" y="274" width="290" height="36" rx="18" fill="#FFFFFF" stroke="#818CF8"/>
       <text x="631" y="297" text-anchor="middle" fill="#4338CA" font-size="12.5" font-weight="800">调工具：多 Agent 并发 · CLI / MCP</text>
       <rect x="796" y="274" width="314" height="36" rx="18" fill="#FFFFFF" stroke="#FB7185"/>
-      <text x="953" y="297" text-anchor="middle" fill="#BE123C" font-size="12.5" font-weight="800">防踩坑：Hook 留现场 · Handoff 防忘事</text>
+      <text x="953" y="297" text-anchor="middle" fill="#BE123C" font-size="12.5" font-weight="800">守卫记忆：Hook 现场保护 · Handoff 归档</text>
 
       <!-- 第 1 层 -->
       <g filter="url(#slabSh)">
@@ -354,31 +354,31 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
       <!-- 阶梯向下穿透执行流 -->
       <path d="M 300 168 L 300 264" fill="none" stroke="#6366F1" stroke-width="5" marker-end="url(#bmD)"/>
       <circle cx="300" cy="168" r="9" fill="#6366F1" stroke="#FFFFFF" stroke-width="2.5"/>
-      <text x="316" y="210" fill="#312E81" font-size="12" font-weight="800">① 读入环境、案例和 Skill</text>
+      <text x="316" y="210" fill="#312E81" font-size="12" font-weight="800">① 注入环境规则、案例与 Skill</text>
 
       <path d="M 593 328 L 593 418" fill="none" stroke="#0284C7" stroke-width="5" marker-end="url(#bmD)"/>
       <circle cx="593" cy="328" r="9" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/>
-      <text x="610" y="366" fill="#0369A1" font-size="12" font-weight="800">② 采数据找瓶颈 → ③ 先仿真筛掉不靠谱方案</text>
+      <text x="610" y="366" fill="#0369A1" font-size="12" font-weight="800">② 采集定位瓶颈 → ③ 仿真建模剪枝无效方案</text>
 
       <path d="M 920 482 L 920 564" fill="none" stroke="#059669" stroke-width="5" marker-end="url(#bmD)"/>
       <circle cx="920" cy="482" r="9" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"/>
-      <text x="936" y="520" fill="#065F46" font-size="12" font-weight="800">④ 动手改代码 → ⑤ 上真机跑分验收</text>
+      <text x="936" y="520" fill="#065F46" font-size="12" font-weight="800">④ 算子/框架改码 → ⑤ 真机实测回归</text>
 
       <!-- 右侧双折返 -->
       <path d="M 1190 584 L 1286 584 Q 1316 584 1316 554 L 1316 300 Q 1316 270 1286 270 L 1196 270"
             fill="none" stroke="#E11D48" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#bmR)"/>
       <rect x="1244" y="394" width="144" height="62" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.6"/>
-      <text x="1316" y="420" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">没达标退回</text>
-      <text x="1316" y="442" text-anchor="middle" fill="#9F1239" font-size="11">留现场、再排查</text>
+      <text x="1316" y="420" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">未达标回退</text>
+      <text x="1316" y="442" text-anchor="middle" fill="#9F1239" font-size="11">保留现场重定位</text>
 
       <path d="M 1210 618 L 1434 618 Q 1474 618 1474 578 L 1474 128 Q 1474 92 1434 92 L 1206 92"
             fill="none" stroke="#059669" stroke-width="5" marker-end="url(#bmU)"/>
       <rect x="1406" y="256" width="134" height="156" rx="18" fill="#065F46"/>
       <text x="1473" y="294" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="800">2027 RSI</text>
-      <text x="1473" y="320" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">越跑越聪明</text>
-      <text x="1473" y="344" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">自迭代闭环</text>
-      <text x="1473" y="372" text-anchor="middle" fill="#A7F3D0" font-size="11">跑通的好办法</text>
-      <text x="1473" y="392" text-anchor="middle" fill="#A7F3D0" font-size="11">回流 Skill 库</text>
+      <text x="1473" y="320" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">递归自我</text>
+      <text x="1473" y="344" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">改进闭环</text>
+      <text x="1473" y="372" text-anchor="middle" fill="#A7F3D0" font-size="11">验证通过回流</text>
+      <text x="1473" y="392" text-anchor="middle" fill="#A7F3D0" font-size="11">知识与 Skill 库</text>
     </svg>
   </div>
 
@@ -389,21 +389,21 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
 </section>
 
 <!-- ========================================================================= -->
-<!-- 方案 C：仿真筛选漏斗 + 真机闭环（全盘重写为自然人话，一眼读懂！）             -->
+<!-- 方案 C：仿真预判漏斗 + 真机自迭代闭环（直白简洁、不失专业性）                 -->
 <!-- ========================================================================= -->
 <section id="vc" class="slide s-gray">
   <div class="head">
     <div class="head-l">
-      <div class="ttl">方案 C · 先筛选、再上真机（用“漏斗筛选 → 真机闭环”讲清怎么省算力、越跑越快）</div>
+      <div class="ttl">方案 C · 仿真预判漏斗 + 真机自迭代闭环（左端剪枝降本，右端实测演进）</div>
       <div class="subttl">
-        <span class="chip amber">优化版 3 / 3</span>
-        <span>全部重写为自然人话：左边把不靠谱的方案提前筛掉，右边让靠谱方案在真机上跑通、验收并沉淀经验</span>
+        <span class="chip amber">专业简洁版 3 / 3</span>
+        <span>左侧通过知识检索、精准定位与仿真建模提前剪枝无效方案；右侧承接优选方案完成真机回归与经验回流</span>
       </div>
     </div>
     <div class="tabs">
       <a href="#va">A · 一条主线架构</a>
       <a href="#vb">B · 立体叠层穿透</a>
-      <a href="#vc" class="active">C · 仿真筛选 + 闭环</a>
+      <a href="#vc" class="active">C · 仿真预判 + 闭环</a>
     </div>
   </div>
 
@@ -426,7 +426,7 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
         <marker id="arCR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/></marker>
       </defs>
 
-      <!-- ===== 左侧：筛选漏斗（找思路 → 查瓶颈 → 仿真筛掉不靠谱的） ===== -->
+      <!-- ===== 左侧：筛选漏斗 ===== -->
       <polygon points="94,126 780,296 780,434 94,604" fill="url(#funnelG)" stroke="#818CF8" stroke-width="2" stroke-linejoin="round"/>
 
       <!-- 漏斗内部 3 道分割线 -->
@@ -435,50 +435,50 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
       <!-- 金色仿真过滤线 -->
       <line x1="762" y1="292" x2="762" y2="438" stroke="#D97706" stroke-width="6"/>
 
-      <!-- 漏斗口左端：开发者入口 -->
+      <!-- 漏斗口左端：开放入口 -->
       <g filter="url(#shC)">
         <rect x="24" y="180" width="118" height="370" rx="59" fill="#181C24"/>
       </g>
-      <text x="83" y="308" text-anchor="middle" fill="#93C5FD" font-size="11.5" font-weight="800">任务起点</text>
-      <text x="83" y="340" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800">开发者</text>
-      <text x="83" y="366" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800">+ 常用 AI</text>
-      <text x="83" y="404" text-anchor="middle" fill="#94A3B8" font-size="11.5">CANNBot</text>
-      <text x="83" y="424" text-anchor="middle" fill="#67E8F9" font-size="11.5">msAgent</text>
-      <text x="83" y="446" text-anchor="middle" fill="#94A3B8" font-size="11">直接接入</text>
+      <text x="83" y="304" text-anchor="middle" fill="#93C5FD" font-size="11.5" font-weight="800">开放入口</text>
+      <text x="83" y="336" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800">开发者</text>
+      <text x="83" y="362" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800">× 强基模</text>
+      <text x="83" y="402" text-anchor="middle" fill="#94A3B8" font-size="11.5">CANNBot BYOK</text>
+      <text x="83" y="422" text-anchor="middle" fill="#67E8F9" font-size="11.5">msAgent 嵌入</text>
+      <text x="83" y="444" text-anchor="middle" fill="#94A3B8" font-size="11">融入现有平台</text>
 
-      <!-- 漏斗第 1 段：先找思路和资料 -->
-      <text x="232" y="256" text-anchor="middle" fill="#312E81" font-size="15.5" font-weight="800">① 找思路、查资料</text>
-      <text x="232" y="280" text-anchor="middle" fill="#4338CA" font-size="11.5" font-weight="700">靠 Rules · Skill · 多 Agent</text>
-      <text x="232" y="336" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">看案例：LearningHub / GitCode</text>
-      <text x="232" y="374" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">复用老经验：客户 Skill / 错例</text>
-      <text x="232" y="412" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">多开试探：12 并发出候选方案</text>
+      <!-- 漏斗第 1 段 -->
+      <text x="232" y="256" text-anchor="middle" fill="#312E81" font-size="15.5" font-weight="800">① 知识检索与方案生成</text>
+      <text x="232" y="280" text-anchor="middle" fill="#4338CA" font-size="11.5" font-weight="700">Rules · Skill · 多 Agent 并发</text>
+      <text x="232" y="336" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">LearningHub · GitCode 索引</text>
+      <text x="232" y="374" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">客户已有 Skill · 错误样例库</text>
+      <text x="232" y="412" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">多 Agent 并发生成候选方案</text>
 
-      <!-- 漏斗第 2 段：采数据、查瓶颈 -->
-      <text x="436" y="294" text-anchor="middle" fill="#0369A1" font-size="15.5" font-weight="800">② 采数据、找瓶颈</text>
-      <text x="436" y="318" text-anchor="middle" fill="#0284C7" font-size="11.5" font-weight="700">靠轻量 CLI · MCP 联动</text>
+      <!-- 漏斗第 2 段 -->
+      <text x="436" y="294" text-anchor="middle" fill="#0369A1" font-size="15.5" font-weight="800">② 采集与瓶颈定位</text>
+      <text x="436" y="318" text-anchor="middle" fill="#0284C7" font-size="11.5" font-weight="700">轻量 CLI · MCP 视图联动</text>
       <text x="436" y="356" text-anchor="middle" fill="#16191E" font-size="12.5" font-weight="700">msProf 轻量化 · msProbe</text>
-      <text x="436" y="382" text-anchor="middle" fill="#0E7490" font-size="12.5" font-weight="700">msInsight 2.0 视图联动</text>
+      <text x="436" y="382" text-anchor="middle" fill="#0E7490" font-size="12.5" font-weight="700">msInsight 2.0 双向定位</text>
       <text x="436" y="408" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">Lab CLI · MindStudio 探针</text>
-      <text x="436" y="438" text-anchor="middle" fill="#64748B" font-size="11.5">锁定慢卡、慢算子或精度异常</text>
+      <text x="436" y="438" text-anchor="middle" fill="#64748B" font-size="11.5">定位慢卡、慢算子与精度异常</text>
 
-      <!-- 漏斗第 3 段：先仿真算一遍 -->
-      <text x="656" y="328" text-anchor="middle" fill="#B45309" font-size="15.5" font-weight="800">③ 先仿真算一遍</text>
+      <!-- 漏斗第 3 段 -->
+      <text x="656" y="328" text-anchor="middle" fill="#B45309" font-size="15.5" font-weight="800">③ 仿真建模预判</text>
       <text x="656" y="356" text-anchor="middle" fill="#16191E" font-size="13.5" font-weight="800">msModeling</text>
-      <text x="656" y="380" text-anchor="middle" fill="#92400E" font-size="11.5">预估内存、并行和算子耗时</text>
-      <text x="656" y="402" text-anchor="middle" fill="#92400E" font-size="11.5">对照标杆，看值不值得改</text>
+      <text x="656" y="380" text-anchor="middle" fill="#92400E" font-size="11.5">预估内存、并行与算子开销</text>
+      <text x="656" y="402" text-anchor="middle" fill="#92400E" font-size="11.5">结合量化标杆评估预期收益</text>
 
-      <!-- 筛掉不靠谱方案 -->
+      <!-- 剪枝掉落 -->
       <path d="M 730 434 L 730 520" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="5 4"/>
       <circle cx="730" cy="538" r="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
       <text x="730" y="543" text-anchor="middle" fill="#64748B" font-size="13" font-weight="800">✕</text>
-      <text x="730" y="572" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700">不靠谱的方案直接筛掉</text>
-      <text x="730" y="592" text-anchor="middle" fill="#94A3B8" font-size="11">省下万卡真机盲试的成本</text>
+      <text x="730" y="572" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700">无效方案提前剪枝</text>
+      <text x="730" y="592" text-anchor="middle" fill="#94A3B8" font-size="11">降低万卡真机试错成本</text>
 
-      <!-- ===== 连接通道：靠谱方案上真机 ===== -->
+      <!-- ===== 连接通道 ===== -->
       <line x1="780" y1="365" x2="914" y2="365" stroke="#D97706" stroke-width="8" marker-end="url(#arC1)"/>
-      <text x="846" y="344" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">靠谱方案上真机</text>
+      <text x="846" y="344" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">优选方案进入真机</text>
 
-      <!-- ===== 右侧：真机实测与自迭代闭环 ===== -->
+      <!-- ===== 右侧：真机实测与 RSI 自迭代闭环 ===== -->
       <circle cx="1186" cy="365" r="228" fill="none" stroke="url(#wheelG)" stroke-width="18" stroke-opacity="0.16"/>
       <circle cx="1186" cy="365" r="228" fill="none" stroke="url(#wheelG)" stroke-width="4.5" stroke-dasharray="14 8"/>
 
@@ -486,51 +486,51 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
       <g filter="url(#shC)">
         <circle cx="1186" cy="365" r="98" fill="#181C24"/>
       </g>
-      <text x="1186" y="334" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="800">2027 RSI 目标</text>
-      <text x="1186" y="366" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">越跑越聪明</text>
-      <text x="1186" y="392" text-anchor="middle" fill="#94A3B8" font-size="12">改代码 → 实测 → 沉淀复用</text>
+      <text x="1186" y="334" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="800">2027 RSI 闭环</text>
+      <text x="1186" y="366" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="800">真机自迭代</text>
+      <text x="1186" y="392" text-anchor="middle" fill="#94A3B8" font-size="12">改码 → 实测 → 经验复用</text>
 
-      <!-- 顶部节点：动手改代码 -->
+      <!-- 顶部节点 -->
       <g filter="url(#shC)">
         <rect x="1028" y="96" width="316" height="82" rx="41" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3"/>
       </g>
-      <text x="1186" y="128" text-anchor="middle" fill="#6D28D9" font-size="14" font-weight="800">④ 动手改代码（按场景选工具）</text>
+      <text x="1186" y="128" text-anchor="middle" fill="#6D28D9" font-size="14" font-weight="800">④ 算子与框架改码</text>
       <text x="1186" y="152" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">单算子：Ascend C │ 训推：PyPTO3 · FSDP-Turbo · MindSpeed</text>
 
-      <!-- 右侧节点：真机跑分验收 -->
+      <!-- 右侧节点 -->
       <g filter="url(#shC)">
         <rect x="1286" y="322" width="246" height="86" rx="43" fill="#FFFFFF" stroke="#059669" stroke-width="3"/>
       </g>
-      <text x="1409" y="356" text-anchor="middle" fill="#047857" font-size="14.5" font-weight="800">⑤ 真机跑分验收</text>
-      <text x="1409" y="380" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">Judge / 二十万卡 · 看速度与精度</text>
+      <text x="1409" y="356" text-anchor="middle" fill="#047857" font-size="14.5" font-weight="800">⑤ 真机实测与回归</text>
+      <text x="1409" y="380" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">Judge / 二十万卡 · 性能与精度验收</text>
 
-      <!-- 底部节点：记下每次尝试 -->
+      <!-- 底部节点 -->
       <g filter="url(#shC)">
         <rect x="1044" y="544" width="284" height="80" rx="40" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.6"/>
       </g>
-      <text x="1186" y="576" text-anchor="middle" fill="#BE123C" font-size="14" font-weight="800">⑥ 记下每次尝试（Hook / 归档）</text>
-      <text x="1186" y="598" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">没变快就留现场退回，跑通就沉淀</text>
+      <text x="1186" y="576" text-anchor="middle" fill="#BE123C" font-size="14" font-weight="800">⑥ 过程归档与现场保护</text>
+      <text x="1186" y="598" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">Hook · Handoff · 保留无收益记录</text>
 
       <!-- 底部红色退回线 -->
       <path d="M 1044 584 L 436 584 L 436 514" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arCR)"/>
-      <text x="610" y="612" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">✕ 没达标或跑飞了：留好现场，退回重新找瓶颈</text>
+      <text x="610" y="612" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">✕ 未达标或异常（NaN）：保留现场，回退重新定位</text>
 
       <!-- 顶部绿色沉淀回流线 -->
       <path d="M 1409 322 L 1409 50 L 232 50 L 232 148" fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#arCG)"/>
       <rect x="556" y="32" width="496" height="34" rx="17" fill="#065F46"/>
-      <text x="804" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">↺ 跑通的好办法，自动沉淀回知识库、KernelBench 和公共 Skill（下次直接用）</text>
+      <text x="804" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">↺ 验证通过的方案与错例回流至知识库、KernelBench 与公共 Skill</text>
 
       <!-- 左下角 2027 徽标组 -->
       <text x="84" y="684" fill="#64748B" font-size="12" font-weight="800">2027 四大重点：</text>
       <rect x="200" y="664" width="166" height="28" rx="14" fill="#FFE4E6"/><text x="283" y="683" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="800">万卡支撑（右闭环）</text>
-      <rect x="380" y="664" width="166" height="28" rx="14" fill="#FEF3C7"/><text x="463" y="683" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">RSI（越跑越聪明）</text>
+      <rect x="380" y="664" width="166" height="28" rx="14" fill="#FEF3C7"/><text x="463" y="683" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">RSI（自迭代闭环）</text>
       <rect x="560" y="664" width="176" height="28" rx="14" fill="#E0F2FE"/><text x="648" y="683" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="800">低精训练（改码+对齐）</text>
-      <rect x="750" y="664" width="184" height="28" rx="14" fill="#D1FAE5"/><text x="842" y="683" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">仿真建模（左侧筛选）</text>
+      <rect x="750" y="664" width="184" height="28" rx="14" fill="#D1FAE5"/><text x="842" y="683" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">仿真建模（左漏斗）</text>
     </svg>
   </div>
 
   <div class="foot">
-    <span><b>方案 C 改进点：</b>彻底重写成自然人话（去掉“发散与注入”“泵回”等生硬词），用“左漏斗筛选省算力 → 右闭环真机实测越跑越聪明”直观讲透。</span>
+    <span><b>方案 C 特点：</b>直白简洁、不失专业度——左侧漏斗体现仿真建模的降本剪枝价值，右侧闭环体现真机回归与 2027 RSI 持续复用。</span>
     <span>3 / 3</span>
   </div>
 </section>
