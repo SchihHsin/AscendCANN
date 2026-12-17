@@ -424,7 +424,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
   isolation:isolate;
 }
 .slide.is-persona-ref2#p03{ background:linear-gradient(125deg,#F3F7FF 0%,#E5EEFF 52%,#EDF3FF 100%); }
-.slide.is-persona-ref2#p04{ background:linear-gradient(125deg,#F5F4FF 0%,#E8E6FF 52%,#F1EFFF 100%); }
+.slide.is-persona-ref2#p04{ background:#FFFFFF; }
 .slide.is-persona-ref2#p05{ background:linear-gradient(125deg,#F2FBF7 0%,#E2F6EC 52%,#ECF9F3 100%); }
 .slide.is-persona-ref2 .head{
   position:relative;
@@ -483,29 +483,7 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   padding-right:3vw;
 }
 
-/* ===== 左侧全高场景氛围底图（直抵左缘/底缘，从左向右平滑渐变消失） ===== */
-.pr-scene-backdrop{
-  position:absolute;
-  top:-13vh;
-  bottom:-4.2vh;
-  left:-3.6vw;
-  width:43vw;
-  z-index:1;
-  pointer-events:none;
-  background-size:cover;
-  background-position:35% 58%;
-  background-repeat:no-repeat;
-  -webkit-mask-image:
-    linear-gradient(90deg, #000 0%, #000 54%, rgba(0,0,0,.82) 70%, rgba(0,0,0,.26) 86%, transparent 100%),
-    linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.88) 14%, #000 22%, #000 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:
-    linear-gradient(90deg, #000 0%, #000 54%, rgba(0,0,0,.82) 70%, rgba(0,0,0,.26) 86%, transparent 100%),
-    linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.88) 14%, #000 22%, #000 100%);
-  mask-composite:intersect;
-}
-
-/* ===== 左栏：透明舞台承载错落贴纸标签 + 左下角轻盈 3 行身份贴片 ===== */
+/* ===== 左栏：前景干净人物 + 背后错落场景小块 + 自由贴纸 + 轻盈身份贴片 ===== */
 .pr-left{
   position:relative;
   z-index:2;
@@ -519,6 +497,87 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   position:relative;
   flex:1 1 auto;
   min-height:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+/* 背后代表场景的错落小横条 / 小方块（轻盈透亮，不压抑） */
+.pr-scene-blocks{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+}
+.pr-sblock{
+  position:absolute;
+  border-radius:16px;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  box-shadow:0 16px 34px -16px rgba(var(--pr-rgb),.32);
+  border:2px solid rgba(255,255,255,.78);
+}
+.pr-sblock.sb-tint{
+  left:8%;
+  right:14%;
+  top:14%;
+  height:56%;
+  border-radius:24px;
+  background:linear-gradient(145deg, rgba(var(--pr-rgb),.14), rgba(var(--pr-rgb),.04));
+  border:1.5px solid rgba(var(--pr-rgb),.16);
+  box-shadow:none;
+  transform:rotate(-2deg);
+}
+.pr-sblock.sb-strip{
+  left:-4%;
+  right:2%;
+  top:24%;
+  height:25%;
+  background-position:30% 45%;
+  opacity:.92;
+  transform:rotate(-1.8deg);
+}
+.pr-sblock.sb-square{
+  right:0;
+  bottom:15%;
+  width:46%;
+  height:27%;
+  background-position:center;
+  opacity:.95;
+  transform:rotate(3deg);
+}
+
+.pr-toy-stage{
+  position:relative;
+  z-index:3;
+  height:100%;
+  width:76%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.pr-toy-glow{
+  position:absolute;
+  bottom:8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:70%;
+  height:22px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(var(--pr-rgb),.26) 0%, rgba(var(--pr-rgb),0) 72%);
+  filter:blur(5px);
+}
+.pr-toy-img{
+  position:relative;
+  z-index:2;
+  max-height:53vh;
+  max-width:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 16px 22px rgba(var(--pr-rgb),.22));
+  transform:translateY(10px);
 }
 
 /* 围绕公仔错落散落的自由贴纸标签（带轻微倾角与质感节奏） */
@@ -1532,14 +1591,23 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>HARDWARE VETERAN</span>
         </div>
 
-        <!-- 左侧全高氛围场景底图（从左向右自然渐变消失，融入开放底面） -->
-        <div class="pr-scene-backdrop" aria-hidden="true" style="background-image:url('visual-assets/persona-open/p03-scene.jpg')"></div>
-
-        <!-- 左栏：透明舞台承载错落贴纸标签 + 左下角轻盈半透明身份贴片 -->
+        <!-- 左栏：前景干净人物 + 自由贴纸 + 轻盈身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
+
+            <div class="pr-scene-blocks" aria-hidden="true">
+              <div class="pr-sblock sb-tint"></div>
+              <div class="pr-sblock sb-strip" style="background-image:url('visual-assets/persona-open/p03-3dglass.jpg')"></div>
+              <div class="pr-sblock sb-square" style="background-image:url('visual-assets/persona-open/p03-editorial.jpg')"></div>
+            </div>
+
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p03-toy.png" alt="古法老手 / 底层迁移派 人物形象" />
+            </div>
+
             <div class="pr-float-pills">
-              <span class="pr-pill sp-1">CUDA / 摩尔线程</span><span class="pr-pill sp-2">CCE / 反汇编</span><span class="pr-pill sp-3">AI 辅助点拨</span><span class="pr-pill sp-4">WGPU / 图形引擎</span><span class="pr-pill sp-5">FPGA</span>
+              <span class="pr-pill sp-1">CUDA / 摩尔线程</span><span class="pr-pill sp-2">CCE / 反汇编</span><span class="pr-pill sp-3">AI 辅助点拨</span><span class="pr-pill sp-4">WGPU / 图形引擎</span>
             </div>
           </div>
 
@@ -1556,7 +1624,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>8.3 老玩家、杭电迁移选手、PyPTO 交流 CPI 实习生</span>
             </div>
-
+            <div class="pr-mini-pills"><span class="pr-mini-pill">FPGA</span></div>
           </div>
         </div>
 
@@ -1754,14 +1822,18 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>AI-NATIVE GEEK</span>
         </div>
 
-        <!-- 左侧全高氛围场景底图（从左向右自然渐变消失，融入开放底面） -->
-        <div class="pr-scene-backdrop" aria-hidden="true" style="background-image:url('visual-assets/persona-open/p04-voxel.jpg')"></div>
-
-        <!-- 左栏：透明舞台承载错落贴纸标签 + 左下角轻盈半透明身份贴片 -->
+        <!-- 左栏：前景干净人物 + 自由贴纸 + 轻盈身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
+
+
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p04-stylish.png" alt="AI-Native 极客 / 深用派 人物形象" />
+            </div>
+
             <div class="pr-float-pills">
-              <span class="pr-pill sp-1">Gemini > Codex</span><span class="pr-pill sp-2">12 并发 · Handoff</span><span class="pr-pill sp-3">$100×2 自费</span><span class="pr-pill sp-4">多模型混编</span><span class="pr-pill sp-5">文件级 Git</span>
+              <span class="pr-pill sp-1">Gemini > Codex</span><span class="pr-pill sp-2">12 并发 · Handoff</span><span class="pr-pill sp-3">$100×2 自费</span><span class="pr-pill sp-4">多模型混编</span>
             </div>
           </div>
 
@@ -1778,7 +1850,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>总决赛冠军、二等奖/第三名、前五名、受访选手 08、电科/南航团队</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">本地 CLI</span></div>
+            <div class="pr-mini-pills"><span class="pr-mini-pill">文件级 Git</span><span class="pr-mini-pill">本地 CLI</span></div>
           </div>
         </div>
 
@@ -1976,14 +2048,23 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
           <span>AI-NATIVE NOVICE</span>
         </div>
 
-        <!-- 左侧全高氛围场景底图（从左向右自然渐变消失，融入开放底面） -->
-        <div class="pr-scene-backdrop" aria-hidden="true" style="background-image:url('visual-assets/persona-open/p05-scene.jpg')"></div>
-
-        <!-- 左栏：透明舞台承载错落贴纸标签 + 左下角轻盈半透明身份贴片 -->
+        <!-- 左栏：前景干净人物 + 自由贴纸 + 轻盈身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
+
+            <div class="pr-scene-blocks" aria-hidden="true">
+              <div class="pr-sblock sb-tint"></div>
+              <div class="pr-sblock sb-strip" style="background-image:url('visual-assets/persona-open/p05-3dglass.jpg')"></div>
+              <div class="pr-sblock sb-square" style="background-image:url('visual-assets/persona-open/p05-editorial.jpg')"></div>
+            </div>
+
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p05-toy.png" alt="AI-Native 新手 / 浅用派 人物形象" />
+            </div>
+
             <div class="pr-float-pills">
-              <span class="pr-pill sp-1">AI 生成初版</span><span class="pr-pill sp-2">对着代码学语法</span><span class="pr-pill sp-3">CANNBot</span><span class="pr-pill sp-4">课程视频</span><span class="pr-pill sp-5">cann-learning-hub</span>
+              <span class="pr-pill sp-1">AI 生成初版</span><span class="pr-pill sp-2">对着代码学语法</span><span class="pr-pill sp-3">CANNBot</span><span class="pr-pill sp-4">课程视频</span>
             </div>
           </div>
 
@@ -2000,7 +2081,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>大二本科生、高校选修课/启发营学生、初入算子实习生（算子&amp;CANNBot 01/02/04、受访选手 05）</span>
             </div>
-
+            <div class="pr-mini-pills"><span class="pr-mini-pill">cann-learning-hub</span></div>
           </div>
         </div>
 
