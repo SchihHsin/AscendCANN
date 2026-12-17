@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI-Native CANN · 开发任务流程 × Harness 工具 × 昇腾产品映射图</title>
+  <style>
+:root{
+  --fs-h1:clamp(19px,1.58vw,27px);
+  --fs-sm:clamp(11.5px,.8vw,13.5px);
+  --fs-xs:clamp(10px,.68vw,11.5px);
+  --paper:#E9EBEE;
+  --ink:#16191e; --ink-2:#525965; --ink-3:#868f9c;
+  --c-indigo:#5B5BD6; --c-teal:#0E7490; --c-amber:#D97706;
+  --g-ink:linear-gradient(140deg,#22262F,#14171C);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;margin:0;background:var(--paper);color:var(--ink);overflow:hidden;
+  font-family:'HarmonyOS Sans SC','Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+
+.slide{position:relative;width:100vw;height:100vh;padding:3vh 3.2vw 2.4vh;display:flex;flex-direction:column;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cpath d='M0 320 C 380 250 760 330 1080 195 C 1280 140 1380 185 1440 130 L1440 480 L0 480 Z' fill='%237e8696' fill-opacity='0.07'/%3E%3Cpath d='M0 372 C 430 305 820 405 1180 245 C 1340 198 1402 240 1440 190 L1440 480 L0 480 Z' fill='%23949bab' fill-opacity='0.08'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(120,128,145,.05),transparent 50%);
+  background-position:bottom center,0 0;background-size:100% 50%,100% 100%;background-repeat:no-repeat,no-repeat}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5vw;flex:0 0 auto;margin-bottom:1vh}
+.head-l{display:flex;flex-direction:column-reverse;gap:.3vh;min-width:0}
+.ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.18;color:var(--ink)}
+.subttl{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2);display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;background:rgba(91,91,214,.12);color:var(--c-indigo)}
+
+.filter-bar{display:flex;align-items:center;gap:4px;flex:0 0 auto;padding:.35vh .4vw;border:1px solid rgba(127,137,157,.24);border-radius:999px;background:rgba(255,255,255,.78)}
+.filter-bar button{border:0;background:transparent;cursor:pointer;padding:.4vh .8vw;border-radius:999px;
+  font:700 var(--fs-xs)/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;color:var(--ink-2);white-space:nowrap;transition:all .15s}
+.filter-bar button:hover:not(.active){background:rgba(15,23,42,.06);color:var(--ink)}
+.filter-bar button.active{background:var(--g-ink);color:#fff}
+
+.canvas{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.canvas svg{width:100%;height:100%;max-height:100%;display:block}
+
+/* 交互高亮样式 */
+.node{cursor:pointer;transition:opacity .2s ease}
+.wire{transition:opacity .2s ease,stroke-width .2s ease}
+svg.has-focus .node{opacity:.22}
+svg.has-focus .wire{opacity:.07}
+svg.has-focus .node.lit{opacity:1}
+svg.has-focus .wire.lit{opacity:.95;stroke-width:3px}
+
+/* 视角筛选 */
+svg[data-scope="challenge"] .node[data-group="industrial"],
+svg[data-scope="challenge"] .wire[data-group="industrial"]{opacity:.12}
+svg[data-scope="industrial"] .node[data-group="challenge"],
+svg[data-scope="industrial"] .wire[data-group="challenge"]{opacity:.12}
+
+.foot{flex:0 0 auto;margin-top:.6vh;display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-xs);color:var(--ink-3);border-top:1px solid rgba(15,23,42,.08);padding-top:.6vh}
+.foot b{color:var(--ink-2)}
+  </style>
+</head>
+<body>
+<section class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">一次 AI-Native 开发任务的全景映射：真实任务流程 ──▶ 调用的 Harness 工具 ◀── 昇腾产品</div>
+      <div class="subttl">
+        <span class="chip">承上启下 · 交互式对应图</span>
+        <span>悬停任意阶段、工具或产品，可高亮完整对应链路；右上角可一键切换「上篇挑战赛」与「下篇万卡/2027」视角</span>
+      </div>
+    </div>
+    <div class="filter-bar" id="scopeBar">
+      <button class="active" data-scope="all">全景视图</button>
+      <button data-scope="challenge">上篇 · 挑战赛载体</button>
+      <button data-scope="industrial">下篇 · 万卡与 2027 重点</button>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg id="archSvg" viewBox="0 0 1600 760" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif" data-scope="all">
+      <defs>
+        <filter id="ds" x="-6%" y="-8%" width="112%" height="122%">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E2846" flood-opacity="0.09"/>
+        </filter>
+        <marker id="arFlow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+        <marker id="arRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+        </marker>
+        <marker id="arGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+        </marker>
+        <marker id="arGray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+        </marker>
+      </defs>
+
+      <!-- ======================================================================= -->
+      <!-- 三大分区底板与标题栏                                                      -->
+      <!-- ======================================================================= -->
+      <!-- 左区底板：开发任务流程图 -->
+      <rect x="16" y="10" width="560" height="686" rx="18" fill="#FFFFFF" fill-opacity="0.62" stroke="#CBD5E1"/>
+      <rect x="30" y="22" width="166" height="26" rx="13" fill="#181C24"/>
+      <text x="113" y="39" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">① 真实开发任务流程图</text>
+      <text x="208" y="39" fill="#64748B" font-size="11.5" font-weight="600">主线一贯到底 + 关键分支与回退环</text>
+
+      <!-- 中区底板：调用的 Harness 工具与机制 -->
+      <rect x="652" y="10" width="332" height="686" rx="18" fill="#EEF2FF" fill-opacity="0.58" stroke="#C7D2FE"/>
+      <rect x="668" y="22" width="194" height="26" rx="13" fill="#4F46E5"/>
+      <text x="765" y="39" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">② 过程中调用的 Harness 工具</text>
+
+      <!-- 右区底板：昇腾全栈产品 -->
+      <rect x="1064" y="10" width="520" height="686" rx="18" fill="#FFFFFF" fill-opacity="0.68" stroke="#BAE6FD"/>
+      <rect x="1080" y="22" width="174" height="26" rx="13" fill="#0E7490"/>
+      <text x="1167" y="39" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">③ 我们的昇腾产品落位</text>
+      <text x="1266" y="39" fill="#64748B" font-size="11.5" font-weight="600">上：挑战赛载体 ｜ 下：万卡训推工具链</text>
+
+      <!-- ======================================================================= -->
+      <!-- 连线层（先画连线，再画节点，保持画面干净不压字）                             -->
+      <!-- ======================================================================= -->
+      <g id="wiresLayer">
+        <!-- 左区 -> 中区连线（任务阶段调用哪些工具） -->
+        <path class="wire" data-from="S1" data-to="T1" data-group="both" d="M 326 96 C 480 96, 540 100, 678 100" fill="none" stroke="#6366F1" stroke-width="2" stroke-opacity="0.42"/>
+        <path class="wire" data-from="S2" data-to="T2" data-group="both" d="M 326 186 C 480 186, 540 192, 678 192" fill="none" stroke="#6366F1" stroke-width="2" stroke-opacity="0.42"/>
+        <path class="wire" data-from="S3" data-to="T3" data-group="both" d="M 326 284 C 480 284, 540 284, 678 284" fill="none" stroke="#2563EB" stroke-width="2" stroke-opacity="0.42"/>
+        <path class="wire" data-from="S3" data-to="T4" data-group="both" d="M 326 294 C 490 294, 540 374, 678 374" fill="none" stroke="#0E7490" stroke-width="2" stroke-opacity="0.38"/>
+        <path class="wire" data-from="S4" data-to="T5" data-group="industrial" d="M 548 394 C 600 394, 624 464, 678 464" fill="none" stroke="#D97706" stroke-width="2.2" stroke-opacity="0.52"/>
+        <path class="wire" data-from="S4" data-to="T6" data-group="both" d="M 326 394 C 480 394, 540 550, 678 550" fill="none" stroke="#7C3AED" stroke-width="2" stroke-opacity="0.36"/>
+        <path class="wire" data-from="S5" data-to="T6" data-group="both" d="M 326 500 C 480 500, 540 558, 678 558" fill="none" stroke="#7C3AED" stroke-width="2" stroke-opacity="0.44"/>
+        <path class="wire" data-from="S6" data-to="T7" data-group="both" d="M 326 604 C 480 604, 540 644, 678 644" fill="none" stroke="#059669" stroke-width="2" stroke-opacity="0.45"/>
+
+        <!-- 中区 -> 右区连线（工具与昇腾产品的多对多对应关系） -->
+        <!-- 上组：挑战赛载体（紫色线） -->
+        <path class="wire" data-from="T1" data-to="P_CANNBOT" data-group="challenge" d="M 958 96 C 1018 96, 1026 98, 1088 98" fill="none" stroke="#5B5BD6" stroke-width="2" stroke-opacity="0.48"/>
+        <path class="wire" data-from="T2" data-to="P_CANNBOT" data-group="challenge" d="M 958 184 C 1016 184, 1026 106, 1088 106" fill="none" stroke="#5B5BD6" stroke-width="1.8" stroke-opacity="0.35"/>
+        <path class="wire" data-from="T2" data-to="P_LEARN" data-group="challenge" d="M 958 192 C 1016 192, 1026 150, 1088 150" fill="none" stroke="#5B5BD6" stroke-width="2" stroke-opacity="0.48"/>
+        <path class="wire" data-from="T2" data-to="P_GIT" data-group="challenge" d="M 958 200 C 1016 200, 1026 198, 1088 198" fill="none" stroke="#5B5BD6" stroke-width="2" stroke-opacity="0.48"/>
+        <path class="wire" data-from="T3" data-to="P_LAB" data-group="challenge" d="M 958 280 C 1016 280, 1026 246, 1088 246" fill="none" stroke="#5B5BD6" stroke-width="2" stroke-opacity="0.48"/>
+        <path class="wire" data-from="T7" data-to="P_LAB" data-group="challenge" d="M 958 634 C 1028 634, 1034 256, 1088 256" fill="none" stroke="#5B5BD6" stroke-width="1.6" stroke-opacity="0.28"/>
+        <path class="wire" data-from="T3" data-to="P_MS" data-group="challenge" d="M 958 290 C 1016 290, 1026 294, 1088 294" fill="none" stroke="#5B5BD6" stroke-width="2" stroke-opacity="0.48"/>
+        <path class="wire" data-from="T4" data-to="P_MS" data-group="challenge" d="M 958 368 C 1016 368, 1026 302, 1088 302" fill="none" stroke="#5B5BD6" stroke-width="1.6" stroke-opacity="0.32"/>
+        <path class="wire" data-from="T6" data-to="P_ASCENDC" data-group="challenge" d="M 958 548 C 1024 548, 1030 342, 1088 342" fill="none" stroke="#5B5BD6" stroke-width="2" stroke-opacity="0.45"/>
+        <path class="wire" data-from="T7" data-to="P_BENCH" data-group="challenge" d="M 958 642 C 1030 642, 1036 390, 1088 390" fill="none" stroke="#5B5BD6" stroke-width="2" stroke-opacity="0.45"/>
+
+        <!-- 下组：万卡训推与调优工具链（青/琥珀色线） -->
+        <path class="wire" data-from="T1" data-to="P_MSAGENT" data-group="industrial" d="M 958 106 C 1030 106, 1034 458, 1088 458" fill="none" stroke="#0E7490" stroke-width="1.8" stroke-opacity="0.4"/>
+        <path class="wire" data-from="T6" data-to="P_MSAGENT" data-group="industrial" d="M 958 556 C 1018 556, 1026 466, 1088 466" fill="none" stroke="#0E7490" stroke-width="1.8" stroke-opacity="0.4"/>
+        <path class="wire" data-from="T3" data-to="P_MSPROF" data-group="industrial" d="M 958 298 C 1026 298, 1032 510, 1088 510" fill="none" stroke="#0E7490" stroke-width="2" stroke-opacity="0.48"/>
+        <path class="wire" data-from="T7" data-to="P_MSPROF" data-group="industrial" d="M 958 650 C 1016 650, 1026 520, 1088 520" fill="none" stroke="#0E7490" stroke-width="1.6" stroke-opacity="0.32"/>
+        <path class="wire" data-from="T4" data-to="P_INSIGHT" data-group="industrial" d="M 958 378 C 1020 378, 1028 562, 1088 562" fill="none" stroke="#0E7490" stroke-width="2.2" stroke-opacity="0.52"/>
+        <path class="wire" data-from="T5" data-to="P_MODELING" data-group="industrial" d="M 958 464 C 1020 464, 1028 610, 1088 610" fill="none" stroke="#D97706" stroke-width="2.4" stroke-opacity="0.62"/>
+        <path class="wire" data-from="T6" data-to="P_TRAIN" data-group="industrial" d="M 958 564 C 1020 564, 1028 658, 1088 658" fill="none" stroke="#0E7490" stroke-width="2.2" stroke-opacity="0.52"/>
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- 左区：真实开发任务流程图（主线从上到下 + 真实分支 + 红绿回环）              -->
+      <!-- ======================================================================= -->
+      <!-- 主干垂直连线 -->
+      <line x1="210" y1="124" x2="210" y2="152" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow)"/>
+      <line x1="210" y1="216" x2="210" y2="248" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow)"/>
+      <line x1="210" y1="316" x2="210" y2="352" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow)"/>
+      <line x1="210" y1="432" x2="210" y2="466" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow)"/>
+      <line x1="210" y1="532" x2="210" y2="566" stroke="#334155" stroke-width="2.6" marker-end="url(#arFlow)"/>
+
+      <!-- 左侧红色回退环（未达标 / NaN -> 保留现场退回 Step 3 采集定位） -->
+      <path d="M 106 604 L 46 604 L 46 286 L 98 286" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arRed)"/>
+      <rect x="26" y="424" width="44" height="72" rx="8" fill="#FFF1F2" stroke="#FDA4AF"/>
+      <text x="48" y="446" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800">未达标</text>
+      <text x="48" y="464" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800">或NaN</text>
+      <text x="48" y="484" text-anchor="middle" fill="#9F1239" font-size="10">回退查</text>
+
+      <!-- 左侧绿色回流环（实测达标 -> 回流 Step 2 知识与 Skill） -->
+      <path d="M 210 644 L 210 674 L 78 674 L 78 186 L 98 186" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arGreen)"/>
+      <rect x="60" y="661" width="124" height="24" rx="12" fill="#ECFDF5" stroke="#6EE7B7"/>
+      <text x="122" y="677" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">✓ 达标回流知识/Skill</text>
+
+      <!-- Step 1：任务起点 -->
+      <g class="node" data-id="S1" data-group="both" filter="url(#ds)">
+        <rect x="106" y="66" width="220" height="58" rx="29" fill="#181C24"/>
+        <text x="216" y="92" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">1. 明确任务与接入环境</text>
+        <text x="216" y="111" text-anchor="middle" fill="#93C5FD" font-size="11">在外部强基模/惯用平台启动</text>
+        <circle cx="326" cy="96" r="4.5" fill="#6366F1"/>
+      </g>
+
+      <!-- Step 2：获取知识与上下文 + 右侧真实分支（0→80% vs 80→100%） -->
+      <g class="node" data-id="S2" data-group="both" filter="url(#ds)">
+        <rect x="106" y="156" width="220" height="60" rx="12" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.8"/>
+        <text x="216" y="182" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">2. 获取知识与上下文</text>
+        <text x="216" y="202" text-anchor="middle" fill="#64748B" font-size="11">环境版本 · 案例 · 底层事实</text>
+        <circle cx="326" cy="186" r="4.5" fill="#6366F1"/>
+      </g>
+      <!-- 分支标注：0→80% vs 冲顶 -->
+      <path d="M 326 174 L 368 174 L 368 158 L 386 158" fill="none" stroke="#818CF8" stroke-width="1.5"/>
+      <path d="M 326 198 L 368 198 L 368 210 L 386 210" fill="none" stroke="#818CF8" stroke-width="1.5"/>
+      <rect x="386" y="144" width="166" height="26" rx="7" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="469" y="161" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="700">0→80%：Skill / 最小案例</text>
+      <rect x="386" y="196" width="166" height="26" rx="7" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="469" y="213" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="700">80→100%：源码 / 错例库</text>
+
+      <!-- Step 3：采集数据与定位瓶颈 -->
+      <g class="node" data-id="S3" data-group="both" filter="url(#ds)">
+        <rect x="106" y="252" width="220" height="64" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="216" y="280" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">3. 采集数据与定位瓶颈</text>
+        <text x="216" y="300" text-anchor="middle" fill="#64748B" font-size="11">慢卡/热点算子 · 精度/NaN 根因</text>
+        <circle cx="326" cy="284" r="4.5" fill="#2563EB"/>
+      </g>
+
+      <!-- Step 4：方案规划 + 真实分支（万卡高成本 -> 仿真建模预判） -->
+      <g class="node" data-id="S4" data-group="both" filter="url(#ds)">
+        <polygon points="210,356 324,394 210,432 96,394" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="210" y="390" text-anchor="middle" fill="#92400E" font-size="13" font-weight="800">4. 方案规划</text>
+        <text x="210" y="408" text-anchor="middle" fill="#B45309" font-size="11" font-weight="700">万卡高成本？</text>
+        <circle cx="324" cy="394" r="4.5" fill="#D97706"/>
+      </g>
+      <!-- 分支向右：是 -> 仿真建模预判 -> 通过汇入改码 / 否则剪枝 -->
+      <line x1="324" y1="394" x2="386" y2="394" stroke="#D97706" stroke-width="2" marker-end="url(#arFlow)"/>
+      <text x="355" y="386" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="800">是</text>
+      <g class="node" data-id="S4" data-group="industrial" filter="url(#ds)">
+        <rect x="392" y="366" width="156" height="56" rx="11" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+        <text x="470" y="390" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">仿真建模预判</text>
+        <text x="470" y="409" text-anchor="middle" fill="#92400E" font-size="10.5">无效方案直接剪枝</text>
+        <circle cx="548" cy="394" r="4.5" fill="#D97706"/>
+      </g>
+      <!-- 仿真通过向下汇入 Step 5 -->
+      <path d="M 470 422 L 470 452 L 210 452" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <text x="224" y="446" fill="#64748B" font-size="10.5" font-weight="700">否（单算子直接并发试探）</text>
+
+      <!-- Step 5：修改代码与编译 -->
+      <g class="node" data-id="S5" data-group="both" filter="url(#ds)">
+        <rect x="106" y="470" width="220" height="62" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="216" y="497" text-anchor="middle" fill="#16191E" font-size="14" font-weight="800">5. 修改代码与编译</text>
+        <text x="216" y="517" text-anchor="middle" fill="#64748B" font-size="11">单算子下探 │ 训推 E2E &amp; 低精</text>
+        <circle cx="326" cy="500" r="4.5" fill="#7C3AED"/>
+      </g>
+
+      <!-- Step 6：真机实测与回归验收（菱形） -->
+      <g class="node" data-id="S6" data-group="both" filter="url(#ds)">
+        <polygon points="210,568 324,606 210,644 96,606" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+        <text x="210" y="602" text-anchor="middle" fill="#065F46" font-size="13" font-weight="800">6. 真机验收</text>
+        <text x="210" y="620" text-anchor="middle" fill="#047857" font-size="11" font-weight="700">速度/精度达标？</text>
+        <circle cx="324" cy="606" r="4.5" fill="#059669"/>
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- 中区：过程中调用的 7 个 Harness 工具 / 机制                                -->
+      <!-- ======================================================================= -->
+      <g class="node" data-id="T1" data-group="both" filter="url(#ds)">
+        <rect x="678" y="66" width="280" height="66" rx="13" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.8"/>
+        <circle cx="678" cy="100" r="4.5" fill="#6366F1"/><circle cx="958" cy="100" r="4.5" fill="#6366F1"/>
+        <text x="818" y="94" text-anchor="middle" fill="#312E81" font-size="14" font-weight="800">开放入口 · MCP 协议接入</text>
+        <text x="818" y="115" text-anchor="middle" fill="#64748B" font-size="11.5">被外部强基模与客户平台直接调用</text>
+      </g>
+
+      <g class="node" data-id="T2" data-group="both" filter="url(#ds)">
+        <rect x="678" y="158" width="280" height="66" rx="13" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.8"/>
+        <circle cx="678" cy="192" r="4.5" fill="#6366F1"/><circle cx="958" cy="192" r="4.5" fill="#6366F1"/>
+        <text x="818" y="186" text-anchor="middle" fill="#312E81" font-size="14" font-weight="800">Rules · Skill · 知识检索</text>
+        <text x="818" y="207" text-anchor="middle" fill="#64748B" font-size="11.5">案例 / 错例 / 底层事实 / 硬件亲和</text>
+      </g>
+
+      <g class="node" data-id="T3" data-group="both" filter="url(#ds)">
+        <rect x="678" y="250" width="280" height="66" rx="13" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <circle cx="678" cy="284" r="4.5" fill="#2563EB"/><circle cx="958" cy="284" r="4.5" fill="#2563EB"/>
+        <text x="818" y="278" text-anchor="middle" fill="#1E40AF" font-size="14" font-weight="800">轻量 CLI 采集与原子探针</text>
+        <text x="818" y="299" text-anchor="middle" fill="#64748B" font-size="11.5">命令行上板、轻量化采集与指标外露</text>
+      </g>
+
+      <g class="node" data-id="T4" data-group="both" filter="url(#ds)">
+        <rect x="678" y="342" width="280" height="66" rx="13" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.8"/>
+        <circle cx="678" cy="374" r="4.5" fill="#0E7490"/><circle cx="958" cy="374" r="4.5" fill="#0E7490"/>
+        <text x="818" y="370" text-anchor="middle" fill="#0E7490" font-size="14" font-weight="800">可视化视图 ↔ Agent 双向桥</text>
+        <text x="818" y="391" text-anchor="middle" fill="#64748B" font-size="11.5">选区发起分析、结论回跳视图与源码</text>
+      </g>
+
+      <g class="node" data-id="T5" data-group="industrial" filter="url(#ds)">
+        <rect x="678" y="432" width="280" height="66" rx="13" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+        <circle cx="678" cy="464" r="4.5" fill="#D97706"/><circle cx="958" cy="464" r="4.5" fill="#D97706"/>
+        <text x="818" y="460" text-anchor="middle" fill="#B45309" font-size="14" font-weight="800">仿真建模沙箱（2027 重点）</text>
+        <text x="818" y="481" text-anchor="middle" fill="#92400E" font-size="11.5">内存/并行/算子仿真，预判方案收益</text>
+      </g>
+
+      <g class="node" data-id="T6" data-group="both" filter="url(#ds)">
+        <rect x="678" y="522" width="280" height="66" rx="13" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+        <circle cx="678" cy="554" r="4.5" fill="#7C3AED"/><circle cx="958" cy="554" r="4.5" fill="#7C3AED"/>
+        <text x="818" y="550" text-anchor="middle" fill="#6D28D9" font-size="14" font-weight="800">多 Agent 改码 · 隔离与下探</text>
+        <text x="818" y="571" text-anchor="middle" fill="#64748B" font-size="11.5">并发调度、文件隔离、反汇编与跨层改码</text>
+      </g>
+
+      <g class="node" data-id="T7" data-group="both" filter="url(#ds)">
+        <rect x="678" y="612" width="280" height="66" rx="13" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+        <circle cx="678" cy="644" r="4.5" fill="#059669"/><circle cx="958" cy="644" r="4.5" fill="#059669"/>
+        <text x="818" y="640" text-anchor="middle" fill="#065F46" font-size="14" font-weight="800">真机 Eval · Hook · 归档回流</text>
+        <text x="818" y="661" text-anchor="middle" fill="#047857" font-size="11.5">统一口径评测、现场保留与 RSI 沉淀</text>
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- 右区：昇腾全栈产品（上组：挑战赛 7 大载体 ｜ 下组：万卡训推工具链）           -->
+      <!-- ======================================================================= -->
+      <!-- 上组标签 -->
+      <text x="1088" y="72" fill="#4338CA" font-size="11.5" font-weight="800" letter-spacing="0.6">上篇 · 挑战赛 7 大生态载体（单算子极限冲顶）</text>
+
+      <g class="node" data-id="P_CANNBOT" data-group="challenge" filter="url(#ds)">
+        <rect x="1088" y="80" width="474" height="40" rx="10" fill="#F5F6FF" stroke="#C7D2FE"/>
+        <circle cx="1088" cy="100" r="4.5" fill="#5B5BD6"/>
+        <text x="1104" y="105" fill="#312E81" font-size="13" font-weight="800">CANNBot</text>
+        <text x="1186" y="105" fill="#475569" font-size="11.5">跨平台 Infra Agent · 原子能力与两阶段 Skill 供给</text>
+      </g>
+
+      <g class="node" data-id="P_LEARN" data-group="challenge" filter="url(#ds)">
+        <rect x="1088" y="128" width="474" height="40" rx="10" fill="#F5F6FF" stroke="#C7D2FE"/>
+        <circle cx="1088" cy="148" r="4.5" fill="#5B5BD6"/>
+        <text x="1104" y="153" fill="#312E81" font-size="13" font-weight="800">LearningHub</text>
+        <text x="1208" y="153" fill="#475569" font-size="11.5">AI 可读陪跑教练 · 起步建概念与卡死兜底</text>
+      </g>
+
+      <g class="node" data-id="P_GIT" data-group="challenge" filter="url(#ds)">
+        <rect x="1088" y="176" width="474" height="40" rx="10" fill="#F5F6FF" stroke="#C7D2FE"/>
+        <circle cx="1088" cy="196" r="4.5" fill="#5B5BD6"/>
+        <text x="1104" y="201" fill="#312E81" font-size="13" font-weight="800">官网 &amp; GitCode</text>
+        <text x="1220" y="201" fill="#475569" font-size="11.5">AI 可检索索引 · PR 精华 · 报错错误样例库</text>
+      </g>
+
+      <g class="node" data-id="P_LAB" data-group="challenge" filter="url(#ds)">
+        <rect x="1088" y="224" width="474" height="40" rx="10" fill="#F5F6FF" stroke="#C7D2FE"/>
+        <circle cx="1088" cy="244" r="4.5" fill="#5B5BD6"/>
+        <text x="1104" y="249" fill="#312E81" font-size="13" font-weight="800">CANN Lab &amp; Judge</text>
+        <text x="1238" y="249" fill="#475569" font-size="11.5">轻量 CLI 上板自检 · 统一口径自动化评测与 950 算力</text>
+      </g>
+
+      <g class="node" data-id="P_MS" data-group="challenge" filter="url(#ds)">
+        <rect x="1088" y="272" width="474" height="40" rx="10" fill="#F5F6FF" stroke="#C7D2FE"/>
+        <circle cx="1088" cy="292" r="4.5" fill="#5B5BD6"/>
+        <text x="1104" y="297" fill="#312E81" font-size="13" font-weight="800">MindStudio</text>
+        <text x="1202" y="297" fill="#475569" font-size="11.5">指标结构化外露给 Agent · 硬件级微基准探针</text>
+      </g>
+
+      <g class="node" data-id="P_ASCENDC" data-group="challenge" filter="url(#ds)">
+        <rect x="1088" y="320" width="474" height="40" rx="10" fill="#F5F6FF" stroke="#C7D2FE"/>
+        <circle cx="1088" cy="340" r="4.5" fill="#5B5BD6"/>
+        <text x="1104" y="345" fill="#312E81" font-size="13" font-weight="800">Ascend C / torch_npu</text>
+        <text x="1256" y="345" fill="#475569" font-size="11.5">单算子硬件原生 · 反汇编下探与版本配套透明</text>
+      </g>
+
+      <g class="node" data-id="P_BENCH" data-group="challenge" filter="url(#ds)">
+        <rect x="1088" y="368" width="474" height="40" rx="10" fill="#F5F6FF" stroke="#C7D2FE"/>
+        <circle cx="1088" cy="388" r="4.5" fill="#5B5BD6"/>
+        <text x="1104" y="393" fill="#312E81" font-size="13" font-weight="800">CANN Bench</text>
+        <text x="1206" y="393" fill="#475569" font-size="11.5">“模型 × Skill”评测与优胜代码回流飞轮</text>
+      </g>
+
+      <!-- 分隔线 -->
+      <line x1="1088" y1="422" x2="1562" y2="422" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+      <text x="1088" y="438" fill="#0E7490" font-size="11.5" font-weight="800" letter-spacing="0.6">下篇 · 万卡训推与调优工具链（精度/性能 &amp; 2027 四大重点）</text>
+
+      <g class="node" data-id="P_MSAGENT" data-group="industrial" filter="url(#ds)">
+        <rect x="1088" y="446" width="474" height="40" rx="10" fill="#F0FAFC" stroke="#A5F3FC"/>
+        <circle cx="1088" cy="466" r="4.5" fill="#0E7490"/>
+        <text x="1104" y="471" fill="#0E7490" font-size="13" font-weight="800">msAgent</text>
+        <text x="1182" y="471" fill="#334155" font-size="11.5">嵌入客户平台与 IDE · 多 Skill 调度与改码闭环（RSI）</text>
+      </g>
+
+      <g class="node" data-id="P_MSPROF" data-group="industrial" filter="url(#ds)">
+        <rect x="1088" y="494" width="474" height="40" rx="10" fill="#F0FAFC" stroke="#A5F3FC"/>
+        <circle cx="1088" cy="514" r="4.5" fill="#0E7490"/>
+        <text x="1104" y="519" fill="#0E7490" font-size="13" font-weight="800">msProf &amp; msProbe</text>
+        <text x="1238" y="519" fill="#334155" font-size="11.5">二十万卡轻量化采集 · 低精对齐/RL 一致性与 NaN 定位</text>
+      </g>
+
+      <g class="node" data-id="P_INSIGHT" data-group="industrial" filter="url(#ds)">
+        <rect x="1088" y="542" width="474" height="40" rx="10" fill="#F0FAFC" stroke="#A5F3FC"/>
+        <circle cx="1088" cy="562" r="4.5" fill="#0E7490"/>
+        <text x="1104" y="567" fill="#0E7490" font-size="13" font-weight="800">msInsight 2.0</text>
+        <text x="1210" y="567" fill="#334155" font-size="11.5">深度定位视图 · 选区与 Agent 结论双向跳转核查</text>
+      </g>
+
+      <g class="node" data-id="P_MODELING" data-group="industrial" filter="url(#ds)">
+        <rect x="1088" y="590" width="474" height="40" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+        <circle cx="1088" cy="610" r="4.5" fill="#D97706"/>
+        <text x="1104" y="615" fill="#B45309" font-size="13" font-weight="800">msModeling</text>
+        <text x="1202" y="615" fill="#92400E" font-size="11.5">训练内存/并行/算子仿真建模（2027 仿真建模重点）</text>
+      </g>
+
+      <g class="node" data-id="P_TRAIN" data-group="industrial" filter="url(#ds)">
+        <rect x="1088" y="638" width="474" height="40" rx="10" fill="#F0FAFC" stroke="#A5F3FC"/>
+        <circle cx="1088" cy="658" r="4.5" fill="#0E7490"/>
+        <text x="1104" y="663" fill="#0E7490" font-size="13" font-weight="800">PyPTO3 · FSDP-Turbo · MindSpeed</text>
+        <text x="1340" y="663" fill="#334155" font-size="11.5">模型训推跨层级 E2E 与低精算子</text>
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- 底部 2027 四大业务重点承接条                                               -->
+      <!-- ======================================================================= -->
+      <rect x="16" y="706" width="1568" height="44" rx="12" fill="#181C24"/>
+      <text x="38" y="733" fill="#94A3B8" font-size="12" font-weight="800">2027 四大重点方向：</text>
+      <text x="192" y="733" fill="#FDA4AF" font-size="12.5" font-weight="800">● 万卡支撑（msProf 轻量化 + 二十万卡分析）</text>
+      <text x="536" y="733" fill="#FDE68A" font-size="12.5" font-weight="800">● RSI（整套流程自闭环迭代与 Skill 回流）</text>
+      <text x="874" y="733" fill="#BAE6FD" font-size="12.5" font-weight="800">● 低精训练（高低精/RL 对齐 + 量化算子）</text>
+      <text x="1206" y="733" fill="#A7F3D0" font-size="12.5" font-weight="800">● 仿真建模（msModeling 先算后跑）</text>
+    </svg>
+  </div>
+
+  <div class="foot">
+    <span><b>使用提示：</b>鼠标悬停在左侧任一阶段、中间任一工具或右侧任一产品上，即可只高亮它对应的整条链路；点右上角可在“全景 / 上篇挑战赛 / 下篇万卡”间切换。</span>
+    <span>已对齐最新 cann-usability-v2-before.html（CANNBot Infra Agent / PyPTO3 训推 / CANN Bench）</span>
+  </div>
+</section>
+
+<script>
+const svg = document.getElementById('archSvg');
+const nodes = [...svg.querySelectorAll('.node')];
+const wires = [...svg.querySelectorAll('.wire')];
+
+// 构建邻接表（支持从任意节点沿左右两跳点亮完整链路：Stage <-> Tool <-> Product）
+const adj = {};
+function addEdge(a, b, w) {
+  (adj[a] ||= []).push({to: b, w});
+  (adj[b] ||= []).push({to: a, w});
+}
+wires.forEach(w => addEdge(w.dataset.from, w.dataset.to, w));
+
+function highlight(id) {
+  svg.classList.add('has-focus');
+  const litNodes = new Set([id]);
+  const litWires = new Set();
+
+  // 一跳邻接
+  (adj[id] || []).forEach(({to, w}) => {
+    litNodes.add(to);
+    litWires.add(w);
+    // 若起点是左侧阶段(S*)或右侧产品(P_*)，再往另一侧穿透一跳，点亮完整“阶段 -> 工具 -> 产品”链路
+    if (id.startsWith('S') && to.startsWith('T')) {
+      (adj[to] || []).forEach(({to: to2, w: w2}) => {
+        if (to2.startsWith('P_')) { litNodes.add(to2); litWires.add(w2); }
+      });
+    } else if (id.startsWith('P_') && to.startsWith('T')) {
+      (adj[to] || []).forEach(({to: to2, w: w2}) => {
+        if (to2.startsWith('S')) { litNodes.add(to2); litWires.add(w2); }
+      });
+    }
+  });
+
+  nodes.forEach(n => n.classList.toggle('lit', litNodes.has(n.dataset.id)));
+  wires.forEach(w => w.classList.toggle('lit', litWires.has(w)));
+}
+
+function clearHighlight() {
+  svg.classList.remove('has-focus');
+  nodes.forEach(n => n.classList.remove('lit'));
+  wires.forEach(w => w.classList.remove('lit'));
+}
+
+nodes.forEach(n => {
+  n.addEventListener('mouseenter', () => highlight(n.dataset.id));
+  n.addEventListener('mouseleave', clearHighlight);
+});
+
+// 顶部视角切换
+document.querySelectorAll('#scopeBar button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#scopeBar button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    svg.dataset.scope = btn.dataset.scope;
+  });
+});
+</script>
+</body>
+</html>
