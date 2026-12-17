@@ -9935,3 +9935,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 验证：1440×900 桌面视口单页核验 `#p04`，确认人物距底卡留白 `110px`、4 列通栏与对称无框双栏齐整、零溢出零报错。
 - 按用户澄清修正 `cann-bridge-architecture.html` 第 2 页第一栏：外层保留一个完整大白色卡片容器（`x=16, y=48, width=562, height=656`），内部 6 个流程节点与分支保持柔和浅彩色底色（浅靛 `#EEF2FF` / 浅紫 `#F3EEFF` / 浅天蓝 `#E6F4FE` / 浅琥珀 `#FEF5DF` / 浅蓝 `#E8F1FF` / 浅绿 `#E4F8EF`）。
 - 按用户反馈精调 `cann-bridge-architecture.html` 第 2 页：① 第二栏恢复整根深色中枢柱（`#181C24`，`02 HARNESS 工具中枢`）+ 内部 7 张半透磨砂暗色卡片（`rgba(255,255,255,0.07)`）；② 第三栏左侧彩色竖线柔化为 `3.5px / fill-opacity=0.45`，标题微柔化并包裹为 `.group-hdr`，悬停任意节点时同步按命中产品联动明暗。
+- 按用户要求将 `cann-bridge-architecture.html` 第 2 页第一栏外层大卡片升级为 `report-ppt-skill` 标准 `.card` 玻璃折射透白卡样式（`rgba(255,255,255,.64)` + `backdrop-filter: blur(15px) saturate(1.4)` + 高光内描边与柔和投影，经 `<foreignObject>` 精确对齐至 SVG 坐标 `x=16, y=48, 562×656`）。
