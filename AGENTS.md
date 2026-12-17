@@ -9916,3 +9916,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 依用户要求将 `cann-usability-v2-persona.html` 的左侧视觉升级为“带真实场景底图、从左向右平滑渐变消失”的开放画幅；针对 `P04 AI-Native 极客` 率先接入用户选定的《我的世界》体素方块动态场景图 `visual-assets/persona-open/p04-voxel.jpg`（人物前倾手持笔记本、指挥 4 只发光青蓝多 Agent 小方块，清透靛紫主调融合阳光绿植工作室），通过双层 CSS 渐隐遮罩无缝融入右侧开放底面。
 - 验证：1440×900 桌面视口单页核验 `#p04`，确认 `p04-voxel.jpg` HTTP 200 加载正常、无硬边缘接缝、5 枚错落贴纸零遮挡人物面部、三栏信息无裁切。
+- 按用户选定的色彩方案 1（同色系通透叠色 Tonal Tint）统一优化 `cann-bridge-architecture.html` 第 1 页：将左漏斗 3 个图标圆章与全部小 Tag 的亮白底改为柔和同色半透叠色（靛紫 / 天蓝 / 琥珀），右侧 3 个节点内的小 Tag 同步改用同色系浅底（`#EDE9FE` / `#E0F2FE` / `#D1FAE5` / `#FFE4E6`），消除白色贴纸感。
