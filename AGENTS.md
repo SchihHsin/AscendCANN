@@ -9979,3 +9979,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 将 `cann-usability-v2-persona.html` 的大字水印（如 `AI-NATIVE GEEK`）从右侧文字区下方移入左侧人物背景区（`.pr-hero-zone` 内居中双行极淡排印），彻底消除对右侧正文阅读的干扰。
 - 将「特征刻度 Profile」的 5 格能量块收精致为 `17px × 13px`（圆角 `4px`、间距 `5px`），并给未点亮格加上 45° 斜纹底纹（`repeating-linear-gradient`）。
+
+### 2026-12-17（用户画像特征刻度整行铺设轻盈斜纹底色）
+
+- 按用户澄清调整 `cann-usability-v2-persona.html`：将 45° 轻盈斜纹纹理应用为整个「特征刻度 Profile」通栏模块（`.pr-meters-band`）的底色（`padding: 1.25vh 1.3vw; border-radius: 12px`），同时将 5 颗能量块中未点亮格恢复为干净的浅主题底色。

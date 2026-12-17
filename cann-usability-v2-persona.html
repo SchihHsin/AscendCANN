@@ -978,12 +978,19 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
 }
 .pr-parrow svg{ width:18px; height:12px; display:block; }
 
-/* Layer 3: 通栏横向 4 列特征刻度 */
+/* Layer 3: 通栏横向 4 列特征刻度（整行铺轻盈 45° 斜纹底色） */
 .pr-meters-band{
   flex:0 0 auto;
   display:flex;
   flex-direction:column;
   gap:.85vh;
+  padding:1.25vh 1.3vw;
+  border-radius:12px;
+  background:repeating-linear-gradient(
+    -45deg,
+    rgba(var(--pr-rgb),.025) 0 6px,
+    rgba(var(--pr-rgb),.062) 6px 12px
+  );
 }
 .pr-anchors{
   display:flex;
@@ -1038,12 +1045,8 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   height:13px;
   flex:0 0 auto;
   border-radius:4px;
-  background:repeating-linear-gradient(
-    -45deg,
-    rgba(var(--pr-rgb),.04) 0 3px,
-    rgba(var(--pr-rgb),.14) 3px 5.5px
-  );
-  border:1px solid rgba(var(--pr-rgb),.18);
+  background:rgba(var(--pr-rgb),.11);
+  border:1px solid rgba(var(--pr-rgb),.15);
 }
 .pr-eq-cell.is-on{
   border-color:transparent;
