@@ -170,69 +170,69 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
       <text x="730" y="553" text-anchor="middle" fill="#94A3B8" font-size="11">降低万卡真机试错成本</text>
 
       <!-- ===== 连接通道 ===== -->
-      <line x1="780" y1="355" x2="914" y2="355" stroke="#D97706" stroke-width="8" marker-end="url(#arC1)"/>
-      <text x="846" y="334" text-anchor="middle" fill="#B45309" font-size="13" font-weight="800">高价值方向</text>
+      <line x1="780" y1="355" x2="892" y2="355" stroke="#D97706" stroke-width="8" marker-end="url(#arC1)"/>
+      <text x="836" y="334" text-anchor="middle" fill="#B45309" font-size="13" font-weight="800">高价值方向</text>
 
       <!-- ===== 右侧：真机实测与自迭代闭环 ===== -->
-      <circle cx="1186" cy="355" r="228" fill="none" stroke="url(#wheelG1)" stroke-width="18" stroke-opacity="0.16"/>
-      <circle cx="1186" cy="355" r="228" fill="none" stroke="url(#wheelG1)" stroke-width="4.5" stroke-dasharray="14 8"/>
+      <circle cx="1160" cy="355" r="228" fill="none" stroke="url(#wheelG1)" stroke-width="18" stroke-opacity="0.16"/>
+      <circle cx="1160" cy="355" r="228" fill="none" stroke="url(#wheelG1)" stroke-width="4.5" stroke-dasharray="14 8"/>
 
-      <!-- 核心圆 -->
+      <!-- 核心圆（微左移至 cx=1160, r=94，为右侧绿色节点留出 20px 呼吸间距） -->
       <g filter="url(#shC1)">
-        <circle cx="1186" cy="355" r="98" fill="#181C24"/>
+        <circle cx="1160" cy="355" r="94" fill="#181C24"/>
       </g>
-      <text x="1186" y="324" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="800">RSI 闭环</text>
-      <text x="1186" y="356" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="800">真机自迭代</text>
-      <text x="1186" y="382" text-anchor="middle" fill="#94A3B8" font-size="12">改码 → 实测 → 经验复用</text>
+      <text x="1160" y="324" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="800">RSI 闭环</text>
+      <text x="1160" y="356" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="800">真机自迭代</text>
+      <text x="1160" y="382" text-anchor="middle" fill="#94A3B8" font-size="12">改码 → 实测 → 经验复用</text>
 
-      <!-- 顶部节点（适度拓宽至 484px，拉宽内部 Tag 左右留白） -->
+      <!-- 顶部节点（同步左移对齐圆心 cx=1160） -->
       <g filter="url(#shC1)">
-        <rect x="944" y="82" width="484" height="86" rx="43" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4"/>
+        <rect x="918" y="82" width="484" height="86" rx="43" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4"/>
       </g>
-      <circle cx="987" cy="125" r="28" fill="#7C3AED"/>
-      <svg x="976" y="114" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="961" cy="125" r="28" fill="#7C3AED"/>
+      <svg x="950" y="114" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
       </svg>
-      <text x="1030" y="114" text-anchor="start" fill="#5B21B6" font-size="14.5" font-weight="800">算子与框架改码</text>
-      <rect x="1030" y="125" width="128" height="26" rx="13" fill="#EDE9FE" stroke="#C4B5FD" stroke-opacity="0.7"/>
-      <text x="1094" y="142" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="700">单算子 · Ascend C</text>
-      <rect x="1166" y="125" width="244" height="26" rx="13" fill="#E0F2FE" stroke="#7DD3FC" stroke-opacity="0.7"/>
-      <text x="1288" y="142" text-anchor="middle" fill="#0C4A6E" font-size="10.8" font-weight="700">训推 · PyPTO3 / FSDP-Turbo / MindSpeed</text>
+      <text x="1004" y="114" text-anchor="start" fill="#5B21B6" font-size="14.5" font-weight="800">算子与框架改码</text>
+      <rect x="1004" y="125" width="128" height="26" rx="13" fill="#EDE9FE" stroke="#C4B5FD" stroke-opacity="0.7"/>
+      <text x="1068" y="142" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="700">单算子 · Ascend C</text>
+      <rect x="1140" y="125" width="244" height="26" rx="13" fill="#E0F2FE" stroke="#7DD3FC" stroke-opacity="0.7"/>
+      <text x="1262" y="142" text-anchor="middle" fill="#0C4A6E" font-size="10.8" font-weight="700">训推 · PyPTO3 / FSDP-Turbo / MindSpeed</text>
 
-      <!-- 右侧节点（微向左移并加宽 Tag 留白，右侧让出绿色回流线通道） -->
+      <!-- 右侧节点（微右移至 x=1274..1554，与黑圆右缘 x=1254 保持 20px 间距） -->
       <g filter="url(#shC1)">
-        <rect x="1250" y="310" width="286" height="90" rx="45" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
+        <rect x="1274" y="310" width="280" height="90" rx="45" fill="#ECFDF5" stroke="#059669" stroke-width="2.4"/>
       </g>
-      <circle cx="1294" cy="355" r="28" fill="#059669"/>
-      <svg x="1283" y="344" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="1318" cy="355" r="28" fill="#059669"/>
+      <svg x="1307" y="344" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>
       </svg>
-      <text x="1335" y="343" text-anchor="start" fill="#065F46" font-size="14.5" font-weight="800">真机实测与回归</text>
-      <rect x="1335" y="355" width="90" height="26" rx="13" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.7"/>
-      <text x="1380" y="372" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">Judge / 万卡</text>
-      <rect x="1433" y="355" width="84" height="26" rx="13" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.7"/>
-      <text x="1475" y="372" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">性能与精度</text>
+      <text x="1359" y="343" text-anchor="start" fill="#065F46" font-size="14.5" font-weight="800">真机实测与回归</text>
+      <rect x="1359" y="355" width="88" height="26" rx="13" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.7"/>
+      <text x="1403" y="372" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">Judge / 万卡</text>
+      <rect x="1455" y="355" width="82" height="26" rx="13" fill="#D1FAE5" stroke="#6EE7B7" stroke-opacity="0.7"/>
+      <text x="1496" y="372" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">性能与精度</text>
 
-      <!-- 底部节点（左端同心圆章 + 标题 + 2 个结构化胶囊） -->
+      <!-- 底部节点（同步左移对齐圆心 cx=1160） -->
       <g filter="url(#shC1)">
-        <rect x="1016" y="532" width="340" height="84" rx="42" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.4"/>
+        <rect x="990" y="532" width="340" height="84" rx="42" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.4"/>
       </g>
-      <circle cx="1058" cy="574" r="27" fill="#E11D48"/>
-      <svg x="1047" y="563" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="1032" cy="574" r="27" fill="#E11D48"/>
+      <svg x="1021" y="563" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>
       </svg>
-      <text x="1098" y="563" text-anchor="start" fill="#9F1239" font-size="14.5" font-weight="800">过程归档与现场保护</text>
-      <rect x="1098" y="574" width="106" height="26" rx="13" fill="#FFE4E6" stroke="#FDA4AF" stroke-opacity="0.7"/>
-      <text x="1151" y="591" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">Hook · Handoff</text>
-      <rect x="1212" y="574" width="116" height="26" rx="13" fill="#FFE4E6" stroke="#FDA4AF" stroke-opacity="0.7"/>
-      <text x="1270" y="591" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">保留无收益记录</text>
+      <text x="1072" y="563" text-anchor="start" fill="#9F1239" font-size="14.5" font-weight="800">过程归档与现场保护</text>
+      <rect x="1072" y="574" width="106" height="26" rx="13" fill="#FFE4E6" stroke="#FDA4AF" stroke-opacity="0.7"/>
+      <text x="1125" y="591" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">Hook · Handoff</text>
+      <rect x="1186" y="574" width="116" height="26" rx="13" fill="#FFE4E6" stroke="#FDA4AF" stroke-opacity="0.7"/>
+      <text x="1244" y="591" text-anchor="middle" fill="#9F1239" font-size="11" font-weight="700">保留无收益记录</text>
 
       <!-- 底部红色退回线 -->
-      <path d="M 1016 584 L 436 584 L 436 504" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arCR1)"/>
+      <path d="M 990 584 L 436 584 L 436 504" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arCR1)"/>
       <text x="610" y="610" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">✕ 未达标或异常（NaN）：保留现场，回退重新定位</text>
 
       <!-- 顶部绿色沉淀回流线（从绿色节点右侧引出，彻底远离紫色节点） -->
-      <path d="M 1536 355 L 1560 355 Q 1568 355 1568 347 L 1568 48 Q 1568 40 1560 40 L 232 40 L 232 138" fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#arCG1)"/>
+      <path d="M 1554 355 L 1566 355 Q 1574 355 1574 347 L 1574 48 Q 1574 40 1566 40 L 232 40 L 232 138" fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#arCG1)"/>
       <rect x="556" y="22" width="496" height="34" rx="17" fill="#065F46"/>
       <svg x="612" y="31.5" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A7F3D0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
