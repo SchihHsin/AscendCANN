@@ -9951,3 +9951,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 依用户选定的方案 1，将 `cann-usability-v2-persona.html` 中三页画像（`P03 / P04 / P05`）的「特征刻度 Profile」从连续细条升级为 **10 格微圆角分段能量矩阵**（`grid-template-columns: repeat(10, 1fr)`，点亮格按主题色透明度递增渐变，未点亮格保持浅底细边），与人物肩旁 3D 漂浮小块语言呼应。
 - 验证：1440×900 桌面视口单页核验 `#p04`，确认 4 列能量格（`6/10`、`10/10`、`8/10`、`2/10`）对齐清晰、零裁切、零报错。
+
+### 2026-12-17（用户画像能量格收敛为 5 格刻度）
+
+- 依用户反馈“10 格有点多”，将 `cann-usability-v2-persona.html` 的「特征刻度 Profile」收敛为 **5 格能量块**（`grid-template-columns: repeat(5, 1fr); gap: 6px`，精确对应 `极低 1/5`、`中低 2/5`、`中 3/5`、`高 4/5`、`极高 5/5` 五档语义）。
