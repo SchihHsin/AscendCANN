@@ -9908,3 +9908,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 修复 `cann-bridge-architecture.html` 第 1 页三处视觉细节（依据用户浏览器实拍截图）：① 将漏斗出口橙色竖线对齐至 `x=780`，与右向「高价值方向」箭头无缝 T 字相连；② 加宽④「算子与框架改码」胶囊至 `380px`，避免内部文字溢出边界；③ 调整「无效方案提前剪枝」与底部红色退回线间距，消除压字重叠。
 - 按用户要求移除 `cann-bridge-architecture.html` 底部悬浮切页条 `#controls`（保留顶部右上角切换与键盘/滚轮翻页）。
 - 按用户意见精修 `cann-bridge-architecture.html` 第 1 页闭环机理图：① 去掉 ①–⑥ 数字序号，替换为对应语义的 Lucide 线性图标（`BookOpen`、`Activity`、`Gauge`、`Code2`、`CircleCheckBig`、`Archive`）；② 为右侧三个环形节点补充与描边呼应的浅色底色（浅紫 `#F5F3FF`、浅绿 `#ECFDF5`、浅玫红 `#FFF1F2`），消除纯白底割裂感。
+- 将 `cann-bridge-architecture.html` 第 1 页顶部绿色回流胶囊前的字符图标 `↺` 替换为 Lucide `RotateCcw` 线性图标。
