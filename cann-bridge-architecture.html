@@ -279,20 +279,20 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
         </marker>
         <linearGradient id="gBarA" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#7C3AED"/>
-          <stop offset="100%" stop-color="#6366F1"/>
+          <stop offset="0%" stop-color="#D97706"/>
+          <stop offset="100%" stop-color="#EA580C"/>
         </linearGradient>
         <linearGradient id="gBarB" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#5B5BD6"/>
-          <stop offset="100%" stop-color="#2563EB"/>
+          <stop offset="0%" stop-color="#EA580C"/>
+          <stop offset="100%" stop-color="#EF4444"/>
         </linearGradient>
         <linearGradient id="gBarC" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#2563EB"/>
-          <stop offset="100%" stop-color="#0284C7"/>
+          <stop offset="0%" stop-color="#EF4444"/>
+          <stop offset="100%" stop-color="#E11D48"/>
         </linearGradient>
         <linearGradient id="gBarD" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#0891B2"/>
-          <stop offset="100%" stop-color="#0D9488"/>
+          <stop offset="0%" stop-color="#E11D48"/>
+          <stop offset="100%" stop-color="#BE185D"/>
         </linearGradient>
       </defs>
 
@@ -308,25 +308,25 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
       <text x="1072" y="34" fill="#16191E" font-size="13" font-weight="800">03 昇腾产品矩阵（四大研发版块）</text>
       <line x1="1298" y1="30" x2="1564" y2="30" stroke="#CBD5E1" stroke-width="1.2"/>
 
-      <!-- 右区四大分类：无外框，左侧同色系渐变竖线 + 对应色相分类名称（随悬停节点联动明暗） -->
+      <!-- 右区四大分类：暖金→暖橙→珊瑚红→深莓红渐变竖线 + 对应色相分类名称 -->
       <g class="group-hdr" data-group="A">
-        <rect x="1072" y="60" width="3.5" height="98" rx="2" fill="url(#gBarA)" fill-opacity="0.55"/>
-        <text x="1086" y="75" fill="#6D28D9" fill-opacity="0.85" font-size="11.5" font-weight="800">知识与社区资产</text>
+        <rect x="1072" y="60" width="3.5" height="98" rx="2" fill="url(#gBarA)" fill-opacity="0.6"/>
+        <text x="1086" y="75" fill="#B45309" fill-opacity="0.9" font-size="11.5" font-weight="800">知识与社区资产</text>
       </g>
 
       <g class="group-hdr" data-group="B">
-        <rect x="1072" y="172" width="3.5" height="230" rx="2" fill="url(#gBarB)" fill-opacity="0.55"/>
-        <text x="1086" y="187" fill="#4338CA" fill-opacity="0.85" font-size="11.5" font-weight="800">调优与仿真工具链（MindStudio 家族）</text>
+        <rect x="1072" y="172" width="3.5" height="230" rx="2" fill="url(#gBarB)" fill-opacity="0.6"/>
+        <text x="1086" y="187" fill="#C2410C" fill-opacity="0.9" font-size="11.5" font-weight="800">调优与仿真工具链（MindStudio 家族）</text>
       </g>
 
       <g class="group-hdr" data-group="C">
-        <rect x="1072" y="416" width="3.5" height="102" rx="2" fill="url(#gBarC)" fill-opacity="0.55"/>
-        <text x="1086" y="431" fill="#0369A1" fill-opacity="0.85" font-size="11.5" font-weight="800">编程与训推框架（算子底座 + 训练开发部）</text>
+        <rect x="1072" y="416" width="3.5" height="102" rx="2" fill="url(#gBarC)" fill-opacity="0.6"/>
+        <text x="1086" y="431" fill="#E11D48" fill-opacity="0.9" font-size="11.5" font-weight="800">编程与训推框架（算子底座 + 训练开发部）</text>
       </g>
 
       <g class="group-hdr" data-group="D">
-        <rect x="1072" y="532" width="3.5" height="156" rx="2" fill="url(#gBarD)" fill-opacity="0.55"/>
-        <text x="1086" y="547" fill="#0F766E" fill-opacity="0.85" font-size="11.5" font-weight="800">生态 Agent 与评测平台</text>
+        <rect x="1072" y="532" width="3.5" height="156" rx="2" fill="url(#gBarD)" fill-opacity="0.6"/>
+        <text x="1086" y="547" fill="#BE185D" fill-opacity="0.9" font-size="11.5" font-weight="800">生态 Agent 与评测平台</text>
       </g>
 
       <!-- 连线层 -->
@@ -335,30 +335,30 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
         <path class="wire" data-from="S2" data-to="T2" data-scenes="challenge industrial" d="M 326 190 C 480 190, 540 192, 676 192" fill="none" stroke="#6366F1" stroke-width="2" stroke-opacity="0.44"/>
         <path class="wire" data-from="S3" data-to="T3" data-scenes="challenge industrial" d="M 326 286 C 480 286, 540 284, 676 284" fill="none" stroke="#4F46E5" stroke-width="2" stroke-opacity="0.44"/>
         <path class="wire" data-from="S3" data-to="T4" data-scenes="challenge industrial" d="M 326 298 C 490 298, 540 376, 676 376" fill="none" stroke="#2563EB" stroke-width="2" stroke-opacity="0.38"/>
-        <path class="wire" data-from="S4" data-to="T5" data-scenes="industrial" d="M 548 398 C 600 398, 622 468, 676 468" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-opacity="0.54"/>
-        <path class="wire" data-from="S4" data-to="T6" data-scenes="challenge industrial" d="M 326 398 C 480 398, 540 554, 676 554" fill="none" stroke="#0891B2" stroke-width="2" stroke-opacity="0.34"/>
-        <path class="wire" data-from="S5" data-to="T6" data-scenes="challenge industrial" d="M 326 506 C 480 506, 540 562, 676 562" fill="none" stroke="#0891B2" stroke-width="2" stroke-opacity="0.46"/>
-        <path class="wire" data-from="S6" data-to="T7" data-scenes="challenge industrial" d="M 326 614 C 480 614, 540 652, 676 652" fill="none" stroke="#0D9488" stroke-width="2" stroke-opacity="0.46"/>
+        <path class="wire" data-from="S4" data-to="T5" data-scenes="industrial" d="M 548 398 C 600 398, 622 468, 676 468" fill="none" stroke="#3B82F6" stroke-width="2.2" stroke-opacity="0.54"/>
+        <path class="wire" data-from="S4" data-to="T6" data-scenes="challenge industrial" d="M 326 398 C 480 398, 540 554, 676 554" fill="none" stroke="#0284C7" stroke-width="2" stroke-opacity="0.34"/>
+        <path class="wire" data-from="S5" data-to="T6" data-scenes="challenge industrial" d="M 326 506 C 480 506, 540 562, 676 562" fill="none" stroke="#0284C7" stroke-width="2" stroke-opacity="0.46"/>
+        <path class="wire" data-from="S6" data-to="T7" data-scenes="challenge industrial" d="M 326 614 C 480 614, 540 652, 676 652" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-opacity="0.46"/>
 
-        <path class="wire" data-from="T2" data-to="P_LEARN" data-scenes="challenge" d="M 956 186 C 1014 186, 1024 98, 1086 98" fill="none" stroke="#7C3AED" stroke-width="2" stroke-opacity="0.46"/>
-        <path class="wire" data-from="T2" data-to="P_GIT" data-scenes="challenge industrial" d="M 956 196 C 1014 196, 1024 138, 1086 138" fill="none" stroke="#7C3AED" stroke-width="2" stroke-opacity="0.48"/>
+        <path class="wire" data-from="T2" data-to="P_LEARN" data-scenes="challenge" d="M 956 186 C 1014 186, 1024 98, 1086 98" fill="none" stroke="#D97706" stroke-width="2" stroke-opacity="0.46"/>
+        <path class="wire" data-from="T2" data-to="P_GIT" data-scenes="challenge industrial" d="M 956 196 C 1014 196, 1024 138, 1086 138" fill="none" stroke="#D97706" stroke-width="2" stroke-opacity="0.48"/>
 
-        <path class="wire" data-from="T1" data-to="P_MSAGENT" data-scenes="industrial" d="M 956 98 C 1018 98, 1024 214, 1086 214" fill="none" stroke="#4F46E5" stroke-width="2" stroke-opacity="0.46"/>
-        <path class="wire" data-from="T6" data-to="P_MSAGENT" data-scenes="industrial" d="M 956 546 C 1028 546, 1032 222, 1086 222" fill="none" stroke="#4F46E5" stroke-width="1.6" stroke-opacity="0.28"/>
-        <path class="wire" data-from="T3" data-to="P_MSPROF" data-scenes="challenge industrial" d="M 956 280 C 1014 280, 1024 256, 1086 256" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-opacity="0.52"/>
-        <path class="wire" data-from="T3" data-to="P_MSPROBE" data-scenes="industrial" d="M 956 292 C 1014 292, 1024 298, 1086 298" fill="none" stroke="#4F46E5" stroke-width="2" stroke-opacity="0.48"/>
-        <path class="wire" data-from="T7" data-to="P_MSPROBE" data-scenes="industrial" d="M 956 640 C 1032 640, 1036 306, 1086 306" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-opacity="0.26"/>
-        <path class="wire" data-from="T4" data-to="P_INSIGHT" data-scenes="challenge industrial" d="M 956 376 C 1014 376, 1024 340, 1086 340" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-opacity="0.52"/>
-        <path class="wire" data-from="T5" data-to="P_MODELING" data-scenes="industrial" d="M 956 468 C 1014 468, 1024 382, 1086 382" fill="none" stroke="#4F46E5" stroke-width="2.4" stroke-opacity="0.54"/>
+        <path class="wire" data-from="T1" data-to="P_MSAGENT" data-scenes="industrial" d="M 956 98 C 1018 98, 1024 214, 1086 214" fill="none" stroke="#EA580C" stroke-width="2" stroke-opacity="0.44"/>
+        <path class="wire" data-from="T6" data-to="P_MSAGENT" data-scenes="industrial" d="M 956 546 C 1028 546, 1032 222, 1086 222" fill="none" stroke="#EA580C" stroke-width="1.6" stroke-opacity="0.26"/>
+        <path class="wire" data-from="T3" data-to="P_MSPROF" data-scenes="challenge industrial" d="M 956 280 C 1014 280, 1024 256, 1086 256" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-opacity="0.5"/>
+        <path class="wire" data-from="T3" data-to="P_MSPROBE" data-scenes="industrial" d="M 956 292 C 1014 292, 1024 298, 1086 298" fill="none" stroke="#EA580C" stroke-width="2" stroke-opacity="0.46"/>
+        <path class="wire" data-from="T7" data-to="P_MSPROBE" data-scenes="industrial" d="M 956 640 C 1032 640, 1036 306, 1086 306" fill="none" stroke="#EA580C" stroke-width="1.5" stroke-opacity="0.24"/>
+        <path class="wire" data-from="T4" data-to="P_INSIGHT" data-scenes="challenge industrial" d="M 956 376 C 1014 376, 1024 340, 1086 340" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-opacity="0.5"/>
+        <path class="wire" data-from="T5" data-to="P_MODELING" data-scenes="industrial" d="M 956 468 C 1014 468, 1024 382, 1086 382" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-opacity="0.52"/>
 
-        <path class="wire" data-from="T6" data-to="P_ASCENDC" data-scenes="challenge" d="M 956 554 C 1014 554, 1024 458, 1086 458" fill="none" stroke="#0284C7" stroke-width="2" stroke-opacity="0.48"/>
-        <path class="wire" data-from="T6" data-to="P_TRAIN" data-scenes="industrial" d="M 956 564 C 1014 564, 1024 500, 1086 500" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-opacity="0.52"/>
+        <path class="wire" data-from="T6" data-to="P_ASCENDC" data-scenes="challenge" d="M 956 554 C 1014 554, 1024 458, 1086 458" fill="none" stroke="#E11D48" stroke-width="2" stroke-opacity="0.46"/>
+        <path class="wire" data-from="T6" data-to="P_TRAIN" data-scenes="industrial" d="M 956 564 C 1014 564, 1024 500, 1086 500" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-opacity="0.5"/>
 
-        <path class="wire" data-from="T1" data-to="P_CANNBOT" data-scenes="challenge" d="M 956 108 C 1038 108, 1042 574, 1086 574" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-opacity="0.34"/>
-        <path class="wire" data-from="T2" data-to="P_CANNBOT" data-scenes="challenge" d="M 956 204 C 1034 204, 1038 582, 1086 582" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-opacity="0.28"/>
-        <path class="wire" data-from="T3" data-to="P_LAB" data-scenes="challenge" d="M 956 300 C 1030 300, 1034 618, 1086 618" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-opacity="0.3"/>
-        <path class="wire" data-from="T7" data-to="P_LAB" data-scenes="challenge" d="M 956 650 C 1014 650, 1024 624, 1086 624" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-opacity="0.5"/>
-        <path class="wire" data-from="T7" data-to="P_BENCH" data-scenes="challenge industrial" d="M 956 660 C 1014 660, 1024 666, 1086 666" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-opacity="0.52"/>
+        <path class="wire" data-from="T1" data-to="P_CANNBOT" data-scenes="challenge" d="M 956 108 C 1038 108, 1042 574, 1086 574" fill="none" stroke="#BE185D" stroke-width="1.8" stroke-opacity="0.32"/>
+        <path class="wire" data-from="T2" data-to="P_CANNBOT" data-scenes="challenge" d="M 956 204 C 1034 204, 1038 582, 1086 582" fill="none" stroke="#BE185D" stroke-width="1.6" stroke-opacity="0.26"/>
+        <path class="wire" data-from="T3" data-to="P_LAB" data-scenes="challenge" d="M 956 300 C 1030 300, 1034 618, 1086 618" fill="none" stroke="#BE185D" stroke-width="1.6" stroke-opacity="0.28"/>
+        <path class="wire" data-from="T7" data-to="P_LAB" data-scenes="challenge" d="M 956 650 C 1014 650, 1024 624, 1086 624" fill="none" stroke="#BE185D" stroke-width="2.2" stroke-opacity="0.48"/>
+        <path class="wire" data-from="T7" data-to="P_BENCH" data-scenes="challenge industrial" d="M 956 660 C 1014 660, 1024 666, 1086 666" fill="none" stroke="#BE185D" stroke-width="2.2" stroke-opacity="0.5"/>
       </g>
 
       <!-- 左区：开发任务流程图 -->
@@ -491,8 +491,8 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
 
       <g class="node" data-id="T5" data-scenes="industrial">
         <rect x="676" y="436" width="280" height="66" rx="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
-        <circle cx="676" cy="468" r="4" fill="#0284C7"/><circle cx="956" cy="468" r="4" fill="#0284C7"/>
-        <circle cx="706" cy="469" r="17" fill="#0284C7"/>
+        <circle cx="676" cy="468" r="4" fill="#3B82F6"/><circle cx="956" cy="468" r="4" fill="#3B82F6"/>
+        <circle cx="706" cy="469" r="17" fill="#3B82F6"/>
         <svg x="697" y="460" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
         </svg>
@@ -502,8 +502,8 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
 
       <g class="node" data-id="T6" data-scenes="challenge industrial">
         <rect x="676" y="528" width="280" height="66" rx="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
-        <circle cx="676" cy="560" r="4" fill="#0891B2"/><circle cx="956" cy="560" r="4" fill="#0891B2"/>
-        <circle cx="706" cy="561" r="17" fill="#0891B2"/>
+        <circle cx="676" cy="560" r="4" fill="#0284C7"/><circle cx="956" cy="560" r="4" fill="#0284C7"/>
+        <circle cx="706" cy="561" r="17" fill="#0284C7"/>
         <svg x="697" y="552" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
         </svg>
@@ -513,8 +513,8 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
 
       <g class="node" data-id="T7" data-scenes="challenge industrial">
         <rect x="676" y="620" width="280" height="66" rx="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
-        <circle cx="676" cy="652" r="4" fill="#0D9488"/><circle cx="956" cy="652" r="4" fill="#0D9488"/>
-        <circle cx="706" cy="653" r="17" fill="#0D9488"/>
+        <circle cx="676" cy="652" r="4" fill="#0EA5E9"/><circle cx="956" cy="652" r="4" fill="#0EA5E9"/>
+        <circle cx="706" cy="653" r="17" fill="#0EA5E9"/>
         <svg x="697" y="644" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>
         </svg>
@@ -525,85 +525,85 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
       <!-- 右区：四大研发产品版块（柔和通透行，无外框） -->
       <g class="node" data-id="P_LEARN" data-group="A" data-scenes="challenge" filter="url(#ds2)">
         <rect x="1086" y="83" width="470" height="33" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="99.5" r="4" fill="#6D28D9"/>
-        <text x="1100" y="104" fill="#6D28D9" font-size="12.5" font-weight="800">LearningHub</text>
+        <circle cx="1086" cy="99.5" r="4" fill="#B45309"/>
+        <text x="1100" y="104" fill="#B45309" font-size="12.5" font-weight="800">LearningHub</text>
         <text x="1196" y="104" fill="#475569" font-size="11.5">AI 可读陪跑教练 · 起步建概念与卡死兜底</text>
       </g>
 
       <g class="node" data-id="P_GIT" data-group="A" data-scenes="challenge industrial" filter="url(#ds2)">
         <rect x="1086" y="122" width="470" height="33" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="138.5" r="4" fill="#6D28D9"/>
-        <text x="1100" y="143" fill="#6D28D9" font-size="12.5" font-weight="800">官网 &amp; GitCode</text>
+        <circle cx="1086" cy="138.5" r="4" fill="#B45309"/>
+        <text x="1100" y="143" fill="#B45309" font-size="12.5" font-weight="800">官网 &amp; GitCode</text>
         <text x="1208" y="143" fill="#475569" font-size="11.5">AI 可检索索引 · Readme · PR 精华 · 报错样例库</text>
       </g>
 
       <g class="node" data-id="P_MSAGENT" data-group="B" data-scenes="industrial" filter="url(#ds2)">
         <rect x="1086" y="198" width="470" height="33" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="214.5" r="4" fill="#4338CA"/>
-        <text x="1100" y="219" fill="#4338CA" font-size="12.5" font-weight="800">msAgent</text>
+        <circle cx="1086" cy="214.5" r="4" fill="#C2410C"/>
+        <text x="1100" y="219" fill="#C2410C" font-size="12.5" font-weight="800">msAgent</text>
         <text x="1174" y="219" fill="#475569" font-size="11.5">嵌入客户平台与 IDE · 多 Skill 调度与改码闭环</text>
       </g>
 
       <g class="node" data-id="P_MSPROF" data-group="B" data-scenes="challenge industrial" filter="url(#ds2)">
         <rect x="1086" y="239" width="470" height="33" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="255.5" r="4" fill="#4338CA"/>
-        <text x="1100" y="260" fill="#4338CA" font-size="12.5" font-weight="800">msProf &amp; 算子探针</text>
+        <circle cx="1086" cy="255.5" r="4" fill="#C2410C"/>
+        <text x="1100" y="260" fill="#C2410C" font-size="12.5" font-weight="800">msProf &amp; 算子探针</text>
         <text x="1226" y="260" fill="#475569" font-size="11.5">二十万卡轻量化采集 · 算子指标外露与微基准探针</text>
       </g>
 
       <g class="node" data-id="P_MSPROBE" data-group="B" data-scenes="industrial" filter="url(#ds2)">
         <rect x="1086" y="280" width="470" height="33" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="296.5" r="4" fill="#4338CA"/>
-        <text x="1100" y="301" fill="#4338CA" font-size="12.5" font-weight="800">msProbe</text>
+        <circle cx="1086" cy="296.5" r="4" fill="#C2410C"/>
+        <text x="1100" y="301" fill="#C2410C" font-size="12.5" font-weight="800">msProbe</text>
         <text x="1174" y="301" fill="#475569" font-size="11.5">高低精对齐 / RL 一致性 / 跑飞 NaN 分层采集与定位</text>
       </g>
 
       <g class="node" data-id="P_INSIGHT" data-group="B" data-scenes="challenge industrial" filter="url(#ds2)">
         <rect x="1086" y="321" width="470" height="33" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="337.5" r="4" fill="#4338CA"/>
-        <text x="1100" y="342" fill="#4338CA" font-size="12.5" font-weight="800">msInsight 2.0</text>
+        <circle cx="1086" cy="337.5" r="4" fill="#C2410C"/>
+        <text x="1100" y="342" fill="#C2410C" font-size="12.5" font-weight="800">msInsight 2.0</text>
         <text x="1198" y="342" fill="#475569" font-size="11.5">深度定位视图 · 选区与 Agent 结论双向跳转核查</text>
       </g>
 
       <g class="node" data-id="P_MODELING" data-group="B" data-scenes="industrial" filter="url(#ds2)">
         <rect x="1086" y="362" width="470" height="33" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="378.5" r="4" fill="#4338CA"/>
-        <text x="1100" y="383" fill="#4338CA" font-size="12.5" font-weight="800">msModeling</text>
+        <circle cx="1086" cy="378.5" r="4" fill="#C2410C"/>
+        <text x="1100" y="383" fill="#C2410C" font-size="12.5" font-weight="800">msModeling</text>
         <text x="1194" y="383" fill="#475569" font-size="11.5">训练内存 / 并行关系 / 模型与算子仿真建模</text>
       </g>
 
       <g class="node" data-id="P_ASCENDC" data-group="C" data-scenes="challenge" filter="url(#ds2)">
         <rect x="1086" y="442" width="470" height="34" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="459" r="4" fill="#0369A1"/>
-        <text x="1100" y="464" fill="#0369A1" font-size="12.5" font-weight="800">Ascend C / torch_npu</text>
+        <circle cx="1086" cy="459" r="4" fill="#E11D48"/>
+        <text x="1100" y="464" fill="#E11D48" font-size="12.5" font-weight="800">Ascend C / torch_npu</text>
         <text x="1246" y="464" fill="#475569" font-size="11.5">单算子硬件原生 · 反汇编下探与版本配套透明</text>
       </g>
 
       <g class="node" data-id="P_TRAIN" data-group="C" data-scenes="industrial" filter="url(#ds2)">
         <rect x="1086" y="482" width="470" height="34" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="499" r="4" fill="#0369A1"/>
-        <text x="1100" y="504" fill="#0369A1" font-size="12.5" font-weight="800">PyPTO3 · FSDP-Turbo · MindSpeed</text>
+        <circle cx="1086" cy="499" r="4" fill="#E11D48"/>
+        <text x="1100" y="504" fill="#E11D48" font-size="12.5" font-weight="800">PyPTO3 · FSDP-Turbo · MindSpeed</text>
         <text x="1328" y="504" fill="#475569" font-size="11.5">训推跨层级 E2E 与低精算子</text>
       </g>
 
       <g class="node" data-id="P_CANNBOT" data-group="D" data-scenes="challenge" filter="url(#ds2)">
         <rect x="1086" y="558" width="470" height="36" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="576" r="4" fill="#0F766E"/>
-        <text x="1100" y="581" fill="#0F766E" font-size="12.5" font-weight="800">CANNBot</text>
+        <circle cx="1086" cy="576" r="4" fill="#BE185D"/>
+        <text x="1100" y="581" fill="#BE185D" font-size="12.5" font-weight="800">CANNBot</text>
         <text x="1178" y="581" fill="#475569" font-size="11.5">跨平台 Infra Agent · 原子能力与两阶段 Skill 供给</text>
       </g>
 
       <g class="node" data-id="P_LAB" data-group="D" data-scenes="challenge" filter="url(#ds2)">
         <rect x="1086" y="602" width="470" height="36" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="620" r="4" fill="#0F766E"/>
-        <text x="1100" y="625" fill="#0F766E" font-size="12.5" font-weight="800">CANN Lab &amp; Judge</text>
+        <circle cx="1086" cy="620" r="4" fill="#BE185D"/>
+        <text x="1100" y="625" fill="#BE185D" font-size="12.5" font-weight="800">CANN Lab &amp; Judge</text>
         <text x="1228" y="625" fill="#475569" font-size="11.5">轻量 CLI 上板自检 · 统一口径自动化评测与 950 算力</text>
       </g>
 
       <g class="node" data-id="P_BENCH" data-group="D" data-scenes="challenge industrial" filter="url(#ds2)">
         <rect x="1086" y="646" width="470" height="36" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
-        <circle cx="1086" cy="664" r="4" fill="#0F766E"/>
-        <text x="1100" y="669" fill="#0F766E" font-size="12.5" font-weight="800">CANN Bench</text>
+        <circle cx="1086" cy="664" r="4" fill="#BE185D"/>
+        <text x="1100" y="669" fill="#BE185D" font-size="12.5" font-weight="800">CANN Bench</text>
         <text x="1196" y="669" fill="#475569" font-size="11.5">“模型 × Skill”评测与优胜代码回流飞轮</text>
       </g>
     </svg>
