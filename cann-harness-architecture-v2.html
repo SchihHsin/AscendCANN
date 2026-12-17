@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI-Native CANN · 纯图形化 Harness 架构（3 种非卡片视觉方案）</title>
+  <style>
+:root{
+  --fs-h1:clamp(19px,1.58vw,27px);
+  --fs-sm:clamp(11.5px,.8vw,13.5px);
+  --fs-xs:clamp(10px,.68vw,11.5px);
+  --paper:#E9EBEE;
+  --ink:#16191e; --ink-2:#525965; --ink-3:#868f9c;
+  --c-indigo:#5B5BD6; --c-teal:#0E7490;
+  --g-ink:linear-gradient(140deg,#22262F,#14171C);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-x:hidden;background:#0c0a0b}
+body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
+  font-family:'HarmonyOS Sans SC','Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+#deck{position:relative;width:100vw;display:block}
+.slide{position:relative;width:100vw;height:100vh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+
+.s-gray{color:var(--ink);padding:3.2vh 3.4vw 2.8vh;display:flex;flex-direction:column;background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cpath d='M0 320 C 380 250 760 330 1080 195 C 1280 140 1380 185 1440 130 L1440 480 L0 480 Z' fill='%237e8696' fill-opacity='0.07'/%3E%3Cpath d='M0 372 C 430 305 820 405 1180 245 C 1340 198 1402 240 1440 190 L1440 480 L0 480 Z' fill='%23949bab' fill-opacity='0.08'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(120,128,145,.05),transparent 50%);
+  background-position:bottom center,0 0;background-size:100% 50%,100% 100%;background-repeat:no-repeat,no-repeat}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5vw;flex:0 0 auto;margin-bottom:1vh}
+.head-l{display:flex;flex-direction:column-reverse;gap:.3vh;min-width:0}
+.ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.18;color:var(--ink)}
+.subttl{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2);display:flex;align-items:center;gap:.6em}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;background:rgba(91,91,214,.12);color:var(--c-indigo)}
+.chip.teal{background:rgba(14,116,144,.12);color:#0E7490}
+.chip.amber{background:rgba(217,119,6,.13);color:#B45309}
+
+.tabs{display:flex;align-items:center;gap:4px;flex:0 0 auto;padding:.35vh .4vw;border:1px solid rgba(127,137,157,.22);border-radius:999px;background:rgba(255,255,255,.72)}
+.tabs a{text-decoration:none;padding:.35vh .72vw;border-radius:999px;font:700 var(--fs-xs)/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;color:var(--ink-3);white-space:nowrap;transition:all .15s}
+.tabs a:not(.active):hover{background:rgba(15,23,42,.06);color:var(--ink)}
+.tabs a.active{background:var(--g-ink);color:#fff}
+
+.canvas{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.canvas svg{width:100%;height:100%;max-height:100%;display:block}
+
+.foot{flex:0 0 auto;margin-top:.6vh;display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-xs);color:var(--ink-3);border-top:1px solid rgba(15,23,42,.08);padding-top:.6vh}
+.foot b{color:var(--ink-2)}
+
+#controls{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(22,25,30,.8);backdrop-filter:blur(12px);color:#fff;font-size:12px;box-shadow:0 8px 24px -10px rgba(0,0,0,.45)}
+#controls a{color:rgba(255,255,255,.78);text-decoration:none;padding:3px 10px;border-radius:999px;font-weight:600;transition:all .15s}
+#controls a:hover,#controls a.on{background:rgba(255,255,255,.18);color:#fff}
+.sep{width:1px;height:12px;background:rgba(255,255,255,.22)}
+  </style>
+</head>
+<body>
+<div id="deck">
+
+<!-- ========================================================================= -->
+<!-- 方案 A：地铁轨道 / 电路道岔拓扑图（零卡片，纯轨道+站点+道岔+引线标牌）       -->
+<!-- ========================================================================= -->
+<section id="va" class="slide s-gray">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 A · 轨道道岔拓扑图（用主轨、双轨分流、剪枝岔路与红绿回环直接释义）</div>
+      <div class="subttl">
+        <span class="chip">非卡片图形 1 / 3</span>
+        <span>彻底取消矩形卡片墙，以圆点站点 + 轨道流向 + 极简站牌引线呈现 Harness 完整执行路径</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <a href="#va" class="active">A · 轨道道岔拓扑</a>
+      <a href="#vb">B · 立体叠层穿透光束</a>
+      <a href="#vc">C · 仿真漏斗 + 真机飞轮</a>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg viewBox="0 0 1560 720" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="glowA" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1E2846" flood-opacity="0.16"/>
+        </filter>
+        <linearGradient id="trackMain" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4F46E5"/><stop offset="45%" stop-color="#0284C7"/><stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+        <marker id="arMain" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+        </marker>
+        <marker id="arRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+        </marker>
+        <marker id="arGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+        </marker>
+        <marker id="arGray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+        </marker>
+      </defs>
+
+      <!-- 极淡工程底格点阵（营造蓝图空间感） -->
+      <pattern id="dotsA" width="28" height="28" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.2" fill="#94A3B8" fill-opacity="0.28"/>
+      </pattern>
+      <rect x="20" y="14" width="1520" height="630" rx="22" fill="url(#dotsA)" stroke="#CBD5E1" stroke-opacity="0.65"/>
+
+      <!-- ===== 1. 绿色大外环：RSI 达标回流轨（从终点绕回知识注入站） ===== -->
+      <path d="M 1396 360 L 1466 360 Q 1502 360 1502 320 L 1502 96 Q 1502 58 1462 58 L 372 58 Q 332 58 332 98 L 332 296"
+            fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#arGreen)"/>
+      <rect x="748" y="42" width="380" height="30" rx="15" fill="#065F46"/>
+      <text x="938" y="62" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">↺ RSI 资产回流轨：KernelBench · 错例 · Skill 共建回流</text>
+
+      <!-- ===== 2. 红色内回环：未达标 / NaN 现场保留回退轨 ===== -->
+      <path d="M 1396 360 L 1396 566 Q 1396 602 1356 602 L 570 602 Q 530 602 530 562 L 530 412"
+            fill="none" stroke="#E11D48" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#arRed)"/>
+      <rect x="780" y="586" width="384" height="30" rx="15" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.5"/>
+      <text x="972" y="606" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="800">✕ 迭代回退轨：Hook 保留现场 + Handoff 防失忆 → 重诊断</text>
+
+      <!-- ===== 3. 主干彩色轨道（起点 -> 注入 -> 诊断 -> 仿真道岔 -> 双轨并行改码 -> 汇合真机 -> 验收） ===== -->
+      <!-- 前段主轨 -->
+      <path d="M 122 360 L 732 360" fill="none" stroke="url(#trackMain)" stroke-width="10" stroke-linecap="round"/>
+
+      <!-- 仿真剪枝死胡同岔路（向下分出细灰线，表示无效方案被 msModeling 直接剪掉！） -->
+      <path d="M 732 360 C 760 360, 770 468, 796 492 L 856 492" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-dasharray="5 4" marker-end="url(#arGray)"/>
+      <circle cx="872" cy="492" r="11" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M 867 487 L 877 497 M 877 487 L 867 497" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="892" y="497" fill="#64748B" font-size="12" font-weight="700">无效/高成本方案直接剪枝（不上真机）</text>
+
+      <!-- 双轨并行改码段（上轨=单算子冲顶 Ascend C；下轨=模型训推 E2E PyPTO3/FSDP-Turbo/MindSpeed） -->
+      <path d="M 732 360 C 804 360, 816 252, 888 252 L 1068 252 C 1138 252, 1148 360, 1216 360"
+            fill="none" stroke="#5B5BD6" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 732 360 C 804 360, 816 440, 888 440 L 1068 440 C 1138 440, 1148 360, 1216 360"
+            fill="none" stroke="#0E7490" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- 汇合后段主轨 -->
+      <path d="M 1216 360 L 1396 360" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round"/>
+
+      <!-- ===== 轨道上的圆形站点节点（纯图形图标 + 站名，零大卡片） ===== -->
+      <!-- 站 1：外部主战场入口 -->
+      <g filter="url(#glowA)">
+        <circle cx="122" cy="360" r="42" fill="#181C24" stroke="#818CF8" stroke-width="3.5"/>
+      </g>
+      <circle cx="122" cy="350" r="8" fill="none" stroke="#93C5FD" stroke-width="2.2"/>
+      <path d="M 108 372 C 108 362, 136 362, 136 372" fill="none" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="122" y="424" text-anchor="middle" fill="#16191E" font-size="15" font-weight="800">人 × 外部强基模</text>
+      <!-- 引线站牌 -->
+      <line x1="122" y1="318" x2="122" y2="232" stroke="#818CF8" stroke-width="1.6"/>
+      <circle cx="122" cy="232" r="4" fill="#4F46E5"/>
+      <text x="122" y="182" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="800">Entry / BYOK</text>
+      <text x="122" y="202" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">CANNBot · msAgent</text>
+      <text x="122" y="220" text-anchor="middle" fill="#64748B" font-size="11">嵌入惯用 IDE 与训练平台</text>
+
+      <!-- 站 2：Context & Skill 注入 -->
+      <g filter="url(#glowA)">
+        <circle cx="332" cy="360" r="36" fill="#FFFFFF" stroke="#5B5BD6" stroke-width="4"/>
+      </g>
+      <rect x="319" y="347" width="26" height="26" rx="4" fill="none" stroke="#5B5BD6" stroke-width="2.2"/>
+      <line x1="325" y1="355" x2="339" y2="355" stroke="#5B5BD6" stroke-width="2.2"/>
+      <line x1="325" y1="363" x2="335" y2="363" stroke="#5B5BD6" stroke-width="2.2"/>
+      <text x="332" y="420" text-anchor="middle" fill="#16191E" font-size="14.5" font-weight="800">上下文 &amp; 知识注入</text>
+      <!-- 下方引线站牌 -->
+      <line x1="332" y1="432" x2="332" y2="492" stroke="#5B5BD6" stroke-width="1.6"/>
+      <circle cx="332" cy="492" r="4" fill="#5B5BD6"/>
+      <text x="332" y="512" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="800">Rules · Skill · RAG</text>
+      <text x="332" y="532" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">LearningHub · GitCode Readme</text>
+      <text x="332" y="550" text-anchor="middle" fill="#0E7490" font-size="11.5" font-weight="700">错误样例 · 客户 Skill · 硬件亲和</text>
+
+      <!-- 站 3：轻量化采集与诊断 -->
+      <g filter="url(#glowA)">
+        <circle cx="530" cy="360" r="36" fill="#FFFFFF" stroke="#2563EB" stroke-width="4"/>
+      </g>
+      <circle cx="527" cy="357" r="10" fill="none" stroke="#2563EB" stroke-width="2.4"/>
+      <line x1="534" y1="364" x2="543" y2="373" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+      <text x="530" y="308" text-anchor="middle" fill="#16191E" font-size="14.5" font-weight="800">采集与瓶颈诊断</text>
+      <!-- 上方引线站牌 -->
+      <line x1="530" y1="286" x2="530" y2="210" stroke="#2563EB" stroke-width="1.6"/>
+      <circle cx="530" cy="210" r="4" fill="#2563EB"/>
+      <text x="530" y="156" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="800">轻量 CLI · MCP &amp; GUI 桥</text>
+      <text x="530" y="176" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">CANN Lab CLI · MindStudio 探针</text>
+      <text x="530" y="196" text-anchor="middle" fill="#0E7490" font-size="12" font-weight="700">msProf 轻量化 · msProbe · msInsight 2.0</text>
+
+      <!-- 站 4：仿真剪枝道岔（琥珀色菱形道岔） -->
+      <g filter="url(#glowA)">
+        <polygon points="732,314 778,360 732,406 686,360" fill="#FFFBEB" stroke="#D97706" stroke-width="4"/>
+      </g>
+      <text x="732" y="356" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">仿真</text>
+      <text x="732" y="373" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">剪枝</text>
+      <!-- 上方引线站牌 -->
+      <line x1="732" y1="314" x2="732" y2="226" stroke="#D97706" stroke-width="1.8"/>
+      <circle cx="732" cy="226" r="4.5" fill="#D97706"/>
+      <rect x="634" y="140" width="196" height="24" rx="12" fill="#D97706"/>
+      <text x="732" y="156" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">2027 重点 · 仿真建模</text>
+      <text x="732" y="182" text-anchor="middle" fill="#16191E" font-size="13" font-weight="800">msModeling + Subagent 并发</text>
+      <text x="732" y="202" text-anchor="middle" fill="#92400E" font-size="11.5">内存/并行/算子先算后跑 · 标杆对照</text>
+
+      <!-- 双轨站点 A（上轨）：单算子硬件原生 -->
+      <g filter="url(#glowA)">
+        <circle cx="978" cy="252" r="32" fill="#5B5BD6" stroke="#FFFFFF" stroke-width="3.5"/>
+      </g>
+      <text x="978" y="257" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">单算子</text>
+      <text x="978" y="200" text-anchor="middle" fill="#4338CA" font-size="14" font-weight="800">Ascend C（硬件原生 · 反汇编下探）</text>
+      <text x="978" y="180" text-anchor="middle" fill="#64748B" font-size="11.5">挑战赛主战场 · 12 并发 &amp; 文件级隔离</text>
+
+      <!-- 双轨站点 B（下轨）：模型训推 E2E -->
+      <g filter="url(#glowA)">
+        <circle cx="978" cy="440" r="32" fill="#0E7490" stroke="#FFFFFF" stroke-width="3.5"/>
+      </g>
+      <text x="978" y="445" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">训推E2E</text>
+      <text x="978" y="494" text-anchor="middle" fill="#0E7490" font-size="14" font-weight="800">PyPTO3 · FSDP-Turbo · MindSpeed</text>
+      <text x="978" y="514" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="700">2027 重点 · 跨层级 E2E 与低精量化算法/算子</text>
+
+      <!-- 站 5：真机实测与验收道岔 -->
+      <g filter="url(#glowA)">
+        <circle cx="1216" cy="360" r="36" fill="#FFFFFF" stroke="#059669" stroke-width="4"/>
+      </g>
+      <path d="M 1204 360 L 1213 369 L 1230 350" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1216" y="308" text-anchor="middle" fill="#16191E" font-size="14.5" font-weight="800">真机实测回归</text>
+      <line x1="1216" y1="286" x2="1216" y2="210" stroke="#059669" stroke-width="1.6"/>
+      <circle cx="1216" cy="210" r="4" fill="#059669"/>
+      <text x="1216" y="156" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">Eval · 统一口径验证</text>
+      <text x="1216" y="176" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">CANN Judge · 950/910C 算力池</text>
+      <text x="1216" y="196" text-anchor="middle" fill="#0E7490" font-size="12" font-weight="700">二十万卡集群 · 高低精/RL 一致性 · 自主二分</text>
+
+      <!-- 终点道岔菱形：验收分流 -->
+      <g filter="url(#glowA)">
+        <polygon points="1396,320 1436,360 1396,400 1356,360" fill="#ECFDF5" stroke="#059669" stroke-width="4"/>
+      </g>
+      <text x="1396" y="365" text-anchor="middle" fill="#065F46" font-size="13" font-weight="800">达标?</text>
+
+      <!-- 底部极简 2027 锚点条 -->
+      <rect x="20" y="656" width="1520" height="48" rx="12" fill="#181C24"/>
+      <text x="44" y="685" fill="#94A3B8" font-size="12" font-weight="800">2027 四大重点贯通全轨：</text>
+      <text x="234" y="685" fill="#FDA4AF" font-size="12.5" font-weight="800">● 万卡支撑（轻量化采集+万卡回归）</text>
+      <text x="530" y="685" fill="#FDE68A" font-size="12.5" font-weight="800">● RSI（红绿双环自迭代）</text>
+      <text x="770" y="685" fill="#BAE6FD" font-size="12.5" font-weight="800">● 低精训练（下轨量化+高低精/RL对齐）</text>
+      <text x="1106" y="685" fill="#A7F3D0" font-size="12.5" font-weight="800">● 仿真建模（msModeling 道岔剪枝）</text>
+    </svg>
+  </div>
+
+  <div class="foot">
+    <span><b>方案 A 特点：</b>零矩形卡片墙！用轨道、道岔、双轨并行（单算子 vs 训推 E2E）、剪枝死胡同和红绿大闭环，3 秒看懂整套系统的真实运行与产品分工。</span>
+    <span>1 / 3</span>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 方案 B：2.5D 立体叠层 + 穿透执行光束（空间景深 + 动态穿透路径）              -->
+<!-- ========================================================================= -->
+<section id="vb" class="slide s-gray">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 B · 2.5D 立体叠层 + 穿透执行束（空间分层架构与纵向闭环的统一）</div>
+      <div class="subttl">
+        <span class="chip teal">非卡片图形 2 / 3</span>
+        <span>4 层斜切透视薄板表达系统层次，一条发光执行流向下穿透每一层触点，再沿右侧折返完成 RSI 闭环</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <a href="#va">A · 轨道道岔拓扑</a>
+      <a href="#vb" class="active">B · 立体叠层穿透光束</a>
+      <a href="#vc">C · 仿真漏斗 + 真机飞轮</a>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg viewBox="0 0 1560 720" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="slabSh" x="-5%" y="-10%" width="110%" height="130%">
+          <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.14"/>
+        </filter>
+        <linearGradient id="slab4" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0F766E"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+        <linearGradient id="slab3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#EEF2FF"/></linearGradient>
+        <linearGradient id="slab2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#EDE9FE"/><stop offset="100%" stop-color="#E0E7FF"/></linearGradient>
+        <linearGradient id="slab1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1E222D"/><stop offset="100%" stop-color="#312E81"/></linearGradient>
+        <linearGradient id="beamDown" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#6366F1"/><stop offset="50%" stop-color="#0284C7"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+        <marker id="bmD" viewBox="0 0 10 10" refX="5" refY="7" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 0 L 9 0 L 5 10 z" fill="#0284C7"/></marker>
+        <marker id="bmU" viewBox="0 0 10 10" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 10 L 9 10 L 5 0 z" fill="#059669"/></marker>
+        <marker id="bmR" viewBox="0 0 10 10" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 10 L 9 10 L 5 0 z" fill="#E11D48"/></marker>
+      </defs>
+
+      <!-- ===== 第 4 层（最底）：昇腾真机算力与评测厚板 ===== -->
+      <g filter="url(#slabSh)">
+        <!-- 顶面平行四边形 -->
+        <polygon points="150,536 1220,536 1140,636 70,636" fill="url(#slab4)"/>
+        <!-- 厚度侧面 -->
+        <polygon points="70,636 1140,636 1140,656 70,656" fill="#0B4F4A"/>
+        <polygon points="1140,636 1220,536 1220,556 1140,656" fill="#0C4A6E"/>
+      </g>
+      <text x="148" y="576" fill="#A7F3D0" font-size="12" font-weight="800" letter-spacing="1">LAYER 4 · 真机验证与算力底座</text>
+      <text x="132" y="610" fill="#FFFFFF" font-size="17" font-weight="800">910C / 950 算力池 · 二十万卡集群 · CANN Judge · KernelBench · 高低精/RL 对齐</text>
+
+      <!-- ===== 第 3 层：代码靶标与采集/仿真工具板 ===== -->
+      <g filter="url(#slabSh)">
+        <polygon points="150,382 1220,382 1140,482 70,482" fill="url(#slab3)" stroke="#93C5FD" stroke-width="1.5"/>
+        <polygon points="70,482 1140,482 1140,496 70,496" fill="#BAE6FD"/>
+        <polygon points="1140,482 1220,382 1220,396 1140,496" fill="#93C5FD"/>
+      </g>
+      <text x="148" y="414" fill="#0369A1" font-size="12" font-weight="800" letter-spacing="1">LAYER 3 · 原子观测、仿真沙箱 &amp; 分层代码靶标</text>
+      <!-- 板内 3 个无框分区胶囊 -->
+      <rect x="136" y="428" width="320" height="36" rx="18" fill="#FFFFFF" stroke="#38BDF8"/>
+      <text x="296" y="451" text-anchor="middle" fill="#0E7490" font-size="12.5" font-weight="800">观测：Lab CLI · msProf · msProbe · msInsight</text>
+      <rect x="476" y="428" width="234" height="36" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+      <text x="593" y="451" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">仿真剪枝：msModeling</text>
+      <rect x="730" y="428" width="380" height="36" rx="18" fill="#FFFFFF" stroke="#818CF8"/>
+      <text x="920" y="451" text-anchor="middle" fill="#4338CA" font-size="12.5" font-weight="800">改码：Ascend C │ PyPTO3 · FSDP-Turbo · MindSpeed</text>
+
+      <!-- ===== 第 2 层：Harness 机制与知识层板 ===== -->
+      <g filter="url(#slabSh)">
+        <polygon points="150,228 1220,228 1140,328 70,328" fill="url(#slab2)" stroke="#A5B4FC" stroke-width="1.5"/>
+        <polygon points="70,328 1140,328 1140,342 70,342" fill="#C7D2FE"/>
+        <polygon points="1140,328 1220,228 1220,242 1140,342" fill="#A5B4FC"/>
+      </g>
+      <text x="148" y="260" fill="#4338CA" font-size="12" font-weight="800" letter-spacing="1">LAYER 2 · AGENT HARNESS 机制与两阶段知识库</text>
+      <rect x="136" y="274" width="330" height="36" rx="18" fill="#FFFFFF" stroke="#818CF8"/>
+      <text x="301" y="297" text-anchor="middle" fill="#4338CA" font-size="12.5" font-weight="800">Rules &amp; Skill：LearningHub · GitCode · 错例</text>
+      <rect x="486" y="274" width="290" height="36" rx="18" fill="#FFFFFF" stroke="#818CF8"/>
+      <text x="631" y="297" text-anchor="middle" fill="#4338CA" font-size="12.5" font-weight="800">运行机制：Subagent 并发 · CLI / MCP</text>
+      <rect x="796" y="274" width="314" height="36" rx="18" fill="#FFFFFF" stroke="#FB7185"/>
+      <text x="953" y="297" text-anchor="middle" fill="#BE123C" font-size="12.5" font-weight="800">守卫记忆：Hook 现场保护 · Handoff 归档</text>
+
+      <!-- ===== 第 1 层（最顶）：外部主战场薄板 ===== -->
+      <g filter="url(#slabSh)">
+        <polygon points="150,68 1220,68 1140,168 70,168" fill="url(#slab1)"/>
+        <polygon points="70,168 1140,168 1140,182 70,182" fill="#111520"/>
+        <polygon points="1140,168 1220,68 1220,82 1140,182" fill="#1E1B4B"/>
+      </g>
+      <text x="148" y="102" fill="#93C5FD" font-size="12" font-weight="800" letter-spacing="1">LAYER 1 · 外部主战场（不强迁封闭助手）</text>
+      <text x="136" y="138" fill="#FFFFFF" font-size="19" font-weight="800">开发者 × 外部强基模 / 客户惯用平台</text>
+      <rect x="570" y="114" width="224" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.14" stroke="#818CF8"/>
+      <text x="682" y="136" text-anchor="middle" fill="#E0E7FF" font-size="12.5" font-weight="700">CANNBot BYOK 开放挂载</text>
+      <rect x="812" y="114" width="280" height="34" rx="17" fill="#0E7490" fill-opacity="0.45" stroke="#38BDF8"/>
+      <text x="952" y="136" text-anchor="middle" fill="#BAE6FD" font-size="12.5" font-weight="700">msAgent 嵌入训练平台 &amp; IDE</text>
+
+      <!-- ===== 灵魂：从上向下阶梯穿透的发光执行流 ===== -->
+      <!-- 1->2 注入 -->
+      <path d="M 300 168 L 300 264" fill="none" stroke="#6366F1" stroke-width="5" marker-end="url(#bmD)"/>
+      <circle cx="300" cy="168" r="9" fill="#6366F1" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="316" y="210" fill="#312E81" font-size="12" font-weight="800">① 注入上下文与 Skill</text>
+
+      <!-- 2->3 采集 + 仿真 -->
+      <path d="M 593 328 L 593 418" fill="none" stroke="#0284C7" stroke-width="5" marker-end="url(#bmD)"/>
+      <circle cx="593" cy="328" r="9" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="610" y="366" fill="#0369A1" font-size="12" font-weight="800">② CLI 采集 + ③ msModeling 仿真剪枝</text>
+
+      <!-- 3->4 改码后上真机 -->
+      <path d="M 920 482 L 920 564" fill="none" stroke="#059669" stroke-width="5" marker-end="url(#bmD)"/>
+      <circle cx="920" cy="482" r="9" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="936" y="520" fill="#065F46" font-size="12" font-weight="800">④ 分层改码 → ⑤ 真机回归实测</text>
+
+      <!-- ===== 右侧双竖向回环引擎（把 4 层锁成 RSI 闭环） ===== -->
+      <!-- 红色内折返：未达标回退至 Layer 2/3 -->
+      <path d="M 1190 584 L 1286 584 Q 1316 584 1316 554 L 1316 300 Q 1316 270 1286 270 L 1196 270"
+            fill="none" stroke="#E11D48" stroke-width="4.5" stroke-dasharray="8 5" marker-end="url(#bmR)"/>
+      <rect x="1244" y="394" width="144" height="62" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.6"/>
+      <text x="1316" y="420" text-anchor="middle" fill="#BE123C" font-size="13" font-weight="800">未达标回退</text>
+      <text x="1316" y="442" text-anchor="middle" fill="#9F1239" font-size="11">Hook 保留现场</text>
+
+      <!-- 绿色外折返：RSI 达标资产回流至 Layer 1/2 -->
+      <path d="M 1210 618 L 1434 618 Q 1474 618 1474 578 L 1474 128 Q 1474 92 1434 92 L 1206 92"
+            fill="none" stroke="#059669" stroke-width="5.5" marker-end="url(#bmU)"/>
+      <rect x="1406" y="256" width="134" height="156" rx="18" fill="#065F46"/>
+      <text x="1473" y="294" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="800">2027 RSI</text>
+      <text x="1473" y="320" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">递归自我</text>
+      <text x="1473" y="344" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">改进闭环</text>
+      <text x="1473" y="372" text-anchor="middle" fill="#A7F3D0" font-size="11">实测达标回流</text>
+      <text x="1473" y="392" text-anchor="middle" fill="#A7F3D0" font-size="11">Skill / 基准库</text>
+    </svg>
+  </div>
+
+  <div class="foot">
+    <span><b>方案 B 特点：</b>2.5D 立体空间叠层感极强，彻底打破二维表格平铺；纵向穿透光束直接展示执行步骤怎么穿过 4 层系统，再经右侧红/绿双弧折返。</span>
+    <span>2 / 3</span>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 方案 C：仿真过滤漏斗 + 真机高速飞轮（强视觉隐喻：左侧剪枝收敛 → 右侧真机闭环）-->
+<!-- ========================================================================= -->
+<section id="vc" class="slide s-gray">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 C · 仿真过滤漏斗 + 真机飞轮（用“收敛漏斗 → 高速飞轮”直击万卡与 RSI 本质）</div>
+      <div class="subttl">
+        <span class="chip amber">非卡片图形 3 / 3</span>
+        <span>左半部是“发散→诊断→msModeling 仿真筛网”收敛漏斗，右半部是“分层改码→真机回归→RSI 回流”高速飞轮</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <a href="#va">A · 轨道道岔拓扑</a>
+      <a href="#vb">B · 立体叠层穿透光束</a>
+      <a href="#vc" class="active">C · 仿真漏斗 + 真机飞轮</a>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg viewBox="0 0 1560 720" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="shC" x="-8%" y="-8%" width="116%" height="122%">
+          <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.13"/>
+        </filter>
+        <linearGradient id="funnelG" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.16"/>
+          <stop offset="55%" stop-color="#0284C7" stop-opacity="0.20"/>
+          <stop offset="100%" stop-color="#D97706" stop-opacity="0.28"/>
+        </linearGradient>
+        <linearGradient id="wheelG" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0284C7"/><stop offset="50%" stop-color="#059669"/><stop offset="100%" stop-color="#4F46E5"/>
+        </linearGradient>
+        <marker id="arC1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/></marker>
+        <marker id="arCG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+        <marker id="arCR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/></marker>
+      </defs>
+
+      <!-- ===== 左侧：巨型收敛漏斗（发散 → 诊断 → 仿真过滤） ===== -->
+      <polygon points="84,126 780,296 780,434 84,604" fill="url(#funnelG)" stroke="#818CF8" stroke-width="2" stroke-linejoin="round"/>
+
+      <!-- 漏斗内部 3 道竖直滤网分割线 -->
+      <line x1="312" y1="182" x2="312" y2="548" stroke="#6366F1" stroke-width="2" stroke-dasharray="6 5"/>
+      <line x1="544" y1="238" x2="544" y2="492" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 5"/>
+      <!-- 第 3 道：金色实线仿真滤网 -->
+      <line x1="760" y1="291" x2="760" y2="439" stroke="#D97706" stroke-width="6"/>
+
+      <!-- 漏斗口左端：外部主战场大弧 -->
+      <g filter="url(#shC)">
+        <rect x="26" y="176" width="112" height="378" rx="56" fill="#181C24"/>
+      </g>
+      <text x="82" y="316" text-anchor="middle" fill="#93C5FD" font-size="11.5" font-weight="800">ENTRY</text>
+      <text x="82" y="346" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">人 ×</text>
+      <text x="82" y="372" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">强基模</text>
+      <text x="82" y="404" text-anchor="middle" fill="#94A3B8" font-size="11.5">BYOK</text>
+      <text x="82" y="424" text-anchor="middle" fill="#94A3B8" font-size="11.5">CANNBot</text>
+      <text x="82" y="444" text-anchor="middle" fill="#67E8F9" font-size="11.5">msAgent</text>
+
+      <!-- 漏斗第 1 段内容：发散与知识注入 -->
+      <text x="224" y="256" text-anchor="middle" fill="#312E81" font-size="15.5" font-weight="800">① 发散与注入</text>
+      <text x="224" y="280" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">Rules · Skill · Subagent</text>
+      <circle cx="224" cy="340" r="7" fill="#6366F1"/><text x="224" y="366" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">LearningHub / GitCode</text>
+      <circle cx="224" cy="400" r="7" fill="#6366F1"/><text x="224" y="426" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">客户 Skill / 错误样例</text>
+      <circle cx="224" cy="460" r="7" fill="#6366F1"/><text x="224" y="486" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">12 并发多方案探索</text>
+
+      <!-- 漏斗第 2 段内容：采集与诊断聚焦 -->
+      <text x="428" y="294" text-anchor="middle" fill="#0369A1" font-size="15.5" font-weight="800">② 采集与聚焦</text>
+      <text x="428" y="318" text-anchor="middle" fill="#0284C7" font-size="12" font-weight="700">轻量 CLI · MCP/GUI 桥</text>
+      <text x="428" y="356" text-anchor="middle" fill="#16191E" font-size="12.5" font-weight="700">msProf 轻量化 · msProbe</text>
+      <text x="428" y="382" text-anchor="middle" fill="#0E7490" font-size="12.5" font-weight="700">msInsight 2.0 双向联动</text>
+      <text x="428" y="408" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">Lab CLI · MindStudio 探针</text>
+      <text x="428" y="438" text-anchor="middle" fill="#64748B" font-size="11.5">收敛到根因算子 / 慢卡 / NaN</text>
+
+      <!-- 漏斗第 3 段内容：仿真滤网剪枝（2027 重点） -->
+      <text x="652" y="328" text-anchor="middle" fill="#B45309" font-size="15.5" font-weight="800">③ 仿真筛网</text>
+      <text x="652" y="356" text-anchor="middle" fill="#16191E" font-size="13.5" font-weight="800">msModeling</text>
+      <text x="652" y="380" text-anchor="middle" fill="#92400E" font-size="11.5">内存 / 并行 / 算子仿真</text>
+      <text x="652" y="402" text-anchor="middle" fill="#92400E" font-size="11.5">四类量化标杆对照</text>
+
+      <!-- 被筛网拦截掉落的“无效方案”虚线箭头 -->
+      <path d="M 730 434 L 730 524" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="5 4"/>
+      <circle cx="730" cy="542" r="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+      <text x="730" y="547" text-anchor="middle" fill="#64748B" font-size="13" font-weight="800">✕</text>
+      <text x="730" y="576" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700">无效/负优化方案被拦截</text>
+      <text x="730" y="594" text-anchor="middle" fill="#94A3B8" font-size="11">大幅降低万卡真机试错成本</text>
+
+      <!-- ===== 中央咽喉通道：高价值方案注入真机飞轮 ===== -->
+      <line x1="780" y1="365" x2="914" y2="365" stroke="#D97706" stroke-width="8" marker-end="url(#arC1)"/>
+      <text x="846" y="346" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">高价值方案</text>
+
+      <!-- ===== 右侧：高速真机验证与 RSI 飞轮 ===== -->
+      <circle cx="1186" cy="365" r="228" fill="none" stroke="url(#wheelG)" stroke-width="18" stroke-opacity="0.16"/>
+      <circle cx="1186" cy="365" r="228" fill="none" stroke="url(#wheelG)" stroke-width="4.5" stroke-dasharray="14 8"/>
+
+      <!-- 飞轮核心枢纽 -->
+      <g filter="url(#shC)">
+        <circle cx="1186" cy="365" r="98" fill="#181C24"/>
+      </g>
+      <text x="1186" y="334" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="800">2027 RSI 飞轮</text>
+      <text x="1186" y="366" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">真机实证闭环</text>
+      <text x="1186" y="392" text-anchor="middle" fill="#94A3B8" font-size="12">改码 → 回归 → 自我改进</text>
+
+      <!-- 飞轮 3 个环形大节点 -->
+      <!-- 顶部节点：分层改码 -->
+      <g filter="url(#shC)">
+        <rect x="1036" y="96" width="300" height="82" rx="41" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3"/>
+      </g>
+      <text x="1186" y="128" text-anchor="middle" fill="#6D28D9" font-size="14" font-weight="800">④ 分层改码（单算子 │ 训推 E2E）</text>
+      <text x="1186" y="152" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">Ascend C │ PyPTO3 · FSDP-Turbo · MindSpeed · 低精</text>
+
+      <!-- 右侧节点：真机回归 -->
+      <g filter="url(#shC)">
+        <rect x="1286" y="322" width="246" height="86" rx="43" fill="#FFFFFF" stroke="#059669" stroke-width="3"/>
+      </g>
+      <text x="1409" y="356" text-anchor="middle" fill="#047857" font-size="14.5" font-weight="800">⑤ 真机实测回归</text>
+      <text x="1409" y="380" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">Judge / 二十万卡 / 高低精对齐</text>
+
+      <!-- 底部节点：归档与守卫 -->
+      <g filter="url(#shC)">
+        <rect x="1044" y="544" width="284" height="80" rx="40" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.6"/>
+      </g>
+      <text x="1186" y="576" text-anchor="middle" fill="#BE123C" font-size="14" font-weight="800">⑥ Hook 守卫 · 多轮归档</text>
+      <text x="1186" y="598" text-anchor="middle" fill="#475569" font-size="11.5" font-weight="700">未达标保留现场回退 · 达标进入回流</text>
+
+      <!-- 底部红色回退线（回流到漏斗诊断段） -->
+      <path d="M 1044 584 L 428 584 L 428 518" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arCR)"/>
+      <text x="596" y="612" text-anchor="middle" fill="#BE123C" font-size="11.5" font-weight="800">✕ 未达标 / NaN：保留现场回退重诊断</text>
+
+      <!-- 顶部粗绿色回流弧（把真机验证精华泵回漏斗起点知识库！） -->
+      <path d="M 1409 322 L 1409 50 L 224 50 L 224 148" fill="none" stroke="#059669" stroke-width="5" stroke-dasharray="10 6" marker-end="url(#arCG)"/>
+      <rect x="596" y="32" width="440" height="34" rx="17" fill="#065F46"/>
+      <text x="816" y="54" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">↺ 真机实测精华泵回起点：KernelBench · 错例 · 公共 Skill 仓库</text>
+
+      <!-- 右下角极简 2027 徽标组 -->
+      <text x="84" y="684" fill="#64748B" font-size="12" font-weight="800">2027 四大重点：</text>
+      <rect x="200" y="664" width="160" height="28" rx="14" fill="#FFE4E6"/><text x="280" y="683" text-anchor="middle" fill="#BE123C" font-size="12" font-weight="800">万卡支撑（右飞轮）</text>
+      <rect x="374" y="664" width="166" height="28" rx="14" fill="#FEF3C7"/><text x="457" y="683" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">RSI（大闭环回流）</text>
+      <rect x="554" y="664" width="176" height="28" rx="14" fill="#E0F2FE"/><text x="642" y="683" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="800">低精训练（改码+对齐）</text>
+      <rect x="744" y="664" width="184" height="28" rx="14" fill="#D1FAE5"/><text x="836" y="683" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">仿真建模（漏斗筛网）</text>
+    </svg>
+  </div>
+
+  <div class="foot">
+    <span><b>方案 C 特点：</b>最强的视觉隐喻——用「漏斗+筛网」直观呈现 msModeling 仿真剪枝的经济学价值，用「高速飞轮+顶部泵回弧」呈现 2027 RSI 自我演进。</span>
+    <span>3 / 3</span>
+  </div>
+</section>
+
+</div>
+
+<div id="controls">
+  <a href="#va" class="on" data-t="va">方案 A · 轨道道岔拓扑</a>
+  <span class="sep"></span>
+  <a href="#vb" data-t="vb">方案 B · 2.5D 叠层穿透</a>
+  <span class="sep"></span>
+  <a href="#vc" data-t="vc">方案 C · 仿真漏斗+飞轮</a>
+</div>
+
+<script>
+const links = document.querySelectorAll('#controls a');
+const slides = document.querySelectorAll('.slide');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(a=>a.classList.toggle('on', a.dataset.t === e.target.id));
+    }
+  });
+},{threshold:0.55});
+slides.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

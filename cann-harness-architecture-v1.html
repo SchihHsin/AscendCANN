@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI-Native CANN · Agent Harness 机制架构与产品落位（面向 2027 四大方向）</title>
+  <style>
+:root{
+  --fs-h1:clamp(20px,1.65vw,28px);
+  --fs-body:clamp(13.5px,.98vw,16px);
+  --fs-sm:clamp(12px,.82vw,14px);
+  --fs-xs:clamp(10px,.68vw,11.5px);
+  --paper:#E9EBEE;
+  --ink:#16191e; --ink-2:#525965; --ink-3:#868f9c;
+  --c-indigo:#5B5BD6; --c-teal:#0E7490; --c-ink:#22262F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;margin:0;background:var(--paper);color:var(--ink);overflow:hidden;
+  font-family:'HarmonyOS Sans SC','Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:100vw;height:100vh;padding:3.4vh 3.6vw 3vh;display:flex;flex-direction:column;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cpath d='M0 320 C 380 250 760 330 1080 195 C 1280 140 1380 185 1440 130 L1440 480 L0 480 Z' fill='%237e8696' fill-opacity='0.07'/%3E%3Cpath d='M0 372 C 430 305 820 405 1180 245 C 1340 198 1402 240 1440 190 L1440 480 L0 480 Z' fill='%23949bab' fill-opacity='0.08'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(120,128,145,.05),transparent 50%);
+  background-position:bottom center,0 0;background-size:100% 50%,100% 100%;background-repeat:no-repeat,no-repeat}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5vw;flex:0 0 auto;margin-bottom:1.2vh}
+.head-l{display:flex;flex-direction:column-reverse;gap:.35vh}
+.ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.18;color:var(--ink)}
+.subttl{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2);display:flex;align-items:center;gap:.6em}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;background:rgba(91,91,214,.12);color:var(--c-indigo)}
+.legend{display:flex;align-items:center;gap:.55vw;flex:0 0 auto;padding-top:.4vh}
+.lp{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;background:rgba(255,255,255,.82);border:1px solid rgba(203,213,225,.9);color:var(--ink-2)}
+.lp i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+.canvas{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.canvas svg{width:100%;height:100%;max-height:100%;display:block}
+  </style>
+</head>
+<body>
+<section class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">AI-Native CANN 演进架构：以 Agent Harness 闭环承接全栈产品与 2027 四大方向</div>
+      <div class="subttl">
+        <span class="chip">承上启下 · 统一机制底图</span>
+        <span>挑战赛（单算子验证 Harness 机制） ──▶ 精度与性能（万卡 / RSI / 低精训练 / 仿真建模落地）</span>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="lp"><i style="background:#5B5BD6"></i>挑战赛 · 单算子载体</span>
+      <span class="lp"><i style="background:#0E7490"></i>训推 &amp; 调优工具链</span>
+      <span class="lp"><i style="background:#D97706"></i>2027 业务重点</span>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg viewBox="0 0 1560 740" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="sh" x="-6%" y="-8%" width="112%" height="122%">
+          <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E2846" flood-opacity="0.10"/>
+        </filter>
+        <linearGradient id="coreLoop" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4F46E5"/><stop offset="50%" stop-color="#0284C7"/><stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+        <linearGradient id="darkHub" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1E222D"/><stop offset="100%" stop-color="#111520"/>
+        </linearGradient>
+        <marker id="arrDark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+        <marker id="arrIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+        </marker>
+        <marker id="arrTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E7490"/>
+        </marker>
+        <marker id="arrGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+        </marker>
+        <marker id="arrAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+        </marker>
+      </defs>
+
+      <!-- ======================================================================= -->
+      <!-- 中央主引擎：AGENT HARNESS 核心闭环（RSI 自迭代循环）                      -->
+      <!-- ======================================================================= -->
+      <!-- 外环光晕轨迹 -->
+      <rect x="444" y="146" width="672" height="398" rx="199" fill="none" stroke="url(#coreLoop)" stroke-width="14" stroke-opacity="0.14"/>
+      <rect x="444" y="146" width="672" height="398" rx="199" fill="none" stroke="url(#coreLoop)" stroke-width="3.5" stroke-dasharray="12 8"/>
+
+      <!-- 环上 4 个顺时针流向箭头（顶部右行、右侧下行、底部左行、左侧上行） -->
+      <line x1="740" y1="146" x2="824" y2="146" stroke="#4F46E5" stroke-width="4" marker-end="url(#arrIndigo)"/>
+      <line x1="1116" y1="316" x2="1116" y2="386" stroke="#0284C7" stroke-width="4" marker-end="url(#arrTeal)"/>
+      <line x1="820" y1="544" x2="736" y2="544" stroke="#059669" stroke-width="4" marker-end="url(#arrGreen)"/>
+      <line x1="444" y1="382" x2="444" y2="312" stroke="#4F46E5" stroke-width="4" marker-end="url(#arrIndigo)"/>
+
+      <!-- 环中心黑底中枢：Harness Runtime & RSI Loop -->
+      <g filter="url(#sh)">
+        <rect x="570" y="252" width="420" height="186" rx="28" fill="url(#darkHub)" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.5"/>
+      </g>
+      <rect x="688" y="272" width="184" height="24" rx="12" fill="#F59E0B" fill-opacity="0.2" stroke="#FBBF24" stroke-opacity="0.55"/>
+      <text x="780" y="288" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="800" letter-spacing="0.8">2027 重点 · RSI 自闭环</text>
+      <text x="780" y="328" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800">Agent Harness Loop</text>
+      <text x="780" y="354" text-anchor="middle" fill="#94A3B8" font-size="13">诊断 → 仿真/改码 → 真机评估 → 自我改进</text>
+
+      <!-- 中心底部 3 个运行时微机制胶囊 -->
+      <rect x="596" y="376" width="116" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="654" y="399" text-anchor="middle" fill="#E0E7FF" font-size="12" font-weight="700">Subagent 并发</text>
+      <rect x="722" y="376" width="116" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="780" y="399" text-anchor="middle" fill="#BAE6FD" font-size="12" font-weight="700">Hook 守卫</text>
+      <rect x="848" y="376" width="116" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="906" y="399" text-anchor="middle" fill="#A7F3D0" font-size="12" font-weight="700">Handoff / 归档</text>
+
+      <!-- ===== 环上 4 个主节点（Loop 四个关键步骤） ===== -->
+      <!-- 顶部主节点：外部强基模推理 -->
+      <g filter="url(#sh)">
+        <rect x="580" y="18" width="400" height="86" rx="18" fill="#181C24" stroke="#818CF8" stroke-width="1.8"/>
+      </g>
+      <text x="780" y="45" text-anchor="middle" fill="#93C5FD" font-size="11.5" font-weight="800" letter-spacing="1">MODEL API &amp; ENTRY · 外部主战场</text>
+      <text x="780" y="72" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">开发者 × 外部强基模 / 惯用平台</text>
+      <text x="780" y="93" text-anchor="middle" fill="#94A3B8" font-size="11.5">不强迁封闭助手 · BYOK / 插件嵌入（CANNBot · msAgent）</text>
+      <!-- 顶部连接线 -->
+      <line x1="780" y1="104" x2="780" y2="138" stroke="#4F46E5" stroke-width="2.6" marker-end="url(#arrIndigo)"/>
+
+      <!-- 环左节点：Context 装配 -->
+      <g filter="url(#sh)">
+        <rect x="358" y="294" width="172" height="102" rx="16" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+      </g>
+      <text x="444" y="324" text-anchor="middle" fill="#4F46E5" font-size="11" font-weight="800">STEP 1 · 装配</text>
+      <text x="444" y="350" text-anchor="middle" fill="#16191E" font-size="16" font-weight="800">Context 注入</text>
+      <text x="444" y="374" text-anchor="middle" fill="#64748B" font-size="11.5">Rules · Skill · RAG</text>
+
+      <!-- 环右节点：Tool Call 路由 -->
+      <g filter="url(#sh)">
+        <rect x="1030" y="294" width="172" height="102" rx="16" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+      </g>
+      <text x="1116" y="324" text-anchor="middle" fill="#0284C7" font-size="11" font-weight="800">STEP 2 · 路由</text>
+      <text x="1116" y="350" text-anchor="middle" fill="#16191E" font-size="16" font-weight="800">Tool Call 执行</text>
+      <text x="1116" y="374" text-anchor="middle" fill="#64748B" font-size="11.5">CLI · MCP · 仿真</text>
+
+      <!-- 环底节点：Eval & Tool Result 回填 -->
+      <g filter="url(#sh)">
+        <rect x="598" y="494" width="364" height="96" rx="16" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+      </g>
+      <text x="780" y="522" text-anchor="middle" fill="#059669" font-size="11" font-weight="800">STEP 3 · 实测与证据回填（TOOL RESULT）</text>
+      <text x="780" y="548" text-anchor="middle" fill="#16191E" font-size="16.5" font-weight="800">真机评测 · 回归验收 · 资产回流</text>
+      <!-- 底部产品胶囊 -->
+      <rect x="618" y="559" width="152" height="22" rx="11" fill="#EEF2FF"/>
+      <text x="694" y="574" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="700">Judge · KernelBench</text>
+      <rect x="782" y="559" width="160" height="22" rx="11" fill="#ECFEFF"/>
+      <text x="862" y="574" text-anchor="middle" fill="#0E7490" font-size="11" font-weight="700">精度二分 · 三层回归</text>
+
+      <!-- ======================================================================= -->
+      <!-- 左侧 2 大机制插槽（向 Context 装配注入）                                  -->
+      <!-- ======================================================================= -->
+      <!-- 插槽 L1：Rules & Skill & Knowledge -->
+      <g filter="url(#sh)">
+        <rect x="24" y="138" width="286" height="186" rx="16" fill="#FFFFFF" fill-opacity="0.94" stroke="#C7D2FE" stroke-width="1.6"/>
+      </g>
+      <rect x="24" y="138" width="286" height="38" rx="16" fill="#5B5BD6"/>
+      <rect x="24" y="160" width="286" height="16" fill="#5B5BD6"/>
+      <text x="42" y="163" fill="#FFFFFF" font-size="14" font-weight="800">机制 ① · Skill &amp; Knowledge</text>
+
+      <rect x="40" y="190" width="118" height="28" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="99" y="208" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">CANNBot Skill</text>
+      <rect x="166" y="190" width="128" height="28" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="230" y="208" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">LearningHub 案例</text>
+
+      <rect x="40" y="226" width="254" height="28" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="167" y="244" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">官网 / GitCode Readme · 错误样例库</text>
+
+      <rect x="40" y="262" width="254" height="28" rx="8" fill="#ECFEFF" stroke="#A5F3FC"/>
+      <text x="167" y="280" text-anchor="middle" fill="#0E7490" font-size="12" font-weight="700">客户已有 Skill · 硬件亲和 · 四类标杆</text>
+
+      <text x="42" y="311" fill="#64748B" font-size="11">作用：0→80% 脚手架 / 80→100% 底层事实</text>
+
+      <!-- 连线：Skill -> Context -->
+      <path d="M 310 232 L 336 232 L 336 322 L 352 322" fill="none" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrIndigo)"/>
+
+      <!-- 插槽 L2：Rules & Target Codebase（代码与框架靶标） -->
+      <g filter="url(#sh)">
+        <rect x="24" y="352" width="286" height="214" rx="16" fill="#FFFFFF" fill-opacity="0.94" stroke="#A5F3FC" stroke-width="1.6"/>
+      </g>
+      <rect x="24" y="352" width="286" height="38" rx="16" fill="#1E222D"/>
+      <rect x="24" y="374" width="286" height="16" fill="#1E222D"/>
+      <text x="42" y="377" fill="#FFFFFF" font-size="14" font-weight="800">机制 ② · 改造靶标（分层分工）</text>
+
+      <!-- 子层 1：单算子硬件原生 -->
+      <rect x="40" y="402" width="254" height="58" rx="10" fill="#F5F6FF" stroke="#C7D2FE"/>
+      <text x="52" y="422" fill="#4338CA" font-size="11" font-weight="800">单算子冲顶（硬件原生 · 可下探反汇编）</text>
+      <rect x="52" y="430" width="94" height="22" rx="6" fill="#5B5BD6"/>
+      <text x="99" y="445" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">Ascend C</text>
+      <rect x="154" y="430" width="128" height="22" rx="6" fill="#EEF2FF"/>
+      <text x="218" y="445" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="700">torch_npu 配套</text>
+
+      <!-- 子层 2：模型训推跨层级 E2E -->
+      <rect x="40" y="470" width="254" height="82" rx="10" fill="#F0FAFC" stroke="#A5F3FC"/>
+      <text x="52" y="490" fill="#0E7490" font-size="11" font-weight="800">模型训推 E2E（框架/算子跨层级 · 低精）</text>
+      <rect x="52" y="499" width="76" height="24" rx="6" fill="#0E7490"/>
+      <text x="90" y="515" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">PyPTO3</text>
+      <rect x="134" y="499" width="96" height="24" rx="6" fill="#0E7490"/>
+      <text x="182" y="515" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">FSDP-Turbo</text>
+      <rect x="52" y="527" width="92" height="20" rx="6" fill="#CCFBF1"/>
+      <text x="98" y="541" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="700">MindSpeed</text>
+      <rect x="150" y="527" width="132" height="20" rx="6" fill="#FEF3C7"/>
+      <text x="216" y="541" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">低精量化算法/算子</text>
+
+      <!-- 连线：Target -> Context -->
+      <path d="M 310 456 L 336 456 L 336 368 L 352 368" fill="none" stroke="#0E7490" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+
+      <!-- ======================================================================= -->
+      <!-- 右侧 3 大机制插槽（由 Tool Call 路由调用）                                -->
+      <!-- ======================================================================= -->
+      <!-- 插槽 R1：CLI 轻量化采集与原子工具 -->
+      <g filter="url(#sh)">
+        <rect x="1250" y="114" width="286" height="162" rx="16" fill="#FFFFFF" fill-opacity="0.94" stroke="#BAE6FD" stroke-width="1.6"/>
+      </g>
+      <rect x="1250" y="114" width="286" height="36" rx="16" fill="#2563EB"/>
+      <rect x="1250" y="134" width="286" height="16" fill="#2563EB"/>
+      <text x="1268" y="138" fill="#FFFFFF" font-size="14" font-weight="800">机制 ③ · 轻量 CLI（开发者首选）</text>
+
+      <rect x="1266" y="162" width="122" height="28" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="1327" y="180" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">CANN Lab CLI</text>
+      <rect x="1396" y="162" width="124" height="28" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="1458" y="180" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">硬件微基准探针</text>
+
+      <rect x="1266" y="198" width="122" height="28" rx="8" fill="#ECFEFF" stroke="#A5F3FC"/>
+      <text x="1327" y="216" text-anchor="middle" fill="#0E7490" font-size="12" font-weight="700">msProf 轻量化</text>
+      <rect x="1396" y="198" width="124" height="28" rx="8" fill="#ECFEFF" stroke="#A5F3FC"/>
+      <text x="1458" y="216" text-anchor="middle" fill="#0E7490" font-size="12" font-weight="700">msProbe 分层采</text>
+
+      <text x="1268" y="256" fill="#64748B" font-size="11">作用：大集群轻量化采集 / 结构化指标外露</text>
+
+      <!-- 插槽 R2：MCP & GUI 双向桥 -->
+      <g filter="url(#sh)">
+        <rect x="1250" y="294" width="286" height="122" rx="16" fill="#FFFFFF" fill-opacity="0.94" stroke="#99F6E4" stroke-width="1.6"/>
+      </g>
+      <rect x="1250" y="294" width="286" height="36" rx="16" fill="#0E7490"/>
+      <rect x="1250" y="314" width="286" height="16" fill="#0E7490"/>
+      <text x="1268" y="318" fill="#FFFFFF" font-size="14" font-weight="800">机制 ④ · MCP &amp; GUI 双向桥</text>
+
+      <rect x="1266" y="344" width="120" height="28" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="1326" y="362" text-anchor="middle" fill="#4338CA" font-size="12" font-weight="700">CANNBot MCP</text>
+      <rect x="1394" y="344" width="126" height="28" rx="8" fill="#ECFEFF" stroke="#A5F3FC"/>
+      <text x="1457" y="362" text-anchor="middle" fill="#0E7490" font-size="12" font-weight="700">msInsight 2.0</text>
+
+      <text x="1268" y="398" fill="#64748B" font-size="11">作用：选区 ↔ Agent 结论 ↔ 改码不断点</text>
+
+      <!-- 插槽 R3：Simulation 仿真建模沙箱（2027 重点！） -->
+      <g filter="url(#sh)">
+        <rect x="1250" y="434" width="286" height="132" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+      </g>
+      <rect x="1250" y="434" width="286" height="36" rx="16" fill="#D97706"/>
+      <rect x="1250" y="454" width="286" height="16" fill="#D97706"/>
+      <text x="1268" y="458" fill="#FFFFFF" font-size="14" font-weight="800">机制 ⑤ · 仿真建模沙箱（先算后跑）</text>
+
+      <rect x="1266" y="484" width="254" height="30" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+      <text x="1393" y="504" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="800">msModeling（MindStudio Modeling）</text>
+
+      <text x="1268" y="534" fill="#92400E" font-size="11">作用：内存 / 并行 / 算子仿真，低成本预判方案</text>
+      <text x="1268" y="552" fill="#92400E" font-size="11">避免万卡真机盲试，筛优后再进真机 Eval</text>
+
+      <!-- 连线：Tool Call -> 右侧三插槽 -->
+      <path d="M 1202 322 L 1226 322 L 1226 196 L 1244 196" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+      <line x1="1202" y1="352" x2="1244" y2="352" stroke="#0E7490" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+      <path d="M 1202 378 L 1226 378 L 1226 498 L 1244 498" fill="none" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrAmber)"/>
+
+      <!-- ======================================================================= -->
+      <!-- 底部战略映射带：2027 四大业务重点方向（直接承接第二份研究）                -->
+      <!-- ======================================================================= -->
+      <g filter="url(#sh)">
+        <rect x="24" y="618" width="1512" height="106" rx="18" fill="#181C24"/>
+      </g>
+      <text x="48" y="646" fill="#94A3B8" font-size="11.5" font-weight="800" letter-spacing="1.2">2027 业务重点方向在 HARNESS 闭环中的落点（上篇验证单算子范式 ──▶ 下篇展开万卡精度与性能深水区）</text>
+
+      <!-- 4 个 2027 重点徽标卡 -->
+      <rect x="48" y="658" width="356" height="52" rx="11" fill="#F43F5E" fill-opacity="0.18" stroke="#FB7185" stroke-opacity="0.6"/>
+      <text x="64" y="680" fill="#FDA4AF" font-size="13.5" font-weight="800">① 万卡支撑（二十万卡）</text>
+      <text x="64" y="700" fill="#E2E8F0" font-size="11.5">msProf 采集轻量化 · msInsight · 精度性能闭环</text>
+
+      <rect x="420" y="658" width="366" height="52" rx="11" fill="#F59E0B" fill-opacity="0.18" stroke="#FBBF24" stroke-opacity="0.6"/>
+      <text x="436" y="680" fill="#FDE68A" font-size="13.5" font-weight="800">② RSI 递归自我改进</text>
+      <text x="436" y="700" fill="#E2E8F0" font-size="11.5">Harness 自闭环 · 瓶颈诊断→优化→评估自动迭代</text>
+
+      <rect x="802" y="658" width="356" height="52" rx="11" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.55"/>
+      <text x="818" y="680" fill="#BAE6FD" font-size="13.5" font-weight="800">③ 低精训练</text>
+      <text x="818" y="700" fill="#E2E8F0" font-size="11.5">高低精对齐 · RL 一致性 · 量化低精算法/算子</text>
+
+      <rect x="1174" y="658" width="338" height="52" rx="11" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-opacity="0.55"/>
+      <text x="1190" y="680" fill="#A7F3D0" font-size="13.5" font-weight="800">④ 仿真建模</text>
+      <text x="1190" y="700" fill="#E2E8F0" font-size="11.5">msModeling · 训练内存/并行/算子仿真预判</text>
+    </svg>
+  </div>
+</section>
+</body>
+</html>
