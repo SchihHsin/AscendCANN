@@ -456,31 +456,29 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   align-items:stretch;
 }
 
-/* 开放底面极淡超大水印大字 */
+/* 左侧人物背后的极淡大字水印（不再干扰右侧文字阅读） */
 .pr-watermark{
   position:absolute;
-  inset:-2vh -3vw;
+  inset:0;
   z-index:0;
   pointer-events:none;
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  padding:1vh 0 0 12vw;
+  align-items:center;
+  justify-content:center;
+  gap:1.2vh;
   user-select:none;
 }
 .pr-watermark span{
   font-family:'Inter','HarmonyOS Sans SC',sans-serif;
-  font-size:clamp(84px,8.5vw,132px);
+  font-size:clamp(54px,5.2vw,84px);
   font-weight:900;
-  letter-spacing:.04em;
+  letter-spacing:.03em;
   line-height:.92;
-  color:rgba(var(--pr-rgb),.044);
+  color:rgba(var(--pr-rgb),.065);
   white-space:nowrap;
-}
-.pr-watermark span:last-child{
-  align-self:flex-end;
-  padding-right:3vw;
+  text-align:center;
 }
 
 /* ===== 左栏：前景干净人物 + 背后错落场景小块 + 自由贴纸 + 轻盈身份贴片 ===== */
@@ -1033,15 +1031,19 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
 .pr-eq-bar{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:5px;
 }
 .pr-eq-cell{
-  width:22px;
-  height:16px;
+  width:17px;
+  height:13px;
   flex:0 0 auto;
-  border-radius:5px;
-  background:rgba(var(--pr-rgb),.10);
-  border:1px solid rgba(var(--pr-rgb),.14);
+  border-radius:4px;
+  background:repeating-linear-gradient(
+    -45deg,
+    rgba(var(--pr-rgb),.04) 0 3px,
+    rgba(var(--pr-rgb),.14) 3px 5.5px
+  );
+  border:1px solid rgba(var(--pr-rgb),.18);
 }
 .pr-eq-cell.is-on{
   border-color:transparent;
@@ -1545,14 +1547,13 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
       </div>
 
       <div class="pr-wrap" style="--pr:#2563EB;--pr-rgb:37,99,235;--pr-soft:#60A5FA;--pr-deep:#1E3A8A">
-        <div class="pr-watermark" aria-hidden="true">
-          <span>HARDWARE VETERAN</span>
-          <span>HARDWARE VETERAN</span>
-        </div>
-
-        <!-- 左栏：前景干净人物 + 自由贴纸 + 轻盈身份贴片 -->
+        <!-- 左栏：前景干净人物 + 背后衬底大字水印 + 自由贴纸 + 轻盈身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
+            <div class="pr-watermark" aria-hidden="true">
+              <span>HARDWARE</span>
+              <span>VETERAN</span>
+            </div>
 
             <div class="pr-scene-blocks" aria-hidden="true">
               <div class="pr-sblock sb-tint"></div>
@@ -1771,14 +1772,13 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
       </div>
 
       <div class="pr-wrap" style="--pr:#4F46E5;--pr-rgb:79,70,229;--pr-soft:#818CF8;--pr-deep:#312E81">
-        <div class="pr-watermark" aria-hidden="true">
-          <span>AI-NATIVE GEEK</span>
-          <span>AI-NATIVE GEEK</span>
-        </div>
-
-        <!-- 左栏：前景干净人物 + 自由贴纸 + 轻盈身份贴片 -->
+        <!-- 左栏：前景干净人物 + 背后衬底大字水印 + 自由贴纸 + 轻盈身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
+            <div class="pr-watermark" aria-hidden="true">
+              <span>AI-NATIVE</span>
+              <span>GEEK</span>
+            </div>
 
 
             <div class="pr-toy-stage">
@@ -1992,14 +1992,13 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
       </div>
 
       <div class="pr-wrap" style="--pr:#059669;--pr-rgb:5,150,105;--pr-soft:#34D399;--pr-deep:#065F46">
-        <div class="pr-watermark" aria-hidden="true">
-          <span>AI-NATIVE NOVICE</span>
-          <span>AI-NATIVE NOVICE</span>
-        </div>
-
-        <!-- 左栏：前景干净人物 + 自由贴纸 + 轻盈身份贴片 -->
+        <!-- 左栏：前景干净人物 + 背后衬底大字水印 + 自由贴纸 + 轻盈身份贴片 -->
         <div class="pr-left">
           <div class="pr-hero-zone">
+            <div class="pr-watermark" aria-hidden="true">
+              <span>AI-NATIVE</span>
+              <span>NOVICE</span>
+            </div>
 
             <div class="pr-scene-blocks" aria-hidden="true">
               <div class="pr-sblock sb-tint"></div>

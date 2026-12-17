@@ -9974,3 +9974,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-17（用户画像特征刻度定性说明移至能量块下方）
 
 - 依用户建议将 `cann-usability-v2-persona.html` 中「特征刻度 Profile」的定性说明小字（如 `中（靠探针反推规律）`）移至 5 格能量块下方，形成「维度标题 → 5 格能量块 → 定性说明」的三段视觉层级。
+
+### 2026-12-17（用户画像水印移至人物背后 + 能量块精简与斜纹底纹）
+
+- 将 `cann-usability-v2-persona.html` 的大字水印（如 `AI-NATIVE GEEK`）从右侧文字区下方移入左侧人物背景区（`.pr-hero-zone` 内居中双行极淡排印），彻底消除对右侧正文阅读的干扰。
+- 将「特征刻度 Profile」的 5 格能量块收精致为 `17px × 13px`（圆角 `4px`、间距 `5px`），并给未点亮格加上 45° 斜纹底纹（`repeating-linear-gradient`）。
