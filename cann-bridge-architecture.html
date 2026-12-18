@@ -42,6 +42,7 @@ body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
 .canvas{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .canvas svg{width:100%;height:100%;max-height:100%;display:block}
 .report-glass-card{width:562px;height:694px;margin:10px 16px;background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);border:1px solid rgba(255,255,255,.82);border-radius:22px;box-shadow:0 10px 28px -16px rgba(30,40,70,.2),inset 0 1px 0 rgba(255,255,255,.92)}
+.glass-wide{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);border:1px solid rgba(255,255,255,.86);border-radius:20px;box-shadow:0 10px 28px -16px rgba(30,40,70,.15),inset 0 1px 0 rgba(255,255,255,.92)}
 
 /* 图 2 交互高亮样式 */
 .node,.group-hdr{cursor:pointer;transition:opacity .2s ease}
@@ -65,7 +66,382 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
 <div id="deck">
 
 <!-- ========================================================================= -->
-<!-- 第 1 页：闭环机理图（原方案 C：仿真预判漏斗 + 真机自迭代闭环）               -->
+<!-- 第 0A 页（前置新增）：中间串讲图 —— 两份研究的场景问题与研究逻辑串联          -->
+<!-- ========================================================================= -->
+<section id="s0a" class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">研究逻辑串联：从「单算子」到「万卡精度与性能」，外部 Harness 的共性断点演进</div>
+      <div class="subttl">
+        <span class="chip">承上启下 · 场景串讲</span>
+        <span>放在两份研究之间：不谈部门、不建统一平台，从开发者使用外部 Harness 的视角串起两类场景下的真实断点与升级诉求</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="pill-bar">
+        <a href="#s0a" class="active">00A 研究串讲</a>
+        <a href="#s0b">00B 亲和条件</a>
+        <a href="#s1">01 闭环机理</a>
+        <a href="#s2">02 流程与产品映射</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg viewBox="0 0 1584 700" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="ds0a" x="-6%" y="-8%" width="112%" height="122%">
+          <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E2846" flood-opacity="0.10"/>
+        </filter>
+        <marker id="arDn0a" viewBox="0 0 10 10" refX="5" refY="7" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 0 L 5 10 L 9 0 z" fill="#6366F1"/>
+        </marker>
+      </defs>
+
+      <!-- 顶部共同入口语境：外部 Harness -->
+      <g filter="url(#ds0a)">
+        <rect x="20" y="10" width="1544" height="68" rx="18" fill="#181C24"/>
+      </g>
+      <rect x="40" y="25" width="164" height="38" rx="19" fill="rgba(99,102,241,0.22)" stroke="#818CF8"/>
+      <text x="122" y="49" text-anchor="middle" fill="#C7D2FE" font-size="12.5" font-weight="800">外部入口 · 既有用具</text>
+      <text x="226" y="42" fill="#FFFFFF" font-size="14.5" font-weight="800">开发者已普遍在外部强基模 &amp; Harness（Codex / Claude Code / DeepSeek Client 等）中开展任务</text>
+      <text x="226" y="61" fill="#94A3B8" font-size="11.5">这些外部 Harness 自带循环与工具调度；昇腾侧分散的知识与工具，是作为后置能力按需被调用的</text>
+
+      <!-- 横向 5 个通用开发阶段坐标轴 -->
+      <rect x="248" y="96" width="244" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="370" y="123" text-anchor="middle" fill="#1E1B4B" font-size="13" font-weight="800">① 起步与知识获取</text>
+      <path d="M 496 118 L 512 118" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+      <rect x="514" y="96" width="244" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="636" y="123" text-anchor="middle" fill="#0C4A6E" font-size="13" font-weight="800">② 采集与瓶颈定位</text>
+      <path d="M 762 118 L 778 118" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+      <rect x="780" y="96" width="244" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="902" y="123" text-anchor="middle" fill="#78350F" font-size="13" font-weight="800">③ 方案规划与预判</text>
+      <path d="M 1028 118 L 1044 118" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+      <rect x="1046" y="96" width="244" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="1168" y="123" text-anchor="middle" fill="#4C1D95" font-size="13" font-weight="800">④ 改码与编译</text>
+      <path d="M 1294 118 L 1310 118" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+      <rect x="1312" y="96" width="252" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="1438" y="123" text-anchor="middle" fill="#065F46" font-size="13" font-weight="800">⑤ 实测验收与回流</text>
+
+      <!-- 阶段竖向弱引导线 -->
+      <line x1="370" y1="140" x2="370" y2="576" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="636" y1="140" x2="636" y2="576" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="902" y1="140" x2="902" y2="576" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="1168" y1="140" x2="1168" y2="576" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="1438" y1="140" x2="1438" y2="576" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+      <!-- ===== 上轨：研究一（单算子挑战赛） ===== -->
+      <foreignObject x="20" y="158" width="1544" height="198" style="pointer-events:none">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="glass-wide" style="width:1544px;height:198px;"></div>
+      </foreignObject>
+      <rect x="34" y="174" width="196" height="166" rx="16" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5"/>
+      <text x="52" y="204" fill="#4338CA" font-size="11.5" font-weight="800">研究一 · 前篇已述</text>
+      <text x="52" y="232" fill="#1E1B4B" font-size="17" font-weight="800">单算子开发</text>
+      <text x="52" y="255" fill="#1E1B4B" font-size="17" font-weight="800">挑战赛场景</text>
+      <text x="52" y="286" fill="#475569" font-size="11">单卡 / 单算子为主</text>
+      <text x="52" y="305" fill="#475569" font-size="11">强依赖文档、样例与</text>
+      <text x="52" y="322" fill="#475569" font-size="11">快速编译上板验收</text>
+
+      <!-- 上轨主线贯穿箭头 -->
+      <line x1="252" y1="256" x2="1540" y2="256" stroke="#818CF8" stroke-width="3" stroke-opacity="0.45"/>
+
+      <!-- 上轨关键断点节点 -->
+      <g filter="url(#ds0a)">
+        <rect x="256" y="182" width="228" height="148" rx="14" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+      </g>
+      <rect x="272" y="196" width="84" height="22" rx="11" fill="#EEF2FF"/>
+      <text x="314" y="211" text-anchor="middle" fill="#4338CA" font-size="10.5" font-weight="800">核心断点 1</text>
+      <text x="272" y="242" fill="#1E1B4B" font-size="13" font-weight="800">知识散落与版本错配</text>
+      <text x="272" y="264" fill="#475569" font-size="11">起步缺最小可运行案例；</text>
+      <text x="272" y="282" fill="#475569" font-size="11">官网/GitCode/错例拼接，</text>
+      <text x="272" y="300" fill="#475569" font-size="11">缺 CANN/硬件版本边界</text>
+
+      <rect x="540" y="214" width="192" height="84" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+      <text x="636" y="250" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700">轻量微基准定位</text>
+      <text x="636" y="270" text-anchor="middle" fill="#94A3B8" font-size="10.5">算子级开销与指令瓶颈</text>
+
+      <rect x="806" y="214" width="192" height="84" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+      <text x="902" y="250" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700">直接并发改码试探</text>
+      <text x="902" y="270" text-anchor="middle" fill="#94A3B8" font-size="10.5">单卡试错成本较低</text>
+
+      <g filter="url(#ds0a)">
+        <rect x="1054" y="182" width="228" height="148" rx="14" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
+      </g>
+      <rect x="1070" y="196" width="84" height="22" rx="11" fill="#EEF2FF"/>
+      <text x="1112" y="211" text-anchor="middle" fill="#4338CA" font-size="10.5" font-weight="800">核心断点 2</text>
+      <text x="1070" y="242" fill="#1E1B4B" font-size="13" font-weight="800">底层事实与环境透明</text>
+      <text x="1070" y="264" fill="#475569" font-size="11">单算子硬件约束与反汇编</text>
+      <text x="1070" y="282" fill="#475569" font-size="11">信息对 Agent 不够可读；</text>
+      <text x="1070" y="300" fill="#475569" font-size="11">环境配套与编译报错难归因</text>
+
+      <g filter="url(#ds0a)">
+        <rect x="1320" y="182" width="228" height="148" rx="14" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+      </g>
+      <rect x="1336" y="196" width="84" height="22" rx="11" fill="#ECFDF5"/>
+      <text x="1378" y="211" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">核心断点 3</text>
+      <text x="1336" y="242" fill="#065F46" font-size="13" font-weight="800">自检判据与经验回流</text>
+      <text x="1336" y="264" fill="#475569" font-size="11">缺轻量 CLI 上板自检与</text>
+      <text x="1336" y="282" fill="#475569" font-size="11">统一可机读 Eval 判据；</text>
+      <text x="1336" y="300" fill="#475569" font-size="11">优胜方案与错例未反哺 Skill</text>
+
+      <!-- ===== 下轨：研究二（万卡精度与性能） ===== -->
+      <foreignObject x="20" y="376" width="1544" height="198" style="pointer-events:none">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="glass-wide" style="width:1544px;height:198px;"></div>
+      </foreignObject>
+      <rect x="34" y="392" width="196" height="166" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+      <text x="52" y="422" fill="#047857" font-size="11.5" font-weight="800">研究二 · 后篇展开</text>
+      <text x="52" y="450" fill="#064E3B" font-size="17" font-weight="800">万卡精度与</text>
+      <text x="52" y="473" fill="#064E3B" font-size="17" font-weight="800">性能调优场景</text>
+      <text x="52" y="504" fill="#475569" font-size="11">大模型训推 / 集群级</text>
+      <text x="52" y="523" fill="#475569" font-size="11">试错极昂贵，断点向</text>
+      <text x="52" y="540" fill="#475569" font-size="11">定位、仿真与现场保护延伸</text>
+
+      <!-- 下轨主线贯穿箭头 -->
+      <line x1="252" y1="474" x2="1540" y2="474" stroke="#10B981" stroke-width="3" stroke-opacity="0.45"/>
+
+      <!-- 下轨关键断点节点 -->
+      <rect x="274" y="432" width="192" height="84" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+      <text x="370" y="468" text-anchor="middle" fill="#64748B" font-size="12" font-weight="700">延续知识边界诉求</text>
+      <text x="370" y="488" text-anchor="middle" fill="#94A3B8" font-size="10.5">叠加并行/框架兼容约束</text>
+
+      <g filter="url(#ds0a)">
+        <rect x="522" y="400" width="228" height="148" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+      </g>
+      <rect x="538" y="414" width="96" height="22" rx="11" fill="#E6F4FE"/>
+      <text x="586" y="429" text-anchor="middle" fill="#0369A1" font-size="10.5" font-weight="800">新增断点 A</text>
+      <text x="538" y="460" fill="#0C4A6E" font-size="13" font-weight="800">探针缺 CLI 机读与联动</text>
+      <text x="538" y="482" fill="#475569" font-size="11">可视化大图 Agent 看不懂；</text>
+      <text x="538" y="500" fill="#475569" font-size="11">缺轻量 CLI 摘要外露与</text>
+      <text x="538" y="518" fill="#475569" font-size="11">「视图 ↔ 源码」双向跳转</text>
+
+      <g filter="url(#ds0a)">
+        <rect x="788" y="400" width="228" height="148" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+      </g>
+      <rect x="804" y="414" width="96" height="22" rx="11" fill="#FEF5DF"/>
+      <text x="852" y="429" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="800">新增断点 B</text>
+      <text x="804" y="460" fill="#78350F" font-size="13" font-weight="800">上板前缺低成本仿真</text>
+      <text x="804" y="482" fill="#475569" font-size="11">万卡集群真机试错极贵；</text>
+      <text x="804" y="500" fill="#475569" font-size="11">需前置仿真建模接口预判</text>
+      <text x="804" y="518" fill="#475569" font-size="11">内存/并行收益，提前剪枝</text>
+
+      <g filter="url(#ds0a)">
+        <rect x="1054" y="400" width="228" height="148" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+      </g>
+      <rect x="1070" y="414" width="96" height="22" rx="11" fill="#F3EEFF"/>
+      <text x="1118" y="429" text-anchor="middle" fill="#6D28D9" font-size="10.5" font-weight="800">新增断点 C</text>
+      <text x="1070" y="460" fill="#4C1D95" font-size="13" font-weight="800">跨层级改码与低精对齐</text>
+      <text x="1070" y="482" fill="#475569" font-size="11">训推框架与低精算子耦合；</text>
+      <text x="1070" y="500" fill="#475569" font-size="11">需隔离并发改码与分层</text>
+      <text x="1070" y="518" fill="#475569" font-size="11">高低精一致性对齐数据</text>
+
+      <g filter="url(#ds0a)">
+        <rect x="1320" y="400" width="228" height="148" rx="14" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+      </g>
+      <rect x="1336" y="414" width="96" height="22" rx="11" fill="#FFF1F2"/>
+      <text x="1384" y="429" text-anchor="middle" fill="#BE123C" font-size="10.5" font-weight="800">新增断点 D</text>
+      <text x="1336" y="460" fill="#9F1239" font-size="13" font-weight="800">跑飞 NaN 与现场易丢失</text>
+      <text x="1336" y="482" fill="#475569" font-size="11">多轮调优未达标或跑飞时，</text>
+      <text x="1336" y="500" fill="#475569" font-size="11">缺 Hook 自动留存现场，</text>
+      <text x="1336" y="518" fill="#475569" font-size="11">导致回退定位丢上下文</text>
+
+      <!-- 底部串讲收敛结论带 -->
+      <g filter="url(#ds0a)">
+        <rect x="20" y="596" width="1544" height="86" rx="18" fill="#181C24"/>
+      </g>
+      <rect x="40" y="616" width="156" height="46" rx="12" fill="rgba(245,158,11,0.18)" stroke="#F59E0B"/>
+      <text x="118" y="636" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="800">两份研究的共同本质</text>
+      <text x="118" y="654" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">引出下篇 &amp; 亲和条件</text>
+      <text x="218" y="634" fill="#FFFFFF" font-size="14" font-weight="800">两类场景技术路线不同、工具各自独立演进，但从外部 Harness 视角看，卡点完全同源：</text>
+      <text x="218" y="658" fill="#CBD5E1" font-size="12.5">后置分散的知识、探针、仿真与评测能力，在面向 Agent 多阶段、多入口调用时，还缺少清晰的「亲和条件」──▶（详见第 2 页收尾标准）</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 第 0B 页（前置新增）：收尾图 —— 面向外部 Harness 的整套 Agent 亲和条件       -->
+<!-- ========================================================================= -->
+<section id="s0b" class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">研究收尾：面向外部 Harness 多阶段多入口调用，后置原子能力的「亲和条件」</div>
+      <div class="subttl">
+        <span class="chip">结论收口 · 亲和条件</span>
+        <span>不建归一化平台、不强行统一流程 —— 重点不是“谁连谁”，而是每条调用链路上「做到什么条件才算对 Agent 亲和」</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="pill-bar">
+        <a href="#s0a">00A 研究串讲</a>
+        <a href="#s0b" class="active">00B 亲和条件</a>
+        <a href="#s1">01 闭环机理</a>
+        <a href="#s2">02 流程与产品映射</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg viewBox="0 0 1584 700" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="ds0b" x="-6%" y="-8%" width="112%" height="122%">
+          <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E2846" flood-opacity="0.10"/>
+        </filter>
+        <marker id="arR0b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+        </marker>
+      </defs>
+
+      <!-- ===== 左柱：外部入口 & Harness（前置，既有用具） ===== -->
+      <g filter="url(#ds0b)">
+        <rect x="20" y="16" width="276" height="668" rx="22" fill="#181C24"/>
+      </g>
+      <text x="158" y="50" text-anchor="middle" fill="#A5B4FC" font-size="12" font-weight="800" letter-spacing="0.6">01 外部强基模 &amp; HARNESS</text>
+      <text x="158" y="72" text-anchor="middle" fill="#94A3B8" font-size="11">多入口按需切入，不绑定单一流程</text>
+
+      <rect x="42" y="96" width="232" height="114" rx="14" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+      <text x="62" y="124" fill="#FFFFFF" font-size="13.5" font-weight="800">外部 Agent 运行时</text>
+      <text x="62" y="148" fill="#C7D2FE" font-size="11.5" font-weight="700">Codex / Claude Code / DeepSeek</text>
+      <text x="62" y="170" fill="#94A3B8" font-size="10.8">自带对话循环、上下文装配与</text>
+      <text x="62" y="188" fill="#94A3B8" font-size="10.8">Tool Calling 调度</text>
+
+      <rect x="42" y="230" width="232" height="114" rx="14" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+      <text x="62" y="258" fill="#FFFFFF" font-size="13.5" font-weight="800">开发者惯用工作台</text>
+      <text x="62" y="282" fill="#67E8F9" font-size="11.5" font-weight="700">IDE 插件 / 终端 CLI / 客户平台</text>
+      <text x="62" y="304" fill="#94A3B8" font-size="10.8">在不同阶段随时发起调用，</text>
+      <text x="62" y="322" fill="#94A3B8" font-size="10.8">要求低接入成本、无侵入</text>
+
+      <rect x="42" y="366" width="232" height="292" rx="14" fill="rgba(99,102,241,0.12)" stroke="rgba(129,140,248,0.35)"/>
+      <text x="62" y="396" fill="#C7D2FE" font-size="12.5" font-weight="800">多阶段按需切入</text>
+      <text x="62" y="424" fill="#E2E8F0" font-size="11.5">• 起步查环境 / 找最小样例</text>
+      <text x="62" y="454" fill="#E2E8F0" font-size="11.5">• 卡死查报错 / 定位慢算子</text>
+      <text x="62" y="484" fill="#E2E8F0" font-size="11.5">• 集群调优前做仿真预判</text>
+      <text x="62" y="514" fill="#E2E8F0" font-size="11.5">• 底层改码与跨层一致性核查</text>
+      <text x="62" y="544" fill="#E2E8F0" font-size="11.5">• 上板验收、现场归档与沉淀</text>
+      <text x="62" y="592" fill="#94A3B8" font-size="10.8">任一阶段都能独立调通，</text>
+      <text x="62" y="610" fill="#94A3B8" font-size="10.8">不强求走完一条固定流水线</text>
+
+      <!-- ===== 中央绝对主角：5 条链路的 Agent 亲和条件 ===== -->
+      <foreignObject x="322" y="16" width="924" height="668" style="pointer-events:none">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="glass-wide" style="width:924px;height:668px;"></div>
+      </foreignObject>
+      <text x="784" y="48" text-anchor="middle" fill="#4338CA" font-size="13" font-weight="800" letter-spacing="0.6">02 核心结论：各链路上必须满足的「AGENT 亲和条件」（决定调得动、用得准的关键门槛）</text>
+
+      <!-- 5 条横向条件轨道 -->
+      <!-- 轨道 1：接入链路 -->
+      <g filter="url(#ds0b)">
+        <rect x="346" y="70" width="876" height="106" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.6"/>
+      </g>
+      <rect x="346" y="70" width="8" height="106" rx="4" fill="#7C3AED"/>
+      <rect x="372" y="88" width="142" height="28" rx="14" fill="#F3EEFF"/>
+      <text x="443" y="106" text-anchor="middle" fill="#5B21B6" font-size="12" font-weight="800">1. 接入与环境链路</text>
+      <text x="372" y="138" fill="#64748B" font-size="11">解决“一接入就配环境卡死”</text>
+      <text x="536" y="108" fill="#1E1B4B" font-size="15.5" font-weight="800">环境指纹自动透明 + 无侵入原子接口（MCP / CLI）</text>
+      <text x="536" y="132" fill="#475569" font-size="12">• 外部 Harness 无需人工输入即自动获取 CANN 版本、芯片型号、框架与依赖配套</text>
+      <text x="536" y="154" fill="#475569" font-size="12">• 接口契约标准（入参/错误码/超时可控），跨平台即插即用</text>
+
+      <!-- 轨道 2：知识链路 -->
+      <g filter="url(#ds0b)">
+        <rect x="346" y="192" width="876" height="106" rx="16" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.6"/>
+      </g>
+      <rect x="346" y="192" width="8" height="106" rx="4" fill="#4F46E5"/>
+      <rect x="372" y="210" width="142" height="28" rx="14" fill="#EEF2FF"/>
+      <text x="443" y="228" text-anchor="middle" fill="#3730A3" font-size="12" font-weight="800">2. 知识与经验链路</text>
+      <text x="372" y="260" fill="#64748B" font-size="11">解决“搜不到、版本不对”</text>
+      <text x="536" y="230" fill="#1E1B4B" font-size="15.5" font-weight="800">按阶段分级供给 + 强版本 / 硬件边界元数据</text>
+      <text x="536" y="254" fill="#475569" font-size="12">• 0→80% 起步给最小可运行样例与 Skill，80→100% 深水按需下探源码与报错样例库</text>
+      <text x="536" y="276" fill="#475569" font-size="12">• 最小检索单元（API/算子/错误码）必带适用版本、失效版本与原文锚点</text>
+
+      <!-- 轨道 3：观测定位链路 -->
+      <g filter="url(#ds0b)">
+        <rect x="346" y="314" width="876" height="106" rx="16" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.6"/>
+      </g>
+      <rect x="346" y="314" width="8" height="106" rx="4" fill="#0284C7"/>
+      <rect x="372" y="332" width="142" height="28" rx="14" fill="#E6F4FE"/>
+      <text x="443" y="350" text-anchor="middle" fill="#0369A1" font-size="12" font-weight="800">3. 观测与定位链路</text>
+      <text x="372" y="382" fill="#64748B" font-size="11">解决“图看不懂、图码脱节”</text>
+      <text x="536" y="352" fill="#0C4A6E" font-size="15.5" font-weight="800">轻量 CLI 直出机读摘要 + 视图与源码双向跳转</text>
+      <text x="536" y="376" fill="#475569" font-size="12">• 不让 Agent 读几百 MB 大图，探针直接外露慢卡 / 热点算子 / NaN 根因摘要</text>
+      <text x="536" y="398" fill="#475569" font-size="12">• 人在可视化视图选区可直接问 Agent，Agent 结论可一键回跳视图热点与源码行</text>
+
+      <!-- 轨道 4：仿真与执行链路 -->
+      <g filter="url(#ds0b)">
+        <rect x="346" y="436" width="876" height="106" rx="16" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.6"/>
+      </g>
+      <rect x="346" y="436" width="8" height="106" rx="4" fill="#D97706"/>
+      <rect x="372" y="454" width="142" height="28" rx="14" fill="#FEF5DF"/>
+      <text x="443" y="472" text-anchor="middle" fill="#B45309" font-size="12" font-weight="800">4. 仿真与执行链路</text>
+      <text x="372" y="504" fill="#64748B" font-size="11">解决“盲目上卡、底层黑盒”</text>
+      <text x="536" y="474" fill="#78350F" font-size="15.5" font-weight="800">低成本前置仿真可调 + 底层硬件与反汇编约束透明</text>
+      <text x="536" y="498" fill="#475569" font-size="12">• 上万卡集群前可通过仿真接口拿到确定性内存/并行/算子收益预判，提前剪枝负优化</text>
+      <text x="536" y="520" fill="#475569" font-size="12">• 单算子硬件约束与训推跨层接口可读可探，减少强基模凭空幻觉</text>
+
+      <!-- 轨道 5：验收与回流链路 -->
+      <g filter="url(#ds0b)">
+        <rect x="346" y="558" width="876" height="106" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.6"/>
+      </g>
+      <rect x="346" y="558" width="8" height="106" rx="4" fill="#0D9488"/>
+      <rect x="372" y="576" width="142" height="28" rx="14" fill="#E4F8EF"/>
+      <text x="443" y="594" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="800">5. 验收与回流链路</text>
+      <text x="372" y="626" fill="#64748B" font-size="11">解决“答案≠完成、错例白试”</text>
+      <text x="536" y="596" fill="#065F46" font-size="15.5" font-weight="800">统一可机读判据 + 失败现场 Hook 保护 + 经验反哺</text>
+      <text x="536" y="620" fill="#475569" font-size="12">• 返回精确的编译/精度/性能 Verdict（而不只是生成代码文本），驱动自动迭代</text>
+      <text x="536" y="642" fill="#475569" font-size="12">• 未达标/NaN 时 Hook 自动留存现场与环境指纹；达标方案与错例回流公共 Skill</text>
+
+      <!-- 左 -> 中 连接箭头 -->
+      <path d="M 296 123 L 340 123" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arR0b)"/>
+      <path d="M 296 245 L 340 245" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arR0b)"/>
+      <path d="M 296 367 L 340 367" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arR0b)"/>
+      <path d="M 296 489 L 340 489" stroke="#D97706" stroke-width="2.2" marker-end="url(#arR0b)"/>
+      <path d="M 296 611 L 340 611" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arR0b)"/>
+
+      <!-- ===== 右柱：后置原子化能力 / 服务（分散独立演进） ===== -->
+      <rect x="1272" y="16" width="292" height="668" rx="22" fill="rgba(255,255,255,0.52)" stroke="#CBD5E1" stroke-dasharray="6 4"/>
+      <text x="1418" y="48" text-anchor="middle" fill="#16191E" font-size="12.5" font-weight="800">03 后置原子化能力 / 服务</text>
+      <text x="1418" y="68" text-anchor="middle" fill="#64748B" font-size="10.8">按技术路线分散演进 · 不建归一化平台</text>
+
+      <rect x="1294" y="92" width="248" height="122" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="1314" cy="116" r="5" fill="#6D28D9"/>
+      <text x="1328" y="121" fill="#4C1D95" font-size="13" font-weight="800">原子知识与经验服务</text>
+      <text x="1310" y="144" fill="#475569" font-size="11">• 最小样例 / 文档检索索引</text>
+      <text x="1310" y="164" fill="#475569" font-size="11">• PR 精华 / 错例与版本矩阵</text>
+      <text x="1310" y="184" fill="#475569" font-size="11">• 分阶段 Skill / Rules 供给</text>
+
+      <rect x="1294" y="232" width="248" height="122" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="1314" cy="256" r="5" fill="#0284C7"/>
+      <text x="1328" y="261" fill="#0C4A6E" font-size="13" font-weight="800">原子采集与定位服务</text>
+      <text x="1310" y="284" fill="#475569" font-size="11">• 轻量化 CLI 采集与探针</text>
+      <text x="1310" y="304" fill="#475569" font-size="11">• 高低精对齐 / NaN 分层定位</text>
+      <text x="1310" y="324" fill="#475569" font-size="11">• 可视化视图与 Agent 双向桥</text>
+
+      <rect x="1294" y="372" width="248" height="122" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="1314" cy="396" r="5" fill="#D97706"/>
+      <text x="1328" y="401" fill="#78350F" font-size="13" font-weight="800">仿真与执行底座能力</text>
+      <text x="1310" y="424" fill="#475569" font-size="11">• 内存 / 并行 / 算子仿真建模</text>
+      <text x="1310" y="444" fill="#475569" font-size="11">• 计算算子栈与图灵训推栈</text>
+      <text x="1310" y="464" fill="#94A3B8" font-size="10.5">（各自独立演进，不混为一谈）</text>
+
+      <rect x="1294" y="512" width="248" height="148" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="1314" cy="536" r="5" fill="#0D9488"/>
+      <text x="1328" y="541" fill="#065F46" font-size="13" font-weight="800">原子评测与归档服务</text>
+      <text x="1310" y="564" fill="#475569" font-size="11">• 轻量 CLI 上板自检</text>
+      <text x="1310" y="584" fill="#475569" font-size="11">• 统一口径自动化 Judge 判据</text>
+      <text x="1310" y="604" fill="#475569" font-size="11">• 现场归档与基准经验沉淀</text>
+
+      <!-- 中 -> 右 柔和连接虚线 -->
+      <path d="M 1222 123 C 1246 123, 1252 152, 1294 152" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+      <path d="M 1222 245 C 1248 245, 1254 166, 1294 166" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+      <path d="M 1222 367 C 1248 367, 1254 294, 1294 294" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+      <path d="M 1222 489 C 1248 489, 1254 434, 1294 434" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+      <path d="M 1222 611 C 1248 611, 1254 584, 1294 584" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.65"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 第 1 页（保留原稿）：闭环机理图                                             -->
 <!-- ========================================================================= -->
 <section id="s1" class="slide">
   <div class="head">
@@ -78,6 +454,8 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
     </div>
     <div class="head-r">
       <div class="pill-bar">
+        <a href="#s0a">00A 研究串讲</a>
+        <a href="#s0b">00B 亲和条件</a>
         <a href="#s1" class="active">01 闭环机理</a>
         <a href="#s2">02 流程与产品映射</a>
       </div>
@@ -613,12 +991,14 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
 </div>
 
 <script>
-// 键盘上下/左右切页
+// 键盘上下/左右切页（支持 4 页依次切换）
+const slideIds = ['s0a', 's0b', 's1', 's2'];
 window.addEventListener('keydown', (e)=>{
+  const curIdx = Math.min(slideIds.length - 1, Math.max(0, Math.round(window.scrollY / window.innerHeight)));
   if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
-    document.getElementById('s2').scrollIntoView({behavior:'smooth'});
+    document.getElementById(slideIds[Math.min(slideIds.length - 1, curIdx + 1)]).scrollIntoView({behavior:'smooth'});
   } else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
-    document.getElementById('s1').scrollIntoView({behavior:'smooth'});
+    document.getElementById(slideIds[Math.max(0, curIdx - 1)]).scrollIntoView({behavior:'smooth'});
   }
 });
 
