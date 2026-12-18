@@ -101,7 +101,7 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
         </linearGradient>
         <marker id="arTop0a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6366F1"/></marker>
         <marker id="arBot0a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/></marker>
-        <marker id="arInh0a" viewBox="0 0 10 10" refX="5" refY="7" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 0 L 5 10 L 9 0 z" fill="#4F46E5"/></marker>
+        <marker id="arInh0a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/></marker>
       </defs>
 
       <!-- ===== Journey Map 顶部 6 阶段燕尾箭头条（ink 深空墨黑底 + 纯白文字） ===== -->
@@ -141,18 +141,23 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
         <text x="1386" y="52" fill="#FFFFFF" font-size="13" font-weight="800">实测验收回流</text>
       </g>
 
-      <!-- 6 阶段纵向弱引导线 -->
-      <line x1="317" y1="78" x2="317" y2="682" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <line x1="543" y1="78" x2="543" y2="682" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <line x1="769" y1="78" x2="769" y2="682" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <line x1="995" y1="78" x2="995" y2="682" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <line x1="1221" y1="78" x2="1221" y2="682" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <line x1="1448" y1="78" x2="1448" y2="682" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
-
-      <!-- ===== 上泳道：研究一（CANN 挑战赛 · 4 个实心断点块） ===== -->
+      <!-- 上下双泳道外层透白玻璃底板（置于灰色竖虚线之下） -->
       <foreignObject x="20" y="96" width="1544" height="264" style="pointer-events:none">
         <div xmlns="http://www.w3.org/1999/xhtml" class="glass-wide" style="width:1544px;height:264px;"></div>
       </foreignObject>
+      <foreignObject x="20" y="416" width="1544" height="266" style="pointer-events:none">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="glass-wide" style="width:1544px;height:266px;"></div>
+      </foreignObject>
+
+      <!-- 6 阶段纵向引导虚线（在玻璃底板之上、彩色节点之下，贯穿清晰且不压字） -->
+      <line x1="317" y1="78" x2="317" y2="668" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <line x1="543" y1="78" x2="543" y2="668" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <line x1="769" y1="78" x2="769" y2="668" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <line x1="995" y1="78" x2="995" y2="668" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <line x1="1221" y1="78" x2="1221" y2="668" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <line x1="1448" y1="78" x2="1448" y2="668" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+      <!-- ===== 上泳道：研究一（CANN 挑战赛 · 4 个实心断点块） ===== -->
 
       <g filter="url(#ds0a)">
         <rect x="34" y="114" width="164" height="228" rx="18" fill="url(#gHead1)"/>
@@ -256,9 +261,6 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
 
 
       <!-- ===== 下泳道：研究二（万卡精度与性能 · 4 个实心断点块） ===== -->
-      <foreignObject x="20" y="416" width="1544" height="266" style="pointer-events:none">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="glass-wide" style="width:1544px;height:266px;"></div>
-      </foreignObject>
 
       <g filter="url(#ds0a)">
         <rect x="34" y="434" width="164" height="230" rx="18" fill="url(#gHead2)"/>

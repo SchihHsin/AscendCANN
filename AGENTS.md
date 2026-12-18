@@ -9955,6 +9955,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 依用户要求将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）8 个断点节点内部的 16 枚小文字卡片由纯白底改为与各自节点同色系的**彩色半透叠加（Tonal Tint，`fill-opacity: 0.10–0.11`）**，消除白卡突兀感，与第 3 页漏斗 Tag 视觉一致。
 - 按用户确认将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）左上角起点块文案由「外部 Harness」调整为更自然的「**AI 协作开发旅程 / 开发者 × AI 助手**」，并将第 1 阶段按排法 A 正名为「**1 Agent 工程与接入**」，研究一对应块细化为「Agent 装配与环境黑盒」（Rules/Skill 分阶段装配、MCP 接入先卡配环境指纹、缺跨入口统一接入契约），研究二同步承接为「继承 Agent 工程断点」。
 - 修复 `cann-bridge-architecture.html` 第 1 页（`#s0a`）泳道间两条紫色继承虚线被下泳道透白玻璃卡遮挡且未接到节点的问题：将两条虚线箭头与「继承并叠加集群复杂度」徽章移至 SVG 渲染最顶层，起点加小圆点锚定上泳道节点底缘（`y=334`），箭头精确连接至下泳道「继承 Agent 工程断点」「继承知识边界断点」顶缘（`y=478`）。
+- 修复 `cann-bridge-architecture.html` 第 1 页（`#s0a`）两处细节：① 修正 `arInh0a` marker 方向（改为标准朝右路径配合 `orient="auto"`），使两条紫色继承虚线箭头端笔直朝下指向下泳道节点；② 将上下双泳道两块透白玻璃 `<foreignObject>` 均移至 6 条灰色阶段引导虚线之前渲染（同时保持在各彩色节点之下），消除玻璃底板遮挡灰色虚线的问题。
 
 ### 2026-12-17（用户画像人物上下距题目/卡片精确等距微调）
 
