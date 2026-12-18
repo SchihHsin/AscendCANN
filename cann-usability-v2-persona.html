@@ -420,7 +420,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
 /* ============ 用户画像改版（参考图 2 开放底面 + 横向可视化路径图 + 彩色 3D 潮玩公仔）============ */
 .slide.is-persona-ref2{
-  padding:2.8vh 3.6vw 5.8vh !important;
+  padding:2.8vh 3.6vw 4.2vh !important;
   isolation:isolate;
 }
 .slide.is-persona-ref2#p03{ background:linear-gradient(125deg,#F3F7FF 0%,#E5EEFF 52%,#EDF3FF 100%); }
@@ -447,8 +447,8 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   --pr-soft:#60A5FA;
   --pr-deep:#1E3A8A;
   position:relative;
-  flex:1;
-  min-height:0;
+  flex:0 0 auto;
+  margin:auto 0;
   min-width:0;
   display:grid;
   grid-template-columns:26% 1fr;
@@ -567,13 +567,12 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
 .pr-toy-img{
   position:relative;
   z-index:2;
-  max-height:47vh;
+  max-height:51vh;
   max-width:100%;
   width:auto;
   height:auto;
   object-fit:contain;
   filter:drop-shadow(0 14px 20px rgba(var(--pr-rgb),.18));
-  transform:translateY(-6px);
 }
 
 /* 围绕公仔不规则散落的混搭贴纸（两密一疏聚散构图 + 胶囊/吊牌/虚线代码框 + 前后景深穿插） */
@@ -788,7 +787,7 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:2.6vh;
+  gap:2.4vh;
   min-height:0;
   min-width:0;
 }
