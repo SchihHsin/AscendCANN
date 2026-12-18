@@ -808,7 +808,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .community-actions .text-link { color: var(--blue); font-size: 13px; }
 .community-actions .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .community-art { position: relative; display: flex; flex: 0 0 37%; align-items: center; justify-content: center; min-width: 0; }
-.community-art img { display: block; width: 100%; max-height: 250px; object-fit: contain; border-radius: 12px; }
+.community-art img { display: block; width: 100%; height: auto; max-height: 250px; object-fit: contain; border-radius: 12px; }
 .community-channels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line-soft); }
 .channel { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px 16px 17px; border: 0; border-left: 1px solid var(--line-soft); background: transparent; text-align: left; }
 .channel:first-child { border-left: 0; }
@@ -1152,7 +1152,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   .community-top { padding: 24px 20px 17px; }
   .community-copy h2 { font-size: 26px; }
   .community-copy p { font-size: 14px; line-height: 23px; }
-  .community-art img { max-height: none; }
+  .community-art img { max-height: 240px; }
   .community-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .channel:nth-child(n) { border-left: 0; border-top: 1px solid var(--line-soft); }
   .channel:nth-child(-n + 2) { border-top: 0; }
@@ -1182,4 +1182,241 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Type scale referenced from https://gitcode.com/cann                 */
+/*                                                                     */
+/* The CANN org page uses a compact developer-console hierarchy:       */
+/*   14px base / 12px captions / 16px card titles / 16-18px headings.  */
+/* Keep the high-fidelity composition, but apply that smaller scale so  */
+/* utility labels, titles and body copy feel consistent with GitCode.   */
+/* ------------------------------------------------------------------ */
+:root {
+  --type-xs: 12px;
+  --type-sm: 13px;
+  --type-base: 14px;
+  --type-title: 16px;
+  --type-section: 18px;
+}
+
+body { font-size: var(--type-base); line-height: 1.7; letter-spacing: 0.14px; }
+
+.brand-name { font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: 0.14px; }
+.primary-nav a { font-size: 14px; }
+.search-trigger, .support-trigger { font-size: 13px; }
+.mobile-nav a { font-size: 14px; }
+.btn { font-size: 13px; }
+.btn-lg { height: 38px; padding-inline: 16px; }
+
+.overview-hero { padding-top: 46px; }
+.hero-title { font-size: clamp(26px, 2vw, 30px); font-weight: 700; line-height: 1.35; letter-spacing: 0.14px; }
+.hero-lead { max-width: 1050px; margin-top: 16px; font-size: 14px; line-height: 1.8; letter-spacing: 0.14px; }
+.hero-actions { margin-top: 20px; }
+.page-hero { padding: 46px 0 22px; }
+.page-hero .hero-title { font-size: clamp(22px, 1.6vw, 26px); line-height: 1.45; letter-spacing: 0.14px; }
+.page-hero .hero-lead { max-width: 840px; margin-top: 12px; font-size: 14px; line-height: 1.75; }
+.overview-lead-grid { margin-top: 30px; }
+
+.feature-kicker { font-size: 12px; font-weight: 500; line-height: 20px; }
+.feature-title { margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.5; letter-spacing: 0.14px; }
+.feature-meta { margin-top: 13px; font-size: 13px; line-height: 22px; }
+.feature-desc { margin-top: 8px; font-size: 13px; line-height: 1.75; letter-spacing: 0.14px; }
+.feature-actions .detail-link { font-size: 12px; }
+.learn-hero-main .feature-title { font-size: 22px; }
+.learn-hero-main .feature-desc { max-width: 440px; font-size: 14px; line-height: 1.85; }
+
+.news-head h2 { font-size: 16px; font-weight: 700; line-height: 1.55; letter-spacing: 0.14px; }
+.news-all { font-size: 12px; }
+.news-item { padding: 12px 0; }
+.news-title { font-size: 14px; line-height: 22px; }
+.news-desc { font-size: 12px; line-height: 1.65; }
+.news-date { padding-top: 1px; font-size: 12px; line-height: 22px; }
+.source-note { font-size: 12px; }
+
+.section-head { margin-bottom: 20px; }
+.section-head h2 { font-size: var(--type-section); font-weight: 700; line-height: 1.5; letter-spacing: 0.14px; }
+.section-head p { margin-top: 6px; font-size: var(--type-sm); line-height: 1.75; letter-spacing: 0.14px; }
+.section-kicker { font-size: 10px; letter-spacing: 1.3px; }
+.section-foot-link a, .section-foot-link button { font-size: 14px; }
+
+.scenarios-intro h3 { font-size: 18px; font-weight: 600; line-height: 1.5; }
+.scenarios-intro p { margin-top: 10px; font-size: 13px; line-height: 1.7; }
+.scenarios-intro .btn { margin-top: 18px; }
+.scenario-card { min-height: 128px; }
+.scenario-card h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.scenario-card .scenario-audience { font-size: 12px; line-height: 18px; }
+.scenario-card .scenario-output { margin-top: 8px; font-size: 12px; line-height: 1.65; }
+.scenario-card .scenario-duration { padding-top: 9px; font-size: 12px; line-height: 18px; }
+
+.teach-tile { min-height: 146px; padding: 21px 22px 18px; }
+.teach-tile h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.teach-tile p { margin-top: 6px; font-size: 12px; line-height: 1.75; }
+.teach-tile .role-tag { height: 20px; font-size: 11px; line-height: 20px; }
+
+.km-head { font-size: 14px; font-weight: 600; line-height: 22px; }
+.km-lane { font-size: 14px; line-height: 22px; letter-spacing: 0.14px; }
+.km-link { font-size: 12px; line-height: 20px; }
+.km-more { font-size: 11px; line-height: 18px; }
+.km-empty { font-size: 12px; line-height: 20px; }
+.km-legend { margin-top: 14px; font-size: 12px; line-height: 20px; }
+
+.learning-card h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.learning-card p { margin-top: 5px; font-size: 12px; line-height: 1.7; }
+.learning-card .resource-tag { font-size: 11px; }
+.related-card h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.related-card p { margin-top: 6px; font-size: 12px; line-height: 1.7; }
+.related-card .related-link { padding-top: 12px; font-size: 13px; line-height: 20px; }
+.related-card .related-meta { font-size: 11px; }
+
+.learn-hero-card { min-height: 460px; }
+.learn-hero-main { min-height: 460px; padding: 34px 36px 32px; }
+.course-list-panel { padding: 24px 26px 21px; }
+.course-list-panel h3 { margin-bottom: 8px; font-size: 16px; font-weight: 700; line-height: 24px; }
+.first-course-item { gap: 10px; padding: 11px 0; }
+.first-course-copy a, .first-course-copy span.course-title { font-size: 14px; line-height: 22px; }
+.first-course-copy small { margin-top: 1px; font-size: 12px; line-height: 19px; }
+.first-course-more { padding-top: 9px; font-size: 12px; line-height: 19px; }
+
+.switcher button { font-size: 14px; line-height: 22px; }
+.teach-tabs button { font-size: 14px; }
+.track-note { margin-top: 14px; font-size: 12px; line-height: 1.75; }
+.stage-grid { gap: 18px 20px; margin-top: 22px; }
+.stage-card { min-height: 232px; padding: 21px 23px 21px; }
+.stage-head h3 { font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: 0.14px; }
+.stage-meta { margin-top: 8px; font-size: 12px; line-height: 18px; }
+.stage-desc { min-height: 40px; margin-top: 8px; font-size: 13px; line-height: 1.7; }
+.stage-actions { margin-top: 14px; }
+.stage-actions .stage-more { font-size: 12px; }
+.stage-lessons { margin-top: 14px; padding-top: 10px; gap: 6px; }
+.stage-lessons li { font-size: 12px; line-height: 20px; }
+
+.training-label h3 { font-size: 24px; font-weight: 600; line-height: 1.45; letter-spacing: 0.14px; }
+.training-label p { margin-top: 6px; font-size: 12px; line-height: 1.7; }
+.training-body { padding: 21px 21px 20px; }
+.plan-top h4 { font-size: 15px; font-weight: 600; line-height: 24px; }
+.plan-top span { font-size: 12px; line-height: 20px; }
+.plan-allocation { margin-top: 5px; font-size: 12px; line-height: 19px; }
+.plan-mainline { margin-top: 5px; font-size: 12px; line-height: 19px; }
+.plan-facts { margin-top: 10px; padding-top: 10px; gap: 6px; }
+.plan-fact span:last-child { font-size: 12px; line-height: 19px; }
+.plan-fact .fact-label { font-size: 11px; line-height: 18px; height: 18px; }
+.plan-link { padding-top: 11px; font-size: 12px; line-height: 19px; }
+.training-topic-note { padding: 13px 17px; font-size: 12px; line-height: 1.75; }
+.topic-card { min-height: 132px; padding: 18px 20px 16px; }
+.topic-card h3 { font-size: 16px; font-weight: 600; line-height: 24px; }
+.topic-card p { margin-top: 5px; font-size: 12px; line-height: 1.7; }
+.topic-card .topic-link { font-size: 12px; line-height: 20px; }
+.course-tile { min-height: 136px; padding: 17px 18px 16px; }
+.course-tile h3 { margin-top: 6px; font-size: 15px; font-weight: 600; line-height: 23px; }
+.course-tile p { margin-top: 5px; font-size: 12px; line-height: 1.65; }
+.course-tile .tile-foot { padding-top: 10px; }
+.course-tile .tile-foot a, .course-tile .tile-foot .mode { font-size: 12px; line-height: 19px; }
+.brand-card .brand-hours { font-size: 12px; line-height: 19px; }
+.brand-card .brand-stack { font-size: 12px; line-height: 19px; }
+.brand-card .brand-level { font-size: 11px; line-height: 18px; }
+.collab-card { min-height: 104px; padding: 17px 18px 14px; }
+.collab-card h3 { font-size: 15px; font-weight: 600; line-height: 23px; }
+.collab-card .collab-school { margin-top: 5px; font-size: 12px; line-height: 18px; }
+.collab-card .collab-foot { padding-top: 10px; }
+.collab-card .collab-link, .collab-guide .guide-arrow { padding-top: 10px; font-size: 12px; line-height: 19px; }
+.collab-card .collab-cat { font-size: 11px; line-height: 18px; }
+.atomic-strip { margin-top: 25px; padding: 15px 20px; }
+.atomic-strip p { font-size: 12px; line-height: 1.75; }
+.atomic-strip strong { font-size: 15px; font-weight: 600; }
+.atomic-fact { height: 25px; font-size: 11px; line-height: 25px; }
+
+.materials-tabs { width: min(360px, 100%); }
+.materials-tabs button { font-size: 16px; height: 36px; }
+.filter-chip { height: 26px; font-size: 12px; line-height: 24px; }
+.material-count { font-size: 12px; }
+.material-toolbar { margin-bottom: 16px; }
+.material-card { min-height: 142px; padding: 21px 22px 18px; }
+.material-card h3 { font-size: 16px; font-weight: 600; line-height: 25px; letter-spacing: 0.14px; }
+.material-card p { margin-top: 7px; font-size: 13px; line-height: 1.7; }
+.material-card .material-author { font-size: 12px; line-height: 18px; }
+.material-card .material-meta { padding-top: 13px; }
+.material-card .material-meta .date { font-size: 12px; line-height: 18px; }
+.research-cta h3 { font-size: 16px; font-weight: 600; line-height: 25px; }
+.research-cta p { font-size: 13px; line-height: 1.7; }
+.research-cta .related-link { font-size: 12px; }
+.empty-state h3 { font-size: 16px; }
+.material-load button { height: 34px; font-size: 13px; }
+
+.community-eyebrow { margin-bottom: 4px; font-size: 10px; letter-spacing: 1.4px; }
+.community-copy h2 { font-size: 24px; font-weight: 700; line-height: 1.4; letter-spacing: 0.14px; }
+.community-copy p { margin-top: 7px; font-size: 13px; line-height: 1.75; }
+.community-actions { margin-top: 18px; }
+.community-actions .text-link { font-size: 12px; }
+.channel { padding: 16px 15px 15px; }
+.channel .channel-title { gap: 6px; font-size: 14px; font-weight: 600; line-height: 24px; }
+.channel p { font-size: 12px; line-height: 1.7; }
+.contribute-timeline li { min-height: 50px; font-size: 12px; line-height: 19px; }
+.contribute-timeline b { font-size: 10px; }
+.contribute-resource h3 { font-size: 20px; font-weight: 600; line-height: 30px; }
+.contribute-resource p { margin-top: 5px; font-size: 13px; line-height: 1.7; }
+.contribute-resource .resource-link { font-size: 13px; line-height: 20px; }
+.contribute-bottom-note { font-size: 12px; line-height: 21px; }
+.footer-brand { font-size: 14px; }
+.footer-source, .footer-links a { font-size: 12px; line-height: 19px; }
+
+.modal-head .eyebrow { font-size: 11px; line-height: 18px; letter-spacing: 0.3px; }
+.modal-head h2 { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: 0.14px; }
+.modal-section-label { margin-top: 18px; font-size: 12px; line-height: 19px; }
+.modal-meta { margin-bottom: 15px; font-size: 12px; line-height: 21px; }
+.modal-lead { margin-bottom: 15px; font-size: 14px; line-height: 1.8; }
+.modal-course-title { font-size: 14px; font-weight: 500; line-height: 22px; }
+.modal-course-desc { font-size: 12px; line-height: 20px; }
+.modal-course-run { font-size: 12px; line-height: 21px; }
+.modal-footer .footer-action { font-size: 12px; line-height: 21px; }
+.news-detail-date { font-size: 12px; line-height: 20px; }
+.news-detail-link { font-size: 13px; line-height: 21px; }
+.prereq-row strong { font-size: 14px; line-height: 22px; }
+.prereq-row p { font-size: 13px; line-height: 21px; }
+.prereq-row small { font-size: 12px; line-height: 19px; }
+.atomic-modal-card strong { font-size: 22px; }
+.atomic-modal-card span { font-size: 11px; line-height: 18px; }
+.km-modal-link { font-size: 13px; line-height: 21px; }
+.km-modal-link small { font-size: 11px; }
+.support-link strong { font-size: 14px; line-height: 21px; }
+.support-link span { font-size: 12px; line-height: 20px; }
+.search-field input { font-size: 15px; line-height: 26px; }
+.search-hint { font-size: 12px; line-height: 20px; }
+.search-group-label { font-size: 11px; }
+.search-result .sr-title { font-size: 13px; line-height: 21px; }
+.search-result .sr-desc { font-size: 12px; line-height: 19px; }
+.search-empty strong { font-size: 16px; }
+.search-empty { font-size: 13px; line-height: 22px; }
+.toast, .boot-state { font-size: 12px; line-height: 19px; }
+
+@media (max-width: 860px) {
+  .learn-hero-card { min-height: 0; }
+  .learn-hero-main { min-height: 0; padding: 27px 22px 25px; }
+  .course-list-panel { padding: 20px 20px 16px; }
+  .training-label h3 { font-size: 22px; }
+  .community-copy h2 { font-size: 22px; }
+}
+
+@media (max-width: 640px) {
+  .hero-title { font-size: 28px; }
+  .page-hero .hero-title { font-size: 24px; }
+  .feature-title { font-size: 20px; }
+  .learn-hero-main .feature-title { font-size: 20px; }
+  .section-head h2 { font-size: 18px; }
+  .scenario-card h3 { font-size: 16px; }
+  .training-label h3 { font-size: 22px; }
+  .training-label p { font-size: 12px; }
+  .material-card { padding: 18px 17px 16px; }
+  .material-card h3 { font-size: 16px; line-height: 24px; }
+  .material-card p { font-size: 13px; line-height: 21px; }
+  .community-copy h2 { font-size: 22px; }
+  .community-copy p { font-size: 13px; line-height: 22px; }
+  .contribute-resource h3 { font-size: 20px; line-height: 30px; }
+  .contribute-resource p { font-size: 12px; line-height: 21px; }
+  .channel .channel-title { font-size: 14px; line-height: 23px; }
+  .channel p { font-size: 11px; line-height: 18px; }
+  .modal-head h2 { font-size: 19px; }
+  .materials-tabs button { font-size: 16px; }
+  .news-title { font-size: 14px; }
+  .first-course-copy a, .first-course-copy span.course-title { font-size: 14px; }
 }

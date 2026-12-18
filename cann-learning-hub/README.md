@@ -9,6 +9,16 @@
 - 数据：`data/site.json`（可读 JSON）与 `data/site-data.js`（站点直接加载）
 - 静态样式与交互：`css/hub.css`、`js/hub.js`
 
+## 字体层级
+
+字号与字重参考 [gitcode.com/cann](https://gitcode.com/cann) 的紧凑型开发者排版，而非放大版营销页：
+
+- 正文 `14px / 1.7`，辅助说明 `12–13px`，卡片标题 `16px`，分区标题 `18px`
+- 页面标题 `24–26px`，总览首屏标题 `26–30px`，字重使用 `400 / 500 / 600 / 700`
+- 统一 `0.14px` 字距，辅助信息最高至 `12px`，避免过小字号
+
+对应覆盖层在 `css/hub.css` 末尾的 “Type scale referenced from https://gitcode.com/cann”。
+
 ## 内容如何自动同步
 
 `scripts/sync_content.py` 是唯一的数据入口，只有标准库依赖。它读取源仓库的：
