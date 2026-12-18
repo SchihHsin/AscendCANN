@@ -1137,3 +1137,16 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 默认流程：精准 `git add` + `git commit` 先行；push 被拦时提交留在本地，由用户在本地终端执行 `git push origin main`，无需额外授权
 - 推送方式仍按原约定**精准 `git add`**：工作区常驻上百个未跟踪的临时文件（`outputs/`、`.tmp-chrome/`、`_src/*.mjs`、预览截图），禁止 `git add -A`
 - 含大图的提交上传耗时较长（本次 1.6 MB + 5.7 MB 约 5 分钟），push 须给足超时或置于后台任务运行
+
+### 2026-12-18（本会话）
+
+#### cann-perf-precision-personas.html 翻页同步 URL 页码
+
+- 问题：scroll-snap 翻页时地址栏一直没有 hash，刷新/分享也无法定位到当前页
+- 新增 IIFE（接在原有 click/keydown 逻辑后）：
+  - 滚动停止 120ms 后，按「哪一 section 停在视口中心」把当前页码写进地址栏：`#1` … `#7`，用 `history.replaceState` 不新增历史记录
+  - 首次加载无 hash 也立即写入 `#1`；带 hash 进入直接定位到对应 slide（临时把 `scroll-behavior` 置 `auto` 做瞬时跳转）
+  - `hashchange` 支持手动改地址栏跳页；非法页码（如 `#99`）自动改回当前页
+  - 兼容旧 section id：`#p03` / `#p04` / `#p05` / `#perf-01` … 仍可进入对应页，随后 hash 归一为数字
+  - `history.scrollRestoration = 'manual'`，刷新以 hash 页码为准；`load` 时只校准页码不重复跳
+- headless Chrome CDP 实测：初始 #1 → 滚到第 3 页 #3 → 改 hash #5 跳第 5 页 → 刷新仍在 #5 → 旧 id #perf-01 → #4 → ArrowDown → #5 → 非法 #99 自愈 → #5 → #2 跳第 2 页，全部通过

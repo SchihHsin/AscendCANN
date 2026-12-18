@@ -783,6 +783,78 @@ document.addEventListener('keydown', e => {
     e.preventDefault(); slides[cur - 1].scrollIntoView({behavior: 'smooth'});
   }
 });
+
+/* URL 写入当前页码：#1 … #7（同时兼容旧的 section id，如 #p03 / #perf-01） */
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let timer = 0;
+  // 刷新时不让浏览器恢复旧滚动位置，以地址栏里的页码为准
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  // 把 hash 解析成 slide 序号；不合法返回 -1
+  const indexFromHash = () => {
+    const raw = decodeURIComponent(location.hash.replace(/^#/, '')).trim();
+    if (!raw) return -1;
+    if (/^\d+$/.test(raw)) {
+      const i = parseInt(raw, 10) - 1;
+      return i >= 0 && i < slides.length ? i : -1;
+    }
+    return slides.findIndex(s => s.id === raw);
+  };
+
+  // 看当前哪一页正停在视口中心
+  const currentIndex = () => {
+    const mid = window.innerHeight * 0.5;
+    return slides.findIndex(s => {
+      const r = s.getBoundingClientRect();
+      return r.top <= mid && r.bottom >= mid;
+    });
+  };
+
+  // 只把页码写进地址栏，不新增历史记录，也不触发跳转
+  const writeHash = i => {
+    const h = '#' + (i + 1);
+    if (i >= 0 && location.hash !== h) history.replaceState(null, '', h);
+  };
+
+  const syncFromScroll = () => {
+    const i = currentIndex();
+    if (i >= 0) writeHash(i);
+  };
+
+  const jumpTo = i => {
+    const prev = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    slides[i].scrollIntoView({behavior: 'auto', block: 'start'});
+    document.documentElement.style.scrollBehavior = prev;
+    writeHash(i);
+  };
+
+  // 滚动停下后再写 hash，避免平滑滚动途中地址栏连续闪页码
+  window.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(syncFromScroll, 120);
+  }, {passive: true});
+
+  // 手动改地址栏（#3 → 第 3 页，或旧的 #p04）；非法页码自动改回当前页
+  window.addEventListener('hashchange', () => {
+    const i = indexFromHash();
+    if (i >= 0) jumpTo(i);
+    else syncFromScroll();
+  });
+
+  // 首次进入：有合法 hash 就定位；否则把当前页写入地址栏（默认 #1）
+  const init = () => {
+    const i = indexFromHash();
+    if (i >= 0) jumpTo(i);
+    else syncFromScroll();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  // 字体/图片加载完可能改变高度，只校准页码，不重复跳转
+  window.addEventListener('load', syncFromScroll);
+})();
 </script>
 </body>
 </html>
