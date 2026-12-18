@@ -10065,3 +10065,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-18（装入万卡规模训练专家 perf-02.png）
 
 - 将用户新生成的 `perf-02`（机能马甲叠穿+工牌+互连 4 节点集群小方块）抠底保存为 `visual-assets/persona-open/perf-02.png`，更新 `cann-perf-precision-personas.html` 并推送。
+
+### 2026-12-18（装入 perf-01 珊瑚橙与 perf-03 琥珀金人物图，双场景 7 页画像全套集齐）
+
+- 将用户新生成的 `perf-01`（拉链夹克+平板+珊瑚橙块）与 `perf-03`（冷帽+半拉链卫衣+手机+琥珀金循环块）抠底保存为 `visual-assets/persona-open/perf-01.png`、`perf-03.png`，双场景共计 7 页画像（挑战赛 3 页 + 精度与性能 4 页）已全部完成专属潮牌 3D 人物装配并推送。
