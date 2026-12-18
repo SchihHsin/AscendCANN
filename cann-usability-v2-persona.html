@@ -576,7 +576,7 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   transform:translateY(-10px);
 }
 
-/* 围绕公仔错落散落的自由贴纸标签（带轻微倾角与质感节奏） */
+/* 围绕公仔错落散落的自由贴纸标签（全量汇聚人物四周，左4右5交替分布零碰撞） */
 .pr-float-pills{
   position:absolute;
   inset:0;
@@ -587,56 +587,89 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   position:absolute;
   display:inline-flex;
   align-items:center;
-  padding:.48vh .82vw;
+  padding:.38vh .7vw;
   border-radius:999px;
   background:var(--pr);
   color:#fff;
-  font-size:clamp(10px,.74vw,12px);
+  font-size:clamp(9.4px,.68vw,11.2px);
   font-weight:700;
   letter-spacing:.01em;
-  box-shadow:0 8px 18px -6px rgba(var(--pr-rgb),.42);
+  box-shadow:0 6px 16px -6px rgba(var(--pr-rgb),.38);
   white-space:nowrap;
 }
+/* 右侧 5 个点位：4% / 20% / 36% / 54% / 72% */
 .pr-pill.sp-1{
-  right:-1vw;
-  top:7%;
-  transform:rotate(4.5deg);
-  font-size:clamp(10.8px,.78vw,12.8px);
+  right:-.8vw;
+  top:4%;
+  transform:rotate(4deg);
+  font-size:clamp(10px,.73vw,12px);
   background:var(--pr);
-}
-.pr-pill.sp-2{
-  left:-.5vw;
-  top:12%;
-  transform:rotate(-6.5deg);
-  background:rgba(255,255,255,.88);
-  color:var(--pr-deep);
-  border:1.5px solid rgba(var(--pr-rgb),.45);
-  box-shadow:0 8px 18px -8px rgba(var(--pr-rgb),.28);
-  backdrop-filter:blur(8px);
 }
 .pr-pill.sp-3{
   right:-1.2vw;
-  top:29%;
+  top:20%;
   transform:rotate(-3.5deg);
   background:linear-gradient(135deg,var(--pr),var(--pr-soft));
 }
-.pr-pill.sp-4{
-  left:-.7vw;
-  top:49%;
-  transform:rotate(-5deg);
-  font-size:clamp(9.8px,.7vw,11.4px);
-  background:var(--pr-deep);
-  color:#fff;
-}
 .pr-pill.sp-5{
+  right:-1.3vw;
+  top:37%;
+  transform:rotate(3deg);
+  background:rgba(255,255,255,.92);
+  color:var(--pr-deep);
+  border:1.5px solid rgba(var(--pr-rgb),.38);
+  box-shadow:0 6px 14px -8px rgba(var(--pr-rgb),.24);
+  backdrop-filter:blur(8px);
+}
+.pr-pill.sp-7{
   right:-1.1vw;
-  top:54%;
-  transform:rotate(4.5deg);
-  font-size:clamp(9.8px,.7vw,11.4px);
+  top:55%;
+  transform:rotate(-3deg);
   background:rgba(253,238,108,.94);
   color:#1e293b;
   border:1px solid rgba(202,138,4,.28);
-  box-shadow:0 8px 16px -8px rgba(180,83,9,.28);
+  box-shadow:0 6px 14px -8px rgba(180,83,9,.26);
+}
+.pr-pill.sp-9{
+  right:-.5vw;
+  top:73%;
+  transform:rotate(4.5deg);
+  background:var(--pr-deep);
+  color:#fff;
+}
+/* 左侧 4 个点位：7% / 26% / 46% / 66% */
+.pr-pill.sp-2{
+  left:-.6vw;
+  top:7%;
+  transform:rotate(-5.5deg);
+  background:rgba(255,255,255,.92);
+  color:var(--pr-deep);
+  border:1.5px solid rgba(var(--pr-rgb),.42);
+  box-shadow:0 6px 14px -8px rgba(var(--pr-rgb),.26);
+  backdrop-filter:blur(8px);
+}
+.pr-pill.sp-4{
+  left:-.9vw;
+  top:26%;
+  transform:rotate(4deg);
+  background:var(--pr);
+  color:#fff;
+}
+.pr-pill.sp-6{
+  left:-.8vw;
+  top:46%;
+  transform:rotate(-4.5deg);
+  background:var(--pr-deep);
+  color:#fff;
+}
+.pr-pill.sp-8{
+  left:-.5vw;
+  top:66%;
+  transform:rotate(3.5deg);
+  background:rgba(var(--pr-rgb),.12);
+  color:var(--pr-deep);
+  border:1px solid rgba(var(--pr-rgb),.28);
+  box-shadow:none;
 }
 
 /* 轻盈 3 行半透明主题色身份贴片（复刻参考图 2 左下角比例） */
@@ -1569,7 +1602,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
             </div>
 
             <div class="pr-float-pills">
-              <span class="pr-pill sp-1">CUDA / 摩尔线程</span><span class="pr-pill sp-2">接触 ~1 年</span><span class="pr-pill sp-3">CCE / 反汇编</span><span class="pr-pill sp-4">AI 辅助点拨</span><span class="pr-pill sp-5">瓶颈 9.0 反汇编 / 950</span>
+              <span class="pr-pill sp-1">CUDA / 摩尔线程</span><span class="pr-pill sp-2">接触 ~1 年</span><span class="pr-pill sp-3">CCE / 反汇编</span><span class="pr-pill sp-4">WGPU / 图形引擎</span><span class="pr-pill sp-5">AI 辅助点拨</span><span class="pr-pill sp-6">FPGA</span><span class="pr-pill sp-7">瓶颈 9.0 反汇编 / 950</span><span class="pr-pill sp-8">底层可控性</span>
             </div>
           </div>
 
@@ -1586,7 +1619,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>8.3 老玩家、杭电迁移选手、PyPTO 交流 CPI 实习生</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">WGPU / 图形引擎</span><span class="pr-mini-pill">FPGA</span><span class="pr-mini-pill">留存 · 底层可控性</span></div>
+
           </div>
         </div>
 
@@ -1788,7 +1821,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
             </div>
 
             <div class="pr-float-pills">
-              <span class="pr-pill sp-1">Gemini > Codex</span><span class="pr-pill sp-2">接触 2–6 个月</span><span class="pr-pill sp-3">$100×2 · 12 并发</span><span class="pr-pill sp-4">多模型混编</span><span class="pr-pill sp-5">主战场 80%→极限冲顶</span>
+              <span class="pr-pill sp-1">Gemini > Codex</span><span class="pr-pill sp-2">接触 2–6 个月</span><span class="pr-pill sp-3">$100×2 自费</span><span class="pr-pill sp-4">12 并发</span><span class="pr-pill sp-5">多模型混编</span><span class="pr-pill sp-6">Handoff</span><span class="pr-pill sp-7">主战场 80%→极限冲顶</span><span class="pr-pill sp-8">文件级 Git</span><span class="pr-pill sp-9">本地 CLI</span>
             </div>
           </div>
 
@@ -1805,7 +1838,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>总决赛冠军、二等奖/第三名、前五名、受访选手 08、电科/南航团队</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">Handoff</span><span class="pr-mini-pill">文件级 Git</span><span class="pr-mini-pill">本地 CLI</span></div>
+
           </div>
         </div>
 
@@ -2012,7 +2045,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
             </div>
 
             <div class="pr-float-pills">
-              <span class="pr-pill sp-1">AI 生成初版</span><span class="pr-pill sp-2">接触 1–6 个月</span><span class="pr-pill sp-3">CANNBot</span><span class="pr-pill sp-4">对着代码学语法</span><span class="pr-pill sp-5">主战场 0→1 闭环</span>
+              <span class="pr-pill sp-1">AI 生成初版</span><span class="pr-pill sp-2">接触 1–6 个月</span><span class="pr-pill sp-3">CANNBot</span><span class="pr-pill sp-4">对着代码学语法</span><span class="pr-pill sp-5">课程视频</span><span class="pr-pill sp-6">cann-learning-hub</span><span class="pr-pill sp-7">主战场 0→1 闭环</span><span class="pr-pill sp-8">910B 环境 / 坡度断层</span>
             </div>
           </div>
 
@@ -2029,7 +2062,7 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
               <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               <span><b>样本：</b>大二本科生、高校选修课/启发营学生、初入算子实习生（算子&amp;CANNBot 01/02/04、受访选手 05）</span>
             </div>
-            <div class="pr-mini-pills"><span class="pr-mini-pill">课程视频</span><span class="pr-mini-pill">cann-learning-hub</span><span class="pr-mini-pill">瓶颈 910B / 坡度断层</span></div>
+
           </div>
         </div>
 
