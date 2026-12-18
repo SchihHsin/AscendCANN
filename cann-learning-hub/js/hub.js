@@ -26,14 +26,14 @@
     ["brand-professional", "CANN专业品牌课", "#c15a7a"],
   ];
   const MATERIAL_TABS = [
-    ["research", "科研案例"],
     ["blogs", "技术博客"],
+    ["research", "科研案例"],
   ];
   const state = {
     view: "overview",
     learnTrack: (D.tracks && D.tracks[0] && D.tracks[0].id) || "training",
     teachTab: "bootcamp",
-    materialsTab: "research",
+    materialsTab: "blogs",
     blogCat: "all",
     blogLimit: 8,
     mobileOpen: false,
@@ -827,7 +827,7 @@
       state.materialsTab = parts[1];
     }
     if (view !== "materials") {
-      state.materialsTab = state.materialsTab || "research";
+      state.materialsTab = state.materialsTab || "blogs";
     }
     closeMobileNav();
     render();
