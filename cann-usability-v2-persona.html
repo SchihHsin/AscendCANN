@@ -576,7 +576,7 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   transform:translateY(-10px);
 }
 
-/* 围绕公仔错落散落的自由贴纸标签（全量汇聚人物四周，左4右5交替分布零碰撞） */
+/* 围绕公仔不规则散落的混搭贴纸（两密一疏聚散构图 + 胶囊/吊牌/虚线代码框 + 前后景深穿插） */
 .pr-float-pills{
   position:absolute;
   inset:0;
@@ -587,89 +587,133 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
   position:absolute;
   display:inline-flex;
   align-items:center;
-  padding:.38vh .7vw;
+  gap:5px;
+  padding:.38vh .72vw;
   border-radius:999px;
   background:var(--pr);
   color:#fff;
   font-size:clamp(9.4px,.68vw,11.2px);
   font-weight:700;
   letter-spacing:.01em;
-  box-shadow:0 6px 16px -6px rgba(var(--pr-rgb),.38);
+  box-shadow:0 7px 18px -6px rgba(var(--pr-rgb),.36);
   white-space:nowrap;
 }
-/* 右侧 5 个点位：4% / 20% / 36% / 54% / 72% */
+/* 1. 右上主焦点大胶囊 */
 .pr-pill.sp-1{
-  right:-.8vw;
-  top:4%;
-  transform:rotate(4deg);
-  font-size:clamp(10px,.73vw,12px);
+  right:1vw;
+  top:2%;
+  transform:rotate(5.5deg);
+  padding:.48vh .9vw;
+  font-size:clamp(10.8px,.78vw,12.8px);
+  font-weight:800;
   background:var(--pr);
 }
-.pr-pill.sp-3{
-  right:-1.2vw;
-  top:20%;
-  transform:rotate(-3.5deg);
-  background:linear-gradient(135deg,var(--pr),var(--pr-soft));
-}
-.pr-pill.sp-5{
-  right:-1.3vw;
-  top:37%;
-  transform:rotate(3deg);
-  background:rgba(255,255,255,.92);
-  color:var(--pr-deep);
-  border:1.5px solid rgba(var(--pr-rgb),.38);
-  box-shadow:0 6px 14px -8px rgba(var(--pr-rgb),.24);
-  backdrop-filter:blur(8px);
-}
-.pr-pill.sp-7{
-  right:-1.1vw;
-  top:55%;
-  transform:rotate(-3deg);
-  background:rgba(253,238,108,.94);
-  color:#1e293b;
-  border:1px solid rgba(202,138,4,.28);
-  box-shadow:0 6px 14px -8px rgba(180,83,9,.26);
-}
-.pr-pill.sp-9{
-  right:-.5vw;
-  top:73%;
-  transform:rotate(4.5deg);
-  background:var(--pr-deep);
-  color:#fff;
-}
-/* 左侧 4 个点位：7% / 26% / 46% / 66% */
+/* 2. 左上孤立潮牌吊牌（微圆角矩形 + 挂孔圆点） */
 .pr-pill.sp-2{
-  left:-.6vw;
-  top:7%;
-  transform:rotate(-5.5deg);
-  background:rgba(255,255,255,.92);
+  left:-.8vw;
+  top:9%;
+  transform:rotate(-8.5deg);
+  border-radius:6px;
+  padding:.42vh .75vw;
+  background:rgba(255,255,255,.94);
   color:var(--pr-deep);
   border:1.5px solid rgba(var(--pr-rgb),.42);
-  box-shadow:0 6px 14px -8px rgba(var(--pr-rgb),.26);
+  box-shadow:0 8px 18px -8px rgba(var(--pr-rgb),.26);
   backdrop-filter:blur(8px);
 }
-.pr-pill.sp-4{
-  left:-.9vw;
-  top:26%;
-  transform:rotate(4deg);
+.pr-pill.sp-2::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
   background:var(--pr);
-  color:#fff;
+  opacity:.75;
 }
-.pr-pill.sp-6{
-  left:-.8vw;
-  top:46%;
+/* 3. 右上聚簇：紧挨 sp-1 下方的等宽虚线代码贴纸 */
+.pr-pill.sp-3{
+  right:-1.3vw;
+  top:12.5%;
   transform:rotate(-4.5deg);
+  border-radius:6px;
+  font-family:'JetBrains Mono','HarmonyOS Sans SC',monospace;
+  font-size:clamp(9px,.64vw,10.6px);
+  background:rgba(255,255,255,.9);
+  color:var(--pr-deep);
+  border:1.5px dashed rgba(var(--pr-rgb),.5);
+  box-shadow:0 6px 14px -8px rgba(var(--pr-rgb),.2);
+}
+/* 4. 景深衬底大标签（垫在人物左肘后方，z-index 退后） */
+.pr-pill.sp-4{
+  left:-1.1vw;
+  top:39%;
+  z-index:1;
+  transform:rotate(-5.5deg);
+  padding:.46vh .85vw;
+  font-size:clamp(10.4px,.75vw,12.2px);
+  background:rgba(var(--pr-rgb),.14);
+  color:var(--pr-deep);
+  border:1px solid rgba(var(--pr-rgb),.22);
+  box-shadow:none;
+}
+/* 5. 右中暖黄高亮标签 */
+.pr-pill.sp-5{
+  right:-1.1vw;
+  top:47%;
+  transform:rotate(4deg);
+  border-radius:6px;
+  background:rgba(253,238,108,.95);
+  color:#1e293b;
+  border:1px solid rgba(202,138,4,.32);
+  box-shadow:0 7px 16px -8px rgba(180,83,9,.28);
+}
+/* 6. 左腰聚簇：紧随 sp-4 下方的深墨色斜贴纸 */
+.pr-pill.sp-6{
+  left:.6vw;
+  top:50%;
+  transform:rotate(6deg);
+  background:var(--pr-deep);
+  color:#fff;
+  font-size:clamp(9.2px,.66vw,10.8px);
+}
+/* 7. 右中下主战场大焦点胶囊 */
+.pr-pill.sp-7{
+  right:-1.3vw;
+  top:62%;
+  transform:rotate(-3.5deg);
+  padding:.45vh .82vw;
+  font-size:clamp(9.8px,.72vw,11.8px);
+  background:linear-gradient(135deg,var(--pr),var(--pr-soft));
+}
+/* 8. 左下鞋侧孤立等宽代码虚线框 */
+.pr-pill.sp-8{
+  left:.2vw;
+  top:79%;
+  transform:rotate(-4deg);
+  border-radius:5px;
+  font-family:'JetBrains Mono','HarmonyOS Sans SC',monospace;
+  font-size:clamp(9px,.64vw,10.5px);
+  background:rgba(255,255,255,.92);
+  color:#334155;
+  border:1.5px dashed rgba(var(--pr-rgb),.45);
+  box-shadow:0 6px 14px -8px rgba(15,23,42,.18);
+}
+/* 9. 右下鞋侧渐变潮牌吊牌 */
+.pr-pill.sp-9{
+  right:-.4vw;
+  top:77%;
+  transform:rotate(7deg);
+  border-radius:6px;
+  font-family:'JetBrains Mono','HarmonyOS Sans SC',monospace;
+  font-size:clamp(9px,.64vw,10.6px);
   background:var(--pr-deep);
   color:#fff;
 }
-.pr-pill.sp-8{
-  left:-.5vw;
-  top:66%;
-  transform:rotate(3.5deg);
-  background:rgba(var(--pr-rgb),.12);
-  color:var(--pr-deep);
-  border:1px solid rgba(var(--pr-rgb),.28);
-  box-shadow:none;
+.pr-pill.sp-9::before{
+  content:"";
+  width:4.5px;
+  height:4.5px;
+  border-radius:50%;
+  background:rgba(253,238,108,.95);
 }
 
 /* 轻盈 3 行半透明主题色身份贴片（复刻参考图 2 左下角比例） */
