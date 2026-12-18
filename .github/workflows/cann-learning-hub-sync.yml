@@ -1,0 +1,76 @@
+name: Sync CANN Learning Hub from GitCode
+
+on:
+  schedule:
+    # Every day at 09:17 China Standard Time (UTC+8).
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "cann-learning-hub/**"
+      - ".github/workflows/cann-learning-hub-sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cann-learning-hub-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          # The hub repo carries hundreds of MB of history; one commit is
+          # enough to regenerate data, commit it and push back to main.
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Parse GitCode source and rebuild site data
+        run: |
+          python3 cann-learning-hub/scripts/sync_content.py \
+            --repo https://gitcode.com/cann/cann-learning-hub.git \
+            --branch master \
+            --out cann-learning-hub/data/site.json \
+            --js-out cann-learning-hub/data/site-data.js
+
+      - name: Commit synced data when upstream changed
+        id: commit
+        run: |
+          if git diff --quiet -- cann-learning-hub/data/site.json cann-learning-hub/data/site-data.js; then
+            echo "No upstream content changes — GitHub Pages stays on the last synced version."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "cann-hub-sync[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add cann-learning-hub/data/site.json cann-learning-hub/data/site-data.js
+            git commit -m "chore(cann-learning-hub): sync content from GitCode [skip ci]"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write job summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          data = json.loads(Path("cann-learning-hub/data/site.json").read_text())
+          src = data["meta"]["source"]
+          print("### CANN Learning Hub sync")
+          print()
+          print(f"- Source: `{src['display']}` · `{src['branch']}` · `{src['commit']}`")
+          print(f"- Commit: {src.get('commitTitle', '')}")
+          print(f"- Tracks / stages: {data['meta']['stats']['tracks']} / {data['meta']['stageTotal']}")
+          print(f"- Blogs: {data['meta']['stats']['blogs']} · Research cases: {data['meta']['stats']['researchers']}")
+          print(f"- Changed: `${{ steps.commit.outputs.changed }}`")
+          print(f"- Pages: https://schihhsin.github.io/AscendCANN/cann-learning-hub/")
+          PY
