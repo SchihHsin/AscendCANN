@@ -10001,3 +10001,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户反馈“排布太规律”，将 `cann-usability-v2-persona.html` 的 9 枚人物周边标签重构为“两密一疏聚散构图 + 混搭造型（大胶囊 / 带挂孔圆点吊牌 / 等宽虚线代码框 / 暖黄高亮贴纸）+ 前后景深穿插（`sp-4` 退后至 `z-index: 1`）”。
 - 验证：1440×900 桌面视口单页核验 `#p04`，确认 9 枚贴纸彼此零重叠、零遮挡面部与 3D 漂浮小块、距右栏 ≥42px、距底卡 ≥108px，无网络/控制台报错。
+
+### 2026-12-18（特征刻度改为左标题 + 右侧 4 列横向布局）
+
+- 依用户要求将 `cann-usability-v2-persona.html` 的 `.pr-meters-band` 调整为 `grid-template-columns: auto 1fr` 水平布局：左侧放置「特征刻度 / *Profile*」竖排标题与虚线竖隔，右侧平铺 4 列 5 格能量块与定性说明，斜纹色带更紧凑修长。

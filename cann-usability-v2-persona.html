@@ -1053,19 +1053,36 @@ body[data-pf-mode="legacy"] .slide.is-persona-ref2{ background:var(--paper) !imp
 }
 .pr-parrow svg{ width:18px; height:12px; display:block; }
 
-/* Layer 3: 通栏横向 4 列特征刻度（整行铺轻盈 45° 斜纹底色） */
+/* Layer 3: 通栏横向 4 列特征刻度（左标题 + 右内容，整行铺轻盈 45° 斜纹底色） */
 .pr-meters-band{
   flex:0 0 auto;
-  display:flex;
-  flex-direction:column;
-  gap:.85vh;
-  padding:1.25vh 1.3vw;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:2vw;
+  padding:1.15vh 1.3vw;
   border-radius:12px;
   background:repeating-linear-gradient(
     -45deg,
     rgba(var(--pr-rgb),.025) 0 6px,
     rgba(var(--pr-rgb),.062) 6px 12px
   );
+}
+.pr-meters-head{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  padding-right:1.4vw;
+  border-right:1.5px dashed rgba(var(--pr-rgb),.28);
+}
+.pr-hl-sub{
+  font-style:italic;
+  font-size:11px;
+  font-weight:700;
+  color:var(--pr-deep);
+  opacity:.72;
+  padding-left:3px;
 }
 .pr-anchors{
   display:flex;
@@ -1696,10 +1713,11 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
             <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">跨生态硬件直觉</span></div>  <div class="pr-pdesc">熟悉 CUDA / 编译器 / 流水<br>认可 9.0 分包解耦进步</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">AI 辅助 + 精准点拨</span></div>  <div class="pr-pdesc">同样用 AI 写初版代码<br><b>点拨方向“裁剪 I-cache”</b></div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">下探底层遇阻</span></div>  <div class="pr-pdesc">绕开高层 API 调 CCE<br>9.0 缺反汇编 / 缺 barrier</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">跨代算力断层</span></div>  <div class="pr-pdesc">前沿工作仅支持 950<br>高校手里只有 910C</div></div></div>
           </div>
 
-          <!-- Layer 3: 通栏横向 4 列特征刻度 -->
+          <!-- Layer 3: 通栏横向特征刻度（左标题 + 右侧 4 列内容） -->
           <div class="pr-meters-band">
-            <div class="pr-sec-head">
-              <span class="pr-hl-title">特征刻度 <em>Profile</em></span>
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
             </div>
             <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">并行计算与硬件基础</div>  <div class="pr-eq-bar" role="img" aria-label="并行计算与硬件基础 92%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（跨生态迁移）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 编排依赖度</div>  <div class="pr-eq-bar" role="img" aria-label="AI 编排依赖度 52%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">中（初版辅助+点拨）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">底层硬件下探意愿</div>  <div class="pr-eq-bar" role="img" aria-label="底层硬件下探意愿 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（直调 CCE）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">传统文档依赖度</div>  <div class="pr-eq-bar" role="img" aria-label="传统文档依赖度 38%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">中低（重实测与版本表）</div></div></div>
           </div>
@@ -1915,10 +1933,11 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
             <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">强模型主代理 + 混编</span></div>  <div class="pr-pdesc">Gemini 主控定方向<br>DeepSeek/Codex 子代理跑活</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">手搓 Harness 工程</span></div>  <div class="pr-pdesc">12 并发 · Handoff 防失忆<br>文件级 Git · 鱼骨图捞分支</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">自建数据与工具管道</span></div>  <div class="pr-pdesc">绕开网页自封本地 CLI<br>扒历届 910C PR 建 Wiki</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">真机实测驱动</span></div>  <div class="pr-pdesc">打几百个消融探针<br>倒查日志反向学底层</div></div></div>
           </div>
 
-          <!-- Layer 3: 通栏横向 4 列特征刻度 -->
+          <!-- Layer 3: 通栏横向特征刻度（左标题 + 右侧 4 列内容） -->
           <div class="pr-meters-band">
-            <div class="pr-sec-head">
-              <span class="pr-hl-title">特征刻度 <em>Profile</em></span>
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
             </div>
             <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">并行计算与硬件基础</div>  <div class="pr-eq-bar" role="img" aria-label="并行计算与硬件基础 55%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">中（靠探针反推规律）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 编排依赖度</div>  <div class="pr-eq-bar" role="img" aria-label="AI 编排依赖度 98%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（全流程 Agent 工程）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">底层硬件下探意愿</div>  <div class="pr-eq-bar" role="img" aria-label="底层硬件下探意愿 82%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">高（主动读真机数据）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">传统文档依赖度</div>  <div class="pr-eq-bar" role="img" aria-label="传统文档依赖度 15%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">极低（不看说明书·自建 Wiki）</div></div></div>
           </div>
@@ -2139,10 +2158,11 @@ body[data-pf-mode="legacy"] #pf-legacy-toggle{
             <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">零基础直接开干</span></div>  <div class="pr-pdesc">不知 FP32/FP16 起步<br>不从头啃架构白皮书</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">优先试官方入门件</span></div>  <div class="pr-pdesc">试用 CANNBot / 课程视频<br>让 AI 生成初版再学语法</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">部署与坡度卡壳</span></div>  <div class="pr-pdesc">910B 环境坑 · 版本不齐<br>第二课骤跳 DeepSeek</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-amber">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">工具断流劝退</span></div>  <div class="pr-pdesc">CANNBot 写长文件<br>截断卡死 2–3 小时</div></div></div>
           </div>
 
-          <!-- Layer 3: 通栏横向 4 列特征刻度 -->
+          <!-- Layer 3: 通栏横向特征刻度（左标题 + 右侧 4 列内容） -->
           <div class="pr-meters-band">
-            <div class="pr-sec-head">
-              <span class="pr-hl-title">特征刻度 <em>Profile</em></span>
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
             </div>
             <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">并行计算与硬件基础</div>  <div class="pr-eq-bar" role="img" aria-label="并行计算与硬件基础 12%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">极低（0 基础直接起步）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 编排依赖度</div>  <div class="pr-eq-bar" role="img" aria-label="AI 编排依赖度 92%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（完全由 AI 带入门）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">底层硬件下探意愿</div>  <div class="pr-eq-bar" role="img" aria-label="底层硬件下探意愿 18%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">低（先求跑通看结果）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">入门教程与版本指引依赖</div>  <div class="pr-eq-bar" role="img" aria-label="入门教程与版本指引依赖 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（急需平滑阶梯）</div></div></div>
           </div>
