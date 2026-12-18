@@ -1163,3 +1163,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
   - 按 alpha bbox + 10px 留白裁切：perf-01 496×1061、perf-02 420×922（与原 443×945 / 415×919 接近，显示高度都是 458.97px）
 - 产物：`visual-assets/persona-open/perf-01-v2.png`、`perf-02-v2.png`；HTML 两处 `pr-toy-img` 的 src 改为 `-v2.png`（旧文件保留）
 - 1600×900 headless Chrome 实测截图：第 4 页（#4）玫红配色 + 新夹克平板人物（粉块），第 5 页（#5）钢青灰 + 新马甲工牌人物（灰方块），方块/阴影均正常显示
+
+### 2026-12-18（本会话 · cann-bridge-architecture.html 措辞）
+
+- 第 234 行图内标红「指标锁客户端 · 人肉截图」→「指标锁客户端 · 手动截图」
+- 第 338 行「缺「视图↔源码」双向跳」→「…双向跳转」
+- 其余「双向跳转」表述（第 582 / 1189 行）原本已带「转」，未改；仅改 SVG 文案，无布局调整，已 push
