@@ -10016,3 +10016,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-18（用户画像右区上下铺满，与左下身份贴片底边齐平）
 
 - 按用户选定的方案 2，将 `cann-usability-v2-persona.html` 的 `.pr-main` 由 `justify-content: center` 改为 `justify-content: space-between`，保留左栏人物尺度不变，自然拉开右区四层之间的呼吸间距并使右侧「关键阻碍 / 战略价值」底边与左下角身份贴片精确齐平。
+
+### 2026-12-18（用户画像左右两栏同步适度收紧）
+
+- 依用户反馈将 `cann-usability-v2-persona.html` 左右两栏同步适度收紧：增加底边距至 `5.8vh`、左栏人物微调至 `47vh`（`translateY(-6px)`），使右区四层间距收敛至更紧凑均衡的黄金比例，同时保持左右两栏底边精确齐平。
