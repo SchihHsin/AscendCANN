@@ -10061,3 +10061,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 将用户生成并确认的 4 张纯白底潮牌 3D 人物抠底保存至 `visual-assets/persona-open/`（`p03-v2.png`、`p05-v2.png`、`perf-01.png`、`perf-04.png`），同步更新 `cann-usability-v2-persona.html` 与 `cann-perf-precision-personas.html`。
 - 为避免精度与性能场景 4 类角色与挑战赛蓝绿撞色，将 `perf-01` 主题色调整为活力珊瑚橙 `#EA580C`、`perf-03` 调整为暖琥珀金 `#D97706`，形成「珊瑚橙 → 靛紫 → 琥珀金 → 深青」四色区分。
+
+### 2026-12-18（装入万卡规模训练专家 perf-02.png）
+
+- 将用户新生成的 `perf-02`（机能马甲叠穿+工牌+互连 4 节点集群小方块）抠底保存为 `visual-assets/persona-open/perf-02.png`，更新 `cann-perf-precision-personas.html` 并推送。
