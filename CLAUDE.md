@@ -1150,3 +1150,16 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
   - 兼容旧 section id：`#p03` / `#p04` / `#p05` / `#perf-01` … 仍可进入对应页，随后 hash 归一为数字
   - `history.scrollRestoration = 'manual'`，刷新以 hash 页码为准；`load` 时只校准页码不重复跳
 - headless Chrome CDP 实测：初始 #1 → 滚到第 3 页 #3 → 改 hash #5 跳第 5 页 → 刷新仍在 #5 → 旧 id #perf-01 → #4 → ArrowDown → #5 → 非法 #99 自愈 → #5 → #2 跳第 2 页，全部通过
+
+### 2026-12-18（本会话 · 换第 4 / 第 5 页人物图）
+
+- 用户给两张新人物图（1024 近方形 / 864×1152），对应第 5 页（perf-02 万卡规模训练专家）与第 4 页（perf-01 一线驻场交付专家）
+- 用 macOS Vision `VNGenerateForegroundInstanceMaskRequest` 出主体蒙版（swift 脚本）。注意：Vision 只抓到人物本体，**漏掉旁侧悬浮的小方块**，且蒙版边缘比真实轮廓外扩约 1–2px
+- 抠底方案（numpy）：
+  - Vision 蒙版 alpha 轻度内收 `clip((m-0.08)/0.92)`
+  - 亮度差补 alpha `extra = (bg - min(rgb))/bg`（在纯白底上可精确还原原图），并只保留「蒙版膨胀 21px 内」或 `extra>0.06` 的像素（避免整张背景噪点）
+  - 反混白去色边 `fg = (c - (1-a)*bg)/a`
+  - 顺带削掉 perf-02 原图底部 4px 的灰色截屏边（裁到 y=984）
+  - 按 alpha bbox + 10px 留白裁切：perf-01 496×1061、perf-02 420×922（与原 443×945 / 415×919 接近，显示高度都是 458.97px）
+- 产物：`visual-assets/persona-open/perf-01-v2.png`、`perf-02-v2.png`；HTML 两处 `pr-toy-img` 的 src 改为 `-v2.png`（旧文件保留）
+- 1600×900 headless Chrome 实测截图：第 4 页（#4）玫红配色 + 新夹克平板人物（粉块），第 5 页（#5）钢青灰 + 新马甲工牌人物（灰方块），方块/阴影均正常显示
