@@ -807,20 +807,8 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .community-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 22px; }
 .community-actions .text-link { color: var(--blue); font-size: 13px; }
 .community-actions .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.community-art { position: relative; flex: 0 0 34%; height: 190px; min-width: 280px; }
-.community-art .art-bubble {
-  position: absolute; display: inline-flex; align-items: center; gap: 8px;
-  padding: 11px 13px; border-radius: 11px; background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 12px 32px rgba(58, 55, 115, 0.1);
-  color: #424356; font-size: 12px; line-height: 20px; white-space: nowrap;
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-}
-.community-art .art-bubble b { display: block; color: #191919; font-weight: 500; font-size: 13px; }
-.community-art .art-bubble small { display: block; color: #8b8b9b; font-size: 10px; }
-.community-art .art-bubble .art-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; background: linear-gradient(145deg, #8261f6, #b9a1ff); color: #fff; }
-.community-art .art-bubble.one { top: 12px; left: 16%; transform: rotate(-5deg); }
-.community-art .art-bubble.two { top: 71px; right: 2%; transform: rotate(4deg); }
-.community-art .art-bubble.three { top: 130px; left: 31%; transform: rotate(-2deg); }
+.community-art { position: relative; display: flex; flex: 0 0 37%; align-items: center; justify-content: center; min-width: 0; }
+.community-art img { display: block; width: 100%; max-height: 250px; object-fit: contain; border-radius: 12px; }
 .community-channels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line-soft); }
 .channel { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px 16px 17px; border: 0; border-left: 1px solid var(--line-soft); background: transparent; text-align: left; }
 .channel:first-child { border-left: 0; }
@@ -1013,8 +1001,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   .teach-tabs button { flex: 0 0 auto; padding-inline: 18px; font-size: 15px; }
   .plan-card { padding-left: 12px; }
   .community-top { padding: 28px 32px; }
-  .community-art { flex-basis: 36%; min-width: 250px; }
-  .community-art .art-bubble { font-size: 11px; padding: 9px 10px; }
+  .community-art { flex-basis: 37%; }
   .contribute-resource-grid { grid-template-columns: 1fr; }
   .contribute-resource { min-height: 165px; }
   .knowledge-wrap { padding: 18px; }
@@ -1062,10 +1049,8 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   .materials-tabs button { font-size: 18px; }
   .community-top { flex-direction: column; align-items: flex-start; padding: 28px 26px 22px; }
   .community-copy { max-width: 100%; }
-  .community-art { width: 100%; flex-basis: auto; height: 170px; min-width: 0; }
-  .community-art .art-bubble.one { left: 4%; }
-  .community-art .art-bubble.two { right: 3%; }
-  .community-art .art-bubble.three { left: 28%; }
+  .community-art { width: 100%; flex-basis: auto; min-width: 0; }
+  .community-art img { max-height: 280px; }
   .contribute-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .material-grid { grid-template-columns: 1fr; }
   .related-grid, .resource-strip { grid-template-columns: 1fr; }
@@ -1167,14 +1152,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   .community-top { padding: 24px 20px 17px; }
   .community-copy h2 { font-size: 26px; }
   .community-copy p { font-size: 14px; line-height: 23px; }
-  .community-art { height: 156px; }
-  .community-art .art-bubble { font-size: 10px; padding: 8px 9px; gap: 5px; }
-  .community-art .art-bubble .art-icon { width: 26px; height: 26px; border-radius: 7px; }
-  .community-art .art-bubble b { font-size: 11px; }
-  .community-art .art-bubble small { font-size: 9px; }
-  .community-art .art-bubble.one { top: 5px; left: 0; }
-  .community-art .art-bubble.two { top: 57px; right: 0; }
-  .community-art .art-bubble.three { top: 119px; left: 22%; }
+  .community-art img { max-height: none; }
   .community-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .channel:nth-child(n) { border-left: 0; border-top: 1px solid var(--line-soft); }
   .channel:nth-child(-n + 2) { border-top: 0; }

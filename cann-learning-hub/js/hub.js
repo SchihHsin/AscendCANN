@@ -731,10 +731,8 @@
       '<div class="community-actions"><a class="btn" href="' + esc(safeUrl(C.discussions || D.links.discussions)) + '"' +
       extAttrs(C.discussions || D.links.discussions) + ">前往 Discussions " + icon("arrow-up-right", 14) + "</a>" +
       '<a class="text-link" href="' + esc(safeUrl(C.community)) + '"' + extAttrs(C.community) + ">了解社区行为准则与 CLA →</a></div></div>" +
-      '<div class="community-art" aria-hidden="true">' +
-      '<span class="art-bubble one"><span class="art-icon">' + icon("book-open", 18) + '</span><span><b>贡献指南</b><small>从 RFC 到 PR</small></span></span>' +
-      '<span class="art-bubble two"><span class="art-icon">' + icon("file", 18) + '</span><span><b>CLA 签署流程</b><small>cann/community</small></span></span>' +
-      '<span class="art-bubble three"><span class="art-icon">' + icon("message", 18) + '</span><span><b>交流讨论</b><small>Discussions</small></span></span>' +
+      '<div class="community-art">' +
+      '<img src="assets/hub/community-art.webp" alt="社区成员一起查看 CANN 贡献指南与使用教程" loading="lazy" width="1400" height="700">' +
       "</div></div>" +
       '<div class="community-channels">' + channelHtml + "</div></section>" +
       '<section class="contribute-participate" aria-labelledby="participateTitle">' +
