@@ -10026,3 +10026,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-18（保持人物尺度，整体收紧标题到底卡的垂直距离）
 
 - 按用户澄清保持人物 `51vh` 原有大尺度，将 `.pr-wrap` 改为 `flex: 0 0 auto; margin: auto 0;`，右区四层间距收紧至 `2.4vh`，使下方身份贴片上提紧跟人物脚底、标题到底卡的总距离更紧凑，同时左右底边继续严格齐平。
+
+### 2026-12-18（用户画像间距微调至 3.1vh 甜区）
+
+- 依用户反馈在 `cann-usability-v2-persona.html` 将右区层间距由 `2.4vh` 温和放宽至 `3.1vh`、左栏 `.pr-hero-zone` 增加 `1.5vh` 上下内边距，在保持紧凑跨度的同时保留舒适呼吸感。
