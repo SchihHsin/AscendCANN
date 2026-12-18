@@ -9963,7 +9963,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 依用户最终选定的**方式 2**重构 `cann-bridge-architecture.html` 第 1 页（`#s0a`）9 个断点节点的痛点展现：节点内收紧为仅放 2 枚行为胶囊（`height=162`），痛点改为**压在节点底边框上的深红实心白边胶囊（`#E11D48` + 白色 Lucide `alert-triangle` 图标 + 白字加粗）**，并同步对齐前两列紫色继承虚线起点至挂牌下缘（`y=300`）。
 - 依用户选定的**选项 3**将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）主标题精简为「**研究逻辑串联：从「CANN 挑战赛」到「万卡精度与性能」**」，移除残留的「外部 Harness 的断点演进」字样。
 - 依用户审阅截图反馈，将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）压在 9 个节点底边框上的痛点挂牌胶囊由高饱和深红（`#E11D48`）柔化为最开始的淡淡玫瑰红（`#FFE4E6` 底 + `#FDA4AF` 细描边 + `#E11D48` ⚠ 图标 + `#BE123C` 文字），不再喧宾夺主。
-- 核对 `cann-usability-v2-before.html` 选手原声后，按用户确认将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）研究一（CANN 挑战赛）第 3 阶段节点严格校准为挑战赛原话表达：「**算子 Profiling 与打探针**」（`MindStudio 客户端看 Profiling`、`自己打探针摸架构与微基准`、痛点 `指标锁在客户端，人肉截图喂 AI`），避免与研究二（万卡精度性能）混淆。
+- 核对 `cann-usability-v2-before.html` 选手原声后，按用户确认将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）研究一（CANN 挑战赛）第 3 阶段节点严格校准为挑战赛原话表达：「**算子 Profiling 与打探针**」（`MindStudio 客户端看 Profiling`、`自己打探针摸架构与微基准`、痛点 `指标锁客户端 · 人肉截图`），避免与研究二（万卡精度性能）混淆。
+- 依用户最新反馈再次调整 `cann-bridge-architecture.html` 第 1 页（`#s0a`）痛点表现：将 9 处淡红痛点胶囊（`#FFE4E6 / #FDA4AF`）收回各节点内部（节点恢复 `height=212`，紫色继承线起点同步回接 `y=334`），胶囊左端图标改用**红色实心圆（`#E11D48`）内嵌白色感叹号（`!`）**。
 
 ### 2026-12-17（用户画像人物上下距题目/卡片精确等距微调）
 
