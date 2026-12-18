@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>研究串讲与亲和条件 · 3 套图形化视觉方案对照</title>
+  <style>
+:root{
+  --fs-h1:clamp(18px,1.5vw,25px);
+  --fs-sm:clamp(11px,.8vw,13px);
+  --fs-xs:clamp(10px,.66vw,11.5px);
+  --paper:#E9EBEE;
+  --ink:#16191e; --ink-2:#525965; --ink-3:#868f9c;
+  --g-ink:linear-gradient(140deg,#22262F,#14171C);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-x:hidden;background:#0c0a0b}
+body{width:100%;margin:0;background:#0c0a0b;color:var(--ink);
+  font-family:'HarmonyOS Sans SC','Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:100vw;height:100vh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;
+  padding:2.5vh 2.8vw 2vh;display:flex;flex-direction:column;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cpath d='M0 320 C 380 250 760 330 1080 195 C 1280 140 1380 185 1440 130 L1440 480 L0 480 Z' fill='%237e8696' fill-opacity='0.07'/%3E%3Cpath d='M0 372 C 430 305 820 405 1180 245 C 1340 198 1402 240 1440 190 L1440 480 L0 480 Z' fill='%23949bab' fill-opacity='0.08'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(120,128,145,.05),transparent 50%);
+  background-position:bottom center,0 0;background-size:100% 50%,100% 100%;background-repeat:no-repeat,no-repeat}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.2vw;flex:0 0 auto;margin-bottom:1vh}
+.head-l{display:flex;flex-direction:column-reverse;gap:.3vh;min-width:0}
+.ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.18;color:var(--ink)}
+.subttl{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2);display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;background:rgba(79,70,229,.12);color:#4F46E5}
+.chip.teal{background:rgba(13,148,136,.12);color:#0F766E}
+.chip.amber{background:rgba(217,119,6,.13);color:#B45309}
+
+.pill-bar{display:flex;align-items:center;gap:3px;padding:.35vh .4vw;border:1px solid rgba(127,137,157,.24);border-radius:999px;background:rgba(255,255,255,.8)}
+.pill-bar a{text-decoration:none;padding:.36vh .68vw;border-radius:999px;font:700 var(--fs-xs)/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;color:var(--ink-2);white-space:nowrap;transition:all .15s}
+.pill-bar a:hover:not(.active){background:rgba(15,23,42,.06);color:var(--ink)}
+.pill-bar a.active{background:var(--g-ink);color:#fff}
+
+.canvas{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.canvas svg{width:100%;height:100%;max-height:100%;display:block}
+  </style>
+</head>
+<body>
+
+<!-- ========================================================================= -->
+<!-- 方案 A · 第 1 页：双轨断点路线图（#a0a）                                   -->
+<!-- ========================================================================= -->
+<section id="a0a" class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 A · 研究串讲：单算子短轨 vs 万卡深水长轨，外部 Harness 断点演进</div>
+      <div class="subttl">
+        <span class="chip">方案 A · 1/2（双轨路线图）</span>
+        <span>去掉表格方框，用“短弧线 vs 下潜长曲线 + 断点裂口徽章”直观对比两类场景的复杂度跃迁</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="pill-bar">
+        <a href="#a0a" class="active">A1 串讲</a>
+        <a href="#a0b">A2 亲和阀门</a>
+        <a href="#b0a">B1 阶梯</a>
+        <a href="#b0b">B2 星图</a>
+        <a href="#c0a">C1 同心环</a>
+        <a href="#c0b">C2 榫卯</a>
+      </div>
+    </div>
+  </div>
+  <div class="canvas">
+    <svg viewBox="0 0 1584 700" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="dsA" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.12"/></filter>
+        <linearGradient id="gPathTop" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient>
+        <linearGradient id="gPathBot" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0284C7"/><stop offset="50%" stop-color="#D97706"/><stop offset="100%" stop-color="#0D9488"/></linearGradient>
+        <marker id="arIndA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6366F1"/></marker>
+        <marker id="arTealA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/></marker>
+      </defs>
+
+      <!-- 浅层 vs 深水背景区带（无硬边框，柔和地形分区） -->
+      <path d="M 220 40 L 1540 40 L 1540 310 L 220 310 Z" fill="#EEF2FF" fill-opacity="0.45" rx="24"/>
+      <path d="M 220 330 L 1540 330 L 1540 650 L 220 650 Z" fill="#E0F2FE" fill-opacity="0.42" rx="24"/>
+      <text x="1516" y="72" text-anchor="end" fill="#6366F1" fill-opacity="0.55" font-size="13" font-weight="800">浅水区 · 单卡/单算子路径</text>
+      <text x="1516" y="364" text-anchor="end" fill="#0284C7" fill-opacity="0.55" font-size="13" font-weight="800">深水区 · 大模型/万卡集群路径（试错成本指数级上升）</text>
+
+      <!-- 左侧统一入口枢纽：外部 Harness -->
+      <g filter="url(#dsA)">
+        <rect x="26" y="180" width="166" height="300" rx="83" fill="#181C24"/>
+      </g>
+      <text x="109" y="280" text-anchor="middle" fill="#A5B4FC" font-size="12" font-weight="800">共同外部入口</text>
+      <text x="109" y="316" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800">外部</text>
+      <text x="109" y="344" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800">Harness</text>
+      <text x="109" y="382" text-anchor="middle" fill="#94A3B8" font-size="11.5">Codex / Claude</text>
+      <text x="109" y="402" text-anchor="middle" fill="#94A3B8" font-size="11.5">DeepSeek Client</text>
+
+      <!-- ===== 上轨：单算子挑战赛短弧线 ===== -->
+      <path d="M 192 250 C 310 150, 480 150, 620 190 C 820 245, 1020 140, 1260 220 C 1360 250, 1410 310, 1420 510"
+        fill="none" stroke="url(#gPathTop)" stroke-width="6" stroke-linecap="round" marker-end="url(#arIndA)"/>
+      <text x="270" y="128" fill="#4338CA" font-size="15" font-weight="800">研究一 · 单算子挑战赛轨迹</text>
+
+      <!-- 上轨 3 枚断点裂口徽章 -->
+      <g filter="url(#dsA)">
+        <circle cx="420" cy="176" r="24" fill="#E11D48" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="420" y="182" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">⚡</text>
+      </g>
+      <text x="420" y="226" text-anchor="middle" fill="#1E1B4B" font-size="13.5" font-weight="800">断点 1：知识与版本边界断层</text>
+      <text x="420" y="246" text-anchor="middle" fill="#475569" font-size="11.5">缺最小可运行样例 · CANN/硬件版本未绑定</text>
+
+      <g filter="url(#dsA)">
+        <circle cx="880" cy="186" r="24" fill="#E11D48" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="880" y="192" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">⚡</text>
+      </g>
+      <text x="880" y="236" text-anchor="middle" fill="#1E1B4B" font-size="13.5" font-weight="800">断点 2：硬件约束与反汇编不透明</text>
+      <text x="880" y="256" text-anchor="middle" fill="#475569" font-size="11.5">强基模难直接下探底层事实与编译报错</text>
+
+      <g filter="url(#dsA)">
+        <circle cx="1230" cy="212" r="24" fill="#E11D48" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="1230" y="218" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">⚡</text>
+      </g>
+      <text x="1230" y="138" text-anchor="middle" fill="#1E1B4B" font-size="13.5" font-weight="800">断点 3：自检判据与回流缺失</text>
+      <text x="1230" y="158" text-anchor="middle" fill="#475569" font-size="11.5">缺 CLI 轻量上板与统一 Eval 信号，错例未反哺</text>
+
+      <!-- ===== 下轨：万卡精度与性能深水曲线 ===== -->
+      <path d="M 192 400 C 310 520, 440 530, 560 470 C 720 390, 860 540, 1020 470 C 1180 400, 1270 530, 1340 545"
+        fill="none" stroke="url(#gPathBot)" stroke-width="7" stroke-linecap="round" marker-end="url(#arTealA)"/>
+      <text x="270" y="390" fill="#0F766E" font-size="15" font-weight="800">研究二 · 万卡精度与性能轨迹（叠加深水断点）</text>
+
+      <!-- 继承虚线 -->
+      <path d="M 420 262 L 360 450" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <text x="344" y="362" fill="#64748B" font-size="10.5" font-weight="700">继承断点 1</text>
+
+      <!-- 下轨 4 枚新增断点徽章 -->
+      <g filter="url(#dsA)">
+        <circle cx="520" cy="486" r="24" fill="#0284C7" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="520" y="492" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">A</text>
+      </g>
+      <text x="520" y="536" text-anchor="middle" fill="#0C4A6E" font-size="13.5" font-weight="800">探针缺 CLI 摘要 &amp; 双向跳转</text>
+      <text x="520" y="556" text-anchor="middle" fill="#475569" font-size="11.5">大图看不懂，视图与源码结论割裂</text>
+
+      <g filter="url(#dsA)">
+        <circle cx="780" cy="454" r="24" fill="#D97706" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="780" y="460" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">B</text>
+      </g>
+      <text x="780" y="504" text-anchor="middle" fill="#78350F" font-size="13.5" font-weight="800">高成本前缺仿真预判剪枝</text>
+      <text x="780" y="524" text-anchor="middle" fill="#475569" font-size="11.5">直接跑万卡极贵，缺内存/并行预估</text>
+
+      <g filter="url(#dsA)">
+        <circle cx="1020" cy="470" r="24" fill="#7C3AED" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="1020" y="476" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">C</text>
+      </g>
+      <text x="1020" y="520" text-anchor="middle" fill="#4C1D95" font-size="13.5" font-weight="800">跨层改码与低精一致性</text>
+      <text x="1020" y="540" text-anchor="middle" fill="#475569" font-size="11.5">训推耦合复杂，缺分层对齐数据</text>
+
+      <g filter="url(#dsA)">
+        <circle cx="1230" cy="492" r="24" fill="#E11D48" stroke="#FFFFFF" stroke-width="3"/>
+        <text x="1230" y="498" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">D</text>
+      </g>
+      <text x="1230" y="542" text-anchor="middle" fill="#9F1239" font-size="13.5" font-weight="800">跑飞 NaN 现场易丢失</text>
+      <text x="1230" y="562" text-anchor="middle" fill="#475569" font-size="11.5">多轮调优缺 Hook 自动保现场</text>
+
+      <!-- 右下汇合结论圆环 -->
+      <g filter="url(#dsA)">
+        <rect x="1352" y="514" width="210" height="108" rx="54" fill="#181C24"/>
+      </g>
+      <text x="1457" y="556" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="800">共性归因 · 引出下篇</text>
+      <text x="1457" y="582" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">缺「Agent 亲和条件」</text>
+      <text x="1457" y="604" text-anchor="middle" fill="#94A3B8" font-size="11">分散能力调不动/用不准</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 方案 A · 第 2 页：多入口扇形射线 -> 亲和阀门 -> 散落原子气泡（#a0b）          -->
+<!-- ========================================================================= -->
+<section id="a0b" class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 A · 亲和条件：多入口射线穿过 5 枚「亲和阀门」调度散落原子能力</div>
+      <div class="subttl">
+        <span class="chip teal">方案 A · 2/2（亲和阀门拓扑）</span>
+        <span>去掉长条白卡清单：左端多入口圆点发出扇形射线，中央 5 枚六边形/胶囊阀门标出核心门槛，右侧为散落气泡状原子能力</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="pill-bar">
+        <a href="#a0a">A1 串讲</a>
+        <a href="#a0b" class="active">A2 亲和阀门</a>
+        <a href="#b0a">B1 阶梯</a>
+        <a href="#b0b">B2 星图</a>
+        <a href="#c0a">C1 同心环</a>
+        <a href="#c0b">C2 榫卯</a>
+      </div>
+    </div>
+  </div>
+  <div class="canvas">
+    <svg viewBox="0 0 1584 700" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="dsA2" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.11"/></filter>
+      </defs>
+
+      <!-- 左：3 个独立入口圆球（非长条盒） -->
+      <text x="120" y="54" text-anchor="middle" fill="#4338CA" font-size="13" font-weight="800">外部多入口（前置）</text>
+      <g filter="url(#dsA2)">
+        <circle cx="120" cy="176" r="58" fill="#181C24"/>
+        <text x="120" y="172" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">强基模</text>
+        <text x="120" y="192" text-anchor="middle" fill="#A5B4FC" font-size="10.5">Codex / Claude</text>
+
+        <circle cx="120" cy="350" r="54" fill="#181C24"/>
+        <text x="120" y="346" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">IDE / 平台</text>
+        <text x="120" y="366" text-anchor="middle" fill="#67E8F9" font-size="10.5">插件随处发起</text>
+
+        <circle cx="120" cy="524" r="52" fill="#181C24"/>
+        <text x="120" y="520" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">终端 CLI</text>
+        <text x="120" y="540" text-anchor="middle" fill="#6EE7B7" font-size="10.5">脚本直调</text>
+      </g>
+
+      <!-- 扇形射线（左 -> 中央阀门） -->
+      <g fill="none" stroke-opacity="0.32" stroke-width="2">
+        <path d="M 178 176 C 280 176, 330 100, 420 100" stroke="#7C3AED"/>
+        <path d="M 178 186 C 280 186, 330 225, 420 225" stroke="#4F46E5"/>
+        <path d="M 178 196 C 280 196, 330 350, 420 350" stroke="#0284C7"/>
+        <path d="M 174 345 C 280 345, 330 225, 420 225" stroke="#4F46E5"/>
+        <path d="M 174 350 C 280 350, 330 350, 420 350" stroke="#0284C7"/>
+        <path d="M 174 355 C 280 355, 330 475, 420 475" stroke="#D97706"/>
+        <path d="M 172 520 C 280 520, 330 475, 420 475" stroke="#D97706"/>
+        <path d="M 172 526 C 280 526, 330 600, 420 600" stroke="#0D9488"/>
+      </g>
+
+      <!-- 中：5 枚「亲和阀门」胶囊（视觉绝对主角，文字极精炼） -->
+      <text x="690" y="42" text-anchor="middle" fill="#16191E" font-size="13.5" font-weight="800">核心结论：每条链路的「Agent 亲和阀门」（过闸条件）</text>
+
+      <!-- 阀门 1 -->
+      <g filter="url(#dsA2)">
+        <rect x="420" y="64" width="540" height="72" rx="36" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.4"/>
+      </g>
+      <circle cx="458" cy="100" r="22" fill="#7C3AED"/><text x="458" y="105" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">01</text>
+      <text x="496" y="95" fill="#4C1D95" font-size="15.5" font-weight="800">环境指纹透明 + 无侵入 MCP/CLI 契约</text>
+      <text x="496" y="117" fill="#64748B" font-size="11.5">接入链路 · 自动识别 CANN/芯片/框架配套，即插即用</text>
+
+      <!-- 阀门 2 -->
+      <g filter="url(#dsA2)">
+        <rect x="420" y="189" width="540" height="72" rx="36" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.4"/>
+      </g>
+      <circle cx="458" cy="225" r="22" fill="#4F46E5"/><text x="458" y="230" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">02</text>
+      <text x="496" y="220" fill="#312E81" font-size="15.5" font-weight="800">分级按需供给 + 强版本/硬件边界</text>
+      <text x="496" y="242" fill="#64748B" font-size="11.5">知识链路 · 起步给最小样例，深水探源码错例，标明失效版本</text>
+
+      <!-- 阀门 3 -->
+      <g filter="url(#dsA2)">
+        <rect x="420" y="314" width="540" height="72" rx="36" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.4"/>
+      </g>
+      <circle cx="458" cy="350" r="22" fill="#0284C7"/><text x="458" y="355" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">03</text>
+      <text x="496" y="345" fill="#0C4A6E" font-size="15.5" font-weight="800">轻量 CLI 机读摘要 + 视图/源码双向跳转</text>
+      <text x="496" y="367" fill="#64748B" font-size="11.5">定位链路 · 免 Agent 看大图，选区可问、结论可跳回代码</text>
+
+      <!-- 阀门 4 -->
+      <g filter="url(#dsA2)">
+        <rect x="420" y="439" width="540" height="72" rx="36" fill="#FFFFFF" stroke="#D97706" stroke-width="2.4"/>
+      </g>
+      <circle cx="458" cy="475" r="22" fill="#D97706"/><text x="458" y="480" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">04</text>
+      <text x="496" y="470" fill="#78350F" font-size="15.5" font-weight="800">低成本前置仿真可调 + 底层约束透明</text>
+      <text x="496" y="492" fill="#64748B" font-size="11.5">仿真/执行链路 · 上集群前先剪枝负优化，底层约束可读</text>
+
+      <!-- 阀门 5 -->
+      <g filter="url(#dsA2)">
+        <rect x="420" y="564" width="540" height="72" rx="36" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.4"/>
+      </g>
+      <circle cx="458" cy="600" r="22" fill="#0D9488"/><text x="458" y="605" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">05</text>
+      <text x="496" y="595" fill="#065F46" font-size="15.5" font-weight="800">统一可机读判据 + 失败现场 Hook 保护</text>
+      <text x="496" y="617" fill="#64748B" font-size="11.5">验收/回流链路 · 返回精确 Verdict，NaN 现场留存并反哺 Skill</text>
+
+      <!-- 阀门 -> 右侧散落气泡连线 -->
+      <g fill="none" stroke-dasharray="5 4" stroke-width="2" stroke-opacity="0.55">
+        <path d="M 960 100 C 1050 100, 1080 140, 1140 140" stroke="#7C3AED"/>
+        <path d="M 960 225 C 1070 225, 1120 200, 1270 185" stroke="#4F46E5"/>
+        <path d="M 960 350 C 1050 350, 1070 335, 1150 335" stroke="#0284C7"/>
+        <path d="M 960 475 C 1070 475, 1120 430, 1280 420" stroke="#D97706"/>
+        <path d="M 960 600 C 1060 600, 1090 570, 1180 570" stroke="#0D9488"/>
+      </g>
+
+      <!-- 右：散落分布的原子能力气泡（彻底打破整齐方框，表达天然分散、独立演进） -->
+      <text x="1290" y="54" text-anchor="middle" fill="#64748B" font-size="13" font-weight="800">后置分散原子能力（各自独立演进）</text>
+
+      <g filter="url(#dsA2)">
+        <circle cx="1200" cy="145" r="56" fill="#F3EEFF" stroke="#8B5CF6" stroke-width="2"/>
+        <text x="1200" y="142" text-anchor="middle" fill="#4C1D95" font-size="13" font-weight="800">环境指纹</text>
+        <text x="1200" y="160" text-anchor="middle" fill="#6D28D9" font-size="10.5">原子接入服务</text>
+
+        <circle cx="1370" cy="185" r="64" fill="#EEF2FF" stroke="#6366F1" stroke-width="2"/>
+        <text x="1370" y="180" text-anchor="middle" fill="#312E81" font-size="13.5" font-weight="800">最小样例</text>
+        <text x="1370" y="199" text-anchor="middle" fill="#4338CA" font-size="10.5">错例与版本索引</text>
+
+        <circle cx="1210" cy="325" r="62" fill="#E6F4FE" stroke="#0284C7" stroke-width="2"/>
+        <text x="1210" y="320" text-anchor="middle" fill="#0C4A6E" font-size="13.5" font-weight="800">探针 &amp; 视图</text>
+        <text x="1210" y="339" text-anchor="middle" fill="#0369A1" font-size="10.5">CLI 摘要 / 双向桥</text>
+
+        <circle cx="1410" cy="340" r="54" fill="#FEF5DF" stroke="#D97706" stroke-width="2"/>
+        <text x="1410" y="336" text-anchor="middle" fill="#78350F" font-size="13" font-weight="800">仿真建模</text>
+        <text x="1410" y="355" text-anchor="middle" fill="#B45309" font-size="10.5">前置剪枝预判</text>
+
+        <circle cx="1340" cy="480" r="60" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+        <text x="1340" y="476" text-anchor="middle" fill="#78350F" font-size="13" font-weight="800">计算 / 图灵</text>
+        <text x="1340" y="495" text-anchor="middle" fill="#B45309" font-size="10.5">独立编程底座</text>
+
+        <circle cx="1210" cy="575" r="60" fill="#E4F8EF" stroke="#0D9488" stroke-width="2"/>
+        <text x="1210" y="571" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">Eval &amp; Hook</text>
+        <text x="1210" y="590" text-anchor="middle" fill="#047857" font-size="10.5">判据与经验回流</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 方案 B · 第 1 页：阶梯下潜复杂度图（#b0a）                                 -->
+<!-- ========================================================================= -->
+<section id="b0a" class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 B · 研究串讲：从“浅层单算子”向“深水万卡集群”阶梯下潜</div>
+      <div class="subttl">
+        <span class="chip">方案 B · 1/2（阶梯下潜带）</span>
+        <span>用斜向阶梯递进直观表达：单算子只需浅层 3 步闭环，万卡训推向下潜入更深的探针、仿真与现场保护</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="pill-bar">
+        <a href="#a0a">A1 串讲</a>
+        <a href="#a0b">A2 亲和阀门</a>
+        <a href="#b0a" class="active">B1 阶梯</a>
+        <a href="#b0b">B2 星图</a>
+        <a href="#c0a">C1 同心环</a>
+        <a href="#c0b">C2 榫卯</a>
+      </div>
+    </div>
+  </div>
+  <div class="canvas">
+    <svg viewBox="0 0 1584 700" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="dsB" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.11"/></filter>
+        <linearGradient id="gDive" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#CCFBF1"/></linearGradient>
+      </defs>
+
+      <!-- 阶梯下潜斜向背景带 -->
+      <polygon points="80,60 1500,60 1500,640 80,640" fill="url(#gDive)" fill-opacity="0.55" rx="24"/>
+
+      <!-- 第一层浅水阶梯：单算子挑战赛 -->
+      <g filter="url(#dsB)">
+        <path d="M 100 90 L 960 90 L 900 220 L 100 220 Z" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.2"/>
+      </g>
+      <rect x="122" y="112" width="160" height="86" rx="14" fill="#181C24"/>
+      <text x="202" y="148" text-anchor="middle" fill="#A5B4FC" font-size="11" font-weight="800">LEVEL 1 · 浅水短链</text>
+      <text x="202" y="176" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">单算子挑战赛</text>
+
+      <text x="390" y="140" text-anchor="middle" fill="#312E81" font-size="14" font-weight="800">① 知识与版本断层</text>
+      <text x="390" y="164" text-anchor="middle" fill="#475569" font-size="11.5">缺最小样例 · 缺版本绑定</text>
+      <path d="M 490 154 L 530 154" stroke="#6366F1" stroke-width="2.5"/>
+
+      <text x="630" y="140" text-anchor="middle" fill="#312E81" font-size="14" font-weight="800">② 底层硬件事实</text>
+      <text x="630" y="164" text-anchor="middle" fill="#475569" font-size="11.5">反汇编与编译报错可读性</text>
+      <path d="M 730 154 L 770 154" stroke="#6366F1" stroke-width="2.5"/>
+
+      <text x="840" y="140" text-anchor="middle" fill="#047857" font-size="14" font-weight="800">③ 轻量自检</text>
+      <text x="840" y="164" text-anchor="middle" fill="#475569" font-size="11.5">CLI + 判据</text>
+
+      <!-- 下潜连接大箭头 -->
+      <path d="M 480 220 L 480 290 L 660 290" fill="none" stroke="#0284C7" stroke-width="4" stroke-dasharray="7 5"/>
+      <rect x="330" y="242" width="300" height="32" rx="16" fill="#0284C7"/>
+      <text x="480" y="263" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">场景跃迁：单算子 ──▶ 万卡精度与性能（下潜）</text>
+
+      <!-- 第二层深水阶梯：万卡精度与性能 -->
+      <g filter="url(#dsB)">
+        <path d="M 180 310 L 1460 310 L 1460 510 L 180 510 Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.4"/>
+      </g>
+      <rect x="206" y="340" width="180" height="140" rx="16" fill="#181C24"/>
+      <text x="296" y="388" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="800">LEVEL 2 · 深水长链</text>
+      <text x="296" y="418" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800">万卡精度与</text>
+      <text x="296" y="444" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800">性能调优</text>
+
+      <circle cx="486" cy="382" r="22" fill="#0284C7"/><text x="486" y="388" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">测</text>
+      <text x="486" y="426" text-anchor="middle" fill="#0C4A6E" font-size="13.5" font-weight="800">CLI 机读摘要</text>
+      <text x="486" y="448" text-anchor="middle" fill="#475569" font-size="11">视图 ↔ 源码双向跳</text>
+
+      <circle cx="726" cy="382" r="22" fill="#D97706"/><text x="726" y="388" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">仿</text>
+      <text x="726" y="426" text-anchor="middle" fill="#78350F" font-size="13.5" font-weight="800">前置仿真剪枝</text>
+      <text x="726" y="448" text-anchor="middle" fill="#475569" font-size="11">低成本预判免跑废万卡</text>
+
+      <circle cx="966" cy="382" r="22" fill="#7C3AED"/><text x="966" y="388" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">改</text>
+      <text x="966" y="426" text-anchor="middle" fill="#4C1D95" font-size="13.5" font-weight="800">跨层与低精对齐</text>
+      <text x="966" y="448" text-anchor="middle" fill="#475569" font-size="11">训推分层一致性定位</text>
+
+      <circle cx="1206" cy="382" r="22" fill="#E11D48"/><text x="1206" y="388" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">保</text>
+      <text x="1206" y="426" text-anchor="middle" fill="#9F1239" font-size="13.5" font-weight="800">NaN 现场保护</text>
+      <text x="1206" y="448" text-anchor="middle" fill="#475569" font-size="11">Hook 留存防丢上下文</text>
+
+      <!-- 底部收口条 -->
+      <rect x="180" y="542" width="1280" height="72" rx="36" fill="#181C24"/>
+      <text x="820" y="584" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="800">串讲收敛：无论浅水还是深水，外部 Harness 面对的都是「后置分散能力是否满足亲和条件」</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 方案 B · 第 2 页：中心放射星图（#b0b）                                     -->
+<!-- ========================================================================= -->
+<section id="b0b" class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 B · 亲和条件：外部 Harness 为核心，5 条辐射通道上的「亲和卡扣」</div>
+      <div class="subttl">
+        <span class="chip teal">方案 B · 2/2（中心放射星图）</span>
+        <span>彻底跳出左中右套路：中央是外部 Harness，外圈是分散独立的原子服务，通道中间的卡扣就是 5 大亲和条件</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="pill-bar">
+        <a href="#a0a">A1 串讲</a>
+        <a href="#a0b">A2 亲和阀门</a>
+        <a href="#b0a">B1 阶梯</a>
+        <a href="#b0b" class="active">B2 星图</a>
+        <a href="#c0a">C1 同心环</a>
+        <a href="#c0b">C2 榫卯</a>
+      </div>
+    </div>
+  </div>
+  <div class="canvas">
+    <svg viewBox="0 0 1584 700" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="dsB2" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.12"/></filter>
+      </defs>
+
+      <!-- 外圈虚线轨道（代表分散演进的外围服务边界） -->
+      <circle cx="792" cy="350" r="295" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>
+
+      <!-- 5 条放射光带 -->
+      <line x1="792" y1="350" x2="320" y2="155" stroke="#7C3AED" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"/>
+      <line x1="792" y1="350" x2="1264" y2="155" stroke="#4F46E5" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"/>
+      <line x1="792" y1="350" x2="1360" y2="415" stroke="#0284C7" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"/>
+      <line x1="792" y1="350" x2="792" y2="620" stroke="#D97706" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"/>
+      <line x1="792" y1="350" x2="224" y2="415" stroke="#0D9488" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"/>
+
+      <!-- 中央核心圆：外部 Harness -->
+      <g filter="url(#dsB2)">
+        <circle cx="792" cy="350" r="112" fill="#181C24"/>
+      </g>
+      <text x="792" y="316" text-anchor="middle" fill="#A5B4FC" font-size="11.5" font-weight="800">多入口 · 按需调用</text>
+      <text x="792" y="350" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800">外部 Harness</text>
+      <text x="792" y="376" text-anchor="middle" fill="#94A3B8" font-size="11.5">Codex / Claude Code</text>
+      <text x="792" y="395" text-anchor="middle" fill="#94A3B8" font-size="11.5">IDE / CLI / DeepSeek</text>
+
+      <!-- 5 枚亲和门槛卡扣（位于光带中段） + 外圈 5 个分散原子服务 -->
+      <!-- 1. 左上：接入 -->
+      <g filter="url(#dsB2)">
+        <rect x="380" y="186" width="246" height="66" rx="33" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.4"/>
+        <text x="503" y="214" text-anchor="middle" fill="#4C1D95" font-size="13.5" font-weight="800">环境指纹透明 + MCP</text>
+        <text x="503" y="234" text-anchor="middle" fill="#64748B" font-size="11">免人工配环境即插即用</text>
+        <circle cx="240" cy="130" r="56" fill="#F3EEFF" stroke="#8B5CF6" stroke-width="2"/>
+        <text x="240" y="126" text-anchor="middle" fill="#4C1D95" font-size="13" font-weight="800">接入底座</text>
+        <text x="240" y="144" text-anchor="middle" fill="#6D28D9" font-size="10.5">版本/芯片指纹</text>
+      </g>
+
+      <!-- 2. 右上：知识 -->
+      <g filter="url(#dsB2)">
+        <rect x="958" y="186" width="256" height="66" rx="33" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.4"/>
+        <text x="1086" y="214" text-anchor="middle" fill="#312E81" font-size="13.5" font-weight="800">分级供给 + 版本边界</text>
+        <text x="1086" y="234" text-anchor="middle" fill="#64748B" font-size="11">最小样例 → 源码错例</text>
+        <circle cx="1340" cy="130" r="58" fill="#EEF2FF" stroke="#6366F1" stroke-width="2"/>
+        <text x="1340" y="126" text-anchor="middle" fill="#312E81" font-size="13" font-weight="800">知识经验库</text>
+        <text x="1340" y="144" text-anchor="middle" fill="#4338CA" font-size="10.5">索引/样例/错例</text>
+      </g>
+
+      <!-- 3. 右下：定位 -->
+      <g filter="url(#dsB2)">
+        <rect x="996" y="366" width="256" height="66" rx="33" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.4"/>
+        <text x="1124" y="394" text-anchor="middle" fill="#0C4A6E" font-size="13.5" font-weight="800">CLI 摘要 + 双向跳转</text>
+        <text x="1124" y="414" text-anchor="middle" fill="#64748B" font-size="11">不读大图 · 视图回跳源码</text>
+        <circle cx="1410" cy="430" r="58" fill="#E6F4FE" stroke="#0284C7" stroke-width="2"/>
+        <text x="1410" y="426" text-anchor="middle" fill="#0C4A6E" font-size="13" font-weight="800">探针 &amp; 视图</text>
+        <text x="1410" y="444" text-anchor="middle" fill="#0369A1" font-size="10.5">轻量化/对齐</text>
+      </g>
+
+      <!-- 4. 正下：仿真执行 -->
+      <g filter="url(#dsB2)">
+        <rect x="652" y="492" width="280" height="66" rx="33" fill="#FFFFFF" stroke="#D97706" stroke-width="2.4"/>
+        <text x="792" y="520" text-anchor="middle" fill="#78350F" font-size="13.5" font-weight="800">前置仿真可调 + 约束透明</text>
+        <text x="792" y="540" text-anchor="middle" fill="#64748B" font-size="11">先预判剪枝再上集群</text>
+        <circle cx="792" cy="634" r="54" fill="#FEF5DF" stroke="#D97706" stroke-width="2"/>
+        <text x="792" y="630" text-anchor="middle" fill="#78350F" font-size="13" font-weight="800">仿真与编程</text>
+        <text x="792" y="648" text-anchor="middle" fill="#B45309" font-size="10.5">计算/图灵独立</text>
+      </g>
+
+      <!-- 5. 左下：验收回流 -->
+      <g filter="url(#dsB2)">
+        <rect x="332" y="366" width="260" height="66" rx="33" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.4"/>
+        <text x="462" y="394" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">机读判据 + Hook 保现场</text>
+        <text x="462" y="414" text-anchor="middle" fill="#64748B" font-size="11">精确 Verdict · 经验反哺</text>
+        <circle cx="174" cy="430" r="58" fill="#E4F8EF" stroke="#0D9488" stroke-width="2"/>
+        <text x="174" y="426" text-anchor="middle" fill="#065F46" font-size="13" font-weight="800">评测与归档</text>
+        <text x="174" y="444" text-anchor="middle" fill="#047857" font-size="10.5">Judge / Skill沉淀</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 方案 C · 第 1 页：同心外扩双环图（#c0a）                                   -->
+<!-- ========================================================================= -->
+<section id="c0a" class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 C · 研究串讲：同心外扩双环 —— 断点如何从“单算子”外扩到“万卡场景”</div>
+      <div class="subttl">
+        <span class="chip amber">方案 C · 1/2（同心外扩双环）</span>
+        <span>延续图 01 强环形隐喻：内环为单算子 3 大断点，外环为万卡精度性能外扩出的 4 个深水断点</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="pill-bar">
+        <a href="#a0a">A1 串讲</a>
+        <a href="#a0b">A2 亲和阀门</a>
+        <a href="#b0a">B1 阶梯</a>
+        <a href="#b0b">B2 星图</a>
+        <a href="#c0a" class="active">C1 同心环</a>
+        <a href="#c0b">C2 榫卯</a>
+      </div>
+    </div>
+  </div>
+  <div class="canvas">
+    <svg viewBox="0 0 1584 700" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="dsC" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.12"/></filter>
+      </defs>
+
+      <!-- 外环：研究二（万卡精度与性能） -->
+      <circle cx="792" cy="350" r="286" fill="#E4F8EF" fill-opacity="0.32" stroke="#10B981" stroke-width="5" stroke-dasharray="14 8"/>
+      <!-- 内环：研究一（单算子挑战赛） -->
+      <circle cx="792" cy="350" r="176" fill="#EEF2FF" fill-opacity="0.6" stroke="#6366F1" stroke-width="4.5"/>
+
+      <!-- 圆心：外部 Harness -->
+      <g filter="url(#dsC)">
+        <circle cx="792" cy="350" r="76" fill="#181C24"/>
+      </g>
+      <text x="792" y="342" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">外部 Harness</text>
+      <text x="792" y="366" text-anchor="middle" fill="#A5B4FC" font-size="11">统一视角串联</text>
+
+      <!-- 内环 3 个断点（研究一） -->
+      <g filter="url(#dsC)">
+        <rect x="652" y="138" width="280" height="58" rx="29" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.2"/>
+        <text x="792" y="164" text-anchor="middle" fill="#312E81" font-size="13" font-weight="800">① 知识散落与版本错配</text>
+        <text x="792" y="182" text-anchor="middle" fill="#64748B" font-size="10.5">单算子起步断点</text>
+
+        <rect x="524" y="392" width="228" height="58" rx="29" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.2"/>
+        <text x="638" y="418" text-anchor="middle" fill="#312E81" font-size="13" font-weight="800">② 硬件约束不透明</text>
+        <text x="638" y="436" text-anchor="middle" fill="#64748B" font-size="10.5">底层事实难可读</text>
+
+        <rect x="832" y="392" width="228" height="58" rx="29" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.2"/>
+        <text x="946" y="418" text-anchor="middle" fill="#312E81" font-size="13" font-weight="800">③ 自检判据与回流</text>
+        <text x="946" y="436" text-anchor="middle" fill="#64748B" font-size="10.5">缺 CLI 与 Eval 沉淀</text>
+      </g>
+
+      <!-- 外环 4 个断点（研究二外扩） -->
+      <g filter="url(#dsC)">
+        <rect x="280" y="120" width="268" height="66" rx="33" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.4"/>
+        <text x="414" y="148" text-anchor="middle" fill="#0C4A6E" font-size="13.5" font-weight="800">A. 探针缺 CLI 机读摘要</text>
+        <text x="414" y="168" text-anchor="middle" fill="#64748B" font-size="11">视图与源码双向割裂</text>
+
+        <rect x="1036" y="120" width="268" height="66" rx="33" fill="#FFFFFF" stroke="#D97706" stroke-width="2.4"/>
+        <text x="1170" y="148" text-anchor="middle" fill="#78350F" font-size="13.5" font-weight="800">B. 上板前缺低成本仿真</text>
+        <text x="1170" y="168" text-anchor="middle" fill="#64748B" font-size="11">万卡前缺预判剪枝</text>
+
+        <rect x="1064" y="510" width="268" height="66" rx="33" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.4"/>
+        <text x="1198" y="538" text-anchor="middle" fill="#4C1D95" font-size="13.5" font-weight="800">C. 跨层改码与低精对齐</text>
+        <text x="1198" y="558" text-anchor="middle" fill="#64748B" font-size="11">训推耦合与一致性定位</text>
+
+        <rect x="252" y="510" width="268" height="66" rx="33" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.4"/>
+        <text x="386" y="538" text-anchor="middle" fill="#9F1239" font-size="13.5" font-weight="800">D. 跑飞 NaN 现场易丢失</text>
+        <text x="386" y="558" text-anchor="middle" fill="#64748B" font-size="11">多轮调优缺 Hook 保护</text>
+      </g>
+
+      <rect x="44" y="40" width="196" height="44" rx="22" fill="#EEF2FF" stroke="#818CF8"/>
+      <text x="142" y="67" text-anchor="middle" fill="#312E81" font-size="12.5" font-weight="800">内环：研究一（单算子）</text>
+      <rect x="44" y="96" width="214" height="44" rx="22" fill="#E4F8EF" stroke="#10B981"/>
+      <text x="151" y="123" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="800">外环：研究二（万卡外扩）</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- 方案 C · 第 2 页：接口榫卯契合图（#c0b）                                   -->
+<!-- ========================================================================= -->
+<section id="c0b" class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">方案 C · 亲和条件：外部 Harness 插头 ──▶ 5 枚「标准榫卯契约」 ──▶ 分散原子积木</div>
+      <div class="subttl">
+        <span class="chip teal">方案 C · 2/2（接口榫卯隐喻）</span>
+        <span>用凹凸咬合的“榫卯契约”隐喻亲和条件：不合并右侧积木，只定义接口咬合面</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="pill-bar">
+        <a href="#a0a">A1 串讲</a>
+        <a href="#a0b">A2 亲和阀门</a>
+        <a href="#b0a">B1 阶梯</a>
+        <a href="#b0b">B2 星图</a>
+        <a href="#c0a">C1 同心环</a>
+        <a href="#c0b" class="active">C2 榫卯</a>
+      </div>
+    </div>
+  </div>
+  <div class="canvas">
+    <svg viewBox="0 0 1584 700" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="dsC2" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2846" flood-opacity="0.11"/></filter>
+      </defs>
+
+      <!-- 左侧：外部 Harness 5 路插头 -->
+      <rect x="30" y="60" width="210" height="580" rx="28" fill="#181C24"/>
+      <text x="135" y="330" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">外部 Harness</text>
+      <text x="135" y="358" text-anchor="middle" fill="#A5B4FC" font-size="11.5">多入口按需发起</text>
+      <rect x="234" y="96" width="60" height="32" rx="6" fill="#7C3AED"/>
+      <rect x="234" y="216" width="60" height="32" rx="6" fill="#4F46E5"/>
+      <rect x="234" y="336" width="60" height="32" rx="6" fill="#0284C7"/>
+      <rect x="234" y="456" width="60" height="32" rx="6" fill="#D97706"/>
+      <rect x="234" y="576" width="60" height="32" rx="6" fill="#0D9488"/>
+
+      <!-- 中央：5 枚榫卯契约块（左凹右凸） -->
+      <text x="680" y="36" text-anchor="middle" fill="#4338CA" font-size="13" font-weight="800">亲和条件 = 标准榫卯契合面</text>
+      <g filter="url(#dsC2)">
+        <path d="M 320 68 L 1030 68 L 1030 96 L 1066 96 L 1066 128 L 1030 128 L 1030 156 L 320 156 L 320 128 L 354 128 L 354 96 L 320 96 Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.2"/>
+        <text x="690" y="108" text-anchor="middle" fill="#4C1D95" font-size="15" font-weight="800">环境指纹透明 + 无侵入 MCP / CLI 契约</text>
+        <text x="690" y="132" text-anchor="middle" fill="#64748B" font-size="11.5">自动带出版本/芯片配套</text>
+
+        <path d="M 320 188 L 1030 188 L 1030 216 L 1066 216 L 1066 248 L 1030 248 L 1030 276 L 320 276 L 320 248 L 354 248 L 354 216 L 320 216 Z" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.2"/>
+        <text x="690" y="228" text-anchor="middle" fill="#312E81" font-size="15" font-weight="800">按阶段分级供给 + 强版本/硬件边界元数据</text>
+        <text x="690" y="252" text-anchor="middle" fill="#64748B" font-size="11.5">最小样例起步 · 错例/源码深水下探</text>
+
+        <path d="M 320 308 L 1030 308 L 1030 336 L 1066 336 L 1066 368 L 1030 368 L 1030 396 L 320 396 L 320 368 L 354 368 L 354 336 L 320 336 Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+        <text x="690" y="348" text-anchor="middle" fill="#0C4A6E" font-size="15" font-weight="800">轻量 CLI 机读摘要 + 视图/源码双向跳转</text>
+        <text x="690" y="372" text-anchor="middle" fill="#64748B" font-size="11.5">探针外露根因摘要 · 免看大图</text>
+
+        <path d="M 320 428 L 1030 428 L 1030 456 L 1066 456 L 1066 488 L 1030 488 L 1030 516 L 320 516 L 320 488 L 354 488 L 354 456 L 320 456 Z" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2"/>
+        <text x="690" y="468" text-anchor="middle" fill="#78350F" font-size="15" font-weight="800">低成本前置仿真可调 + 底层约束透明</text>
+        <text x="690" y="492" text-anchor="middle" fill="#64748B" font-size="11.5">万卡前预判收益剪枝 · 反汇编可读</text>
+
+        <path d="M 320 548 L 1030 548 L 1030 576 L 1066 576 L 1066 608 L 1030 608 L 1030 636 L 320 636 L 320 608 L 354 608 L 354 576 L 320 576 Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.2"/>
+        <text x="690" y="588" text-anchor="middle" fill="#065F46" font-size="15" font-weight="800">统一可机读判据 + 失败现场 Hook 保护</text>
+        <text x="690" y="612" text-anchor="middle" fill="#64748B" font-size="11.5">精确 Verdict · 达标反哺公共 Skill</text>
+      </g>
+
+      <!-- 右侧：各自独立的分散原子积木（不合并） -->
+      <text x="1320" y="36" text-anchor="middle" fill="#64748B" font-size="13" font-weight="800">分散独立演进的原子积木</text>
+      <g filter="url(#dsC2)">
+        <rect x="1130" y="80" width="380" height="118" rx="18" fill="#F3EEFF" stroke="#8B5CF6" stroke-width="1.8"/>
+        <text x="1320" y="130" text-anchor="middle" fill="#4C1D95" font-size="15" font-weight="800">知识与经验资产</text>
+        <text x="1320" y="156" text-anchor="middle" fill="#6D28D9" font-size="11.5">样例库 / 错例库 / 版本矩阵</text>
+
+        <rect x="1160" y="232" width="380" height="118" rx="18" fill="#E6F4FE" stroke="#0284C7" stroke-width="1.8"/>
+        <text x="1350" y="282" text-anchor="middle" fill="#0C4A6E" font-size="15" font-weight="800">采集与定位工具</text>
+        <text x="1350" y="308" text-anchor="middle" fill="#0369A1" font-size="11.5">CLI 探针 / 精度对齐 / 视图</text>
+
+        <rect x="1120" y="384" width="380" height="118" rx="18" fill="#FEF5DF" stroke="#D97706" stroke-width="1.8"/>
+        <text x="1310" y="434" text-anchor="middle" fill="#78350F" font-size="15" font-weight="800">仿真与执行底座</text>
+        <text x="1310" y="460" text-anchor="middle" fill="#B45309" font-size="11.5">仿真建模 / 计算与图灵编程栈</text>
+
+        <rect x="1150" y="536" width="380" height="118" rx="18" fill="#E4F8EF" stroke="#0D9488" stroke-width="1.8"/>
+        <text x="1340" y="586" text-anchor="middle" fill="#065F46" font-size="15" font-weight="800">评测与归档机制</text>
+        <text x="1340" y="612" text-anchor="middle" fill="#047857" font-size="11.5">CLI 上板自检 / Judge / 经验回流</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<script>
+const ids = ['a0a','a0b','b0a','b0b','c0a','c0b'];
+window.addEventListener('keydown', (e)=>{
+  const cur = Math.min(ids.length - 1, Math.max(0, Math.round(window.scrollY / window.innerHeight)));
+  if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+    document.getElementById(ids[Math.min(ids.length - 1, cur + 1)]).scrollIntoView({behavior:'smooth'});
+  } else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+    document.getElementById(ids[Math.max(0, cur - 1)]).scrollIntoView({behavior:'smooth'});
+  }
+});
+</script>
+</body>
+</html>
