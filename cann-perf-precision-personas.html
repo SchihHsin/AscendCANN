@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>精度与性能场景用户研究 · 4 类核心开发者画像</title>
+  <title>昇腾开发者双场景用户画像 · CANN 挑战赛 × 精度与性能调优</title>
   <style>
 :root{
   --fs-h1:clamp(20px,1.65vw,28px);
@@ -23,11 +23,15 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
 .head-l{display:flex;flex-direction:column-reverse;gap:.45vh;min-width:0}
 .brand .ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.22;color:var(--ink)}
 .subttl{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2)}
-.head-r{display:flex;align-items:center;flex:0 0 auto;margin-left:auto}
-.section-tabs{display:flex;align-items:center;gap:4px;padding:.38vh .42vw;border:1px solid rgba(127,137,157,.2);border-radius:999px;background:rgba(248,250,252,.9)}
+.head-r{display:flex;flex-direction:column;align-items:flex-end;gap:.5vh;flex:0 0 auto;margin-left:auto}
+.section-tabs{display:flex;align-items:center;gap:4px;padding:.38vh .42vw;border:1px solid rgba(127,137,157,.2);border-radius:999px;background:rgba(248,250,252,.92)}
 .section-tabs span{padding:.38vh .65vw;border-radius:999px;font:600 var(--fs-xs)/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;color:var(--ink-3);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .section-tabs span:not(.active):hover{background:rgba(15,23,42,.06);color:var(--ink)}
 .section-tabs span.active{background:var(--g-ink);color:#fff;box-shadow:0 3px 10px -6px rgba(20,25,35,.5)}
+.sub-tabs{display:flex;align-items:center;gap:3px;padding:.24vh .32vw;border:1px solid rgba(127,137,157,.16);border-radius:999px;background:rgba(248,250,252,.85)}
+.sub-tabs span{padding:.22vh .5vw;border-radius:999px;font:600 10.5px/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;color:var(--ink-3);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.sub-tabs span:not(.active):hover{background:rgba(91,91,214,.08);color:var(--ink)}
+.sub-tabs span.active{background:rgba(91,91,214,.14);color:#4F46E5;font-weight:700}
 
 .body-area{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:3}
 
@@ -69,8 +73,13 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
 .pr-q-open{font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,3.2vw,52px);font-weight:900;line-height:.74;color:var(--pr);flex:0 0 auto;margin-top:3px;user-select:none}
 .pr-q-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.38vh}
 .pr-q-text{font-size:clamp(14.5px,1.12vw,18px);font-weight:700;font-style:italic;line-height:1.42;color:var(--pr-deep);text-wrap:balance}
+.pr-q-text b{font-weight:900;color:#0f172a;font-style:normal}
 .pr-q-text .pr-hl{font-style:italic;font-weight:900;color:var(--pr-deep);background:linear-gradient(transparent 50%,rgba(250,232,96,.85) 50%,rgba(250,232,96,.85) 95%,transparent 95%);padding:0 4px}
 .pr-q-close-inline{font-family:Georgia,'Times New Roman',serif;font-style:normal;font-size:1.45em;font-weight:900;line-height:0;color:var(--pr);margin-left:5px;vertical-align:-.14em;user-select:none}
+.pr-q-subrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.pr-qextra{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
+.pr-qextra-k{font-size:10px;font-weight:800;color:var(--pr-deep);opacity:.78}
+.pr-qextra span:not(.pr-qextra-k){font-size:9.6px;font-weight:700;color:var(--pr-deep);background:rgba(var(--pr-rgb),.09);border:1px solid rgba(var(--pr-rgb),.22);border-radius:999px;padding:1px 7px}
 .pr-q-src{font-family:'JetBrains Mono',monospace;font-size:9.6px;color:rgba(30,41,59,.54)}
 
 .pr-coop-strip{display:flex;align-items:center;gap:1.1vw;padding:.62vh .1vw;border-top:1px dashed rgba(var(--pr-rgb),.28);border-bottom:1px dashed rgba(var(--pr-rgb),.28)}
@@ -96,6 +105,10 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
 .pr-pnode.is-warn .pr-pno{background:#E11D48}
 .pr-pnode.is-warn .pr-pttl{color:#BE123C}
 .pr-pnode.is-warn .pr-pdesc{color:#881337}
+.pr-pnode.is-amber{background:rgba(255,247,237,.72);border-color:rgba(234,88,12,.45)}
+.pr-pnode.is-amber .pr-pno{background:#EA580C}
+.pr-pnode.is-amber .pr-pttl{color:#C2410C}
+.pr-pnode.is-amber .pr-pdesc{color:#7C2D12}
 .pr-pnode.is-dark{background:linear-gradient(140deg,#1E2433,#131722);border-color:rgba(15,23,42,.85)}
 .pr-pnode.is-dark .pr-pno{background:var(--pr-soft);color:#0f172a}
 .pr-pnode.is-dark .pr-pttl{color:#fff}
@@ -107,13 +120,14 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
 .pr-meters-band{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2vw;padding:1.15vh 1.3vw;border-radius:12px;background:repeating-linear-gradient(-45deg,rgba(var(--pr-rgb),.025) 0 6px,rgba(var(--pr-rgb),.062) 6px 12px)}
 .pr-meters-head{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-right:1.4vw;border-right:1.5px dashed rgba(var(--pr-rgb),.28)}
 .pr-hl-sub{font-style:italic;font-size:11px;font-weight:700;color:var(--pr-deep);opacity:.72;padding-left:3px}
-.pr-meters-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1.6vw}
-.pr-meter{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pr-meters-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8vw;align-items:start}
+.pr-meter{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pr-meter-ttl{font-size:clamp(11px,.77vw,12.5px);font-weight:800;color:var(--pr-deep);line-height:1.25}
 .pr-meter-lvl{font-size:clamp(9.8px,.68vw,11px);font-weight:600;color:#475569;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pr-eq-bar{display:flex;align-items:center;gap:5px}
-.pr-eq-cell{width:16px;height:16px;flex:0 0 auto;border-radius:4.5px;background:rgba(var(--pr-rgb),.11);border:1px solid rgba(var(--pr-rgb),.16)}
-.pr-eq-cell.is-on{border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px -3px rgba(var(--pr-rgb),.45)}
+.pr-mbar{position:relative;height:4px;border-radius:999px;background:rgba(15,23,42,.10);margin:5px 6px}
+.pr-mbar::before{content:"";position:absolute;left:50%;top:-3px;width:1.5px;height:10px;background:rgba(15,23,42,.16);transform:translateX(-50%);border-radius:1px}
+.pr-mfill{height:100%;border-radius:999px;background:linear-gradient(90deg,rgba(var(--pr-rgb),.24),var(--pr))}
+.pr-thumb{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--pr);border:2.5px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(var(--pr-rgb),.48)}
 
 .pr-cols{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:start}
 .pr-col-half{display:flex;flex-direction:column;gap:.85vh;min-height:0;min-width:0}
@@ -122,6 +136,7 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
 .pr-need-list{display:flex;flex-direction:column;gap:.72vh}
 .pr-need-li{display:flex;align-items:flex-start;gap:.52vw;font-size:clamp(11.3px,.78vw,13px);line-height:1.42;color:#1e293b}
 .pr-need-li b{color:#0f172a;font-weight:800}
+.pr-need-li code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:rgba(var(--pr-rgb),.1);padding:1px 4px;border-radius:4px}
 .pr-sq{width:10px;height:10px;border-radius:2px;flex:0 0 auto;margin-top:4px}
 .pr-sq.sq-1{background:var(--pr)}
 .pr-sq.sq-2{background:rgba(var(--pr-rgb),.68)}
@@ -140,6 +155,267 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
 <body>
 <main id="deck">
 
+  <section id="p03" class="slide is-persona-ref2">
+    <div class="head">
+      <div class="head-l">
+        <div class="brand"><span class="ttl">古法老手认可 9.0 进步，冲顶期强依赖底层透明化与 950 算力</span></div>
+        <div class="subttl">CANN 挑战赛场景 · 开发者画像 ①</div>
+      </div>
+      <div class="head-r">
+        <div class="section-tabs" aria-label="场景切换"><span class="active" data-go="p03">01 CANN 挑战赛场景（3类）</span><span class="" data-go="perf-01">02 精度与性能调优场景（4类）</span></div>
+        <div class="sub-tabs" aria-label="当前场景画像切换"><span class="active" data-go="p03">① 古法老手</span><span class="" data-go="p04">② AI-Native 极客</span><span class="" data-go="p05">③ AI-Native 新手</span></div>
+      </div>
+    </div>
+    <div class="body-area">
+      <div class="pr-wrap" style="--pr:#2563EB;--pr-rgb:37,99,235;--pr-soft:#60A5FA;--pr-deep:#1E3A8A">
+        <div class="pr-watermark" aria-hidden="true"><span>HARDWARE VETERAN</span></div>
+
+        <div class="pr-left">
+          <div class="pr-hero-zone">
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p03-toy.png" alt="古法老手 / 底层迁移派" />
+            </div>
+            <div class="pr-float-pills"><span class="pr-pill sp-1">CUDA / 摩尔线程</span><span class="pr-pill sp-2">接触 ~1 年</span><span class="pr-pill sp-3">CCE / 反汇编</span><span class="pr-pill sp-4">WGPU / 图形引擎</span><span class="pr-pill sp-5">AI 辅助点拨</span><span class="pr-pill sp-6">FPGA</span><span class="pr-pill sp-7">瓶颈 9.0 反汇编 / 950</span><span class="pr-pill sp-8">底层可控性</span></div>
+          </div>
+
+          <div class="pr-id-patch">
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>古法老手 / 底层迁移派</span>
+            </div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>接触 CANN ~1 年 · GPU / 硬件迁移背景</span>
+            </div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>8.3 老玩家、杭电迁移选手、PyPTO 交流 CPI 实习生</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-main">
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">ruby 大神他就特别强，他的那些指令我们都称为<b>神谕</b>——他<b>一句话</b>就能让你那个点提上去；<em class="pr-hl">他一句话就可以把 agent 点醒</em>。<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow"><div class="pr-qextra"><span class="pr-qextra-k">神谕具体招式：</span><span>裁剪 I-cache（超 16KB 命中率掉）</span><span>尾波按核速切开</span><span>压指令数 · 少等指令</span><span>TQue → TQueBind 自动同步</span></div><span class="pr-q-src">[UCD2 · 13:38 / 18:42；CANNBot 06 · 03:56；反馈交流 · 14:35]</span></div>
+              </div>
+            </div>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × 工具</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">框架模型 + AI 助手 + CCE/反汇编</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>AI 写初版</b> · <b>人定底层方向</b>（裁 I-cache）</span></div><div class="pr-coop-cell"><span class="pr-coop-k">依赖层级</span><span class="pr-coop-v"><b>L1 基础生态 + L2 底层可控性</b></span></div>
+            </div>
+          </div>
+
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">开发路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">全面转向 AI 辅助，冲顶期主动下探至硬件指令层</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">跨生态硬件直觉</span></div>  <div class="pr-pdesc">熟悉 CUDA / 编译器 / 流水<br>认可 9.0 分包解耦进步</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">AI 辅助 + 精准点拨</span></div>  <div class="pr-pdesc">同样用 AI 写初版代码<br><b>点拨方向“裁剪 I-cache”</b></div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">下探底层遇阻</span></div>  <div class="pr-pdesc">绕开高层 API 调 CCE<br>9.0 缺反汇编 / 缺 barrier</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">跨代算力断层</span></div>  <div class="pr-pdesc">前沿工作仅支持 950<br>高校手里只有 910C</div></div></div>
+          </div>
+
+          <div class="pr-meters-band">
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
+            </div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">并行计算与硬件基础</div>  <div class="pr-mbar" role="img" aria-label="并行计算与硬件基础 92%"><div class="pr-mfill" style="width:92%"></div><div class="pr-thumb" style="left:92%"></div></div>  <div class="pr-meter-lvl">极高（跨生态迁移）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 编排依赖度</div>  <div class="pr-mbar" role="img" aria-label="AI 编排依赖度 52%"><div class="pr-mfill" style="width:52%"></div><div class="pr-thumb" style="left:52%"></div></div>  <div class="pr-meter-lvl">中（初版辅助+点拨）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">底层硬件下探意愿</div>  <div class="pr-mbar" role="img" aria-label="底层硬件下探意愿 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（直调 CCE）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">传统文档依赖度</div>  <div class="pr-mbar" role="img" aria-label="传统文档依赖度 38%"><div class="pr-mfill" style="width:38%"></div><div class="pr-thumb" style="left:38%"></div></div>  <div class="pr-meter-lvl">中低（重实测与版本表）</div></div></div>
+          </div>
+
+          <div class="pr-cols">
+            <div class="pr-col-half pr-col-pain">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心卡点 <em>Frustration</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li is-pain"><span class="pr-sq sq-p1"></span><span><b>高层 API 额外开销</b>：默认加/乘接口带冗余指令（60%–70% 等指令撑爆 I-cache），逼迫顶尖选手绕过 Ascend C 调 CCE。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p2"></span><span><b>编译器与工具链暗坑</b>：毕昇编译器复杂代码不自动插 barrier；<b>CANN 9.0 缺反汇编</b>，无法确认真实机器指令。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p3"></span><span><b>版本配套靠社区盲猜</b>：一个 CANN 版本对应哪个 GE/AF 版本需翻 GitHub/博客比对，环境搭建耗时。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p4"></span><span><b>高校摸不到 950 卡</b>：DeepInfer/DeepSeek 开源代码仅支持 950，高校手头只有 910C 难以复现前沿工作。</span></div></div>
+              <div class="pr-need-note is-pain"><b>关键阻碍：</b>有硬件直觉却看不到底层指令与真实开销，赛后科研易因算力与兼容摩擦回流 CUDA。</div>
+            </div>
+            <div class="pr-col-half pr-col-demand">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心诉求 <em>Needs</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li"><span class="pr-sq sq-1"></span><span><b>Vulkan 式简洁高定制</b>：接口轻薄、底层可控，保留直通硬件指令的能力，不把性能藏在黑盒封装里。</span></div><div class="pr-need-li"><span class="pr-sq sq-2"></span><span><b>底层硬件透明化</b>：补齐 9.0 反汇编、单指令性能公式、AI 可读 MindStudio 观测与可信微基准探针。</span></div><div class="pr-need-li"><span class="pr-sq sq-3"></span><span><b>官方版本矩阵置顶</b>：明确 CANN / 驱动 / GE / AF 配套关系与推荐主线，消除“社区猜版本”成本。</span></div><div class="pr-need-li"><span class="pr-sq sq-4"></span><span><b>950 资源池与跨代兼容</b>：扩大高校在线 950 卡池，并提供 A3→A5 / 910C→950 平滑迁移方案。</span></div></div>
+              <div class="pr-need-note"><b>留存关键：</b>守住 L1/L2 底层可控性与版本清晰度，即可把跨生态老手稳步转化为长期科研贡献者。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="p04" class="slide is-persona-ref2">
+    <div class="head">
+      <div class="head-l">
+        <div class="brand"><span class="ttl">AI-Native 极客以多 Agent 工程冲击极限，是底座 AI 化的先锋</span></div>
+        <div class="subttl">CANN 挑战赛场景 · 开发者画像 ②</div>
+      </div>
+      <div class="head-r">
+        <div class="section-tabs" aria-label="场景切换"><span class="active" data-go="p03">01 CANN 挑战赛场景（3类）</span><span class="" data-go="perf-01">02 精度与性能调优场景（4类）</span></div>
+        <div class="sub-tabs" aria-label="当前场景画像切换"><span class="" data-go="p03">① 古法老手</span><span class="active" data-go="p04">② AI-Native 极客</span><span class="" data-go="p05">③ AI-Native 新手</span></div>
+      </div>
+    </div>
+    <div class="body-area">
+      <div class="pr-wrap" style="--pr:#4F46E5;--pr-rgb:79,70,229;--pr-soft:#818CF8;--pr-deep:#312E81">
+        <div class="pr-watermark" aria-hidden="true"><span>AI-NATIVE GEEK</span></div>
+
+        <div class="pr-left">
+          <div class="pr-hero-zone">
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p04-stylish.png" alt="AI-Native 极客 / 深用派" />
+            </div>
+            <div class="pr-float-pills"><span class="pr-pill sp-1">Gemini > Codex</span><span class="pr-pill sp-2">接触 2–6 个月</span><span class="pr-pill sp-3">$100×2 自费</span><span class="pr-pill sp-4">12 并发</span><span class="pr-pill sp-5">多模型混编</span><span class="pr-pill sp-6">Handoff</span><span class="pr-pill sp-7">主战场 80%→极限冲顶</span><span class="pr-pill sp-8">文件级 Git</span><span class="pr-pill sp-9">本地 CLI</span></div>
+          </div>
+
+          <div class="pr-id-patch">
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>AI-Native 极客 / 深用派</span>
+            </div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>接触 CANN 仅 2–6 个月 · 推动底座 AI 化的先锋</span>
+            </div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>总决赛冠军、二等奖/第三名、前五名、受访选手 08、电科/南航团队</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-main">
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">更多还是花在工作流上，减少 AI 的 dirty work，让 100% Token 用于思考……<em class="pr-hl">给强模型死板 Skill 反而是干扰</em>。<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow"><span class="pr-q-src">[冠军选手; 昇腾CANN开发体验调研]</span></div>
+              </div>
+            </div>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × 工具</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">Gemini + DeepSeek + 自封 CLI</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>人搭 Harness</b> · <b>AI 12 并发</b>打探针</span></div><div class="pr-coop-cell"><span class="pr-coop-k">依赖层级</span><span class="pr-coop-v"><b>L2 原子 Tools/Resources</b>（0 强绑定）</span></div>
+            </div>
+          </div>
+
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">工程路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">“不一定很懂底层，但极其懂 AI”——以工程化编排冲击硬件极限</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">强模型主代理 + 混编</span></div>  <div class="pr-pdesc">Gemini 主控定方向<br>DeepSeek/Codex 子代理跑活</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">手搓 Harness 工程</span></div>  <div class="pr-pdesc">12 并发 · Handoff 防失忆<br>文件级 Git · 鱼骨图捞分支</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">自建数据与工具管道</span></div>  <div class="pr-pdesc">绕开网页自封本地 CLI<br>扒历届 910C PR 建 Wiki</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">真机实测驱动</span></div>  <div class="pr-pdesc">打几百个消融探针<br>倒查日志反向学底层</div></div></div>
+          </div>
+
+          <div class="pr-meters-band">
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
+            </div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">并行计算与硬件基础</div>  <div class="pr-mbar" role="img" aria-label="并行计算与硬件基础 55%"><div class="pr-mfill" style="width:55%"></div><div class="pr-thumb" style="left:55%"></div></div>  <div class="pr-meter-lvl">中（靠探针反推规律）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 编排依赖度</div>  <div class="pr-mbar" role="img" aria-label="AI 编排依赖度 98%"><div class="pr-mfill" style="width:98%"></div><div class="pr-thumb" style="left:98%"></div></div>  <div class="pr-meter-lvl">极高（全流程 Agent 工程）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">底层硬件下探意愿</div>  <div class="pr-mbar" role="img" aria-label="底层硬件下探意愿 82%"><div class="pr-mfill" style="width:82%"></div><div class="pr-thumb" style="left:82%"></div></div>  <div class="pr-meter-lvl">高（主动读真机数据）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">传统文档依赖度</div>  <div class="pr-mbar" role="img" aria-label="传统文档依赖度 15%"><div class="pr-mfill" style="width:15%"></div><div class="pr-thumb" style="left:15%"></div></div>  <div class="pr-meter-lvl">极低（不看说明书·自建 Wiki）</div></div></div>
+          </div>
+
+          <div class="pr-cols">
+            <div class="pr-col-half pr-col-pain">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心卡点 <em>Frustration</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li is-pain"><span class="pr-sq sq-p1"></span><span><b>Agent 自身短板</b>：900K 自动压缩导致忘记题目；12 并发同改 <code>kernel.c</code> 触发 Git 锁死。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p2"></span><span><b>知识获取极低效</b>：官网 SPA 不可爬、历届 910C 冠军 PR 散落各仓未合入，被迫手工考古建 Wiki。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p3"></span><span><b>死板 Skill 过拟合</b>：过时/理想化规则束缚强模型，Codex 接调优 Skill 最高仅冲到 60%–70%。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p4"></span><span><b>缺乏真机观察入口</b>：MindStudio 仅可视化给人看、无法喂给 Agent，UB/L2 冲突只能靠自打探针摸。</span></div></div>
+              <div class="pr-need-note is-pain"><b>关键阻碍：</b>选手被迫把大量精力花在手搓 CLI、文件级 Git 与资料考古上，而非算子本身。</div>
+            </div>
+            <div class="pr-col-half pr-col-demand">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心诉求 <em>Needs</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li"><span class="pr-sq sq-1"></span><span><b>官方轻量 CLI（L2 工具底座）</b>：开环境、提交评测、采集与反汇编一键调用，让 100% Token 用于思考。</span></div><div class="pr-need-li"><span class="pr-sq sq-2"></span><span><b>按芯片型号索引的实战知识</b>：查 910C 即可获取经实测验证的标杆代码、Wiki 片段与避坑库。</span></div><div class="pr-need-li"><span class="pr-sq sq-3"></span><span><b>可信真机反馈与 KernelBench</b>：开放 AI 可读真机指标与官方微基准探针，用评测榜牵引生态优化。</span></div><div class="pr-need-li"><span class="pr-sq sq-4"></span><span><b>开放标准接口不强绑定</b>：允许外部最强基模（Gemini/Codex）即插即用，Skill 仅作可选剪枝参考。</span></div></div>
+              <div class="pr-need-note"><b>战略价值：</b>这批极客的“民间自救方案”，直接指明了 CANN AI 亲和底座（Tools + Resources）的演进蓝图。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="p05" class="slide is-persona-ref2">
+    <div class="head">
+      <div class="head-l">
+        <div class="brand"><span class="ttl">AI-Native 新手由 AI 带入门，极度依赖 0→1 闭环与稳定工具</span></div>
+        <div class="subttl">CANN 挑战赛场景 · 开发者画像 ③</div>
+      </div>
+      <div class="head-r">
+        <div class="section-tabs" aria-label="场景切换"><span class="active" data-go="p03">01 CANN 挑战赛场景（3类）</span><span class="" data-go="perf-01">02 精度与性能调优场景（4类）</span></div>
+        <div class="sub-tabs" aria-label="当前场景画像切换"><span class="" data-go="p03">① 古法老手</span><span class="" data-go="p04">② AI-Native 极客</span><span class="active" data-go="p05">③ AI-Native 新手</span></div>
+      </div>
+    </div>
+    <div class="body-area">
+      <div class="pr-wrap" style="--pr:#059669;--pr-rgb:5,150,105;--pr-soft:#34D399;--pr-deep:#065F46">
+        <div class="pr-watermark" aria-hidden="true"><span>AI-NATIVE NOVICE</span></div>
+
+        <div class="pr-left">
+          <div class="pr-hero-zone">
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p05-toy.png" alt="AI-Native 新手 / 浅用派" />
+            </div>
+            <div class="pr-float-pills"><span class="pr-pill sp-1">AI 生成初版</span><span class="pr-pill sp-2">接触 1–6 个月</span><span class="pr-pill sp-3">CANNBot</span><span class="pr-pill sp-4">对着代码学语法</span><span class="pr-pill sp-5">课程视频</span><span class="pr-pill sp-6">cann-learning-hub</span><span class="pr-pill sp-7">主战场 0→1 闭环</span><span class="pr-pill sp-8">910B 环境 / 坡度断层</span></div>
+          </div>
+
+          <div class="pr-id-patch">
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>AI-Native 新手 / 浅用派</span>
+            </div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>接触 CANN 1–6 个月 · 0 并行计算基础起步</span>
+            </div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>大二本科生、高校选修课/启发营学生、初入算子实习生（算子&CANNBot 01/02/04、受访选手 05）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-main">
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">我们什么都不知道就开打，完全是 AI-Native 一代……但<em class="pr-hl">第一课刚讲完简单算子，第二课直接跳到适配 DeepSeek 调参数</em>。<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow"><span class="pr-q-src">[AI录音笔 14:03; 12:00]</span></div>
+              </div>
+            </div>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × 工具</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">CANNBot + 课程视频 + 在线 Lab</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>AI 生成初版</b> · <b>对着代码学语法</b></span></div><div class="pr-coop-cell"><span class="pr-coop-k">依赖层级</span><span class="pr-coop-v"><b>L1 基础生态 0→1 闭环</b> + 脚手架</span></div>
+            </div>
+          </div>
+
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">成长路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">零基础由 AI 带入门、边干边学，极度依赖平滑 0→1 闭环</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">零基础直接开干</span></div>  <div class="pr-pdesc">不知 FP32/FP16 起步<br>不从头啃架构白皮书</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">优先试官方入门件</span></div>  <div class="pr-pdesc">试用 CANNBot / 课程视频<br>让 AI 生成初版再学语法</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">部署与坡度卡壳</span></div>  <div class="pr-pdesc">910B 环境坑 · 版本不齐<br>第二课骤跳 DeepSeek</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-amber">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">工具断流劝退</span></div>  <div class="pr-pdesc">CANNBot 写长文件<br>截断卡死 2–3 小时</div></div></div>
+          </div>
+
+          <div class="pr-meters-band">
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
+            </div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">并行计算与硬件基础</div>  <div class="pr-mbar" role="img" aria-label="并行计算与硬件基础 12%"><div class="pr-mfill" style="width:12%"></div><div class="pr-thumb" style="left:12%"></div></div>  <div class="pr-meter-lvl">极低（0 基础直接起步）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 编排依赖度</div>  <div class="pr-mbar" role="img" aria-label="AI 编排依赖度 92%"><div class="pr-mfill" style="width:92%"></div><div class="pr-thumb" style="left:92%"></div></div>  <div class="pr-meter-lvl">极高（完全由 AI 带入门）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">底层硬件下探意愿</div>  <div class="pr-mbar" role="img" aria-label="底层硬件下探意愿 18%"><div class="pr-mfill" style="width:18%"></div><div class="pr-thumb" style="left:18%"></div></div>  <div class="pr-meter-lvl">低（先求跑通看结果）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">入门教程与版本指引依赖</div>  <div class="pr-mbar" role="img" aria-label="入门教程与版本指引依赖 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（急需平滑阶梯）</div></div></div>
+          </div>
+
+          <div class="pr-cols">
+            <div class="pr-col-half pr-col-pain">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心卡点 <em>Frustration</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li is-pain"><span class="pr-sq sq-p1"></span><span><b>教程偏“使用者视角”</b>：只教点运行看输出，不讲代码组织与类结构，默认开发者已有 CUDA 基础。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p2"></span><span><b>环境与版本门槛高</b>：910B 后缀子型号暗坑多、框架前后端版本配套不醒目，常卡死一整晚。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p3"></span><span><b>课程坡度骤跳断层</b>：刚讲完 Hello World / 简单加法算子，第二课直接跳到适配 DeepSeek 调参。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p4"></span><span><b>入门 Agent 不稳定</b>：CANNBot 写长文件触发截断卡死 2–3 小时不恢复，新版先登录再建会话更繁琐。</span></div></div>
+              <div class="pr-need-note is-pain"><b>流失风险：</b>0→1 阶段如果前 2 小时跑不通闭环，学生与初级选手极易直接放弃 CANN 转回通用框架。</div>
+            </div>
+            <div class="pr-col-half pr-col-demand">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心诉求 <em>Needs</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li"><span class="pr-sq sq-1"></span><span><b>一键可上板运行的 0→1 闭环</b>：以加法算子等最小场景建“学练一体”闭环，当天即可看到真机正反馈。</span></div><div class="pr-need-li"><span class="pr-sq sq-2"></span><span><b>平滑课程坡度与版本矩阵</b>：补齐简单算子到复杂模型间的阶梯教程，并在官网置顶版本配套表。</span></div><div class="pr-need-li"><span class="pr-sq sq-3"></span><span><b>稳定不卡死的入门 Agent</b>：修复长文件截断断流，保留清晰可读的代码组织引导与逐行解释能力。</span></div><div class="pr-need-li"><span class="pr-sq sq-4"></span><span><b>AI 友好的错误提示与脚手架</b>：把 910B 子型号与编译报错翻译为可一键修复的清晰指引。</span></div></div>
+              <div class="pr-need-note"><b>基本盘意义：</b>先把 0→1 入门体验做稳、做顺，才能为高校普及与中后段进阶源源不断输送新开发者。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section id="perf-01" class="slide is-persona-ref2">
     <div class="head">
       <div class="head-l">
@@ -147,7 +423,8 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
         <div class="subttl">精度与性能场景 · 开发者画像 ①</div>
       </div>
       <div class="head-r">
-        <div class="section-tabs" aria-label="人物画像切换"><span class="active" data-go="perf-01">01 一线驻场交付专家</span><span class="" data-go="perf-02">02 万卡规模训练专家</span><span class="" data-go="perf-03">03 敏捷试错型支撑</span><span class="" data-go="perf-04">04 工具与 Skill 建设者</span></div>
+        <div class="section-tabs" aria-label="场景切换"><span class="" data-go="p03">01 CANN 挑战赛场景（3类）</span><span class="active" data-go="perf-01">02 精度与性能调优场景（4类）</span></div>
+        <div class="sub-tabs" aria-label="当前场景画像切换"><span class="active" data-go="perf-01">① 一线驻场交付</span><span class="" data-go="perf-02">② 万卡规模专家</span><span class="" data-go="perf-03">③ 敏捷试错支撑</span><span class="" data-go="perf-04">④ 工具与Skill建设</span></div>
       </div>
     </div>
     <div class="body-area">
@@ -207,7 +484,7 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
               <span class="pr-hl-title">特征刻度</span>
               <em class="pr-hl-sub">Profile</em>
             </div>
-            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">硬件与框架先验</div>  <div class="pr-eq-bar" role="img" aria-label="硬件与框架先验 80%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">高（靠经验先缩范围）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">通用 Agent 协同度</div>  <div class="pr-eq-bar" role="img" aria-label="通用 Agent 协同度 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（9/13 深度使用）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">NPU 亲和经验渴求</div>  <div class="pr-eq-bar" role="img" aria-label="NPU 亲和经验渴求 98%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（分块/内存/流水）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">跨栈对齐与交付压力</div>  <div class="pr-eq-bar" role="img" aria-label="跨栈对齐与交付压力 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（GPU↔NPU 达标）</div></div></div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">硬件与框架先验</div>  <div class="pr-mbar" role="img" aria-label="硬件与框架先验 80%"><div class="pr-mfill" style="width:80%"></div><div class="pr-thumb" style="left:80%"></div></div>  <div class="pr-meter-lvl">高（靠经验先缩范围）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">通用 Agent 协同度</div>  <div class="pr-mbar" role="img" aria-label="通用 Agent 协同度 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（9/13 深度使用）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">NPU 亲和经验渴求</div>  <div class="pr-mbar" role="img" aria-label="NPU 亲和经验渴求 98%"><div class="pr-mfill" style="width:98%"></div><div class="pr-thumb" style="left:98%"></div></div>  <div class="pr-meter-lvl">极高（分块/内存/流水）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">跨栈对齐与交付压力</div>  <div class="pr-mbar" role="img" aria-label="跨栈对齐与交付压力 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（GPU↔NPU 达标）</div></div></div>
           </div>
 
           <div class="pr-cols">
@@ -233,7 +510,8 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
         <div class="subttl">精度与性能场景 · 开发者画像 ②</div>
       </div>
       <div class="head-r">
-        <div class="section-tabs" aria-label="人物画像切换"><span class="" data-go="perf-01">01 一线驻场交付专家</span><span class="active" data-go="perf-02">02 万卡规模训练专家</span><span class="" data-go="perf-03">03 敏捷试错型支撑</span><span class="" data-go="perf-04">04 工具与 Skill 建设者</span></div>
+        <div class="section-tabs" aria-label="场景切换"><span class="" data-go="p03">01 CANN 挑战赛场景（3类）</span><span class="active" data-go="perf-01">02 精度与性能调优场景（4类）</span></div>
+        <div class="sub-tabs" aria-label="当前场景画像切换"><span class="" data-go="perf-01">① 一线驻场交付</span><span class="active" data-go="perf-02">② 万卡规模专家</span><span class="" data-go="perf-03">③ 敏捷试错支撑</span><span class="" data-go="perf-04">④ 工具与Skill建设</span></div>
       </div>
     </div>
     <div class="body-area">
@@ -293,7 +571,7 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
               <span class="pr-hl-title">特征刻度</span>
               <em class="pr-hl-sub">Profile</em>
             </div>
-            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">大规模集群直觉</div>  <div class="pr-eq-bar" role="img" aria-label="大规模集群直觉 98%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（万卡生产实战）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 工具定制力</div>  <div class="pr-eq-bar" role="img" aria-label="AI 工具定制力 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（让 AI 写离线脚本）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">重型采集容忍度</div>  <div class="pr-eq-bar" role="img" aria-label="重型采集容忍度 15%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">极低（拒绝高耗时 dump）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">独立离线可用诉求</div>  <div class="pr-eq-bar" role="img" aria-label="独立离线可用诉求 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（脱离 AI 也要能跑）</div></div></div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">大规模集群直觉</div>  <div class="pr-mbar" role="img" aria-label="大规模集群直觉 98%"><div class="pr-mfill" style="width:98%"></div><div class="pr-thumb" style="left:98%"></div></div>  <div class="pr-meter-lvl">极高（万卡生产实战）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 工具定制力</div>  <div class="pr-mbar" role="img" aria-label="AI 工具定制力 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（让 AI 写离线脚本）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">重型采集容忍度</div>  <div class="pr-mbar" role="img" aria-label="重型采集容忍度 15%"><div class="pr-mfill" style="width:15%"></div><div class="pr-thumb" style="left:15%"></div></div>  <div class="pr-meter-lvl">极低（拒绝高耗时 dump）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">独立离线可用诉求</div>  <div class="pr-mbar" role="img" aria-label="独立离线可用诉求 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（脱离 AI 也要能跑）</div></div></div>
           </div>
 
           <div class="pr-cols">
@@ -319,7 +597,8 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
         <div class="subttl">精度与性能场景 · 开发者画像 ③</div>
       </div>
       <div class="head-r">
-        <div class="section-tabs" aria-label="人物画像切换"><span class="" data-go="perf-01">01 一线驻场交付专家</span><span class="" data-go="perf-02">02 万卡规模训练专家</span><span class="active" data-go="perf-03">03 敏捷试错型支撑</span><span class="" data-go="perf-04">04 工具与 Skill 建设者</span></div>
+        <div class="section-tabs" aria-label="场景切换"><span class="" data-go="p03">01 CANN 挑战赛场景（3类）</span><span class="active" data-go="perf-01">02 精度与性能调优场景（4类）</span></div>
+        <div class="sub-tabs" aria-label="当前场景画像切换"><span class="" data-go="perf-01">① 一线驻场交付</span><span class="" data-go="perf-02">② 万卡规模专家</span><span class="active" data-go="perf-03">③ 敏捷试错支撑</span><span class="" data-go="perf-04">④ 工具与Skill建设</span></div>
       </div>
     </div>
     <div class="body-area">
@@ -379,7 +658,7 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
               <span class="pr-hl-title">特征刻度</span>
               <em class="pr-hl-sub">Profile</em>
             </div>
-            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">底层先验经验储备</div>  <div class="pr-eq-bar" role="img" aria-label="底层先验经验储备 38%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">中低（尚在积累期）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">Agent 建议依赖度</div>  <div class="pr-eq-bar" role="img" aria-label="Agent 建议依赖度 92%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（靠 AI 指明方向）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">试错闭环高频度</div>  <div class="pr-eq-bar" role="img" aria-label="试错闭环高频度 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（改→采→比→回退）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">任务账本与回退刚需</div>  <div class="pr-eq-bar" role="img" aria-label="任务账本与回退刚需 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（防遗忘防弄乱）</div></div></div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">底层先验经验储备</div>  <div class="pr-mbar" role="img" aria-label="底层先验经验储备 38%"><div class="pr-mfill" style="width:38%"></div><div class="pr-thumb" style="left:38%"></div></div>  <div class="pr-meter-lvl">中低（尚在积累期）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">Agent 建议依赖度</div>  <div class="pr-mbar" role="img" aria-label="Agent 建议依赖度 92%"><div class="pr-mfill" style="width:92%"></div><div class="pr-thumb" style="left:92%"></div></div>  <div class="pr-meter-lvl">极高（靠 AI 指明方向）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">试错闭环高频度</div>  <div class="pr-mbar" role="img" aria-label="试错闭环高频度 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（改→采→比→回退）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">任务账本与回退刚需</div>  <div class="pr-mbar" role="img" aria-label="任务账本与回退刚需 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（防遗忘防弄乱）</div></div></div>
           </div>
 
           <div class="pr-cols">
@@ -405,7 +684,8 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
         <div class="subttl">精度与性能场景 · 开发者画像 ④</div>
       </div>
       <div class="head-r">
-        <div class="section-tabs" aria-label="人物画像切换"><span class="" data-go="perf-01">01 一线驻场交付专家</span><span class="" data-go="perf-02">02 万卡规模训练专家</span><span class="" data-go="perf-03">03 敏捷试错型支撑</span><span class="active" data-go="perf-04">04 工具与 Skill 建设者</span></div>
+        <div class="section-tabs" aria-label="场景切换"><span class="" data-go="p03">01 CANN 挑战赛场景（3类）</span><span class="active" data-go="perf-01">02 精度与性能调优场景（4类）</span></div>
+        <div class="sub-tabs" aria-label="当前场景画像切换"><span class="" data-go="perf-01">① 一线驻场交付</span><span class="" data-go="perf-02">② 万卡规模专家</span><span class="" data-go="perf-03">③ 敏捷试错支撑</span><span class="active" data-go="perf-04">④ 工具与Skill建设</span></div>
       </div>
     </div>
     <div class="body-area">
@@ -465,7 +745,7 @@ body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS
               <span class="pr-hl-title">特征刻度</span>
               <em class="pr-hl-sub">Profile</em>
             </div>
-            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">工具链与规范掌控力</div>  <div class="pr-eq-bar" role="img" aria-label="工具链与规范掌控力 92%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（工厂研发与维护）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">输出一致性敏感度</div>  <div class="pr-eq-bar" role="img" aria-label="输出一致性敏感度 98%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（关乎客户信任）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">真实经验回流诉求</div>  <div class="pr-eq-bar" role="img" aria-label="真实经验回流诉求 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（耗时/效果内化）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">贡献流水线门禁需求</div>  <div class="pr-eq-bar" role="img" aria-label="贡献流水线门禁需求 85%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">高（分级脱敏与验真）</div></div></div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">工具链与规范掌控力</div>  <div class="pr-mbar" role="img" aria-label="工具链与规范掌控力 92%"><div class="pr-mfill" style="width:92%"></div><div class="pr-thumb" style="left:92%"></div></div>  <div class="pr-meter-lvl">极高（工厂研发与维护）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">输出一致性敏感度</div>  <div class="pr-mbar" role="img" aria-label="输出一致性敏感度 98%"><div class="pr-mfill" style="width:98%"></div><div class="pr-thumb" style="left:98%"></div></div>  <div class="pr-meter-lvl">极高（关乎客户信任）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">真实经验回流诉求</div>  <div class="pr-mbar" role="img" aria-label="真实经验回流诉求 95%"><div class="pr-mfill" style="width:95%"></div><div class="pr-thumb" style="left:95%"></div></div>  <div class="pr-meter-lvl">极高（耗时/效果内化）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">贡献流水线门禁需求</div>  <div class="pr-mbar" role="img" aria-label="贡献流水线门禁需求 85%"><div class="pr-mfill" style="width:85%"></div><div class="pr-thumb" style="left:85%"></div></div>  <div class="pr-meter-lvl">高（分级脱敏与验真）</div></div></div>
           </div>
 
           <div class="pr-cols">
@@ -491,6 +771,17 @@ document.addEventListener('click', e => {
   if (!t) return;
   const el = document.getElementById(t.dataset.go);
   if (el) el.scrollIntoView({behavior: 'smooth'});
+});
+document.addEventListener('keydown', e => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const mid = window.innerHeight * 0.5;
+  let cur = slides.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+  if (cur < 0) cur = 0;
+  if (['ArrowDown','ArrowRight','PageDown'].includes(e.key) && cur < slides.length - 1) {
+    e.preventDefault(); slides[cur + 1].scrollIntoView({behavior: 'smooth'});
+  } else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key) && cur > 0) {
+    e.preventDefault(); slides[cur - 1].scrollIntoView({behavior: 'smooth'});
+  }
 });
 </script>
 </body>

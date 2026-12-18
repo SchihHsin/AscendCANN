@@ -10048,3 +10048,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
   4. `perf-04` **工具与 Skill 建设者（工厂 / 底座派）**（深青）：聚焦 Skill 输出一致性、Profiling 结构资料分散、一线经验分级脱敏回流与小流水线验真门禁。
 - 人物位暂以已有潮玩 PNG 占位确保零断图；已附配套 4 套潮牌 3D 人物生图 Prompt 供用户生成后替换。
 - 验证：1440×900 桌面视口核验 `#perf-01` 与 `#perf-04`，4 页均严格适配 `900px` 无溢出、图片 HTTP 200、0 报错；并修复了协同横带省略号截断及深色路径卡加粗字对比度问题。
+
+### 2026-12-18（合并双场景 7 页画像至单页 + 特征刻度恢复经典滑块刻度条）
+
+- 按用户要求将 CANN 挑战赛（`P03 / P04 / P05`）与精度和性能调优场景（`perf-01 ~ perf-04`）共计 7 页画像合并进 `cann-perf-precision-personas.html`，右上角配置两级联动 Tab（一级切换场景、二级切换当前场景下的具体角色）。
+- 依领导反馈在 `cann-perf-precision-personas.html` 与 `cann-usability-v2-persona.html` 同步将「特征刻度 Profile」从 5 格能量块恢复为最初的**中线刻度 + 渐变细轨 + 白边发光圆点滑块**（保持左标题+右侧 4 列斜纹色带布局）。
