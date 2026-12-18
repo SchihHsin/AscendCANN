@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>研究收尾：分散知识与工具如何面向 Agent 多阶段多入口调用亲和</title>
+  <style>
+:root{
+  --fs-h1:clamp(19px,1.58vw,27px);
+  --fs-sm:clamp(11.5px,.82vw,13.5px);
+  --fs-xs:clamp(10px,.68vw,11.5px);
+  --paper:#E9EBEE;
+  --ink:#16191e; --ink-2:#525965; --ink-3:#868f9c;
+  --c-indigo:#4F46E5;
+  --g-ink:linear-gradient(140deg,#22262F,#14171C);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);
+  font-family:'HarmonyOS Sans SC','Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:100vw;height:100vh;padding:2.8vh 3vw 2.4vh;display:flex;flex-direction:column;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 480' preserveAspectRatio='none'%3E%3Cpath d='M0 320 C 380 250 760 330 1080 195 C 1280 140 1380 185 1440 130 L1440 480 L0 480 Z' fill='%237e8696' fill-opacity='0.07'/%3E%3Cpath d='M0 372 C 430 305 820 405 1180 245 C 1340 198 1402 240 1440 190 L1440 480 L0 480 Z' fill='%23949bab' fill-opacity='0.08'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(120,128,145,.05),transparent 50%);
+  background-position:bottom center,0 0;background-size:100% 50%,100% 100%;background-repeat:no-repeat,no-repeat}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5vw;flex:0 0 auto;margin-bottom:1.2vh}
+.head-l{display:flex;flex-direction:column-reverse;gap:.35vh;min-width:0}
+.ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.18;color:var(--ink)}
+.subttl{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2);display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;background:rgba(79,70,229,.11);color:var(--c-indigo)}
+.head-r{flex:0 0 auto}
+.badge-note{display:inline-flex;align-items:center;gap:6px;padding:.55vh 1vw;border-radius:999px;background:rgba(255,255,255,.78);
+  border:1px solid rgba(127,137,157,.24);font-size:var(--fs-xs);font-weight:700;color:var(--ink-2)}
+
+.canvas{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.canvas svg{width:100%;height:100%;max-height:100%;display:block}
+.glass-band{width:1544px;height:152px;background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 10px 28px -16px rgba(30,40,70,.16),inset 0 1px 0 rgba(255,255,255,.92)}
+  </style>
+</head>
+<body>
+<section class="slide">
+  <div class="head">
+    <div class="head-l">
+      <div class="ttl">研究收尾：分散知识与工具如何面向 Agent 多阶段、多入口调用亲和</div>
+      <div class="subttl">
+        <span class="chip">研究洞察收束</span>
+        <span>不建归一化平台、不强行统一流程 —— 承认计算 / 图灵 / 社区资产天然分散，聚焦“Agent 随时随地调得动、用得准”的亲和改造支点</span>
+      </div>
+    </div>
+    <div class="head-r">
+      <div class="badge-note">非归一化平台 · 协议/接口亲和视角</div>
+    </div>
+  </div>
+
+  <div class="canvas">
+    <svg viewBox="0 0 1584 710" xmlns="http://www.w3.org/2000/svg" font-family="'HarmonyOS Sans SC','Inter','Noto Sans SC',sans-serif">
+      <defs>
+        <filter id="ds" x="-6%" y="-8%" width="112%" height="122%">
+          <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E2846" flood-opacity="0.10"/>
+        </filter>
+        <linearGradient id="gConn1" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6366F1" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.22"/>
+        </linearGradient>
+        <linearGradient id="gConn2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0284C7" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#0D9488" stop-opacity="0.22"/>
+        </linearGradient>
+        <marker id="arDn" viewBox="0 0 10 10" refX="5" refY="7" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 0 L 5 10 L 9 0 z" fill="#4F46E5"/>
+        </marker>
+        <marker id="arDnTeal" viewBox="0 0 10 10" refX="5" refY="7" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 1 0 L 5 10 L 9 0 z" fill="#0D9488"/>
+        </marker>
+      </defs>
+
+      <!-- ===================================================================== -->
+      <!-- 第 1 层：多入口 × 多阶段按需切入（透白玻璃带）                          -->
+      <!-- ===================================================================== -->
+      <foreignObject x="20" y="10" width="1544" height="154" style="pointer-events:none">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="glass-band"></div>
+      </foreignObject>
+
+      <text x="46" y="39" fill="#4338CA" font-size="12" font-weight="800" letter-spacing="0.6">01 开发者与 Agent 的多入口 · 多阶段按需切入（可单点切入，不强制唯一串联流程）</text>
+
+      <!-- 左侧：开放多入口 -->
+      <g filter="url(#ds)">
+        <rect x="46" y="54" width="336" height="92" rx="16" fill="#181C24"/>
+      </g>
+      <text x="68" y="80" fill="#A5B4FC" font-size="11" font-weight="800">任意开发入口发起</text>
+      <rect x="66" y="92" width="112" height="36" rx="10" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.16)"/>
+      <text x="122" y="114" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">外部强基模</text>
+      <rect x="186" y="92" width="94" height="36" rx="10" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.16)"/>
+      <text x="233" y="114" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">IDE / 插件</text>
+      <rect x="288" y="92" width="76" height="36" rx="10" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.16)"/>
+      <text x="326" y="114" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">终端 CLI</text>
+
+      <!-- 横向分发虚线 -->
+      <path d="M 382 100 L 424 100" stroke="#6366F1" stroke-width="2.2" stroke-dasharray="5 4"/>
+
+      <!-- 右侧：5 个可独立切入的开发阶段 -->
+      <g>
+        <rect x="424" y="56" width="206" height="88" rx="14" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5"/>
+        <text x="527" y="84" text-anchor="middle" fill="#312E81" font-size="13.5" font-weight="800">起步理解阶段</text>
+        <text x="527" y="106" text-anchor="middle" fill="#4338CA" font-size="11">找环境配套 / 最小案例</text>
+        <text x="527" y="126" text-anchor="middle" fill="#64748B" font-size="10.5">卡死时查原因与替代路径</text>
+      </g>
+      <path d="M 632 100 L 652 100" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+      <g>
+        <rect x="654" y="56" width="206" height="88" rx="14" fill="#E6F4FE" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="757" y="84" text-anchor="middle" fill="#0C4A6E" font-size="13.5" font-weight="800">采集定位阶段</text>
+        <text x="757" y="106" text-anchor="middle" fill="#0369A1" font-size="11">慢卡 / 热点算子 / NaN 根因</text>
+        <text x="757" y="126" text-anchor="middle" fill="#64748B" font-size="10.5">数据采集与视图核查</text>
+      </g>
+      <path d="M 862 100 L 882 100" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+      <g>
+        <rect x="884" y="56" width="206" height="88" rx="14" fill="#FEF5DF" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="987" y="84" text-anchor="middle" fill="#78350F" font-size="13.5" font-weight="800">仿真预判阶段</text>
+        <text x="987" y="106" text-anchor="middle" fill="#B45309" font-size="11">内存 / 并行 / 算子收益预估</text>
+        <text x="987" y="126" text-anchor="middle" fill="#64748B" font-size="10.5">高成本前提前剪枝试错</text>
+      </g>
+      <path d="M 1092 100 L 1112 100" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+      <g>
+        <rect x="1114" y="56" width="206" height="88" rx="14" fill="#F3EEFF" stroke="#A78BFA" stroke-width="1.5"/>
+        <text x="1217" y="84" text-anchor="middle" fill="#4C1D95" font-size="13.5" font-weight="800">改码编译阶段</text>
+        <text x="1217" y="106" text-anchor="middle" fill="#6D28D9" font-size="11">单算子下探 / 训推跨层调整</text>
+        <text x="1217" y="126" text-anchor="middle" fill="#64748B" font-size="10.5">多候选并发隔离试探</text>
+      </g>
+      <path d="M 1322 100 L 1342 100" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+      <g>
+        <rect x="1344" y="56" width="202" height="88" rx="14" fill="#E4F8EF" stroke="#10B981" stroke-width="1.5"/>
+        <text x="1445" y="84" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="800">实测归档阶段</text>
+        <text x="1445" y="106" text-anchor="middle" fill="#047857" font-size="11">性能精度验收 / 现场保护</text>
+        <text x="1445" y="126" text-anchor="middle" fill="#64748B" font-size="10.5">经验与错例回流复用</text>
+      </g>
+
+      <!-- 竖向协议连接线（第 1 层 -> 第 2 层） -->
+      <line x1="527" y1="164" x2="527" y2="210" stroke="url(#gConn1)" stroke-width="3" marker-end="url(#arDn)"/>
+      <line x1="757" y1="164" x2="757" y2="210" stroke="url(#gConn1)" stroke-width="3" marker-end="url(#arDn)"/>
+      <line x1="987" y1="164" x2="987" y2="210" stroke="url(#gConn2)" stroke-width="3" marker-end="url(#arDnTeal)"/>
+      <line x1="1217" y1="164" x2="1217" y2="210" stroke="url(#gConn1)" stroke-width="3" marker-end="url(#arDn)"/>
+      <line x1="1445" y1="164" x2="1445" y2="210" stroke="url(#gConn2)" stroke-width="3" marker-end="url(#arDnTeal)"/>
+
+      <!-- ===================================================================== -->
+      <!-- 第 2 层：Agent 亲和调用接口/协议层（轻量连接机制，非黑盒中枢平台）        -->
+      <!-- ===================================================================== -->
+      <g filter="url(#ds)">
+        <rect x="20" y="216" width="1544" height="114" rx="20" fill="#181C24"/>
+      </g>
+      <text x="46" y="244" fill="#A5B4FC" font-size="12" font-weight="800" letter-spacing="0.6">02 AGENT 亲和调用方式（暴露轻量协议与接口，而非做一个大一统中枢平台）</text>
+
+      <!-- 5 枚轻量协议/机制胶囊 -->
+      <g>
+        <rect x="46" y="258" width="286" height="56" rx="13" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+        <circle cx="76" cy="286" r="15" fill="#7C3AED"/>
+        <svg x="68" y="278" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <text x="102" y="282" fill="#FFFFFF" font-size="12.5" font-weight="800">Rules · Skill 分层供给</text>
+        <text x="102" y="301" fill="#94A3B8" font-size="10.5">按任务状态按需加载，不堆全文</text>
+      </g>
+
+      <g>
+        <rect x="348" y="258" width="286" height="56" rx="13" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+        <circle cx="378" cy="286" r="15" fill="#4F46E5"/>
+        <svg x="370" y="278" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>
+        </svg>
+        <text x="404" y="282" fill="#FFFFFF" font-size="12.5" font-weight="800">MCP / 开放原子接口</text>
+        <text x="404" y="301" fill="#94A3B8" font-size="10.5">跨入口直接调用，统一输入输出契约</text>
+      </g>
+
+      <g>
+        <rect x="650" y="258" width="286" height="56" rx="13" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+        <circle cx="680" cy="286" r="15" fill="#0284C7"/>
+        <svg x="672" y="278" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>
+        </svg>
+        <text x="706" y="282" fill="#FFFFFF" font-size="12.5" font-weight="800">轻量 CLI · 机读摘要</text>
+        <text x="706" y="301" fill="#94A3B8" font-size="10.5">脚本可调、指标外露、免人工看大图</text>
+      </g>
+
+      <g>
+        <rect x="952" y="258" width="286" height="56" rx="13" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+        <circle cx="982" cy="286" r="15" fill="#0891B2"/>
+        <svg x="974" y="278" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <text x="1008" y="282" fill="#FFFFFF" font-size="12.5" font-weight="800">视图 ↔ Agent 双向桥</text>
+        <text x="1008" y="301" fill="#94A3B8" font-size="10.5">选区直接问 Agent，结论跳回源码</text>
+      </g>
+
+      <g>
+        <rect x="1254" y="258" width="284" height="56" rx="13" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)"/>
+        <circle cx="1284" cy="286" r="15" fill="#0D9488"/>
+        <svg x="1276" y="278" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>
+        </svg>
+        <text x="1310" y="282" fill="#FFFFFF" font-size="12.5" font-weight="800">Hook · 统一 Eval 判据</text>
+        <text x="1310" y="301" fill="#94A3B8" font-size="10.5">返回结构化成功信号与失败现场</text>
+      </g>
+
+      <!-- 竖向连接到第 3 层 -->
+      <line x1="205" y1="330" x2="205" y2="376" stroke="#6366F1" stroke-width="2.4" stroke-dasharray="5 4"/>
+      <line x1="595" y1="330" x2="595" y2="376" stroke="#0284C7" stroke-width="2.4" stroke-dasharray="5 4"/>
+      <line x1="985" y1="330" x2="985" y2="376" stroke="#D97706" stroke-width="2.4" stroke-dasharray="5 4"/>
+      <line x1="1375" y1="330" x2="1375" y2="376" stroke="#0D9488" stroke-width="2.4" stroke-dasharray="5 4"/>
+
+      <!-- ===================================================================== -->
+      <!-- 第 3 层：分散演进的知识与工具 —— 按资产属性看“如何变亲和”（不按部门）      -->
+      <!-- ===================================================================== -->
+      <rect x="20" y="382" width="1544" height="314" rx="22" fill="rgba(255,255,255,0.52)" stroke="#CBD5E1" stroke-dasharray="6 4"/>
+      <text x="46" y="410" fill="#16191E" font-size="12.5" font-weight="800">03 分散演进的知识与工具资产（按功能属性独立演进 · 计算 / 图灵 / 社区各司其职）：面向 Agent 的亲和改造支点</text>
+
+      <!-- 4 根按属性划分的亲和支点柱（无部门列表，只聚焦研究洞察出的亲和改造点） -->
+      <!-- 柱 1：知识与经验资产 -->
+      <g filter="url(#ds)">
+        <rect x="46" y="430" width="356" height="244" rx="16" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.4"/>
+      </g>
+      <rect x="46" y="430" width="356" height="44" rx="16" fill="#F3EEFF"/>
+      <rect x="46" y="458" width="356" height="16" fill="#F3EEFF"/>
+      <circle cx="76" cy="452" r="13" fill="#6D28D9"/>
+      <text x="76" y="456" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">知</text>
+      <text x="98" y="457" fill="#4C1D95" font-size="14" font-weight="800">知识与经验类资产</text>
+      <text x="68" y="496" fill="#64748B" font-size="11">文档 / 社区样例 / 错例与 PR 经验</text>
+
+      <rect x="64" y="514" width="320" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="78" y="534" fill="#4C1D95" font-size="12" font-weight="800">1. 最小检索单元 + 边界元数据</text>
+      <text x="78" y="550" fill="#475569" font-size="10.8">绑定 CANN / 硬件 / 框架适用与失效版本</text>
+
+      <rect x="64" y="568" width="320" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="78" y="588" fill="#4C1D95" font-size="12" font-weight="800">2. 起步靠最小可运行样例，卡死靠错例</text>
+      <text x="78" y="604" fill="#475569" font-size="10.8">不铺长篇概念，直接给命令、预期输出与修复链</text>
+
+      <rect x="64" y="622" width="320" height="36" rx="10" fill="#F5F3FF"/>
+      <text x="78" y="644" fill="#6D28D9" font-size="11" font-weight="700">研究痛点回应：解决多入口拼接查找与版本错配</text>
+
+      <!-- 柱 2：观测与定位工具 -->
+      <g filter="url(#ds)">
+        <rect x="424" y="430" width="356" height="244" rx="16" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.4"/>
+      </g>
+      <rect x="424" y="430" width="356" height="44" rx="16" fill="#E6F4FE"/>
+      <rect x="424" y="458" width="356" height="16" fill="#E6F4FE"/>
+      <circle cx="454" cy="452" r="13" fill="#0284C7"/>
+      <text x="454" y="456" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">测</text>
+      <text x="476" y="457" fill="#0C4A6E" font-size="14" font-weight="800">观测与定位类工具</text>
+      <text x="446" y="496" fill="#64748B" font-size="11">性能采集 / 精度对齐 / 可视化分析</text>
+
+      <rect x="442" y="514" width="320" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="456" y="534" fill="#0369A1" font-size="12" font-weight="800">1. 轻量化 CLI + 结构化指标外露</text>
+      <text x="456" y="550" fill="#475569" font-size="10.8">直接输出慢卡/热点/NaN 摘要给 Agent，无需截全图</text>
+
+      <rect x="442" y="568" width="320" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="456" y="588" fill="#0369A1" font-size="12" font-weight="800">2. 图形视图与代码/Agent 双向跳转</text>
+      <text x="456" y="604" fill="#475569" font-size="10.8">人看图选区触发分析，Agent 结论回跳定位点</text>
+
+      <rect x="442" y="622" width="320" height="36" rx="10" fill="#F0F9FF"/>
+      <text x="456" y="644" fill="#0284C7" font-size="11" font-weight="700">研究痛点回应：让定位工具可被 Agent 直接驱动</text>
+
+      <!-- 柱 3：仿真与底层执行底座 -->
+      <g filter="url(#ds)">
+        <rect x="802" y="430" width="356" height="244" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+      </g>
+      <rect x="802" y="430" width="356" height="44" rx="16" fill="#FEF5DF"/>
+      <rect x="802" y="458" width="356" height="16" fill="#FEF5DF"/>
+      <circle cx="832" cy="452" r="13" fill="#D97706"/>
+      <text x="832" y="456" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">算</text>
+      <text x="854" y="457" fill="#78350F" font-size="14" font-weight="800">仿真与编程执行底座</text>
+      <text x="824" y="496" fill="#64748B" font-size="11">仿真建模 / 单算子与训推编程栈</text>
+
+      <rect x="820" y="514" width="320" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="834" y="534" fill="#B45309" font-size="12" font-weight="800">1. 前置仿真可调用（低成本先剪枝）</text>
+      <text x="834" y="550" fill="#475569" font-size="10.8">Agent 在上大集群前先用仿真接口评估收益与风险</text>
+
+      <rect x="820" y="568" width="320" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="834" y="588" fill="#B45309" font-size="12" font-weight="800">2. 底层硬件约束与源码/反汇编透明</text>
+      <text x="834" y="604" fill="#475569" font-size="10.8">不掩盖技术路线差异，把约束清晰暴露给 Agent</text>
+
+      <rect x="820" y="622" width="320" height="36" rx="10" fill="#FFFBEB"/>
+      <text x="834" y="644" fill="#B45309" font-size="11" font-weight="700">研究痛点回应：减少强基模凭空幻觉与盲目试错</text>
+
+      <!-- 柱 4：评测与闭环回流 -->
+      <g filter="url(#ds)">
+        <rect x="1180" y="430" width="358" height="244" rx="16" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.4"/>
+      </g>
+      <rect x="1180" y="430" width="358" height="44" rx="16" fill="#E4F8EF"/>
+      <rect x="1180" y="458" width="358" height="16" fill="#E4F8EF"/>
+      <circle cx="1210" cy="452" r="13" fill="#0D9488"/>
+      <text x="1210" y="456" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">评</text>
+      <text x="1232" y="457" fill="#065F46" font-size="14" font-weight="800">评测与经验回流机制</text>
+      <text x="1202" y="496" fill="#64748B" font-size="11">自动化验收 / 现场归档 / 基准沉淀</text>
+
+      <rect x="1198" y="514" width="322" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="1212" y="534" fill="#0F766E" font-size="12" font-weight="800">1. 统一可机读判据（答案 ≠ 完成）</text>
+      <text x="1212" y="550" fill="#475569" font-size="10.8">返回精确通过/失败/精度误差码，驱动自动迭代</text>
+
+      <rect x="1198" y="568" width="322" height="44" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="1212" y="588" fill="#0F766E" font-size="12" font-weight="800">2. 失败现场保护 + 优胜经验反哺</text>
+      <text x="1212" y="604" fill="#475569" font-size="10.8">Hook 留存错例与环境指纹，回流公共 Skill</text>
+
+      <rect x="1198" y="622" width="322" height="36" rx="10" fill="#ECFDF5"/>
+      <text x="1212" y="644" fill="#047857" font-size="11" font-weight="700">研究痛点回应：让分散试错转化为可复用资产</text>
+    </svg>
+  </div>
+</section>
+</body>
+</html>
