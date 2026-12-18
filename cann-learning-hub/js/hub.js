@@ -732,7 +732,7 @@
       extAttrs(C.discussions || D.links.discussions) + ">前往 Discussions " + icon("arrow-up-right", 14) + "</a>" +
       '<a class="text-link" href="' + esc(safeUrl(C.community)) + '"' + extAttrs(C.community) + ">了解社区行为准则与 CLA →</a></div></div>" +
       '<div class="community-art">' +
-      '<img src="assets/hub/community-art.webp" alt="社区成员一起查看 CANN 贡献指南与使用教程" loading="lazy" width="1200" height="499">' +
+      '<img src="assets/hub/community-art.webp?v=2" alt="社区成员一起查看 CANN 贡献指南与使用教程" loading="lazy" width="1200" height="499">' +
       "</div></div>" +
       '<div class="community-channels">' + channelHtml + "</div></section>" +
       '<section class="contribute-participate" aria-labelledby="participateTitle">' +

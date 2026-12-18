@@ -19,6 +19,10 @@
 
 对应覆盖层在 `css/hub.css` 末尾的 “Type scale referenced from https://gitcode.com/cann”。
 
+## 图像清晰度
+
+插画类背景直接使用设计原始切片，保留至少 2× 的像素密度；交流论坛插画从设计稿 3× 导出中裁切（1818×756），不再二次缩小。`css/hub.css` 与 `js/hub.js` 中的图片引用带 `?v=2`，用于刷新旧缓存。除非有明确性能要求，不要在压缩脚本里把 `assets/hub/` 的插画缩到 2000px 以下。
+
 ## 内容如何自动同步
 
 `scripts/sync_content.py` 是唯一的数据入口，只有标准库依赖。它读取源仓库的：

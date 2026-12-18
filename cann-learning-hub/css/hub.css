@@ -213,7 +213,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
     radial-gradient(ellipse 55% 75% at 51% 22%, rgba(122, 152, 255, 0.22), transparent 68%),
     radial-gradient(ellipse 34% 64% at 15% 20%, rgba(255, 227, 184, 0.42), transparent 76%),
     radial-gradient(ellipse 33% 60% at 91% 14%, rgba(189, 225, 255, 0.42), transparent 72%),
-    url("../assets/hub/hero-bg.webp");
+    url("../assets/hub/hero-bg.webp?v=2");
   background-position: center top;
   background-size: auto, auto, auto, cover;
   background-repeat: no-repeat;
@@ -280,7 +280,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius);
-  background: #fff url("../assets/hub/feature-bg.webp") right center / cover no-repeat;
+  background: #fff url("../assets/hub/feature-bg.webp?v=2") right center / cover no-repeat;
   box-shadow: var(--shadow-sm);
 }
 .feature-card::before {
@@ -368,7 +368,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   padding: 24px 28px 24px 0;
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius);
-  background: #f8f9ff url("../assets/hub/scenario-bg.webp") center / 100% 100% no-repeat;
+  background: #f8f9ff url("../assets/hub/scenario-bg.webp?v=2") center / 100% 100% no-repeat;
   box-shadow: var(--shadow-sm);
 }
 .scenarios-intro { display: flex; flex-direction: column; align-items: flex-start; padding: 100px 20px 16px 64px; }
@@ -428,12 +428,12 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .teach-tile .role-tag { display: inline-flex; align-items: center; height: 22px; margin-top: auto; padding: 0 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.68); color: var(--role-color, #0191ff); font-size: 12px; font-weight: 500; line-height: 22px; }
 .teach-tile .tile-arrow { position: absolute; right: 22px; top: 23px; opacity: 0.45; color: #666; transition: opacity 0.18s ease, transform 0.18s ease; }
 .teach-tile:hover .tile-arrow { opacity: 1; transform: translate(2px, -2px); }
-.teach-bg-1 { background-image: url("../assets/hub/teaching-1.webp"); }
-.teach-bg-2 { background-image: url("../assets/hub/teaching-2.webp"); }
-.teach-bg-3 { background-image: url("../assets/hub/teaching-3.webp"); }
-.teach-bg-4 { background-image: url("../assets/hub/teaching-4.webp"); }
-.teach-bg-5 { background-image: url("../assets/hub/teaching-5.webp"); }
-.teach-bg-6 { background-image: url("../assets/hub/teaching-6.webp"); }
+.teach-bg-1 { background-image: url("../assets/hub/teaching-1.webp?v=2"); }
+.teach-bg-2 { background-image: url("../assets/hub/teaching-2.webp?v=2"); }
+.teach-bg-3 { background-image: url("../assets/hub/teaching-3.webp?v=2"); }
+.teach-bg-4 { background-image: url("../assets/hub/teaching-4.webp?v=2"); }
+.teach-bg-5 { background-image: url("../assets/hub/teaching-5.webp?v=2"); }
+.teach-bg-6 { background-image: url("../assets/hub/teaching-6.webp?v=2"); }
 .section-foot-link { margin-top: 24px; text-align: center; }
 .section-foot-link a, .section-foot-link button { display: inline-flex; align-items: center; gap: 4px; border: 0; padding: 4px 8px; background: transparent; color: var(--blue); font-size: 16px; line-height: 24px; }
 .section-foot-link a:hover, .section-foot-link button:hover { color: #004cde; text-decoration: underline; text-underline-offset: 3px; }
@@ -444,7 +444,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   padding: 24px 26px 24px;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius);
-  background: #f9faff url("../assets/hub/knowledge-bg.webp") center / cover no-repeat;
+  background: #f9faff url("../assets/hub/knowledge-bg.webp?v=2") center / cover no-repeat;
   box-shadow: var(--shadow-sm);
 }
 .km-grid { display: grid; grid-template-columns: 142px repeat(3, minmax(0, 1fr)); gap: 10px 14px; align-items: stretch; }
@@ -537,9 +537,9 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .related-card .related-link { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 14px; color: var(--blue); font-size: 14px; line-height: 22px; }
 .related-card .related-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .related-card .related-meta { position: absolute; top: 24px; right: 24px; z-index: 1; color: var(--text-2); font-size: 12px; }
-.related-card.research { background-image: url("../assets/hub/research-bg.webp"); }
-.related-card.contribute { background-image: url("../assets/hub/contribute-bg.webp"); }
-.related-card.skill { background-image: url("../assets/hub/model-training-bg.webp"); }
+.related-card.research { background-image: url("../assets/hub/research-bg.webp?v=2"); }
+.related-card.contribute { background-image: url("../assets/hub/contribute-bg.webp?v=2"); }
+.related-card.skill { background-image: url("../assets/hub/model-training-bg.webp?v=2"); }
 
 /* ------------------------------------------------------------------ */
 /* Learn view                                                          */
@@ -560,7 +560,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   display: flex; flex-direction: column; align-items: flex-start;
   padding: 40px 38px 38px;
   overflow: hidden;
-  background: #fff4f2 url("../assets/hub/feature-bg.webp") right center / 100% auto no-repeat;
+  background: #fff4f2 url("../assets/hub/feature-bg.webp?v=2") right center / 100% auto no-repeat;
 }
 .learn-hero-main::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.22) 47%, rgba(255, 255, 255, 0) 82%); }
 .learn-hero-main > * { position: relative; z-index: 1; }
@@ -666,8 +666,8 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .training-label::before { content: ""; width: 30px; height: 2px; margin-bottom: 12px; background: currentColor; opacity: 0.6; }
 .training-label h3 { margin: 0; font-size: 32px; font-weight: 500; line-height: 1.45; letter-spacing: -0.4px; }
 .training-label p { margin: 8px 0 0; color: var(--text-2); font-size: 13px; line-height: 21px; }
-.training-label.tone-warm { background-image: url("../assets/hub/teaching-2.webp"); color: #714a1e; }
-.training-label.tone-blue { background-image: url("../assets/hub/teaching-1.webp"); color: #143f70; }
+.training-label.tone-warm { background-image: url("../assets/hub/teaching-2.webp?v=2"); color: #714a1e; }
+.training-label.tone-blue { background-image: url("../assets/hub/teaching-1.webp?v=2"); color: #143f70; }
 .training-body { display: grid; grid-template-columns: repeat(var(--plan-count, 3), minmax(0, 1fr)); gap: 16px; padding: 24px 24px 22px; background: rgba(255, 255, 255, 0.7); }
 .plan-card { display: flex; flex-direction: column; min-width: 0; padding: 0 0 0 18px; border-left: 1px solid var(--line-soft); }
 .plan-card:first-child { padding-left: 0; border-left: 0; }
@@ -797,7 +797,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   min-height: 252px;
   padding: 0 48px;
   overflow: hidden;
-  background: #f8f5ff url("../assets/hub/contribute-bg.webp") center / cover no-repeat;
+  background: #f8f5ff url("../assets/hub/contribute-bg.webp?v=2") center / cover no-repeat;
 }
 .community-top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.52) 46%, rgba(255, 255, 255, 0.08) 100%); }
 .community-top > * { position: relative; z-index: 1; }
@@ -844,8 +844,8 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .contribute-resource:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .contribute-resource::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,255,255,.68) 50%, rgba(255,255,255,.06)); }
 .contribute-resource > * { position: relative; z-index: 1; }
-.contribute-resource.tech { background-image: url("../assets/hub/tech-bg.webp"); }
-.contribute-resource.ask { background-image: url("../assets/hub/ask-bg.webp"); }
+.contribute-resource.tech { background-image: url("../assets/hub/tech-bg.webp?v=2"); }
+.contribute-resource.ask { background-image: url("../assets/hub/ask-bg.webp?v=2"); }
 .contribute-resource h3 { margin: 0; font-size: 24px; font-weight: 600; line-height: 36px; }
 .contribute-resource p { max-width: 55%; margin: 6px 0 0; color: var(--text-2); font-size: 14px; line-height: 22px; }
 .contribute-resource .resource-link { margin-top: auto; padding-top: 14px; color: var(--blue); font-size: 14px; line-height: 22px; }
