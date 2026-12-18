@@ -9963,6 +9963,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 依用户最终选定的**方式 2**重构 `cann-bridge-architecture.html` 第 1 页（`#s0a`）9 个断点节点的痛点展现：节点内收紧为仅放 2 枚行为胶囊（`height=162`），痛点改为**压在节点底边框上的深红实心白边胶囊（`#E11D48` + 白色 Lucide `alert-triangle` 图标 + 白字加粗）**，并同步对齐前两列紫色继承虚线起点至挂牌下缘（`y=300`）。
 - 依用户选定的**选项 3**将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）主标题精简为「**研究逻辑串联：从「CANN 挑战赛」到「万卡精度与性能」**」，移除残留的「外部 Harness 的断点演进」字样。
 - 依用户审阅截图反馈，将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）压在 9 个节点底边框上的痛点挂牌胶囊由高饱和深红（`#E11D48`）柔化为最开始的淡淡玫瑰红（`#FFE4E6` 底 + `#FDA4AF` 细描边 + `#E11D48` ⚠ 图标 + `#BE123C` 文字），不再喧宾夺主。
+- 核对 `cann-usability-v2-before.html` 选手原声后，按用户确认将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）研究一（CANN 挑战赛）第 3 阶段节点严格校准为挑战赛原话表达：「**算子 Profiling 与打探针**」（`MindStudio 客户端看 Profiling`、`自己打探针摸架构与微基准`、痛点 `指标锁在客户端，人肉截图喂 AI`），避免与研究二（万卡精度性能）混淆。
 
 ### 2026-12-17（用户画像人物上下距题目/卡片精确等距微调）
 
@@ -10074,3 +10075,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-18（双场景 7 页画像配色去重，七人七色）
 
 - 依用户反馈“两个绿、两个紫”，调整 `cann-perf-precision-personas.html` 七页主色调为完全互不重复的 7 色谱：`p03` 钴蓝 `#2563EB`、`p04` 亮紫 `#7C3AED`、`p05` 翠绿 `#16A34A`、`perf-01` 珊瑚橙 `#EA580C`、`perf-02` 钢青灰 `#334155`、`perf-03` 琥珀金 `#D97706`、`perf-04` 湖蓝青 `#0891B2`。
+
+### 2026-12-18（消除 perf-01 与 perf-03 双橙撞色）
+
+- 将 `cann-perf-precision-personas.html` 中 `perf-01` 调整为玫红粉 `#DB2777`、`perf-03` 调整为暖金黄 `#CA8A04`，实现七页完全跨色相区分（钴蓝 · 亮紫 · 翠绿 · 玫红 · 钢青灰 · 暖金黄 · 湖蓝青）。
