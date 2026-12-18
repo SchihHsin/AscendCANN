@@ -210,12 +210,24 @@ svg.scope-industrial .flow-deco.dim-i{opacity:.14}
       <svg x="460" y="290" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
       <text x="480" y="301" fill="#BE123C" font-size="11" font-weight="800">缺版本强边界元数据</text>
 
-      <!-- 上泳道轻量过站 3、4 -->
-      <rect x="670" y="182" width="198" height="92" rx="13" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="5 4"/>
-      <text x="769" y="218" text-anchor="middle" fill="#475569" font-size="12" font-weight="800">算子微基准定位</text>
-      <rect x="690" y="232" width="158" height="24" rx="12" fill="#E2E8F0" fill-opacity="0.75"/>
-      <text x="769" y="248" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">单卡算子耗时与指令开销</text>
+      <!-- 上泳道块 3（阶段 3：采集瓶颈定位 —— CANN 挑战赛同样需要算子采集与瓶颈定位） -->
+      <g filter="url(#ds0a)">
+        <rect x="670" y="122" width="198" height="212" rx="15" fill="#E6F4FE" stroke="#38BDF8" stroke-width="1.8"/>
+      </g>
+      <circle cx="696" cy="150" r="14" fill="#0284C7"/>
+      <svg x="689" y="143" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      <text x="718" y="155" fill="#0C4A6E" font-size="13" font-weight="800">算子采集与瓶颈定位</text>
+      <rect x="680" y="180" width="178" height="38" rx="19" fill="#0284C7" fill-opacity="0.10" stroke="#0284C7" stroke-opacity="0.26"/>
+      <text x="769" y="203" text-anchor="middle" fill="#0369A1" font-size="10.5" font-weight="700">msProf / 算子探针微基准</text>
+      <rect x="680" y="226" width="178" height="38" rx="19" fill="#0284C7" fill-opacity="0.10" stroke="#0284C7" stroke-opacity="0.26"/>
+      <text x="769" y="249" text-anchor="middle" fill="#0369A1" font-size="10.5" font-weight="700">流水线热点与指令耗时分析</text>
+      <line x1="686" y1="276" x2="852" y2="276" stroke="#E11D48" stroke-opacity="0.18" stroke-width="1"/>
+      <svg x="686" y="290" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+      <text x="706" y="301" fill="#BE123C" font-size="11" font-weight="800">算子指标未轻量 CLI 外露</text>
 
+      <!-- 上泳道轻量过站 4（直接试探，免重仿真） -->
       <rect x="896" y="182" width="198" height="92" rx="13" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="5 4"/>
       <text x="995" y="218" text-anchor="middle" fill="#475569" font-size="12" font-weight="800">直接并发试探改码</text>
       <rect x="916" y="232" width="158" height="24" rx="12" fill="#E2E8F0" fill-opacity="0.75"/>

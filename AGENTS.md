@@ -9959,6 +9959,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 依用户审阅确认，移除 `cann-bridge-architecture.html` 第 1 页（`#s0a`）6 条冗余的灰色纵向阶段引导虚线，让布局本身承担列对齐，只保留有明确语义的横向旅程箭头与前两列紫色继承箭头。
 - 依用户选定的**方式 3**优化 `cann-bridge-architecture.html` 第 1 页（`#s0a`）痛点表达与色彩规范：① 去掉 8 个断点节点底部的红底矩形框及 `痛点：/新增：` 文字前缀，改为极细分割线 + 与句意匹配的红色 Lucide 线性图标（`unplug`、`git-branch`、`eye-off`、`scale`、`arrow-left-right`、`scissors`、`git-compare`、`history`）+ 红色加粗痛点句；② 将下泳道第 4 块「跑飞 NaN 与现场易丢失」由红色系改为青碧翡翠色系（`#E4F8EF` / `#0D9488`），使整张图红色仅专用于痛点标识。
 - 依用户要求将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）8 个断点节点内的 16 个小文字卡片由小圆角（`rx="9"`）统一改为大圆角胶囊形式（`height="38" rx="19"`），视觉更柔和一致。
+- 依用户“采集瓶颈定位 CANN 挑战赛也有”的业务纠偏，将 `cann-bridge-architecture.html` 第 1 页（`#s0a`）研究一（CANN 挑战赛）第 3 阶段由虚线过站升级为天蓝实心断点块「**算子采集与瓶颈定位**」（`msProf / 算子探针微基准`、`流水线热点与指令耗时分析`、痛点 `算子指标未轻量 CLI 外露`），与下方研究二的「探针缺 CLI & 图码割裂」形成清晰递进，仅保留第 4 阶段（方案规划预判）为单卡轻量过站。
 
 ### 2026-12-17（用户画像人物上下距题目/卡片精确等距微调）
 
