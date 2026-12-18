@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>精度与性能场景用户研究 · 4 类核心开发者画像</title>
+  <style>
+:root{
+  --fs-h1:clamp(20px,1.65vw,28px);
+  --fs-sm:clamp(12px,.82vw,14px);
+  --fs-xs:clamp(10px,.66vw,11.5px);
+  --ink:#16191e; --ink-2:#525965; --ink-3:#868f9c;
+  --g-ink:linear-gradient(140deg,#22262F,#14171C);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;overflow-x:hidden;background:#fff}
+body{width:100%;margin:0;background:#fff;color:var(--ink);font-family:'HarmonyOS Sans SC','Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+#deck{position:relative;width:100vw;display:block}
+.slide{position:relative;width:100vw;height:100vh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:#fff}
+.slide.is-persona-ref2{padding:2.8vh 3.6vw 4.2vh;isolation:isolate}
+
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5vw;flex:0 0 auto;margin-bottom:1.1vh;position:relative;z-index:4}
+.head-l{display:flex;flex-direction:column-reverse;gap:.45vh;min-width:0}
+.brand .ttl{font-weight:800;font-size:var(--fs-h1);letter-spacing:-.015em;line-height:1.22;color:var(--ink)}
+.subttl{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2)}
+.head-r{display:flex;align-items:center;flex:0 0 auto;margin-left:auto}
+.section-tabs{display:flex;align-items:center;gap:4px;padding:.38vh .42vw;border:1px solid rgba(127,137,157,.2);border-radius:999px;background:rgba(248,250,252,.9)}
+.section-tabs span{padding:.38vh .65vw;border-radius:999px;font:600 var(--fs-xs)/1.2 'HarmonyOS Sans SC','Noto Sans SC',sans-serif;color:var(--ink-3);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.section-tabs span:not(.active):hover{background:rgba(15,23,42,.06);color:var(--ink)}
+.section-tabs span.active{background:var(--g-ink);color:#fff;box-shadow:0 3px 10px -6px rgba(20,25,35,.5)}
+
+.body-area{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:3}
+
+.pr-wrap{--pr:#2563EB;--pr-rgb:37,99,235;--pr-soft:#60A5FA;--pr-deep:#1E3A8A;position:relative;flex:0 0 auto;margin:auto 0;min-width:0;display:grid;grid-template-columns:26% 1fr;gap:3vw;align-items:stretch}
+.pr-watermark{position:absolute;top:-1.5vh;left:-2vw;right:-2vw;z-index:0;pointer-events:none;overflow:hidden;display:flex;justify-content:center;user-select:none}
+.pr-watermark span{font-family:'Inter','HarmonyOS Sans SC',sans-serif;font-size:clamp(84px,8.5vw,132px);font-weight:900;letter-spacing:.04em;line-height:.92;color:rgba(var(--pr-rgb),.046);white-space:nowrap}
+
+.pr-left{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;min-width:0}
+.pr-hero-zone{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:1.5vh 0}
+.pr-toy-stage{position:relative;z-index:3;height:100%;width:78%;display:flex;align-items:center;justify-content:center}
+.pr-toy-glow{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);width:68%;height:20px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(var(--pr-rgb),.22) 0%,rgba(var(--pr-rgb),0) 72%);filter:blur(5px)}
+.pr-toy-img{position:relative;z-index:2;max-height:51vh;max-width:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 20px rgba(var(--pr-rgb),.18));transform:translateY(-10px)}
+
+.pr-float-pills{position:absolute;inset:0;z-index:4;pointer-events:none}
+.pr-pill{position:absolute;display:inline-flex;align-items:center;gap:5px;padding:.38vh .72vw;border-radius:999px;background:var(--pr);color:#fff;font-size:clamp(9.4px,.68vw,11.2px);font-weight:700;letter-spacing:.01em;box-shadow:0 7px 18px -6px rgba(var(--pr-rgb),.36);white-space:nowrap}
+.pr-pill.sp-1{right:1vw;top:2%;transform:rotate(5.5deg);padding:.48vh .9vw;font-size:clamp(10.8px,.78vw,12.8px);font-weight:800;background:var(--pr)}
+.pr-pill.sp-2{left:-.8vw;top:9%;transform:rotate(-8.5deg);border-radius:6px;padding:.42vh .75vw;background:rgba(255,255,255,.94);color:var(--pr-deep);border:1.5px solid rgba(var(--pr-rgb),.42);box-shadow:0 8px 18px -8px rgba(var(--pr-rgb),.26);backdrop-filter:blur(8px)}
+.pr-pill.sp-2::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--pr);opacity:.75}
+.pr-pill.sp-3{right:-1.3vw;top:12.5%;transform:rotate(-4.5deg);border-radius:6px;font-family:'JetBrains Mono','HarmonyOS Sans SC',monospace;font-size:clamp(9px,.64vw,10.6px);background:rgba(255,255,255,.9);color:var(--pr-deep);border:1.5px dashed rgba(var(--pr-rgb),.5);box-shadow:0 6px 14px -8px rgba(var(--pr-rgb),.2)}
+.pr-pill.sp-4{left:-1.1vw;top:39%;z-index:1;transform:rotate(-5.5deg);padding:.46vh .85vw;font-size:clamp(10.4px,.75vw,12.2px);background:rgba(var(--pr-rgb),.14);color:var(--pr-deep);border:1px solid rgba(var(--pr-rgb),.22);box-shadow:none}
+.pr-pill.sp-5{right:-1.1vw;top:47%;transform:rotate(4deg);border-radius:6px;background:rgba(253,238,108,.95);color:#1e293b;border:1px solid rgba(202,138,4,.32);box-shadow:0 7px 16px -8px rgba(180,83,9,.28)}
+.pr-pill.sp-6{left:.6vw;top:50%;transform:rotate(6deg);background:var(--pr-deep);color:#fff;font-size:clamp(9.2px,.66vw,10.8px)}
+.pr-pill.sp-7{right:-1.3vw;top:62%;transform:rotate(-3.5deg);padding:.45vh .82vw;font-size:clamp(9.8px,.72vw,11.8px);background:linear-gradient(135deg,var(--pr),var(--pr-soft))}
+.pr-pill.sp-8{left:.2vw;top:79%;transform:rotate(-4deg);border-radius:5px;font-family:'JetBrains Mono','HarmonyOS Sans SC',monospace;font-size:clamp(9px,.64vw,10.5px);background:rgba(255,255,255,.92);color:#334155;border:1.5px dashed rgba(var(--pr-rgb),.45);box-shadow:0 6px 14px -8px rgba(15,23,42,.18)}
+.pr-pill.sp-9{right:-.4vw;top:77%;transform:rotate(7deg);border-radius:6px;font-family:'JetBrains Mono','HarmonyOS Sans SC',monospace;font-size:clamp(9px,.64vw,10.6px);background:var(--pr-deep);color:#fff}
+.pr-pill.sp-9::before{content:"";width:4.5px;height:4.5px;border-radius:50%;background:rgba(253,238,108,.95)}
+
+.pr-id-patch{position:relative;z-index:5;flex:0 0 auto;margin-top:-1.2vh;padding:1.3vh 1.15vw;border-radius:10px;background:linear-gradient(145deg,rgba(var(--pr-rgb),.80) 0%,rgba(var(--pr-rgb),.60) 100%);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);color:#fff;box-shadow:0 16px 32px -14px rgba(var(--pr-rgb),.42),inset 0 1px 0 rgba(255,255,255,.32);display:flex;flex-direction:column;gap:.48vh}
+.pr-id-name,.pr-id-role,.pr-id-sample{display:flex;align-items:flex-start;gap:.48vw;line-height:1.36}
+.pr-ico{width:14px;height:14px;flex:0 0 auto;margin-top:2px;opacity:.9}
+.pr-id-name{font-size:clamp(14.5px,1.1vw,17.5px);font-weight:800;letter-spacing:-.01em}
+.pr-id-role{font-size:clamp(11px,.78vw,12.8px);font-weight:600;color:rgba(255,255,255,.94)}
+.pr-id-sample{font-size:clamp(10.5px,.73vw,12px);color:rgba(255,255,255,.88)}
+.pr-id-sample b{color:#fff;font-weight:700}
+
+.pr-main{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:3.1vh;min-height:0;min-width:0}
+.pr-top-band{flex:0 0 auto;display:flex;flex-direction:column;gap:1.5vh}
+.pr-quote-banner{display:flex;align-items:flex-start;gap:.7vw}
+.pr-q-open{font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,3.2vw,52px);font-weight:900;line-height:.74;color:var(--pr);flex:0 0 auto;margin-top:3px;user-select:none}
+.pr-q-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.38vh}
+.pr-q-text{font-size:clamp(14.5px,1.12vw,18px);font-weight:700;font-style:italic;line-height:1.42;color:var(--pr-deep);text-wrap:balance}
+.pr-q-text .pr-hl{font-style:italic;font-weight:900;color:var(--pr-deep);background:linear-gradient(transparent 50%,rgba(250,232,96,.85) 50%,rgba(250,232,96,.85) 95%,transparent 95%);padding:0 4px}
+.pr-q-close-inline{font-family:Georgia,'Times New Roman',serif;font-style:normal;font-size:1.45em;font-weight:900;line-height:0;color:var(--pr);margin-left:5px;vertical-align:-.14em;user-select:none}
+.pr-q-src{font-family:'JetBrains Mono',monospace;font-size:9.6px;color:rgba(30,41,59,.54)}
+
+.pr-coop-strip{display:flex;align-items:center;gap:1.1vw;padding:.62vh .1vw;border-top:1px dashed rgba(var(--pr-rgb),.28);border-bottom:1px dashed rgba(var(--pr-rgb),.28)}
+.pr-coop-badge{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;color:var(--pr-deep);background:rgba(var(--pr-rgb),.1);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pr-coop-cell{flex:1 1 0;min-width:0;display:flex;align-items:baseline;gap:.38vw;font-size:clamp(10.2px,.72vw,11.6px);line-height:1.35}
+.pr-coop-k{font-weight:800;color:var(--pr);flex:0 0 auto;white-space:nowrap}
+.pr-coop-v{color:#334155}
+.pr-coop-v b{color:#0f172a;font-weight:800}
+
+.pr-path-band{flex:0 0 auto;display:flex;flex-direction:column;gap:.72vh}
+.pr-sec-head{display:flex;align-items:baseline;gap:.65vw}
+.pr-hl-title{display:inline-block;font-size:clamp(14px,1.06vw,17px);font-weight:900;color:var(--pr-deep);letter-spacing:.01em;line-height:1.22;white-space:nowrap;padding:0 5px 1px 3px;background:linear-gradient(transparent 44%,rgba(253,238,108,.86) 44%,rgba(253,238,108,.86) 94%,transparent 94%)}
+.pr-hl-title em{font-style:italic;font-weight:700;font-size:.82em;margin-left:3px;opacity:.82}
+.pr-sec-sub{font-size:clamp(10.8px,.75vw,12.2px);color:#475569;font-weight:600}
+.pr-path-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:.45vw}
+.pr-pnode{display:flex;flex-direction:column;justify-content:center;gap:.4vh;padding:.95vh .85vw;border-radius:12px;background:rgba(255,255,255,.65);border:1.5px solid rgba(var(--pr-rgb),.34);min-width:0}
+.pr-pnode-top{display:flex;align-items:center;gap:.4vw}
+.pr-pno{width:19px;height:19px;border-radius:50%;background:var(--pr);color:#fff;font-family:'JetBrains Mono',monospace;font-size:9.8px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pr-pttl{font-size:clamp(11.5px,.82vw,13.4px);font-weight:800;color:var(--pr-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-pdesc{font-size:clamp(10.5px,.73vw,12px);line-height:1.38;color:#334155}
+.pr-pdesc b{color:#0f172a;font-weight:800}
+.pr-pnode.is-warn{background:rgba(255,241,242,.72);border-color:rgba(225,29,72,.45)}
+.pr-pnode.is-warn .pr-pno{background:#E11D48}
+.pr-pnode.is-warn .pr-pttl{color:#BE123C}
+.pr-pnode.is-warn .pr-pdesc{color:#881337}
+.pr-pnode.is-dark{background:linear-gradient(140deg,#1E2433,#131722);border-color:rgba(15,23,42,.85)}
+.pr-pnode.is-dark .pr-pno{background:var(--pr-soft);color:#0f172a}
+.pr-pnode.is-dark .pr-pttl{color:#fff}
+.pr-pnode.is-dark .pr-pdesc{color:rgba(226,232,240,.9)}
+.pr-pnode.is-dark .pr-pdesc b{color:#fff}
+.pr-parrow{display:flex;align-items:center;justify-content:center;width:20px;color:var(--pr);opacity:.72;flex:0 0 auto}
+.pr-parrow svg{width:18px;height:12px;display:block}
+
+.pr-meters-band{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2vw;padding:1.15vh 1.3vw;border-radius:12px;background:repeating-linear-gradient(-45deg,rgba(var(--pr-rgb),.025) 0 6px,rgba(var(--pr-rgb),.062) 6px 12px)}
+.pr-meters-head{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-right:1.4vw;border-right:1.5px dashed rgba(var(--pr-rgb),.28)}
+.pr-hl-sub{font-style:italic;font-size:11px;font-weight:700;color:var(--pr-deep);opacity:.72;padding-left:3px}
+.pr-meters-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1.6vw}
+.pr-meter{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pr-meter-ttl{font-size:clamp(11px,.77vw,12.5px);font-weight:800;color:var(--pr-deep);line-height:1.25}
+.pr-meter-lvl{font-size:clamp(9.8px,.68vw,11px);font-weight:600;color:#475569;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-eq-bar{display:flex;align-items:center;gap:5px}
+.pr-eq-cell{width:16px;height:16px;flex:0 0 auto;border-radius:4.5px;background:rgba(var(--pr-rgb),.11);border:1px solid rgba(var(--pr-rgb),.16)}
+.pr-eq-cell.is-on{border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px -3px rgba(var(--pr-rgb),.45)}
+
+.pr-cols{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:start}
+.pr-col-half{display:flex;flex-direction:column;gap:.85vh;min-height:0;min-width:0}
+.pr-col-pain{padding-right:2.4vw}
+.pr-col-demand{padding-left:2.4vw;border-left:1.5px dashed rgba(var(--pr-rgb),.36)}
+.pr-need-list{display:flex;flex-direction:column;gap:.72vh}
+.pr-need-li{display:flex;align-items:flex-start;gap:.52vw;font-size:clamp(11.3px,.78vw,13px);line-height:1.42;color:#1e293b}
+.pr-need-li b{color:#0f172a;font-weight:800}
+.pr-sq{width:10px;height:10px;border-radius:2px;flex:0 0 auto;margin-top:4px}
+.pr-sq.sq-1{background:var(--pr)}
+.pr-sq.sq-2{background:rgba(var(--pr-rgb),.68)}
+.pr-sq.sq-3{background:rgba(var(--pr-rgb),.42)}
+.pr-sq.sq-4{background:#F5D94E}
+.pr-sq.sq-p1{background:#E11D48}
+.pr-sq.sq-p2{background:rgba(225,29,72,.72)}
+.pr-sq.sq-p3{background:rgba(225,29,72,.48)}
+.pr-sq.sq-p4{background:#FB923C}
+.pr-need-note{margin-top:.55vh;padding:.68vh .9vw;border-radius:8px;background:rgba(var(--pr-rgb),.07);font-size:clamp(10.8px,.73vw,12.2px);line-height:1.42;color:var(--pr-deep)}
+.pr-need-note b{font-weight:800}
+.pr-need-note.is-pain{background:rgba(225,29,72,.065);color:#9F1239}
+.pr-need-note.is-pain b{color:#BE123C}
+  </style>
+</head>
+<body>
+<main id="deck">
+
+  <section id="perf-01" class="slide is-persona-ref2">
+    <div class="head">
+      <div class="head-l">
+        <div class="brand"><span class="ttl">一线驻场交付专家（OTT / PAE）靠先验缩范围，急需 NPU 亲和知识与跨栈对齐</span></div>
+        <div class="subttl">精度与性能场景 · 开发者画像 ①</div>
+      </div>
+      <div class="head-r">
+        <div class="section-tabs" aria-label="人物画像切换"><span class="active" data-go="perf-01">01 一线驻场交付专家</span><span class="" data-go="perf-02">02 万卡规模训练专家</span><span class="" data-go="perf-03">03 敏捷试错型支撑</span><span class="" data-go="perf-04">04 工具与 Skill 建设者</span></div>
+      </div>
+    </div>
+    <div class="body-area">
+      <div class="pr-wrap" style="--pr:#2563EB;--pr-rgb:37,99,235;--pr-soft:#60A5FA;--pr-deep:#1E3A8A">
+        <div class="pr-watermark" aria-hidden="true"><span>FIELD DELIVERY</span></div>
+
+        <div class="pr-left">
+          <div class="pr-hero-zone">
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p03-toy.png" alt="一线驻场交付专家 / OTT & PAE" />
+            </div>
+            <div class="pr-float-pills"><span class="pr-pill sp-1">Claude Code / Trae</span><span class="pr-pill sp-2">OTT / PAE 主力</span><span class="pr-pill sp-3">TTFT / TPOT / MFU</span><span class="pr-pill sp-4">先验圈异常</span><span class="pr-pill sp-5">NPU 硬件亲和</span><span class="pr-pill sp-6">跨栈精度对比</span><span class="pr-pill sp-7">主战场 · 客户达标交付</span><span class="pr-pill sp-8">Insight 断点</span><span class="pr-pill sp-9">GPU→NPU 迁移</span></div>
+          </div>
+
+          <div class="pr-id-patch">
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>一线驻场交付专家 / OTT & PAE</span>
+            </div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>头部客户 GPU→NPU 迁移 · 训练 / 推理达标交付</span>
+            </div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>OTT 团队（字节孙工/刘工/陈工、智谱颜工、综合团队）、PAE 王工（共 9 人）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-main">
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">GPU 上的 Triton 代码是针对 GPU 硬件特性实现的……拿到 NPU 上性能不好，跟 NPU 硬件不亲和。<em class="pr-hl">把这些经验包进去及时给客户，是最有意义的</em>。<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow"><span class="pr-q-src">[字节 OTT 孙工 · 精度与性能场景研究汇报]</span></div>
+              </div>
+            </div>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × 工具</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">MindStudio Insight + 通用 Agent（Claude Code/Trae/Codex）</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>人先看图圈异常</b>缩范围 · <b>Agent 读源码/Profile</b> 交叉核验</span></div><div class="pr-coop-cell"><span class="pr-coop-k">关注焦点</span><span class="pr-coop-v"><b>分块 / 内存 / 流水</b>硬件亲和 + <b>GPU↔NPU</b> 对齐</span></div>
+            </div>
+          </div>
+
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">调优路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">人工先验定位异常区段，再结合 Agent 查源码、改码并向客户交付</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">人工先验定范围</span></div>  <div class="pr-pdesc">肉眼看 Timeline 圈异常<br>先缩小可疑模块与算子</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">人机并行交叉核验</span></div>  <div class="pr-pdesc">扔入显存、Profile 与源码<br><b>人工经验判断 AI 建议真伪</b></div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">跨栈与工具断点</span></div>  <div class="pr-pdesc">双侧插桩与跨栈对比难<br>Insight 截图切 Agent 改码</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">硬件亲和与交付</span></div>  <div class="pr-pdesc">缺 NPU 分块/流水经验<br>报告模板不稳难向客户交差</div></div></div>
+          </div>
+
+          <div class="pr-meters-band">
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
+            </div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">硬件与框架先验</div>  <div class="pr-eq-bar" role="img" aria-label="硬件与框架先验 80%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">高（靠经验先缩范围）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">通用 Agent 协同度</div>  <div class="pr-eq-bar" role="img" aria-label="通用 Agent 协同度 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（9/13 深度使用）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">NPU 亲和经验渴求</div>  <div class="pr-eq-bar" role="img" aria-label="NPU 亲和经验渴求 98%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（分块/内存/流水）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">跨栈对齐与交付压力</div>  <div class="pr-eq-bar" role="img" aria-label="跨栈对齐与交付压力 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（GPU↔NPU 达标）</div></div></div>
+          </div>
+
+          <div class="pr-cols">
+            <div class="pr-col-half pr-col-pain">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心卡点 <em>Frustration</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li is-pain"><span class="pr-sq sq-p1"></span><span><b>双侧采集接入模糊</b>：GPU/NPU 两侧插桩位置不明确、自定义算子注册步骤缺清晰示例，仍需翻内部 Wiki。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p2"></span><span><b>工作流存在工具断点</b>：在 Insight 圈出异常后需手动截图或切换平台给 Agent 分析，结论难一键跳回视图核查。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p3"></span><span><b>缺 NPU 硬件亲和经验</b>：GPU Triton 迁移后性能差，一线亟需分块、内存排布与流水设计等 NPU 亲和指引。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p4"></span><span><b>报告格式与数据不稳</b>：Agent 自由发挥导致模板变化或关键数据缺项，削弱客户对分析结论的信任。</span></div></div>
+              <div class="pr-need-note is-pain"><b>核心阻碍：</b>专家精力大量消耗在跨集群对齐、截图搬运和手动核对报告模板，而非真正解决性能瓶颈。</div>
+            </div>
+            <div class="pr-col-half pr-col-demand">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心诉求 <em>Needs</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li"><span class="pr-sq sq-1"></span><span><b>融入现有惯用工作流</b>：msAgent 直接接入惯用 Agent 与训练平台，Insight 内嵌 Agent 并支持选区跳转改码。</span></div><div class="pr-need-li"><span class="pr-sq sq-2"></span><span><b>注入昇腾硬件亲和经验</b>：把分块、内存布局、流水优化及常见错因封装为可靠 Skill 与实战案例库。</span></div><div class="pr-need-li"><span class="pr-sq sq-3"></span><span><b>原生支持 GPU↔NPU 对照</b>：让 Insight 与 Agent 读懂 GPU Profiling 作为参照，辅助跨栈模块与算子匹配。</span></div><div class="pr-need-li"><span class="pr-sq sq-4"></span><span><b>稳定统一的交付报告</b>：固定关键指标（MFU / TTFT / TPOT）呈现模板，确保每次输出结果可信一致。</span></div></div>
+              <div class="pr-need-note"><b>交付价值：</b>把 NPU 硬件亲和经验与跨栈对齐能力注入现有一线工具链，可直接倍增头部客户迁移交付效率。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="perf-02" class="slide is-persona-ref2">
+    <div class="head">
+      <div class="head-l">
+        <div class="brand"><span class="ttl">万卡规模训练专家极度克制采集成本，习惯用 AI 写离线脚本沉淀独立工具</span></div>
+        <div class="subttl">精度与性能场景 · 开发者画像 ②</div>
+      </div>
+      <div class="head-r">
+        <div class="section-tabs" aria-label="人物画像切换"><span class="" data-go="perf-01">01 一线驻场交付专家</span><span class="active" data-go="perf-02">02 万卡规模训练专家</span><span class="" data-go="perf-03">03 敏捷试错型支撑</span><span class="" data-go="perf-04">04 工具与 Skill 建设者</span></div>
+      </div>
+    </div>
+    <div class="body-area">
+      <div class="pr-wrap" style="--pr:#4F46E5;--pr-rgb:79,70,229;--pr-soft:#818CF8;--pr-deep:#312E81">
+        <div class="pr-watermark" aria-hidden="true"><span>CLUSTER EXPERT</span></div>
+
+        <div class="pr-left">
+          <div class="pr-hero-zone">
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p04-stylish.png" alt="万卡规模训练专家 / 攻坚派" />
+            </div>
+            <div class="pr-float-pills"><span class="pr-pill sp-1">万卡生产集群</span><span class="pr-pill sp-2">MFU / 通信摘要</span><span class="pr-pill sp-3">AI 写离线工具</span><span class="pr-pill sp-4">拒绝重度 dump</span><span class="pr-pill sp-5">保留异常现场</span><span class="pr-pill sp-6">小规模按需补采</span><span class="pr-pill sp-7">主战场 · 极简高效排障</span><span class="pr-pill sp-8">Perfetto 下钻</span><span class="pr-pill sp-9">无 AI 环境可用</span></div>
+          </div>
+
+          <div class="pr-id-patch">
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>万卡规模训练专家 / 攻坚派</span>
+            </div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>万卡生产集群 MFU 调优 · 偶发精度异常排查</span>
+            </div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>阿里 GPU 万卡训练专家（盈萱）及超大规模集群训练实践者</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-main">
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">只要知道要从什么角度分析，<em class="pr-hl">我让 AI 写工具就完事了</em>……有些场景用不了 AI，你得保证工具至少能输出有用的信息。<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow"><span class="pr-q-src">[阿里 GPU 万卡训练专家 盈萱 · 精度与性能场景研究汇报]</span></div>
+              </div>
+            </div>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × 工具</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">平台监控（MFU）+ 通信摘要 + 自建离线脚本 + Perfetto</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>人定分析角度</b> · <b>AI 编写分析脚本</b>沉淀进现有工具</span></div><div class="pr-coop-cell"><span class="pr-coop-k">关注焦点</span><span class="pr-coop-v"><b>极低采集扰动</b> + <b>无 AI 环境下独立可运行</b></span></div>
+            </div>
+          </div>
+
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">攻坚路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">生产保留现场、小规模按需补采，用通信摘要筛 Rank 再以离线工具闭环</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">保留生产异常现场</span></div>  <div class="pr-pdesc">发现 loss/grad norm 异常<br>绝不直接全网重度 dump</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">通信摘要筛 Rank</span></div>  <div class="pr-pdesc">先用通信摘要与监控筛<br>小规模复现后按需补采</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">看 MFU 验预期收益</span></div>  <div class="pr-pdesc">先看平台 MFU 涨跌拆解<br>不达预期再下钻 Perfetto</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">沉淀独立离线工具</span></div>  <div class="pr-pdesc">人定角度 AI 写分析脚本<br><b>并入现有工具无 AI 也能跑</b></div></div></div>
+          </div>
+
+          <div class="pr-meters-band">
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
+            </div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">大规模集群直觉</div>  <div class="pr-eq-bar" role="img" aria-label="大规模集群直觉 98%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（万卡生产实战）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">AI 工具定制力</div>  <div class="pr-eq-bar" role="img" aria-label="AI 工具定制力 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（让 AI 写离线脚本）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">重型采集容忍度</div>  <div class="pr-eq-bar" role="img" aria-label="重型采集容忍度 15%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">极低（拒绝高耗时 dump）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">独立离线可用诉求</div>  <div class="pr-eq-bar" role="img" aria-label="独立离线可用诉求 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（脱离 AI 也要能跑）</div></div></div>
+          </div>
+
+          <div class="pr-cols">
+            <div class="pr-col-half pr-col-pain">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心卡点 <em>Frustration</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li is-pain"><span class="pr-sq sq-p1"></span><span><b>全网采集成本过高</b>：msProbe 全网细粒度 dump 耗时久、文件体量巨大，在多集群间保存与搬运极不便。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p2"></span><span><b>异步加载打乱对比</b>：无关算子或异步加载混入采集，打乱两侧顺序，大量 CSV 表格人工排查信噪比低。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p3"></span><span><b>生产环境未必能接 AI</b>：部分涉密或隔离集群无法直接连外部 Agent，纯靠对话交互的工具会直接失效。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p4"></span><span><b>缺乏轻量前置筛选</b>：急需类似 GPU 经验的“通信摘要先行筛选异常 rank，再查局部视图”的轻量化入口。</span></div></div>
+              <div class="pr-need-note is-pain"><b>核心阻碍：</b>采集粒度“一刀切”太重且工具绑定在线对话，导致万卡一线专家宁可自己用 AI 写离线脚本也不愿用重型官方件。</div>
+            </div>
+            <div class="pr-col-half pr-col-demand">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心诉求 <em>Needs</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li"><span class="pr-sq sq-1"></span><span><b>按问题分级的轻量化采集</b>：支持先保留现场、按通信摘要筛 rank、只对可疑范围小规模按需补采。</span></div><div class="pr-need-li"><span class="pr-sq sq-2"></span><span><b>输出可独立运行的确定性能力</b>：工具本身无需持续连 AI 就能输出清晰有用的性能拆解与摘要统计。</span></div><div class="pr-need-li"><span class="pr-sq sq-3"></span><span><b>支持前后与正常/异常对比</b>：自动识别不同步数、版本或集群间的执行差异，辅助快速二分定位。</span></div><div class="pr-need-li"><span class="pr-sq sq-4"></span><span><b>允许专家经验脚本化沉淀</b>：让专家定义的分析角度和 AI 生成的有效脚本平滑并入常规工具链。</span></div></div>
+              <div class="pr-need-note"><b>标杆意义：</b>满足万卡专家对“低成本按需采集 + 确定性离线能力”的要求，是 CANN 工具进入超大规模生产集群的通行证。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="perf-03" class="slide is-persona-ref2">
+    <div class="head">
+      <div class="head-l">
+        <div class="brand"><span class="ttl">敏捷试错型支撑高度依赖“改→采→比→回退”闭环，急需任务级自动账本</span></div>
+        <div class="subttl">精度与性能场景 · 开发者画像 ③</div>
+      </div>
+      <div class="head-r">
+        <div class="section-tabs" aria-label="人物画像切换"><span class="" data-go="perf-01">01 一线驻场交付专家</span><span class="" data-go="perf-02">02 万卡规模训练专家</span><span class="active" data-go="perf-03">03 敏捷试错型支撑</span><span class="" data-go="perf-04">04 工具与 Skill 建设者</span></div>
+      </div>
+    </div>
+    <div class="body-area">
+      <div class="pr-wrap" style="--pr:#059669;--pr-rgb:5,150,105;--pr-soft:#34D399;--pr-deep:#065F46">
+        <div class="pr-watermark" aria-hidden="true"><span>AGILE SUPPORT</span></div>
+
+        <div class="pr-left">
+          <div class="pr-hero-zone">
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p05-toy.png" alt="敏捷试错型支撑 / 小巧灵派" />
+            </div>
+            <div class="pr-float-pills"><span class="pr-pill sp-1">小巧灵场景</span><span class="pr-pill sp-2">改→采→比→回退</span><span class="pr-pill sp-3">依赖 AI 建议</span><span class="pr-pill sp-4">手拼复盘文档</span><span class="pr-pill sp-5">长尾模型适配</span><span class="pr-pill sp-6">Agent 易忘历史</span><span class="pr-pill sp-7">主战场 · 高频试错验证</span><span class="pr-pill sp-8">前后 Profile 对比</span><span class="pr-pill sp-9">按点代码回退</span></div>
+          </div>
+
+          <div class="pr-id-patch">
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>敏捷试错型支撑 / 小巧灵派</span>
+            </div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>中长尾模型快速适配 · 高频迭代与基础性能达标</span>
+            </div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>小巧灵场景支持（花工、曾工）等中长尾场景一线支撑成员</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-main">
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">我的经验也有限，只能改完之后再采 profiling 跟原始的对比……<em class="pr-hl">没有收益的也可以记下来，整个过程能不能有一个整体报告</em>？<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow"><span class="pr-q-src">[小巧灵 曾工 · 精度与性能场景研究汇报]</span></div>
+              </div>
+            </div>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × 工具</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">msAgent / 通用 Agent + Profiling 采集 + 本地文档拼接</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>Agent 给优化建议</b> · <b>人做改码重采与收益取舍</b></span></div><div class="pr-coop-cell"><span class="pr-coop-k">关注焦点</span><span class="pr-coop-v"><b>每次改动的真实收益差值</b> + <b>无收益快速回退</b></span></div>
+            </div>
+          </div>
+
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">试错路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">经验尚在积累，高频循环“问建议 → 改代码 → 重采对比 → 保留或回退”</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">丢入数据问方向</span></div>  <div class="pr-pdesc">先验有限，依赖 Agent<br>结合源码与 Profile 给建议</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">改码并重采耗时</span></div>  <div class="pr-pdesc">按建议修改代码或配置<br>重新跑任务并采集 Profiling</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">对比前后看收益</span></div>  <div class="pr-pdesc">手动对比改前改后差值<br>无优化回退、有优化保留</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">手工拼接写复盘</span></div>  <div class="pr-pdesc">Agent 遗忘过往聊天记录<br><b>手动拷贝报告与数据防乱</b></div></div></div>
+          </div>
+
+          <div class="pr-meters-band">
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
+            </div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">底层先验经验储备</div>  <div class="pr-eq-bar" role="img" aria-label="底层先验经验储备 38%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">中低（尚在积累期）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">Agent 建议依赖度</div>  <div class="pr-eq-bar" role="img" aria-label="Agent 建议依赖度 92%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（靠 AI 指明方向）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">试错闭环高频度</div>  <div class="pr-eq-bar" role="img" aria-label="试错闭环高频度 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（改→采→比→回退）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">任务账本与回退刚需</div>  <div class="pr-eq-bar" role="img" aria-label="任务账本与回退刚需 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（防遗忘防弄乱）</div></div></div>
+          </div>
+
+          <div class="pr-cols">
+            <div class="pr-col-half pr-col-pain">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心卡点 <em>Frustration</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li is-pain"><span class="pr-sq sq-p1"></span><span><b>Agent 忘记历史试错记录</b>：多轮调优后上下文丢失，哪些优化有效、哪些无效全靠人脑记忆与手动拷贝。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p2"></span><span><b>缺乏“改动↔收益”自动关联</b>：每次改完只能人工把新旧两份 Profiling 挨个对比耗时与算子占比，效率低。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p3"></span><span><b>缺少整套结构化复盘报告</b>：每次需手动把 Agent 结论和多次 Profiling 截图整进文档，极易弄混出错。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p4"></span><span><b>难辨 AI 建议可靠性</b>：面对显存与性能的权衡（如先省显存再换性能），缺乏清晰的过往修改依据做按点回退。</span></div></div>
+              <div class="pr-need-note is-pain"><b>核心阻碍：</b>高频试错过程缺乏任务级“状态账本”，大量时间浪费在手工拷贝拼报告和重复踩同一条无效路径。</div>
+            </div>
+            <div class="pr-col-half pr-col-demand">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心诉求 <em>Needs</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li"><span class="pr-sq sq-1"></span><span><b>任务级优化账本（含失败记录）</b>：按同一任务自动串联方案、代码修改、验证数据与收益差值，无效改动也留痕。</span></div><div class="pr-need-li"><span class="pr-sq sq-2"></span><span><b>一键按点回退与基线对照</b>：支持沿用 Git 记录过往修改点，无收益一键回退、有收益自动更新基线。</span></div><div class="pr-need-li"><span class="pr-sq sq-3"></span><span><b>直接输出可交付的整体报告</b>：把多轮调优轨迹、前后对比表与最终结论自动汇总，告别手动拷贝拼接。</span></div><div class="pr-need-li"><span class="pr-sq sq-4"></span><span><b>案例级思路引导与练习校验</b>：用真实调优案例讲清“场景-输入-操作-定位思路-输出”，帮助快速建立直觉。</span></div></div>
+              <div class="pr-need-note"><b>提效关键：</b>把“改→采→比→记→退”做成自动任务账本，能让腰部支撑人员快速跑出专家级的稳定迭代节奏。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="perf-04" class="slide is-persona-ref2">
+    <div class="head">
+      <div class="head-l">
+        <div class="brand"><span class="ttl">工具与 Skill 建设者聚焦输出一致性与质量门禁，打通一线经验回流闭环</span></div>
+        <div class="subttl">精度与性能场景 · 开发者画像 ④</div>
+      </div>
+      <div class="head-r">
+        <div class="section-tabs" aria-label="人物画像切换"><span class="" data-go="perf-01">01 一线驻场交付专家</span><span class="" data-go="perf-02">02 万卡规模训练专家</span><span class="" data-go="perf-03">03 敏捷试错型支撑</span><span class="active" data-go="perf-04">04 工具与 Skill 建设者</span></div>
+      </div>
+    </div>
+    <div class="body-area">
+      <div class="pr-wrap" style="--pr:#0F766E;--pr-rgb:15,118,110;--pr-soft:#2DD4BF;--pr-deep:#115E59">
+        <div class="pr-watermark" aria-hidden="true"><span>SKILL BUILDER</span></div>
+
+        <div class="pr-left">
+          <div class="pr-hero-zone">
+            <div class="pr-toy-stage">
+              <div class="pr-toy-glow" aria-hidden="true"></div>
+              <img class="pr-toy-img" src="visual-assets/persona-open/p04-stylish.png" alt="工具与 Skill 建设者 / 底座派" />
+            </div>
+            <div class="pr-float-pills"><span class="pr-pill sp-1">精度 / 性能工厂</span><span class="pr-pill sp-2">输出一致性难题</span><span class="pr-pill sp-3">Skill 模板防飘移</span><span class="pr-pill sp-4">经验回流沉淀</span><span class="pr-pill sp-5">信息分级脱敏</span><span class="pr-pill sp-6">Profiling 结构文档</span><span class="pr-pill sp-7">主战场 · 底座共建闭环</span><span class="pr-pill sp-8">小流水线验真</span><span class="pr-pill sp-9">原生模型对照</span></div>
+          </div>
+
+          <div class="pr-id-patch">
+            <div class="pr-id-name">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></svg>
+              <span>工具与 Skill 建设者 / 底座派</span>
+            </div>
+            <div class="pr-id-role">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>精度 / 性能工厂研发 · Skill 规范与经验回流机制建设</span>
+            </div>
+            <div class="pr-id-sample">
+              <svg class="pr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span><b>样本：</b>精度工厂（蹇工）、性能工厂/维护（胡工）及骨干贡献者（OTT 孙工）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-main">
+          <div class="pr-top-band">
+            <div class="pr-quote-banner">
+              <span class="pr-q-open" aria-hidden="true">“</span>
+              <div class="pr-q-body">
+                <div class="pr-q-text">做 Skill 时一个难点就是<em class="pr-hl">输出一致性</em>……如果不能保证每次输出结果是一样的，那客户怎么相信这次的数据是准确的呢？<span class="pr-q-close-inline" aria-hidden="true">”</span></div>
+                <div class="pr-q-subrow"><span class="pr-q-src">[性能维护 胡工 · 精度与性能场景研究汇报]</span></div>
+              </div>
+            </div>
+            <div class="pr-coop-strip">
+              <span class="pr-coop-badge">人 × AI × 工具</span>
+              <div class="pr-coop-cell"><span class="pr-coop-k">主力工具</span><span class="pr-coop-v">Skill 仓库 + 性能/精度工厂脚本 + 内部评审流水线</span></div><div class="pr-coop-cell"><span class="pr-coop-k">人机分工</span><span class="pr-coop-v"><b>人定标准模板与门禁</b> · <b>AI 按规范执行并记录耗时/效果</b></span></div><div class="pr-coop-cell"><span class="pr-coop-k">关注焦点</span><span class="pr-coop-v"><b>输出可信一致</b> + <b>一线实战经验合规回流</b></span></div>
+            </div>
+          </div>
+
+          <div class="pr-path-band">
+            <div class="pr-sec-head">
+              <span class="pr-hl-title">共建路径 <em>Journey</em></span>
+              <span class="pr-sec-sub">从多方找资料写 Skill，到控输出一致性、推动一线经验合规分级回流</span>
+            </div>
+            <div class="pr-path-flow"><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">01</span><span class="pr-pttl">多方找开发资料</span></div>  <div class="pr-pdesc">问几位专家才拿到网址<br>缺 Profiling 结构与技巧</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-normal">  <div class="pr-pnode-top"><span class="pr-pno">02</span><span class="pr-pttl">死磕输出一致性</span></div>  <div class="pr-pdesc">约束 Agent 不乱换模板<br>确保关键统计数据不缺项</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-warn">  <div class="pr-pnode-top"><span class="pr-pno">03</span><span class="pr-pttl">设计勾选回流入口</span></div>  <div class="pr-pdesc">让一线勾选代码/工程目录<br>按意愿做信息分级再提交</div></div><div class="pr-parrow" aria-hidden="true"><svg viewBox="0 0 28 16" fill="none"><path d="M1 8H24M19 3L25 8L19 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pr-pnode is-dark">  <div class="pr-pnode-top"><span class="pr-pno">04</span><span class="pr-pttl">流水线验真接收</span></div>  <div class="pr-pdesc">对照原生模型测专业增益<br>经小流水线评审后正式入库</div></div></div>
+          </div>
+
+          <div class="pr-meters-band">
+            <div class="pr-meters-head">
+              <span class="pr-hl-title">特征刻度</span>
+              <em class="pr-hl-sub">Profile</em>
+            </div>
+            <div class="pr-meters-row"><div class="pr-meter">  <div class="pr-meter-ttl">工具链与规范掌控力</div>  <div class="pr-eq-bar" role="img" aria-label="工具链与规范掌控力 92%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（工厂研发与维护）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">输出一致性敏感度</div>  <div class="pr-eq-bar" role="img" aria-label="输出一致性敏感度 98%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（关乎客户信任）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">真实经验回流诉求</div>  <div class="pr-eq-bar" role="img" aria-label="真实经验回流诉求 95%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),1.00)"></span></div>  <div class="pr-meter-lvl">极高（耗时/效果内化）</div></div><div class="pr-meter">  <div class="pr-meter-ttl">贡献流水线门禁需求</div>  <div class="pr-eq-bar" role="img" aria-label="贡献流水线门禁需求 85%"><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.50)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.62)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.75)"></span><span class="pr-eq-cell is-on" style="background:rgba(var(--pr-rgb),0.88)"></span><span class="pr-eq-cell"></span></div>  <div class="pr-meter-lvl">高（分级脱敏与验真）</div></div></div>
+          </div>
+
+          <div class="pr-cols">
+            <div class="pr-col-half pr-col-pain">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心卡点 <em>Frustration</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li is-pain"><span class="pr-sq sq-p1"></span><span><b>开发资料与入口分散</b>：已贡献过 Skill 的维护者仍需多方打听才拿到开发网址、Profiling 结构与编写技巧。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p2"></span><span><b>Agent 输出一致性难保障</b>：大模型常自由发挥重搞模板，导致布局时好时坏甚至重要数据缺项，失去客户信任。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p3"></span><span><b>缺少便捷分级贡献通道</b>：一线项目中有大量有效经验，但缺“勾选代码/工程目录、按密级分级脱敏提交”的入口。</span></div><div class="pr-need-li is-pain"><span class="pr-sq sq-p4"></span><span><b>自然语言内容缺质量门禁</b>：纯自然语言编写的 Skill 有效性难以人工逐条核验，易混入过时或失效规则。</span></div></div>
+              <div class="pr-need-note is-pain"><b>核心阻碍：</b>供给侧工具建设与一线实战之间缺标准规范、一致性约束和自动化验真流水线，好经验难以规模化沉淀。</div>
+            </div>
+            <div class="pr-col-half pr-col-demand">
+              <div class="pr-sec-head"><span class="pr-hl-title">核心诉求 <em>Needs</em></span></div>
+              <div class="pr-need-list"><div class="pr-need-li"><span class="pr-sq sq-1"></span><span><b>集中公开 Skill 开发规范</b>：沉淀 Profiling 数据结构、编写技巧、反馈与贡献入口，降低自建与共建门槛。</span></div><div class="pr-need-li"><span class="pr-sq sq-2"></span><span><b>强约束报告与工具契约</b>：用结构化输出+固定模板锁死关键统计字段，并对照原生模型验证 Skill 专业增益。</span></div><div class="pr-need-li"><span class="pr-sq sq-3"></span><span><b>可勾选的分级回流机制</b>：支持在任务结束时勾选代码/工程目录、自动记录耗时与思路效果，按分级合规回流。</span></div><div class="pr-need-li"><span class="pr-sq sq-4"></span><span><b>建立评审与小流水线验真</b>：对贡献内容做自动化有效性校验后再合入官方库，配合使用反馈持续迭代。</span></div></div>
+              <div class="pr-need-note"><b>生态价值：</b>打通“一线实战 → 分级回流 → 流水线验真 → 稳定供给”飞轮，才能让 CANN 工具底座越用越聪明。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go]');
+  if (!t) return;
+  const el = document.getElementById(t.dataset.go);
+  if (el) el.scrollIntoView({behavior: 'smooth'});
+});
+</script>
+</body>
+</html>
