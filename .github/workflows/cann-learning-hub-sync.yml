@@ -38,7 +38,7 @@ jobs:
       - name: Parse GitCode source and rebuild site data
         run: |
           python3 cann-learning-hub/scripts/sync_content.py \
-            --repo https://gitcode.com/cann/cann-learning-hub.git \
+            --repo https://gitcode.com/cann/cann-learning-hub \
             --branch master \
             --out cann-learning-hub/data/site.json \
             --js-out cann-learning-hub/data/site-data.js
