@@ -10055,3 +10055,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求将 CANN 挑战赛（`P03 / P04 / P05`）与精度和性能调优场景（`perf-01 ~ perf-04`）共计 7 页画像合并进 `cann-perf-precision-personas.html`，右上角配置两级联动 Tab（一级切换场景、二级切换当前场景下的具体角色）。
 - 依领导反馈在 `cann-perf-precision-personas.html` 与 `cann-usability-v2-persona.html` 同步将「特征刻度 Profile」从 5 格能量块恢复为最初的**中线刻度 + 渐变细轨 + 白边发光圆点滑块**（保持左标题+右侧 4 列斜纹色带布局）。
+
+### 2026-12-18（同步装入 4 张新版潮牌 3D 人物抠底图并拉开精度场景主题色）
+
+- 将用户生成并确认的 4 张纯白底潮牌 3D 人物抠底保存至 `visual-assets/persona-open/`（`p03-v2.png`、`p05-v2.png`、`perf-01.png`、`perf-04.png`），同步更新 `cann-usability-v2-persona.html` 与 `cann-perf-precision-personas.html`。
+- 为避免精度与性能场景 4 类角色与挑战赛蓝绿撞色，将 `perf-01` 主题色调整为活力珊瑚橙 `#EA580C`、`perf-03` 调整为暖琥珀金 `#D97706`，形成「珊瑚橙 → 靛紫 → 琥珀金 → 深青」四色区分。
