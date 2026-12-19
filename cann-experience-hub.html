@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CANN 开发者体验研究与设计 · Ascend</title>
+  <meta name="description" content="从用户研究、体验架构、设计探索与体验度量四个方面，了解 CANN 开发者的学习、开发和 AI 协作体验。">
+  <link rel="preload" as="image" href="assets/experience-hub/hero.webp">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f7f8;
+      --ink: #19191b;
+      --muted: #606166;
+      --line: #e3e3e6;
+      --gap: 20px;
+      --width: min(1180px, 89vw);
+      font: 14px/1.6 "HarmonyOS Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    input, button { color: inherit; font: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+    .wrap { width: var(--width); margin-inline: auto; }
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: white;
+      transition: transform .2s ease, visibility .2s;
+    }
+    .scrolled .topbar { visibility: hidden; transform: translateY(-101%); }
+    .toolbar, .brand, nav, .search, .clear, .heading, .card-title, .actions, footer, .back { display: flex; align-items: center; }
+    .toolbar { min-height: 62px; gap: clamp(24px, 4.3vw, 70px); }
+    .brand { gap: 15px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+    .brand img { width: 84px; height: auto; }
+    .brand span { padding-left: 15px; border-left: 1px solid #dcdcdf; line-height: 20px; }
+    nav { gap: clamp(20px, 2.6vw, 42px); }
+    nav a { position: relative; padding-block: 19px; color: #47474b; font-weight: 500; white-space: nowrap; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: #111;
+      transform: scaleX(0);
+      transition: transform .18s;
+    }
+    nav a:hover, nav a:focus-visible { color: black; }
+    nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
+    .search {
+      margin-left: auto;
+      width: clamp(180px, 17vw, 232px);
+      padding: 0 10px 0 12px;
+      gap: 8px;
+      background: #f5f5f6;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      height: 36px;
+      transition: border-color .15s, background .15s;
+    }
+    .search:hover { border-color: #d1d1d3; }
+    .search:focus-within { border-color: #191919; background: white; }
+    .search input { border: 0; outline: none; background: none; min-width: 0; flex: 1; padding: 0; font-size: 13px; }
+    .search input::-webkit-search-cancel-button { display: none; }
+    .search input::placeholder { color: #707076; }
+    kbd { background: white; border: 1px solid var(--line); border-radius: 4px; width: 19px; text-align: center; font: 12px/18px monospace; color: var(--muted); }
+    .clear { justify-content: center; width: 28px; height: 28px; margin-right: -6px; }
+    .clear .icon { width: 16px; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      background: linear-gradient(112deg,#ddfce3,#dfedff 32%,#ffe6f3 61%,#fff3b6);
+    }
+    .hero::before, .hero::after { position: absolute; content: ""; inset: 0; z-index: -1; }
+    .hero::before {
+      background: url("assets/experience-hub/hero.webp") no-repeat calc(50% + min(7vw, 96px)) 50% / min(78vw, 1090px) auto;
+      mask-image: linear-gradient(to right, transparent max(19%, 50% - 445px), #000 max(36%, 50% - 230px), #000 min(91%, 50% + 568px), transparent min(95%, 50% + 639px));
+    }
+    .hero::after { background: linear-gradient(transparent 55%, rgba(247,247,248,.14) 72%, var(--paper) 100%); }
+    .hero .wrap {
+      min-height: clamp(230px, 22vw, 312px);
+      display: grid;
+      align-content: center;
+      padding: 18px 0 34px;
+    }
+    .eyebrow, .kicker { font: 600 11px/1.4 -apple-system, BlinkMacSystemFont, Arial, sans-serif; letter-spacing: .14em; }
+    .eyebrow { color: #414344; }
+    h1 { margin: 12px 0 11px; font-size: clamp(28px, 3.2vw, 46px); letter-spacing: -.035em; line-height: 1.28; font-weight: 650; }
+    .hero p { color: #47484b; font-size: clamp(14px, 1.12vw, 16px); max-width: 52%; line-height: 1.8; text-wrap: balance; }
+    .collections { display: grid; gap: 36px; padding-top: 8px; }
+    section { min-width: 0; scroll-margin-top: 24px; }
+    .heading { gap: 18px; margin-bottom: 17px; flex-wrap: wrap; }
+    .kicker { color: #67686d; margin-bottom: 4px; font-size: 10.5px; }
+    .kicker b { color: #181819; font-size: 12px; letter-spacing: .04em; }
+    h2 { font-size: 25px; letter-spacing: -.02em; font-weight: 650; line-height: 1.35; }
+    .heading p { text-wrap: pretty; }
+    .heading p, .card p, .entry p, footer, #status { color: var(--muted); font-size: 13px; }
+    .heading p { padding-left: 18px; border-left: 1px solid #cfcfd2; line-height: 17px; }
+    .grid, .related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+    .card {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .card:hover, .card:focus-within { border-color: #c4c4c7; box-shadow: 0 6px 20px #17171a0d; }
+    .card:hover { transform: translateY(-2px); }
+    .cover { display: block; width: 100%; height: auto; border-radius: 11px 11px 0 0; border-bottom: 1px solid #ececee; }
+    .copy { padding: 15px 18px 17px; flex: 1; }
+    .card-title { gap: 9px; line-height: 1.5; font-size: 17px; font-weight: 600; }
+    .card-title .main-link + .icon { margin-left: auto; color: #74757a; }
+    .card p { margin-top: 5px; line-height: 1.7; }
+    .main-link::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+    .main-link:focus-visible { outline: none; }
+    .main-link:focus-visible::after { outline: solid 2px; outline-offset: 3px; }
+    .actions { gap: 5px 14px; flex-wrap: wrap; margin: 0 18px; padding: 10px 0 12px; border-top: 1px solid #eeeeef; font-weight: 500; font-size: 12px; }
+    .actions a { display: inline-flex; align-items: center; gap: 3px; }
+    .actions a + a { position: relative; }
+    .actions .main-link { color: white; background: #1c1c1d; padding: 5px 10px; border-radius: 7px; }
+    .actions .main-link:hover { background: #38383a; }
+    .actions .icon { width: 14px; height: 14px; }
+    .actions a + a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    #research .grid { grid-template-columns: 28% minmax(0,1fr); gap: clamp(24px, 2.5vw, 36px); }
+    #research .copy { padding: 13px 16px 15px; }
+    .related { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(24px, 2.8vw, 40px); grid-auto-rows: 1fr; }
+    .entry { position: relative; display: grid; align-content: center; gap: 4px; padding: 10px 0; }
+    .entry:nth-child(n+3) { border-top: 1px solid #dddde0; }
+    .tag { width: max-content; font-size: 11px; font-weight: 500; color: #525358; background: #eaeaec; border-radius: 4px; padding: 1px 6px; line-height: 17px; }
+    .entry h3 { font-size: 16px; font-weight: 600; line-height: 1.5; padding-right: 19px; }
+    .entry .icon { position: absolute; right: 0; top: calc(50% - 9px); opacity: 0; transform: translate(-3px, 3px); transition: opacity .16s, transform .16s; }
+    .entry:is(:hover,:focus-visible) .icon { opacity: 1; transform: none; }
+    .entry:is(:hover,:focus-visible) .tag { background: #19191b; color: white; }
+    #status { margin-top: 8px; }
+    .filtering .heading p { display: none; }
+    .filtering #research .grid:has(.card[hidden]) { grid-template-columns: 1fr; }
+    .filtering .entry { border: 0; border-bottom: 1px solid var(--line); }
+    .empty { text-align: center; padding: 60px 0; }
+    .empty .icon { width: 32px; height: 32px; }
+    .empty h2 { font-size: 18px; margin: 12px 0 16px; }
+    .empty button { background: var(--ink); color: white; border-radius: 8px; padding: 7px 18px; }
+    footer { margin-top: 36px; border-top: 1px solid #dfdfe2; padding: 24px 0 32px; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    footer strong { color: var(--ink); font-weight: 550; }
+    .back { position: fixed; right: max(12px, 2vw); bottom: 24px; width: 38px; height: 38px; background: #1c1c1d; color: white; border-radius: 50%; justify-content: center; z-index: 2; }
+    .back:hover { background: #39393a; }
+    @media (max-width: 1150px) {
+      :root { --width: 92vw; --gap: 15px; }
+      .long { display: none; }
+      .actions { margin-inline: 13px; gap: 7px; }
+      .copy { padding: 13px; }
+      .card-title { font-size: 16px; gap: 6px; }
+      .entry p { font-size: 12.5px; }
+      .related { gap: 0 20px; }
+    }
+    @media (max-width: 960px) {
+      .brand span { display: none; }
+      .toolbar { gap: 24px; }
+      .hero .wrap { min-height: 23vw; padding: 30px 0; }
+      .heading { gap: 12px; }
+      .heading p { padding-left: 12px; font-size: 12px; }
+      #research .grid { gap: 18px; grid-template-columns: 30% minmax(0,1fr); align-items: center; }
+      .entry { padding-block: 6px; gap: 3px; }
+      .entry h3 { font-size: 14px; padding-right: 0; }
+      .entry .icon { top: 10px; }
+      .entry p, .card p { line-height: 1.55; }
+      .related { gap: 0 16px; }
+      .card-title { font-size: 15px; }
+      .actions .icon { display: none; }
+      .actions { font-size: 12px; }
+      .back { right: 10px; bottom: 14px; }
+    }
+    @media (max-width: 820px) {
+      .collections { gap: 32px; }
+      .search { width: 158px; }
+      .hero .wrap { min-height: 205px; }
+      .hero p { max-width: 51%; font-size: 13px; }
+      h1 { font-size: 3.65vw; }
+      h2 { font-size: 22px; }
+      .card-title .icon:first-child { display: none; }
+      .actions { gap: 6px 10px; }
+      .actions .main-link { padding: 4px 7px; }
+      .actions { gap: 6px; }
+      #research .card-title { font-size: 14px; }
+      #research .card-title .icon { display: none; }
+      #research .copy { padding: 11px; }
+      .heading { margin-bottom: 13px; }
+    }
+    @media (max-width: 700px) {
+      .brand span { display: block; font-size: 14px; padding-left: 9px; }
+      .brand { gap: 9px; }
+      .brand img { width: 70px; }
+      .toolbar { flex-wrap: wrap; padding-top: 10px; gap: 3px 12px; }
+      nav { order: 3; width: 100%; justify-content: space-between; gap: 0; }
+      nav a { padding: 10px 0; }
+      .search { width: min(40vw, 200px); gap: 5px; padding-left: 8px; }
+      kbd { display: none; }
+      .search input { font-size: 16px; }
+      .search input::placeholder { font-size: 13px; }
+      .hero .wrap { min-height: 160px; padding-block: 20px; }
+      .heading { display: block; }
+      .heading p { margin-top: 4px; padding: 0; border: none; line-height: 1.55; }
+      .grid, #research .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .related { grid-template-columns: 1fr; }
+      .entry:nth-child(n+2) { border-top: 1px solid var(--line); }
+      .entry { grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; }
+      .entry p { grid-column: 1 / -1; }
+      .filtering #research .grid:has(.related[hidden]) { grid-template-columns: 1fr; }
+      .cover { aspect-ratio: 8/5; object-fit: contain; }
+      footer { margin-top: 32px; padding-right: 34px; font-size: 12px; }
+    }
+    @media (min-width: 561px) and (max-width: 700px) {
+      #research .grid { grid-template-columns: 1fr; }
+      #research .card { flex-direction: row; align-items: center; }
+      #research .cover { width: 42%; border-radius: 11px 0 0 11px; }
+      .related { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .entry:nth-child(2) { border-top: none; }
+      .entry { display: grid; grid-template-columns: auto; gap: 3px; }
+    }
+    @media (max-width: 560px) {
+      :root { --width: calc(100% - 36px); }
+      .eyebrow, .kicker { font-size: 10px; }
+      .hero { background: linear-gradient(130deg,#ddfce3,#ffedf4 55%,#fff3b6); }
+      .hero::before {
+        background-size: 167vw auto;
+        background-position: 100% center;
+        top: 131px;
+        mask-image: linear-gradient(transparent, #000 22%);
+      }
+      .hero .wrap { padding: 26px 0 calc(43vw + 14px); align-content: start; }
+      .hero::after { background: linear-gradient(transparent 83%, var(--paper)); }
+      h1 { font-size: clamp(20px, 6.35vw, 32px); margin: 8px 0; }
+      .hero p { max-width: none; text-wrap: balance; line-height: 1.65; }
+      .hero p span { display: block; }
+      .heading p { text-wrap: balance; }
+      .grid, #research .grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+      #research .card-title, .card-title { font-size: 16px; gap: 8px; }
+      #research .card-title .icon { display: block; }
+      .card-title .icon:first-child { display: block; }
+      .copy, #research .copy { padding: 13px 15px; }
+      .actions { margin: 0 15px; gap: 6px 14px; }
+      .actions .main-link { padding: 7px 10px; }
+      .actions a + a { padding-block: 6px; }
+      .entry { padding: 14px 0; }
+      .entry h3 { font-size: 15px; padding-right: 18px; }
+      .entry .icon { top: 16px; opacity: 1; transform: none; }
+      .entry p { font-size: 13px; }
+      .related { grid-auto-rows: auto; }
+    }
+    @media (max-width: 380px) {
+      .brand span { display: none; }
+      .search { width: 48vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+      *, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="SearchX" viewBox="0 0 24 24"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="Workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="Network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+    <symbol id="Blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></symbol>
+    <symbol id="BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+    <symbol id="MonitorSmartphone" viewBox="0 0 24 24"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/></symbol>
+    <symbol id="Terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
+    <symbol id="PanelLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="ChartNoAxesCombined" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol>
+    <symbol id="Route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="ScanSearch" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="toolbar wrap">
+      <a class="brand" href="#top"><img src="Ascendlogo.svg" width="84" height="32" alt="Ascend"><span>开发者体验</span></a>
+      <nav aria-label="页面导航">
+        <a href="#research">用户研究</a>
+        <a href="#architecture">体验架构</a>
+        <a href="#design">设计探索</a>
+        <a href="#measurement">体验度量</a>
+      </nav>
+      <div class="search" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#Search"/></svg>
+        <input type="search" id="search" aria-label="搜索研究与设计材料" placeholder="搜索材料" autocomplete="off" aria-keyshortcuts="/">
+        <kbd aria-hidden="true">/</kbd>
+        <button class="clear" aria-label="清空搜索" hidden><svg class="icon" aria-hidden="true"><use href="#X"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">DEVELOPER EXPERIENCE / 2026</div>
+        <h1>CANN 开发者体验研究与设计</h1>
+        <p>探索 AI 时代开发者的学习、开发与协作行为，<span>推动昇腾开发者体验持续演进。</span></p>
+      </div>
+    </div>
+    <p id="status" class="wrap" role="status" hidden></p>
+    <div class="empty wrap" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#SearchX"/></svg>
+      <h2>没有找到相关材料</h2>
+      <button>查看全部材料</button>
+    </div>
+    <div class="collections wrap">
+      <section id="research" aria-labelledby="research-title">
+        <div class="kicker"><b>01</b> / USER RESEARCH</div>
+        <div class="heading">
+          <h2 id="research-title">用户研究</h2>
+          <p>走进真实开发场景，理解不同类型开发者的行为、需求与体验痛点。</p>
+        </div>
+        <div class="grid">
+          <article class="card" data-keywords="现场访谈 主报告">
+            <img class="cover" src="assets/experience-hub/research.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-usability-v2-persona.html" target="_blank" rel="noopener">CANN 开发者易用性调研</a><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></h3>
+              <p>通过 2026 年 CANN 挑战赛全国总决赛现场的 20 场深访，分析开发者画像与 AI 协作痛点。</p>
+            </div>
+          </article>
+          <div class="related">
+            <a class="entry" href="https://schihhsin.github.io/AscendCANN/cann-perf-precision-personas.html" target="_blank" rel="noopener">
+              <span class="tag">用户画像</span>
+              <h3>开发者双场景画像</h3>
+              <p>挑战赛与精度性能调优中的七类开发者。</p>
+              <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg>
+            </a>
+            <a class="entry" href="https://schihhsin.github.io/AscendCANN/cann-dashboard/ai-coding-interview-analysis-20261118/" target="_blank" rel="noopener">
+              <span class="tag">深度访谈</span>
+              <h3>AI Coding 用户访谈</h3>
+              <p>六位开发者如何委托 AI、判断与接管。</p>
+              <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg>
+            </a>
+            <a class="entry" href="https://schihhsin.github.io/AscendCANN/ai-developer-dual-user-journeys-knowledge-links-pain.html" target="_blank" rel="noopener">
+              <span class="tag">用户旅程</span>
+              <h3>AI 协作开发双角色旅程</h3>
+              <p>任务型与学习型开发者如何使用 AI。</p>
+              <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg>
+            </a>
+            <a class="entry" href="https://schihhsin.github.io/AscendCANN/cann-dashboard/operator-ai-journey-research/" target="_blank" rel="noopener">
+              <span class="tag">社区研究</span>
+              <h3>AI 时代昇腾社区的角色重估</h3>
+              <p>社区如何从提供内容走向协助解题。</p>
+              <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg>
+            </a>
+            <a class="entry" href="https://schihhsin.github.io/AscendCANN/cann-dashboard/昇腾Agent学习方案问卷分析.html" target="_blank" rel="noopener">
+              <span class="tag">方案测评</span>
+              <h3>智能学习方案用户测评</h3>
+              <p>从问卷看学习功能的价值与满意度。</p>
+              <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg>
+            </a>
+            <a class="entry" href="https://schihhsin.github.io/AscendCANN/cann-journey-compare.html" target="_blank" rel="noopener">
+              <span class="tag">旅程对比</span>
+              <h3>昇腾社区用户旅程对比</h3>
+              <p>比较不同开发路径中的体验差异与障碍。</p>
+              <svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" aria-labelledby="architecture-title">
+        <div class="kicker"><b>02</b> / EXPERIENCE ARCHITECTURE</div>
+        <div class="heading">
+          <h2 id="architecture-title">体验架构</h2>
+          <p>从开发者行为出发，梳理 AI 协作机制、产品能力与体验设计之间的关系。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <img class="cover" src="assets/experience-hub/bridge.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#Workflow"/></svg><a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-bridge-architecture.html" target="_blank" rel="noopener">AI 协作开发架构</a><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></h3>
+              <p>从单算子开发到万卡集群调优，梳理开发者、AI 和工具如何协作。</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="cover" src="assets/experience-hub/matrix.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#Network"/></svg><a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-task-tool-product-map.html" target="_blank" rel="noopener">开发任务与产品映射</a><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></h3>
+              <p>沿开发流程对照各环节的任务、Harness 工具与昇腾产品能力。</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="cover" src="assets/experience-hub/agent.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#Blocks"/></svg><a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-agent-affinity-summary.html" target="_blank" rel="noopener">Agent 亲和策略</a><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></h3>
+              <p>让 Agent 在开发的不同阶段找到并调用分散的知识、工具与服务。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="design" aria-labelledby="design-title">
+        <div class="kicker"><b>03</b> / DESIGN EXPLORATION</div>
+        <div class="heading">
+          <h2 id="design-title">设计探索</h2>
+          <p>围绕学习、知识获取与工程实践，探索 AI 时代开发者产品的交互形态。</p>
+        </div>
+        <div class="grid">
+          <article class="card" data-keywords="学习中心 课程">
+            <img class="cover" src="assets/experience-hub/learn.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#BookOpen"/></svg>CANN Learning Hub</h3>
+              <p>串联课程、知识图谱与实践项目，帮助开发者选择起点并规划学习路径。</p>
+            </div>
+            <div class="actions">
+              <a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-learning-hub/" target="_blank" rel="noopener" aria-label="CANN Learning Hub · 体验原型">体验原型<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+              <a href="https://schihhsin.github.io/AscendCANN/cann-learning-hub/design-report.html" target="_blank" rel="noopener" aria-label="CANN Learning Hub · 设计方案">设计方案<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+              <a href="https://schihhsin.github.io/AscendCANN/cann-learning-hub/course-graph/" target="_blank" rel="noopener" aria-label="CANN Learning Hub · 知识图谱">知识图谱<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+            </div>
+          </article>
+          <article class="card" data-keywords="Ascend C ascend-doc">
+            <img class="cover" src="assets/experience-hub/docs.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#FileText"/></svg>CANN 开源文档中心</h3>
+              <p>按开发任务组织文档、API 与代码示例，让查阅和动手验证更连贯。</p>
+            </div>
+            <div class="actions">
+              <a class="main-link" href="https://schihhsin.github.io/ascend-doc/" target="_blank" rel="noopener" aria-label="CANN 开源文档中心 · 体验原型">体验原型<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+              <a href="https://schihhsin.github.io/ascend-doc/docs-layout-spec.html" target="_blank" rel="noopener" aria-label="CANN 开源文档中心 · 排版规范">排版规范<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+            </div>
+          </article>
+          <article class="card" data-keywords="网站">
+            <img class="cover" src="assets/experience-hub/site.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#PanelsTopLeft"/></svg>CANN 开发者社区</h3>
+              <p>从社区首页进入学习路径，按开发目标查找教程、工具和实践资源。</p>
+            </div>
+            <div class="actions">
+              <a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-website-v2.html" target="_blank" rel="noopener" aria-label="CANN 开发者社区 · 体验原型">体验原型<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+              <a href="https://schihhsin.github.io/AscendCANN/learn-home.html" target="_blank" rel="noopener" aria-label="CANN 开发者社区 · 学习首页">学习首页<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+              <a href="https://schihhsin.github.io/AscendCANN/learn-path.html?path=ascend-c-demo" target="_blank" rel="noopener" aria-label="CANN 开发者社区 · 学习路径">学习路径<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+            </div>
+          </article>
+          <article class="card" data-keywords="studio PC">
+            <img class="cover" src="assets/experience-hub/work.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#MonitorSmartphone"/></svg>Ascend Work</h3>
+              <p>根据开发者的目标和已有基础组织学习内容，连接桌面与移动场景。</p>
+            </div>
+            <div class="actions">
+              <a class="main-link" href="https://schihhsin.github.io/AscendCANN/ascstudio-pc/" target="_blank" rel="noopener" aria-label="Ascend Work · 桌面端设计漫游"><span>桌面端<span class="long">设计</span>漫游</span><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+              <a href="https://schihhsin.github.io/AscendCANN/ascstudio-pc/studio/" target="_blank" rel="noopener" aria-label="Ascend Work · 桌面端交互原型"><span><span class="long">桌面端</span>交互原型</span><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+              <a href="https://schihhsin.github.io/AscendCANN/ascstudio-mini/" target="_blank" rel="noopener" aria-label="Ascend Work · 移动端">移动端<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+            </div>
+          </article>
+          <article class="card" data-keywords="终端">
+            <img class="cover" src="assets/experience-hub/cli.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#Terminal"/></svg>HAI CLI</h3>
+              <p>在命令行里与 AI 协作开发算子，查看执行进度，在关键步骤确认或接管。</p>
+            </div>
+            <div class="actions">
+              <a class="main-link" href="https://schihhsin.github.io/CLI/hai-operator-design.html" target="_blank" rel="noopener" aria-label="HAI CLI · 设计方案">设计方案<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+            </div>
+          </article>
+          <article class="card">
+            <img class="cover" src="assets/experience-hub/desk.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#PanelLeft"/></svg>算子知识工作台</h3>
+              <p>从一条报错出发，关联知识点、代码与操作步骤，让开发者边查边试。</p>
+            </div>
+            <div class="actions">
+              <a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-dashboard/walkthrough/" target="_blank" rel="noopener" aria-label="算子知识工作台 · 设计漫游">设计漫游<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+              <a href="https://schihhsin.github.io/AscendCANN/cann-dashboard/算子知识工作台.html" target="_blank" rel="noopener" aria-label="算子知识工作台 · 交互原型">交互原型<svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="measurement" aria-labelledby="measurement-title">
+        <div class="kicker"><b>04</b> / EXPERIENCE MEASUREMENT</div>
+        <div class="heading">
+          <h2 id="measurement-title">体验度量</h2>
+          <p>结合用户反馈、任务评测与数据分析，识别体验问题并持续跟踪改进效果。</p>
+        </div>
+        <div class="grid">
+          <article class="card" data-keywords="原型">
+            <img class="cover" src="assets/experience-hub/dashboard.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#ChartNoAxesCombined"/></svg><a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-dashboard/design-options-themed.html" target="_blank" rel="noopener">开发者效能看板</a><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></h3>
+              <p>用模拟数据展示体验健康度、用户痛点与开发旅程，演示如何定位问题。</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="cover" src="assets/experience-hub/score.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#Route"/></svg><a class="main-link" href="https://schihhsin.github.io/AscendCANN/cann-dashboard/04-journey-agentic-report.html" target="_blank" rel="noopener">Agentic 旅程评分</a><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></h3>
+              <p>从 4 类开发者角色出发，评估 65 个代码仓库在关键任务上的表现。</p>
+            </div>
+          </article>
+          <article class="card" data-keywords="opknow 度量框架">
+            <img class="cover" src="assets/experience-hub/ai.webp" width="1008" height="630" alt="">
+            <div class="copy">
+              <h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#ScanSearch"/></svg><a class="main-link" href="https://schihhsin.github.io/opknow/ai-usability-research-hub.html" target="_blank" rel="noopener">AI 可用性研究</a><svg class="icon" aria-hidden="true"><use href="#ArrowUpRight"/></svg></h3>
+              <p>汇集昇腾与 NVIDIA 的任务对照、设计发现和论文，分析技术知识对 AI 的支持。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <strong>CANN Developer Experience · Auth. 时昕昱</strong>
+    <span>关注 AI 辅助开发中的知识获取、任务执行与人机协作。</span>
+  </footer>
+  <a class="back" href="#top" aria-label="返回顶部" hidden><svg class="icon" aria-hidden="true"><use href="#ArrowUp"/></svg></a>
+  <script>
+    const search = document.querySelector('#search');
+    const clear = document.querySelector('.clear');
+    const shortcut = document.querySelector('kbd');
+    const statusLine = document.querySelector('#status');
+    const empty = document.querySelector('.empty');
+    const sections = document.querySelectorAll('.collections section');
+    const back = document.querySelector('.back');
+    const normalize = text => text.toLowerCase().replace(/[\s-]/g, '');
+
+    function filter() {
+      const words = search.value.toLowerCase().trim().split(/\s+/).map(normalize).filter(Boolean);
+      const active = words.length > 0;
+      clear.hidden = !search.value;
+      shortcut.hidden = !clear.hidden;
+      document.body.classList.toggle('filtering', active);
+      let count = 0;
+      for (const section of sections) {
+        const group = section.querySelector('h2').textContent;
+        let matches = 0;
+        for (const item of section.querySelectorAll('.card, .entry')) {
+          const content = normalize(group + item.textContent + (item.dataset.keywords || ''));
+          item.hidden = !words.every(word => content.includes(word));
+          if (!item.hidden) matches++;
+        }
+        const related = section.querySelector('.related');
+        if (related) related.hidden = !related.querySelector('.entry:not([hidden])');
+        section.hidden = !matches;
+        count += matches;
+      }
+      empty.hidden = count !== 0;
+      statusLine.hidden = !active;
+      statusLine.textContent = active ? '找到 ' + count + ' 项相关内容' : '';
+    }
+
+    function resetSearch() {
+      search.value = '';
+      filter();
+      window.scrollTo({top: 0, behavior: 'instant'});
+      updateScroll();
+      search.focus({preventScroll: true});
+    }
+
+    search.addEventListener('input', filter);
+    clear.addEventListener('click', resetSearch);
+    empty.querySelector('button').addEventListener('click', resetSearch);
+    document.querySelectorAll('.toolbar a').forEach(link => {
+      link.addEventListener('click', () => {
+        search.value = '';
+        filter();
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.isComposing || event.metaKey || event.altKey || event.ctrlKey) return;
+      if (event.key === '/' && event.target !== search) {
+        event.preventDefault();
+        window.scrollTo({top: 0, behavior: 'instant'});
+        updateScroll();
+        search.focus();
+        search.select();
+      } else if (event.key === 'Escape' && search.value) {
+        event.preventDefault();
+        resetSearch();
+      } else if (event.key === 'Enter' && event.target === search) {
+        const first = document.querySelector('section:not([hidden]) :is(.card:not([hidden]) .main-link, .entry:not([hidden]))');
+        if (first) first.focus();
+      }
+    });
+
+    function updateScroll() {
+      document.body.classList.toggle('scrolled', scrollY > 0);
+      back.hidden = scrollY < 280;
+    }
+    window.addEventListener('scroll', updateScroll, {passive: true});
+    window.addEventListener('pageshow', () => { filter(); updateScroll(); });
+  </script>
+</body>
+</html>
