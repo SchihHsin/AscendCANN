@@ -26,14 +26,14 @@
     ["brand-professional", "CANN专业品牌课", "#c15a7a"],
   ];
   const MATERIAL_TABS = [
-    ["blogs", "技术博客"],
     ["research", "科研案例"],
+    ["blogs", "技术博客"],
   ];
   const state = {
     view: "overview",
     learnTrack: (D.tracks && D.tracks[0] && D.tracks[0].id) || "training",
     teachTab: "bootcamp",
-    materialsTab: "blogs",
+    materialsTab: "research",
     blogCat: "all",
     blogLimit: 8,
     mobileOpen: false,
@@ -157,6 +157,24 @@
   function levelBadge(level) {
     const safe = ["初阶", "进阶", "高阶"].indexOf(level) >= 0 ? level : "进阶";
     return '<span class="pill level level-' + safe + '">' + esc(safe) + "</span>";
+  }
+
+  function diamondRating(level) {
+    let count = 1;
+    if (typeof level === "number") count = level;
+    else {
+      const value = String(level || "");
+      if (/高阶|高级/.test(value)) count = 3;
+      else if (/进阶|中阶/.test(value)) count = 2;
+    }
+    count = Math.max(1, Math.min(3, count));
+    return (
+      '<span class="diamond-rating" role="img" aria-label="难度 ' + count + ' / 3">' +
+      [0, 1, 2].map(function (index) {
+        return '<span class="diamond' + (index < count ? " is-on" : "") + '"></span>';
+      }).join("") +
+      "</span>"
+    );
   }
 
   function pageHero(title, subtitle) {
@@ -296,8 +314,7 @@
         '<a class="learning-card" href="' + esc(safeUrl(x.url)) + '"' + extAttrs(x.url) + ">" +
         '<span class="resource-top"><span class="resource-tag">' + badge + "</span></span>" +
         "<h3>" + esc(x.title) + "</h3>" +
-        "<p>" + esc(x.desc) + "</p>" +
-        '<span class="go-arrow">' + icon("arrow-up-right", 18) + "</span></a>"
+        "<p>" + esc(x.desc) + "</p></a>"
       );
     }).join("");
 
@@ -316,15 +333,13 @@
       "</div></div>" +
       '<div class="container overview-lead-grid">' +
       '<article class="feature-card">' +
-      '<span class="feature-kicker">' + esc(first.eyebrow || "CANN 第一课") + "</span>" +
       '<h2 class="feature-title">' + esc(first.title || "CANN 基础（第一课）") + "</h2>" +
-      '<p class="feature-meta"><span>难度：<b>' + esc(first.level || "入门级") + "</b></span>" +
+      '<p class="feature-meta"><span>难度：' + diamondRating(first.level) + '<b>' + esc(first.level || "入门级") + "</b></span>" +
       "<span>预计时长：<b>" + esc(first.duration || "约 2 小时") + "</b></span></p>" +
       '<p class="feature-desc">' + esc(first.desc || "") + "</p>" +
       '<div class="feature-actions">' +
       '<a class="btn" href="' + esc(safeUrl(first.online || first.path)) + '"' + extAttrs(first.online || first.path) + '>' +
-      "开始学习" + icon("arrow", 14) + "</a>" +
-      '<button class="detail-link" type="button" data-action="open-first">查看课程目录</button>' +
+      "开始学习</a>" +
       "</div></article>" +
       '<aside class="news-panel" aria-label="课程动态">' +
       '<div class="news-head"><h2>课程动态</h2>' +
@@ -352,8 +367,9 @@
       sectionHead("基于 CANN 组织的可教学知识地图", "三级难度梯度，从入门到精通：初级 → 中级 → 高级") +
       '<div class="knowledge-wrap"><div class="km-grid">' +
       '<div class="km-head"></div><div class="km-head">初级</div><div class="km-head">中级</div><div class="km-head">高级</div>' +
-      kmRows + "</div></div>" +
+      kmRows + "</div>" +
       '<div class="km-legend"><span><b>初级</b> · 认知入门</span><span><b>中级</b> · 系统实践</span><span><b>高级</b> · 深度优化</span></div>' +
+      "</div>" +
       "</section>" +
       '<section class="ov-section" aria-labelledby="practiceTitle">' +
       '<div class="section-head"><h2 id="practiceTitle">学练赛资源</h2>' +
@@ -415,7 +431,7 @@
       const courses = stage.courses || [];
       const firstCourse = courses[0] || {};
       const startUrl = firstCourse.online || firstCourse.path || track.readme || D.meta.source.readme;
-      const desc = stage.goal || "按课程顺序完成本阶段学习与实践，完整清单见阶段详情。";
+      const desc = stage.goal || "按课程顺序完成本阶段学习与实践。";
       const visibleCourses = courses.slice(0, 4);
       const lessons = visibleCourses.map(function (course) {
         const title = esc(course.title || "");
@@ -424,21 +440,16 @@
           : "<span>" + title + "</span>";
         return '<li><span class="lesson-bullet"></span>' + body + "</li>";
       }).join("");
-      const more = courses.length > visibleCourses.length
-        ? '<li><button class="stage-more lesson-more" type="button" data-action="open-stage" data-track="' +
-          esc(track.id) + '" data-stage="' + index + '">另有 ' + (courses.length - visibleCourses.length) + " 节 · 查看全部</button></li>"
-        : "";
       return (
         '<article class="stage-card">' +
         '<div class="stage-head"><h3>' + esc(stage.title) + "</h3>" + levelBadge(stage.level) + "</div>" +
-        '<p class="stage-meta"><span>预计时长<b>' + esc(stage.duration || "按阶段学习") + "</b></span>" +
+        '<p class="stage-meta"><span>难度：' + diamondRating(stage.level) + "</span>" +
+        "<span>预计时长<b>" + esc(stage.duration || "按阶段学习") + "</b></span>" +
         "<span>课程数<b>" + courses.length + " 节</b></span></p>" +
         '<p class="stage-desc' + (desc ? "" : " is-empty") + '">' + esc(desc || "按阶段循序学习。") + "</p>" +
         '<div class="stage-actions">' +
-        '<a class="btn" href="' + esc(safeUrl(startUrl)) + '"' + extAttrs(startUrl) + ">开始学习" + icon("arrow", 14) + "</a>" +
-        '<button class="stage-more" type="button" data-action="open-stage" data-track="' + esc(track.id) +
-        '" data-stage="' + index + '">查看阶段详情</button></div>' +
-        '<ul class="stage-lessons">' + lessons + more + "</ul></article>"
+        '<a class="btn" href="' + esc(safeUrl(startUrl)) + '"' + extAttrs(startUrl) + ">开始学习</a></div>" +
+        '<ul class="stage-lessons">' + lessons + "</ul></article>"
       );
     }).join("") : '<div class="stage-empty">该主线暂时还没有可显示的学习阶段。</div>';
 
@@ -454,15 +465,13 @@
       '<div class="container learn-main">' +
       '<article class="learn-hero-card">' +
       '<div class="learn-hero-main">' +
-      '<span class="feature-kicker">' + esc(first.eyebrow || "CANN 第一课") + "</span>" +
       '<h2 class="feature-title" id="learnTitle">' + esc(first.title || "CANN 基础（第一课）") + "</h2>" +
-      '<p class="feature-meta"><span>难度：<b>' + esc(first.level || "入门级") + "</b></span>" +
+      '<p class="feature-meta"><span>难度：' + diamondRating(first.level) + '<b>' + esc(first.level || "入门级") + "</b></span>" +
       "<span>预计时长：<b>" + esc(first.duration || "约 2 小时") + "</b></span>" +
       "<span>课程数：<b>" + (first.count || firstLessons.length) + " 节课</b></span></p>" +
       '<p class="feature-desc">' + esc(first.desc || "") + "</p>" +
       '<div class="feature-actions">' +
-      '<a class="btn" href="' + esc(safeUrl(first.online || first.path)) + '"' + extAttrs(first.online || first.path) + ">开始学习" + icon("arrow", 14) + "</a>" +
-      '<button class="detail-link" type="button" data-action="open-first">查看课程目录</button></div></div>' +
+      '<a class="btn" href="' + esc(safeUrl(first.online || first.path)) + '"' + extAttrs(first.online || first.path) + ">开始学习</a></div></div>" +
       '<div class="course-list-panel"><h3>课程列表</h3><ol class="first-course-list">' + lessonHtml + "</ol>" +
       '<button class="first-course-more" type="button" data-action="open-first">查看完整课程目录 ' + icon("arrow", 13) + "</button></div>" +
       "</article>" +
@@ -576,9 +585,6 @@
         '<article class="collab-card">' +
         "<h3>" + esc(c.title) + "</h3>" +
         '<p class="collab-school">' + esc(c.school) + "</p>" +
-        '<div class="collab-foot"><span class="pill ' + (/已发布|已迁移/.test(c.status) ? "pill-green" : "pill-grey") + '">' + esc(c.status || "开放中") + "</span>" +
-        '<span class="collab-cat">' + esc(c.category) + "</span></div>" +
-        (c.path ? '<a class="collab-link" href="' + esc(safeUrl(c.path)) + '"' + extAttrs(c.path) + ">查看课程 " + icon("arrow-up-right", 12) + "</a>" : "") +
         "</article>"
       );
     }).join("");
@@ -597,13 +603,11 @@
       '<div class="section-head"><h2>课程共建专区</h2><p>' + collab.length +
       " 门高校共建课程与课程接入指南 · 含新课提交与 SIG 评审流程</p></div>" +
       '<div class="collab-grid">' + collabCards +
-      '<article class="collab-card collab-guide"><h3>共建课程接入指南</h3>' +
-      '<p class="collab-school">SIG 评审 · 新课提交 · 贡献模板</p>' +
-      '<div class="collab-foot"><span class="pill pill-blue">开放共建</span></div>' +
       (T.links && T.links.guide
-        ? '<a class="guide-arrow" href="' + esc(safeUrl(T.links.guide)) + '"' + extAttrs(T.links.guide) + ">查看接入指南 " + icon("arrow-up-right", 12) + "</a>"
+        ? '<a class="collab-card collab-guide" href="' + esc(safeUrl(T.links.guide)) + '"' + extAttrs(T.links.guide) + ">" +
+          "<h3>共建课程接入指南 · 提交新课</h3><p class=\"collab-school\">SIG 评审</p></a>"
         : "") +
-      "</article></div></section>" +
+      "</div></section>" +
       '<div class="atomic-strip"><p><strong>原子课程 · 灵活组合的教学积木</strong>' +
       "按技术栈四层 × 难度三级组织，每门课 45–90 分钟，可作为启航营、传统课堂、学分课与教材的共同内容来源。</p>" +
       '<div class="atomic-facts">' + atomicFacts + "</div></div>" +
@@ -623,7 +627,7 @@
         '<a class="material-card" href="' + esc(safeUrl(item.path)) + '"' + extAttrs(item.path) + ">" +
         "<h3>" + esc(item.title) + "</h3><p>" + esc(item.desc) + "</p>" +
         '<p class="material-author">' + esc(item.author || "") + "</p>" +
-        '<div class="material-meta">' + tagPills(item.tags) + '<time class="date">' + esc(item.date) + "</time></div></a>"
+        '<div class="material-meta">' + tagPills(item.tags) + "</div></a>"
       );
     }).join("");
     const cta = (
@@ -638,31 +642,20 @@
 
   function renderBlogs() {
     const all = (D.materials && D.materials.blogs) || [];
-    const categories = D.meta.stats.blogCategories || {};
-    const cats = [["all", "全部", all.length]].concat(Object.keys(categories).map(function (k) { return [k, k, categories[k]]; }));
-    const activeCat = cats.some(function (c) { return c[0] === state.blogCat; }) ? state.blogCat : "all";
-    if (activeCat !== state.blogCat) state.blogCat = activeCat;
-    const filtered = activeCat === "all" ? all : all.filter(function (b) { return b.category === activeCat; });
-    const shown = filtered.slice(0, state.blogLimit);
-    const chips = cats.map(function (c) {
-      return '<button type="button" class="filter-chip ' + (c[0] === activeCat ? "active" : "") +
-        '" data-action="set-blog-cat" data-cat="' + esc(c[0]) + '">' + esc(c[1]) + " " + c[2] + "</button>";
-    }).join("");
+    const shown = all.slice(0, state.blogLimit);
     const cards = shown.map(function (b) {
       return (
         '<a class="material-card" href="' + esc(safeUrl(b.path)) + '"' + extAttrs(b.path) + ">" +
         "<h3>" + esc(b.title) + "</h3><p>" + esc(b.desc) + "</p>" +
-        '<div class="material-meta">' + tagPills(b.tags) + '<time class="date">' + esc(b.date) + "</time></div></a>"
+        '<div class="material-meta">' + tagPills(b.tags) + "</div></a>"
       );
     }).join("");
-    const empty = '<div class="empty-state"><h3>这里还没有匹配的博客</h3><p>换一个分类看看，或者直接在 GitCode 的 blogs 目录中搜索。</p></div>';
-    const load = filtered.length > state.blogLimit
+    const empty = '<div class="empty-state"><h3>技术博客正在整理中</h3><p>可以直接在 GitCode 的 blogs 目录中查看最新文章。</p></div>';
+    const load = all.length > state.blogLimit
       ? '<div class="material-load"><button type="button" data-action="load-blogs">加载更多（剩余 ' +
-        (filtered.length - shown.length) + " 篇）</button></div>"
+        (all.length - shown.length) + " 篇）</button></div>"
       : "";
     return (
-      '<div class="material-toolbar"><div class="blog-filter" role="group" aria-label="按博客分类筛选">' + chips + "</div>" +
-      '<span class="material-count">显示 ' + shown.length + " / " + filtered.length + " 篇</span></div>" +
       '<div class="material-grid">' + (cards || empty) + "</div>" + load +
       '<div class="material-note">' + icon("link", 13) + "点击卡片前往 GitCode 阅读原文 · 共收录 " + all.length + " 篇技术博客</div>"
     );
@@ -709,34 +702,21 @@
     const tech = (C.channels || []).find(function (x) { return /技术专栏/.test(x.title || ""); }) || { url: C.wiki || D.links.wiki, title: "技术专栏" };
     const bug = (C.channels || []).find(function (x) { return /提问|反馈|Bug/i.test(x.title || ""); }) || { url: C.issues || D.links.issues, title: "提问 / 反馈 Bug" };
 
-    const steps = [
-      ["阅读贡献指南", "了解目录结构与提交要求"],
-      ["先用 Issue / RFC 讨论", "达成方案共识再动手"],
-      ["提交教程或案例", "内容放在 contrib/ 对应目录"],
-      ["发起 PR 并等待评审", "按模板补充说明，关联 RFC"],
-    ];
-    const stepHtml = steps.map(function (step, i) {
-      return "<li><b>" + String(i + 1).padStart(2, "0") + "</b><span><strong>" + step[0] + "</strong><br>" + step[1] + "</span></li>";
-    }).join("");
-
     return (
       '<section class="view view-contribute" aria-labelledby="contributeTitle">' +
       pageHero("贡献专区", C.intro || "欢迎贡献教程、文档与案例，一起建设开放的 CANN 学习社区。") +
       '<div class="container contribute-main">' +
       '<section class="community-card" aria-labelledby="communityTitle">' +
       '<div class="community-top">' +
-      '<div class="community-copy"><p class="community-eyebrow">JOIN THE COMMUNITY</p>' +
-      '<h2 id="communityTitle">交流论坛</h2>' +
+      '<div class="community-copy"><h2 id="communityTitle">交流论坛</h2>' +
       "<p>" + esc(C.intro || "欢迎贡献教程、文档与案例，一起建设开放的学习社区。") + "</p>" +
       '<div class="community-actions"><a class="btn" href="' + esc(safeUrl(C.discussions || D.links.discussions)) + '"' +
-      extAttrs(C.discussions || D.links.discussions) + ">前往 Discussions " + icon("arrow-up-right", 14) + "</a>" +
-      '<a class="text-link" href="' + esc(safeUrl(C.community)) + '"' + extAttrs(C.community) + ">了解社区行为准则与 CLA →</a></div></div>" +
+      extAttrs(C.discussions || D.links.discussions) + ">前往 Discussions</a></div></div>" +
       '<div class="community-art" role="img" aria-label="社区成员一起查看 CANN 贡献指南与使用教程"></div></div>' +
       '<div class="community-channels">' + channelHtml + "</div></section>" +
       '<section class="contribute-participate" aria-labelledby="participateTitle">' +
       '<div class="section-head"><h2 id="participateTitle">参与贡献</h2>' +
-      "<p>从反馈、讨论到教程与案例，4 步完成一次贡献；也可以直接选择下面的入口。</p></div>" +
-      '<ol class="contribute-timeline">' + stepHtml + "</ol>" +
+      "<p>从反馈、讨论到教程与案例，选择下面的入口开始贡献。</p></div>" +
       '<div class="contribute-resource-grid">' +
       '<a class="contribute-resource tech" href="' + esc(safeUrl(tech.url)) + '"' + extAttrs(tech.url) + ">" +
       "<h3>技术专栏</h3><p>汇集 CANN 相关的技术专栏与实践文章，持续沉淀工程经验。</p>" +
@@ -827,7 +807,7 @@
       state.materialsTab = parts[1];
     }
     if (view !== "materials") {
-      state.materialsTab = state.materialsTab || "blogs";
+      state.materialsTab = state.materialsTab || "research";
     }
     closeMobileNav();
     render();

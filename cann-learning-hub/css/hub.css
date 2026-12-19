@@ -1441,3 +1441,145 @@ body { font-size: var(--type-base); line-height: 1.7; letter-spacing: 0.14px; }
   .news-title { font-size: 14px; }
   .first-course-copy a, .first-course-copy span.course-title { font-size: 14px; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Design review 2026-12-19                                            */
+/* ------------------------------------------------------------------ */
+.diamond-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 4px 0 5px;
+  vertical-align: -3px;
+}
+.diamond {
+  display: inline-block;
+  width: 9px;
+  height: 15px;
+  background: linear-gradient(145deg, #f2f2f5 0 30%, #b9bac0 32% 62%, #e1e1e6 64% 100%);
+  clip-path: polygon(50% 0, 100% 35%, 50% 100%, 0 35%);
+}
+.diamond.is-on {
+  background: linear-gradient(145deg, #dfe4ff 0 28%, #817dff 30% 62%, #aebaff 64% 100%);
+}
+
+.hero-band {
+  background-color: #f8f8fb;
+  background-image: url("../assets/hub/hero-bg.webp?v=3");
+  background-position: center top;
+  background-size: cover;
+}
+.hero-band::before { content: none; }
+.overview-hero .hero-dots { z-index: 0; opacity: 0.95; }
+
+/* Teach + materials use the design's 40px square grid; learn + contribute
+   use the 74px vertical pastel ribbon texture. */
+.view-teach .hero-band::before,
+.view-materials .hero-band::before {
+  content: "";
+  display: block;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.48) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.48) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(to right, transparent 5%, rgba(0, 0, 0, 0.45) 19%, #000 38%, #000 62%, rgba(0, 0, 0, 0.45) 81%, transparent 95%);
+  mask-image: linear-gradient(to right, transparent 5%, rgba(0, 0, 0, 0.45) 19%, #000 38%, #000 62%, rgba(0, 0, 0, 0.45) 81%, transparent 95%);
+}
+.view-learn .hero-band::before,
+.view-contribute .hero-band::before {
+  content: "";
+  display: block;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.32) 0 14px,
+    rgba(166, 174, 255, 0.08) 14px 25px,
+    rgba(255, 255, 255, 0.22) 25px 42px,
+    rgba(255, 236, 240, 0.11) 42px 52px,
+    rgba(235, 243, 255, 0.14) 52px 74px
+  );
+  background-size: 74px 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 4%, rgba(0, 0, 0, 0.4) 18%, #000 34%, #000 66%, rgba(0, 0, 0, 0.4) 82%, transparent 96%);
+  mask-image: linear-gradient(to right, transparent 4%, rgba(0, 0, 0, 0.4) 18%, #000 34%, #000 66%, rgba(0, 0, 0, 0.4) 82%, transparent 96%);
+}
+.overview-hero .hero-lead { margin-top: 32px; }
+.overview-lead-grid { margin-top: 68px; }
+.feature-card {
+  padding: 60px 40px;
+}
+.feature-card .feature-title { margin-top: 0; }
+.news-panel { padding: 20px 24px; }
+.news-list { margin-top: 4px; }
+
+/* The first scenario tile is the designed white→ice-blue gradient; the rest are clean white. */
+.scenario-card {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.scenario-card:nth-child(1) { background: linear-gradient(90deg, #fff 1%, #f2f8ff 100%); }
+.scenario-card:hover { background: #fff; }
+.scenario-card:nth-child(1):hover { background: linear-gradient(90deg, #fff 1%, #f2f8ff 100%); }
+
+/* Download Skill uses the design's clean card surface, not a picture backdrop. */
+.related-card.skill { background-color: #fff; background-image: none; }
+.related-card.skill::before { content: none; }
+
+.learning-card .resource-top {
+  position: absolute;
+  top: 17px;
+  right: 20px;
+}
+.learning-card .go-arrow { display: none; }
+.learning-card h3 { padding-right: 36px; }
+
+.km-lane { justify-content: center; text-align: center; }
+.km-head { padding: 7px 10px; border-radius: 7px; }
+.km-head:nth-child(2) { background: linear-gradient(180deg, rgba(240, 245, 255, 0) 0%, #e6edff 100%); }
+.km-head:nth-child(3) { background: linear-gradient(180deg, rgba(255, 250, 242, 0) 0%, #fff1df 100%); }
+.km-head:nth-child(4) { background: linear-gradient(180deg, rgba(255, 247, 251, 0) 0%, #ffe9f2 100%); }
+.knowledge-wrap .km-legend { margin-top: 15px; }
+
+.learn-hero-card {
+  grid-template-columns: 1090px minmax(0, 1fr);
+  min-height: 496px;
+}
+.learn-hero-main {
+  min-height: 496px;
+}
+.learn-hero-main .feature-title { margin-top: 0; }
+@media (min-width: 861px) {
+  .learn-hero-main {
+    background: #fff5f1 url("../assets/hub/learn-hero-bg.webp?v=3") center / cover no-repeat;
+  }
+}
+
+/* GitCode CANN uses the same multicolour pill gradient for every active tab. */
+.switcher button.active {
+  background: linear-gradient(90deg, #8ebdff 0%, #9a9fff 35%, #d2a9ff 60%, #e6adff 74%, #f2c7e0 86%, #fdf8b5 100%);
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(128, 128, 255, 0.18);
+}
+
+.training-label.tone-blue {
+  background-image: url("../assets/hub/training-intro-bg.webp?v=3");
+}
+.collab-card { min-height: 86px; }
+
+.material-card .pill { border-radius: 40px; }
+
+@media (max-width: 1340px) {
+  .learn-hero-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .learn-hero-card { min-height: 0; }
+  .learn-hero-main { min-height: 0; }
+  .feature-card { padding: 34px 26px 30px; }
+  .overview-lead-grid { margin-top: 42px; }
+  .news-panel { padding: 18px 20px 14px; }
+}
+@media (max-width: 640px) {
+  .feature-card { padding: 26px 21px 24px; }
+  .overview-hero .hero-lead { margin-top: 20px; }
+  .overview-lead-grid { margin-top: 32px; }
+  .news-panel { padding: 16px 18px 12px; }
+}
