@@ -10085,3 +10085,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 新增 `cann-experience-hub.html` 与 `assets/experience-hub/`，按用户研究、体验架构、设计探索、体验度量组织 13 张卡片和 6 条研究列表项。Ascend Work 桌面与移动端合并展示，收录 ascend-doc、HAI CLI 与 opknow。
 - 采用多彩 3D 横幅、黑色交互组件、本地 Lucide 图标和 1440 × 900 桌面等比预览。27 个材料入口均在新标签打开 GitHub Pages，学习路径带 `?path=ascend-c-demo` 以避免跳回首页。已核验目标及本地页面搜索、锚点、整卡点击、回顶和 320 至 1920 像素宽度布局。
+- 按用户要求确认四楼层版本 `a9c80446` 已推送后，移除聚合页的「体验架构」楼层及导航，保留原报告。当前为 01 用户研究、02 设计探索、03 体验度量，共 24 个材料入口。
