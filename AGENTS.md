@@ -10167,3 +10167,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 依用户明确要求（H），将自动推送、核验发布并主动返回 GitHub Pages 直达链接写入本文件的协作规则。本轮只更新交付流程，报告内容、页序及 API / Host / Application 分层未动。
 - 上轮报告已核验上线，当前直达链接为 `https://schihhsin.github.io/AscendCANN/cann-usability-v2-before.html#p06b`。本条经 `git diff --check` 后单独提交推送，核对远端提交与线上文件。
+
+### 2026-12-20（将选定的封面标题正式发布）
+
+- 用户指出线上第 1 页仍是旧标题。前次 B 版只生成了本地预览。已将 `cann-usability-v2-before.html#1` 主标题和浏览器标签同步为「面向新一代开发者的 CANN 易用性调研」，右图中心按预览改为「CANN / 9.0」。原副标题、封面其他信息及 53 张内页逐字保留，54 页顺序和 API / Host / Application 分层不变。依据为用户选定标题、截图和正式文件比对（H）。封面已落实，先前待确认记录不再适用。
+- 经 `git diff --check`、内嵌脚本 `node --check`、逐页对比及 Chrome 1359×700、1366×768、1440×810、1440×900、1920×1080 检查，标题均为两行无越界。报告提交 `66504d94` 已推送并核对 `origin/main`，交接另行推送，需在用户截图中的 Pages 原网址核验封面。
