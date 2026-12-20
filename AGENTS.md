@@ -10210,3 +10210,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户指定的完整标题，仅删除 `cann-usability-v2-lite.html` 原第 38 页 `p22`，48 页减至 47 页。原第 37 页反汇编问题后接「算子开发本属低频需求」`p22b`，PyPTO 选用情况 `p22d` 顺延为第 39 页。其余 47 页内容、脚本及 54 页完整版不变，未改 API / Host / Application 分层。
 - 依据为用户指令和逐页源码比对（H）。已通过 `git diff --check`、内嵌脚本 `node --check`、Chrome 37 ↔ 38 双向翻页、刷新、概览、章节及末页检查。报告提交 `4da24ed4` 随本条推送至 `origin/main`，核对远端与 Pages 发布。直达 `cann-usability-v2-lite.html#37`。
+
+### 2026-12-20（精简版删除 MindStudio 微基准与 UB/L2 诊断页）
+
+- 按用户给出的完整标题，只删除 `cann-usability-v2-lite.html` 原第 43 页 `p19d`。精简版从 47 页减至 46 页，现第 42 页「性能数据的第一使用者，正在从人转向 AI」后直接接第 43 页 MindStudio 改进方向，第 44 页进入 CANN Bench。其余 46 页逐页相同，54 页完整版和 API / Host / Application 分层未改。
+- 依据为用户要求与文件比对（H）。已通过 `git diff --check`、内嵌脚本 `node --check`、内部链接和 Chrome 第 42、43 页前后翻页、刷新、概览、跨章及末页检查。报告提交 `c2cb038e` 随本条推送至 `origin/main`，核验 Pages 入口 `cann-usability-v2-lite.html#42`。
