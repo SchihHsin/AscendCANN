@@ -10286,3 +10286,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户澄清希望讨论 CANN 可以怎样呈现知识片段、哪些信息最重要。前两张图讲的是从原文取出哪些段落，均未选定。讨论建议以一条能独立使用的知识为例，同时呈现适用条件、具体风险、排查方式和依据。给开发者的阅读顺序与给 AI 的字段组织仍是提议，未确认改版。
 - 复核 `cann-dashboard/ascendc-agent-main/AscendC算子开发指南/02-编程指南/硬件实现/硬件约束.md` 第 3–6、39 行（H，文档），原文开头列明 Atlas A2、A3 训练与推理系列，核内流水同步行列出 set/wait 不匹配的影响及孪生调试或 mssanitizer 识别建议。上次放大图只摘了风险，丢失了适用范围和排查建议。未声称已真机验证。访谈依据同上，参赛学生 1 的 07:11、16:21 及学生 3 的 07:32。
 - 只追加讨论记录，不改两份报告、左侧原声、页序或 API / Host / Application 分层。执行 `git diff --check`、单独提交本条并推送 `origin/main`，核对远端与 Pages 上的正式精简版。
+
+### 2026-12-21（按用户要求删除精简版原第 20 页）
+
+- 用户明确要求去掉「CANNBot 的知识是有用的，缺的是一套建设方法」。仅从 `cann-usability-v2-lite.html` 删除 `p15b`，不采用此前讨论的四步、TQue 或流水同步样稿，不将其内容移到其他页面。精简版 47 页变为 46 页，第 19 页 `p15-audit` Skill 仓库核查保留，原第 21 页 `p15c` CANNBot 改进方向顺延为第 20 页，LearningHub 章封为第 21 页。完整版和 API / Host / Application 分层不变。
+- 依据为用户指示及正式稿 `8c66f87f`（H）。逐页比对其余 46 页源码不变，检查导航目标、`git diff --check`、两段内嵌脚本 `node --check`，Chrome 验证第 19–21 页翻页、第 20 页刷新、概览跳转、导航点、末页及计数。报告提交 `70f6516e` 随本条推送 `origin/main`，核验远端、Pages 构建和 `cann-usability-v2-lite.html?rev=70f6516e#20` 发布文件。
