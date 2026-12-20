@@ -10257,3 +10257,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户对照 A、B 两版后选择「缩小 + 拉开间距」，并提出栏间竖线。只调整 `cann-usability-v2-lite.html` 第 28 页 `#p18a .repo-overview` 的样式，正文等比缩到 92%，标题与导航不缩放。两栏之间放 1px 浅灰竖线，原声卡与下方检索实例按列对齐。按截图对应约 1359×700 的视口，两侧留白约 52→102px，列间距约 30→49px，原声与案例间距约 15→29px。上方两张原声卡、左侧星辰杯和三条仓名示例、右侧开发任务检索实测原图都完整保留。
 - 依据为用户截图、排版反馈和 `ea6e96cd` 原稿（H）。HTML 正文及脚本逐字节一致，所有 47 页的顺序、文字和证据不变。第 29、30 页和完整版未动，不涉及 API / Host / Application 分层。已执行 `git diff --check`、内嵌脚本 `node --check`，Chrome 在 6 种尺寸核对图文、分隔线、翻页及概览，Firefox 单页核对截图比例下的实际排版。报告提交 `b3fd5ea1` 随本条推送 `origin/main`，随后核对远端及 Pages `cann-usability-v2-lite.html?rev=b3fd5ea1#28`。
+
+### 2026-12-21（精简版第 28 页栏间线改为虚线）
+
+- 按用户明确要求，仅将 `cann-usability-v2-lite.html` 第 28 页 `#p18a .repo-overview::before` 的浅灰实线改为同色竖向虚线，线段 5px、间隔 4px。位置、线宽、正文缩放与间距均未变。47 页内容、顺序、完整版及 API / Host / Application 分层不变。
+- 依据为用户要求与样式、截图比对（H）。通过 `git diff --check` 和 Chrome 六种桌面尺寸检查，五种尺寸的新旧截图差异限于分隔线。报告提交 `638f6ec0` 随交接推送至 `origin/main`，核对 Pages `cann-usability-v2-lite.html?rev=638f6ec0#28`。
