@@ -10291,3 +10291,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户明确要求去掉「CANNBot 的知识是有用的，缺的是一套建设方法」。仅从 `cann-usability-v2-lite.html` 删除 `p15b`，不采用此前讨论的四步、TQue 或流水同步样稿，不将其内容移到其他页面。精简版 47 页变为 46 页，第 19 页 `p15-audit` Skill 仓库核查保留，原第 21 页 `p15c` CANNBot 改进方向顺延为第 20 页，LearningHub 章封为第 21 页。完整版和 API / Host / Application 分层不变。
 - 依据为用户指示及正式稿 `8c66f87f`（H）。逐页比对其余 46 页源码不变，检查导航目标、`git diff --check`、两段内嵌脚本 `node --check`，Chrome 验证第 19–21 页翻页、第 20 页刷新、概览跳转、导航点、末页及计数。报告提交 `70f6516e` 随本条推送 `origin/main`，核验远端、Pages 构建和 `cann-usability-v2-lite.html?rev=70f6516e#20` 发布文件。
+
+### 2026-12-21（精简版第 20 页 CANNBot 改进方向改为工具层和知识层）
+
+- 用户明确选择「按上图发布」。仅修改 `cann-usability-v2-lite.html` 第 20 页 `p15c` 的正文，保留原题、导航、前后页和完整版。删除评测层、评测回写、四个改造点及无实测依据的下线和合并数字。上方展示开发者通过外部编程工具、MCP / Agent Skills / CLI 调用 CANNBot。左侧断点图与工具表承接第 17 页，说明读取进度、增量写入、编译检查和返回信息。右侧用第 19 页的 RegBase Broadcast 规则说明如何把场景、出处和核查要求一起提供。反汇编和性能采集留在后续章节，未恢复已删的原知识建设页。
+- 依据为用户确认、`【4】12-5南大易用性调研/【1】逐字稿` 下 UCD 7 02:23 和算子&CANNBot 03 05:43 关于长文件中断的原声、`reports/cannbot-skills-audit-report.md` 第 20–22 行（H，访谈与指南记录）。断点续写、可调用工具的返回字段及 Skill 发布前核查均为改进建议，未宣称已上线或经过真机验证。共 46 页，API / Host / Application 分层不变。
+- 已比对其余 45 页源码、当前页标题与导航和用户确认样稿，执行 `git diff --check`、内嵌脚本 `node --check`、链接目标及唯一 ID 检查。Chrome 核对 6 种桌面尺寸无文字重叠、越界，检查第 19–21 页切换、刷新和概览。报告提交 `b720c808` 随交接推送 `origin/main`，核对 GitHub Pages `cann-usability-v2-lite.html?rev=b720c808#20`。
