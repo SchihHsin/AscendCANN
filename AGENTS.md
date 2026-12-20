@@ -10188,3 +10188,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户要求另建副本。基于含两张新版画像的 54 页正式报告 `cann-usability-v2-before.html` 新建 `cann-usability-v2-lite.html`，浏览器标签加「精简版」。仅删原第 38 页 `p23` 高校 910B/910C 与 950 算力差距，现第 37 页 `p16` 后直接接第 38 页 `p23b` 云端 IDE。原版不变，精简版其余 53 页的内容和相对顺序不变，保留其他页对 950 的提及。无 API / Host / Application 分层改动。后续精简工作以新副本为入口。
 - 依据为用户明确要求及源文件对比（H）。逐页核查 53 页与原稿对应一致（忽略行尾空白），通过 `git diff --cached --check`、内嵌脚本 `node --check`、Chrome 第 37、38 页双向翻页、概览、刷新、导航和首末页检查。精简版提交 `3b873b1e` 已推送并核对 `origin/main`，交接另行推送后核验 Pages。直达链接 `https://schihhsin.github.io/AscendCANN/cann-usability-v2-lite.html#1`。
+
+### 2026-12-20（完整版和精简版同步调整画像顺序）
+
+- 按用户要求，`cann-usability-v2-before.html`（54 页）和 `cann-usability-v2-lite.html`（53 页）的第 3 页统一为「AI-Native 极客」①，第 4 页为「古法老手」②。保留人物稳定锚点，`#p04` 仍指向极客（现第 3 页），`#p03` 仍指向古法老手（现第 4 页）。「开发者画像」导航入口统一指向第一张画像。两张画像正文、图片、第 5 页坐标图及后文未动。参考文件未改，不影响 API / Host / Application 分层。
+- 依据为用户要求和源码比对（H）。两版均通过 `git diff --check`、脚本 `node --check`、逐页内容与跳转目标核对，Chrome 检查图片、序号、前后翻页、概览、刷新及章节直达。报告提交 `880fcadf` 随交接一并推送至 `origin/main`，以远端回执和两个 Pages 页面核验为准。
