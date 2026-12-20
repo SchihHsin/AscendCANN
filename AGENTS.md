@@ -10178,3 +10178,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户反馈此前难以判断修改是否落实，已将状态表达和选定方案后的交付步骤加入协作规则。本轮仅更新交接与规则，报告、页序和 API / Host / Application 分层保持原样。
 - 已用浏览器和线上文件比对核实报告提交 `66504d94` 的新标题已在 GitHub Pages 原网址上线（H）。本条经 `git diff --check` 检查后单独推送，报告仍为 54 页。
+
+### 2026-12-20（正式报告第 3、4 页采用指定文件的两张挑战赛画像）
+
+- 按用户指定的 `cann-perf-precision-personas.html` 第 1、2 页，将「古法老手」「AI-Native 极客」两页正文、人物图、标签、原声、路径、特征刻度、卡点与诉求移入 `cann-usability-v2-before.html#p03` 和 `#p04`。沿用正式报告的页眉、导航和已统一的 CANN Bench 名称（参考稿第 2 页用旧名 KernelBench）。原样嵌入 `visual-assets/persona-open/p03-v2.png`、`p04-stylish.png` 的图片数据，离线单文件可用。参考文件和原图未改。现有 54 页顺序不变，未带回第三类画像，除两页外其他 52 页正文与脚本相同。未改 API / Host / Application 分层。
+- 依据为用户提供的文件及原图（H，复用现成材料）。已逐项比对两页内容与图片，执行 `git diff --check`、内嵌脚本 `node --check`、Chrome 六种桌面尺寸检查和截图核对，验证翻页、刷新、概览缩略图与章节跳转。报告提交 `e6f661c6` 已推送并核对 `origin/main`。交接独立推送后核对 Pages 的两条直达链接。
