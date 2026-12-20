@@ -977,37 +977,48 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </div>
 
         <div class="svg-box" style="order:2;justify-content:center">
-          <div style="background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);border:1px solid rgba(255,255,255,.7);border-radius:16px;box-shadow:0 10px 30px -16px rgba(30,40,70,.2),inset 0 1px 0 rgba(255,255,255,.85);padding:10px 12px"><svg viewBox="0 0 640 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两位代表选手的入场时间与 AI 使用方式。按访谈自述估算，古法老手约在 2025 年底入场，AI-Native 极客约在 2026 年 9 至 10 月入场。" style="width:100%;display:block">
+          <div style="background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);border:1px solid rgba(255,255,255,.7);border-radius:16px;box-shadow:0 10px 30px -16px rgba(30,40,70,.2),inset 0 1px 0 rgba(255,255,255,.85);padding:10px 12px"><svg viewBox="0 0 640 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两位代表选手的入场时间与 AI 使用方式。横轴从 2025 年 9 月到 2026 年 12 月，每月一格。按访谈自述估算，古法老手约在 2025 年底入场，AI-Native 极客约在 2026 年 9 至 10 月入场。" style="width:100%;display:block">
             <defs><linearGradient id="plotFade" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#EFF3F7"/><stop offset="100%" stop-color="#E6E7FC"/></linearGradient></defs>
-            <rect x="66" y="29" width="541" height="311" rx="0" fill="url(#plotFade)" stroke="none"/>
-            <path d="M66 80H607" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="66" y="29" width="540" height="311" rx="0" fill="url(#plotFade)" stroke="none"/>
+            <path d="M66 80H606" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <text x="49" y="84" font-size="12" font-weight="500" fill="#62738B" text-anchor="middle">高</text>
-            <path d="M66 195H607" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M66 195H606" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <text x="49" y="199" font-size="12" font-weight="500" fill="#62738B" text-anchor="middle">中</text>
-            <path d="M66 306H607" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M66 306H606" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <text x="49" y="310" font-size="12" font-weight="500" fill="#62738B" text-anchor="middle">低</text>
-            <path d="M66 29V340H607" stroke="#BEC9D8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M66 29V340H606" stroke="#BEC9D8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <g transform="translate(21,186)rotate(-90)"><text x="0" y="0" font-size="13.5" font-weight="600" fill="#52647B" text-anchor="middle">AI 使用水平</text>
             </g>
-            <text x="336" y="387" font-size="13.5" font-weight="600" fill="#52647B" text-anchor="middle">入场时间<tspan font-size="11.5" font-weight="400" fill="#62738B">（按代表选手自述估算）</tspan></text>
-            <path d="M127 222 V340" stroke="#71859E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5"/>
-            <circle cx="127" cy="204" r="18" fill="#D6DFEB" stroke="none" stroke-width="1"/>
-            <circle cx="127" cy="204" r="9.5" fill="#71859E" stroke="white" stroke-width="2.5"/>
+            <!-- 2025.09 到 2026.12，每月 36 个单位，每三个月标注一次年月。 -->
+            <g class="entry-time-axis" transform="translate(66 340)" fill="#52647B" font-size="11.5" font-weight="500" text-anchor="middle" style="font-variant-numeric:tabular-nums">
+              <path d="M36 0v4 M72 0v4 M144 0v4 M180 0v4 M252 0v4 M288 0v4 M360 0v4 M396 0v4 M468 0v4 M504 0v4" stroke="#A8B6CA" fill="none"/>
+              <path d="M0 0v8 M108 0v8 M216 0v8 M324 0v8 M432 0v8 M540 0v8" stroke="#7D8DA6" stroke-width="1.25" fill="none"/>
+              <text x="0" y="24">2025.09</text>
+              <text x="108" y="24">2025.12</text>
+              <text x="216" y="24">2026.03</text>
+              <text x="324" y="24">2026.06</text>
+              <text x="432" y="24">2026.09</text>
+              <text x="540" y="24">2026.12</text>
+            </g>
+            <text x="336" y="392" font-size="13.5" font-weight="600" fill="#52647B" text-anchor="middle">入场时间<tspan font-size="11.5" font-weight="400" fill="#62738B">（按代表选手自述估算）</tspan></text>
+            <path d="M174 222 V340" stroke="#71859E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5"/>
+            <circle cx="174" cy="204" r="18" fill="#D6DFEB" stroke="none" stroke-width="1"/>
+            <circle cx="174" cy="204" r="9.5" fill="#71859E" stroke="white" stroke-width="2.5"/>
             <!-- 2026-12-05 访谈：8.3 用户 01:08 约一年前，UCD2 08:44 约两三个月前。 -->
-            <text x="127" y="363" font-size="12" font-weight="500" fill="#52647B" text-anchor="middle">2025 年底</text>
-            <path d="M547 98 V340" stroke="#5655CC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5"/>
-            <circle cx="547" cy="80" r="18" fill="#D7D8F8" stroke="none" stroke-width="1"/>
-            <circle cx="547" cy="80" r="9.5" fill="#5655CC" stroke="white" stroke-width="2.5"/>
-            <text x="547" y="363" font-size="12" font-weight="500" fill="#52647B" text-anchor="middle">2026 年 9–10 月</text>
-            <text x="150" y="209" font-size="17" font-weight="750" fill="#364C64" text-anchor="start">古法老手</text>
-            <text x="150" y="236" font-size="14.5" font-weight="650" fill="#1B2434" text-anchor="start">凭硬件经验判断瓶颈</text>
-            <text x="150" y="258" font-size="13.5" font-weight="450" fill="#52647B" text-anchor="start">让 AI 按指定方向改代码</text>
-            <text x="524" y="85" font-size="17" font-weight="750" fill="#413EAD" text-anchor="end">AI-Native 极客</text>
-            <text x="524" y="112" font-size="14.5" font-weight="650" fill="#1B2434" text-anchor="end">让多个 Agent 并行尝试不同方案</text>
-            <text x="524" y="134" font-size="13.5" font-weight="450" fill="#52647B" text-anchor="end">再根据真机跑分筛选、纠偏</text>
-            <rect x="339" y="65" width="53" height="23" rx="11.5" fill="#FFFAEB" stroke="#F6D78D"/>
-            <path d="M346 81L345 73L349 76L352 71L355 76L359 73L358 81Z" fill="#E8A021"/>
-            <text x="373" y="80.5" font-size="10.5" font-weight="700" fill="#A9670C" text-anchor="middle">冠军</text>
+            <text x="174" y="175" font-size="12" font-weight="600" fill="#52647B" text-anchor="middle">2025 年底</text>
+            <path d="M516 98 V340" stroke="#5655CC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 5"/>
+            <circle cx="516" cy="80" r="18" fill="#D7D8F8" stroke="none" stroke-width="1"/>
+            <circle cx="516" cy="80" r="9.5" fill="#5655CC" stroke="white" stroke-width="2.5"/>
+            <text x="516" y="51" font-size="12" font-weight="600" fill="#5655CC" text-anchor="middle">2026 年 9–10 月</text>
+            <text x="197" y="209" font-size="17" font-weight="750" fill="#364C64" text-anchor="start">古法老手</text>
+            <text x="197" y="236" font-size="14.5" font-weight="650" fill="#1B2434" text-anchor="start">凭硬件经验判断瓶颈</text>
+            <text x="197" y="258" font-size="13.5" font-weight="450" fill="#52647B" text-anchor="start">让 AI 按指定方向改代码</text>
+            <text x="493" y="85" font-size="17" font-weight="750" fill="#413EAD" text-anchor="end">AI-Native 极客</text>
+            <text x="493" y="112" font-size="14.5" font-weight="650" fill="#1B2434" text-anchor="end">让多个 Agent 并行尝试不同方案</text>
+            <text x="493" y="134" font-size="13.5" font-weight="450" fill="#52647B" text-anchor="end">再根据真机跑分筛选、纠偏</text>
+            <rect x="308" y="65" width="53" height="23" rx="11.5" fill="#FFFAEB" stroke="#F6D78D"/>
+            <path d="M315 81L314 73L318 76L321 71L324 76L328 73L327 81Z" fill="#E8A021"/>
+            <text x="342" y="80.5" font-size="10.5" font-weight="700" fill="#A9670C" text-anchor="middle">冠军</text>
           </svg></div>
         </div>
       </div>
