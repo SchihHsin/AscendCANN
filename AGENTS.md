@@ -10262,3 +10262,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户明确要求，仅将 `cann-usability-v2-lite.html` 第 28 页 `#p18a .repo-overview::before` 的浅灰实线改为同色竖向虚线，线段 5px、间隔 4px。位置、线宽、正文缩放与间距均未变。47 页内容、顺序、完整版及 API / Host / Application 分层不变。
 - 依据为用户要求与样式、截图比对（H）。通过 `git diff --check` 和 Chrome 六种桌面尺寸检查，五种尺寸的新旧截图差异限于分隔线。报告提交 `638f6ec0` 随交接推送至 `origin/main`，核对 Pages `cann-usability-v2-lite.html?rev=638f6ec0#28`。
+
+
+### 2026-12-21（精简版第 20 页知识建设四步排版讨论）
+
+- 用户认为 `cann-usability-v2-lite.html#20` 右侧四张等权卡片未体现过程，先看方案。第 20 页 `p15b` 在 `c2cb038e`、用户给出的 Pages 链接与当前稿中一致。仓库外准备 `cann-20-knowledge-compare.html`，可切换原页、A 横向流程（复现通过才入库，附 910C 条目）和 B 接续第 19 页的 TQue 案例（回查来源、限定场景、真机验证、结构化条目）。两版均保留左侧四条原声。讨论阶段不改正式报告，待用户选定。
+- 依据为原稿和 `reports/cannbot-skills-audit-report.md` 第 20–22 行（H，指南文字及适用场景）。B 的待验证条目仅示范建设方法。原稿的 2.41 ms 和 1.87 ms 缺少可独立核对的实测记录，A 标为示意数据。未新增真机结论。
+- 逐页比对两份样稿的 47 页顺序、第 20 页左栏及其余 46 页源码，检查图形 ID、Chrome 五种桌面尺寸和对比页切换。完整版、精简版正式文件及 API / Host / Application 分层不变。本次讨论仅提交本条交接，执行 `git diff --check`，推送 `origin/main` 后核对远端和 Pages。
