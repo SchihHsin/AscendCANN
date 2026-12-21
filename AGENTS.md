@@ -10362,3 +10362,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户建议，仅将 `cann-usability-v2-lite.html` 的 `p07b` 红色虚线旁两行改为“手动拆分、搭桥”和“摘取建议，封装命令”。下方三块继续说明各自的问题和做法。依据为上文 UCD 4 的调优建议摘取和 UCD2 的提交命令访谈，两行是对不同选手做法的归纳。
 - 字节比对确认只有两处文字变化，三块、图形、其他页面与 API / Host / Application 分层不变。`git diff --check` 及 Chrome 六种桌面尺寸的图形位置与文字边界检查通过。本条与报告一并提交、推送到 `origin/main`，Pages 直达链接和线上核验结果见本轮交付回执。
+
+### 2026-12-21（精简版第 17 页采用微信参考文件中的 CANNBot 修订页）
+
+- 用户指定将“CANNBot 获 6–8 分，生成长文件时出现断流”换成微信文件的第 17 页。链接原文件名在指定目录中未找到，同目录唯一匹配的文件是 `cann-usability-v2-lite-cannbot-change.html`。该文件第 17 页与正式版均为 `p13`。仅将这一页原样换入 `cann-usability-v2-lite.html`，标题为“CANNBot 能生成可运行算子，复杂长任务与深度调优仍不稳定”。
+- 访谈和图示沿用参考文件，NSJLoop 与 Allright 的实践、泛化成绩保留队伍自报口径，未对案例另作性能实测。以原章节内容为准，未同步参考文件中其他页和导航脚本。其余 45 页、完整版、API / Host / Application 分层均不变。
+- 逐字节比对第 17 页和页外内容，执行 `git diff --check`、内嵌脚本 `node --check`。Chrome 五种桌面尺寸的截图与参考文件完全相同，已核对 16–18 页翻页、刷新、概览、导航及全部三条访谈。与本条一起提交并推送至 `origin/main`，线上核验结果和带版本的第 17 页链接见本次交付回执。
