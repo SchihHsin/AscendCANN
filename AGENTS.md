@@ -10426,3 +10426,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户截图，将 `cann-usability-v2-lite.html` 当前第 19 页 `p15c` 恢复为 `c2cb038e` 原第 21 页的正文和图形，包括原有工具、知识与评测三层及原文示例。保留当前导航，以免重新引入已删除的 CANN Bench 入口。截图中的命令与数字为原页面示意，不视为已上线接口或实测结果。
 - Skill 仓库核查页及其文字未更改，页数仍为 42；API / Host / Application 分层未改。已核验桌面画面、页面刷新与 `git diff --check`，报告与本记录推送至 `origin/main`，Pages 核验见交付回执。
+
+### 2026-12-21（精简版第 19 页删除评测层）
+
+- 按用户要求，从 `cann-usability-v2-lite.html` 第 19 页 `p15c` 删除评测层，适当缩短并居中内核容器，将结论中四项改为三项并移除评测层相关描述；其余图文及页序不变。无新增研究结论，不影响 API / Host / Application 分层。
+- 已核查桌面画面、页面内容、内嵌脚本和 `git diff --check`；与本记录提交并推送至 `origin/main`，Pages 核验见交付回执。

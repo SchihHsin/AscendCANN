@@ -2449,7 +2449,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span></div><div class="sub-tabs" aria-label="二级板块"><span class="active" data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p18a">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span></div></div>
     </div>
     <div class="body-area">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">CANNBot 本身已经是<b>可被不同 Harness 调用的跨平台 Agent</b>（支持 MCP / Agent Skills / CLI），卡点不在形态，而在<b>底座内容与调用体验</b>：Skill 不可审计、评测结果出不来、默认入口长文件易断流。四个改造点——<b>无缝对接外部强基模 Harness</b>、<b>入口标准化开放</b>、<b>知识可审计</b>、<b>评测可回写</b>。</span></div>
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">CANNBot 本身已经是<b>可被不同 Harness 调用的跨平台 Agent</b>（支持 MCP / Agent Skills / CLI），卡点不在形态，而在<b>底座内容与调用体验</b>：Skill 不可审计、默认入口长文件易断流。三个改造点——<b>无缝对接外部强基模 Harness</b>、<b>入口标准化开放</b>、<b>知识可审计</b>。</span></div>
       <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
         <svg viewBox="0 148 1240 456" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
             <defs>
@@ -2465,7 +2465,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="1134" y="366" text-anchor="middle" fill="#94A3B8" font-size="11.2">任意平台经 MCP/CLI 调用</text>
             <circle cx="1208" cy="310" r="12" fill="#7C3AED"/><text x="1208" y="315" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">①</text>
 
-            <rect x="520" y="160" width="470" height="424" rx="18" fill="#FFFFFF" stroke="#D4D8DF"/>
+            <g transform="translate(0 50)"><rect x="520" y="160" width="470" height="294" rx="18" fill="#FFFFFF" stroke="#D4D8DF"/>
             <text x="542" y="194" fill="#16191E" font-size="15.7" font-weight="800">CANNBot 内核</text>
 
             <rect x="540" y="208" width="430" height="96" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
@@ -2480,12 +2480,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <text x="560" y="410" fill="#92400E" font-size="11.8" font-family="'JetBrains Mono',monospace">$ skill-audit --ci → 下线 42 · 合并 8</text>
             <circle cx="948" cy="330" r="13" fill="#F59E0B"/><text x="948" y="335" text-anchor="middle" fill="#fff" font-size="12.3" font-weight="800">③</text>
 
-            <rect x="540" y="446" width="430" height="126" rx="12" fill="#D1FAE5" stroke="#6EE7B7"/>
-            <g transform="translate(550,458) scale(0.86)" fill="none" stroke="#047857" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g><text x="584" y="474" fill="#065F46" font-size="15.1" font-weight="800">评测层 · 跑分与探针</text>
-            <text x="560" y="498" fill="#047857" font-size="12.3">跑分、探针、消融结果不再锁在工具里，而是变成</text>
-            <text x="560" y="518" fill="#047857" font-size="12.3">AI 能直接读的 JSON，回流成下一轮的知识。</text>
-            <text x="560" y="544" fill="#065F46" font-size="11.8" font-family="'JetBrains Mono',monospace">$ probe run --case 12 --json → 写回知识仓</text>
-            <circle cx="948" cy="464" r="13" fill="#10B981"/><text x="948" y="469" text-anchor="middle" fill="#fff" font-size="12.3" font-weight="800">④</text>
+            </g>
 
             <rect x="20" y="310" width="170" height="110" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
             <text x="105" y="352" text-anchor="middle" fill="#334155" font-size="16.8" font-weight="800">开发者（人）</text>
