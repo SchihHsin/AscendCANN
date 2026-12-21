@@ -10615,3 +10615,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - `.github/workflows/cann-usability-pages.yml` 仅在 main 的正式报告、`tools/cann-reader/` 或工作流自身发生变化时触发，也可在 main 手动重跑。使用 GitHub 托管的 macOS、Chrome 和锁定的依赖渲染，`verify.cjs` 核对顺序、跳转、逐页图片及上传目录，再用 Wrangler 仅发布 `dist/site`，校验正式网址的播放器、导航清单和封面。直接上传项目不变，保留按页加载，勿将可编辑原稿作 index.html。未改变报告正文、页序或 API / Host / Application 边界。
 - GitHub 环境 `cann-usability-pages` 仅允许 main，保存 `CANN_PAGES_ACCOUNT_ID` 变量与 `CANN_PAGES_API_TOKEN` 加密密钥。用户已同意 Cloudflare 的 Pages 编辑授权以账号为范围，专用令牌由 Cloudflare 管理，未设置到期时间，未授予 DNS 等额外权限。凭据变更只在上述环境中处理，不写入代码或日志。
 - `36e39e5e`、`e5df3041` 已推送 `origin/main`。本地 `npm run build`、`npm run verify` 与语法检查通过，42 页、92 个文件。首次正式推送触发的 GitHub Actions 运行 `50793332221` 在 2 分 10 秒内成功发布并核对正式站。Chrome 核对封面和第 24 页，线上 42 页、6 帧轮播和 281 个跳转操作与原稿一致。无待处理发布项。
+
+### 2026-12-21（报告自动同步与构建用量核对）
+
+- 用户询问推送是否使用 Cloudflare 免费额度。核对 `.github/workflows/cann-usability-pages.yml`、控制台实际构建记录、Workers Builds 限额与路径规则。报告由 GitHub Actions 生成后直接上传，静态访问免费。另有既存 Worker 监听全仓库，文档推送也可能使用 Workers 构建分钟数。不要把平台的 Pages 每月构建次数直接当成所有 git push 的次数。若要缩小其他项目的监听范围，先核对该项目所需文件及用户意向。
+- 本轮仅更新交接记录，使用 `git diff --cached --check` 校验后按规则推送。未改变报告、自动发布配置、其他服务、页面顺序或 API / Host / Application 边界。
