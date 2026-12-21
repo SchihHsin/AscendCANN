@@ -10486,3 +10486,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，将 `cann-usability-v2-lite.html` 第 15 页 CANNBot & Skill 章节页副标题改为“入门能打 6–8 分，高阶性能调优仍难突破”。保留前半句和其他内容，页序及 API / Host / Application 边界不变，无新增实测。
 - 已检查 `git diff --check` 和桌面页面显示，提交并推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 19 页工具层与知识层文案）
+
+- 按用户确认的文案更新 `cann-usability-v2-lite.html` 第 19 页 `p15c` 的工具层和知识层标题及正文。工具层说明按需组合调用与中断恢复，知识层说明适用条件、真机验证记录及按环境加载。移除无核查依据的“下线 42 · 合并 8”示例，未加入 TQue 对照。其余图文、页序及 API / Host / Application 边界不变。内容为改进建议，无新增实测。
+- 已逐字核对确认稿，四种桌面尺寸下文字无重叠或溢出，`git diff --check` 通过。随本条记录提交推送到 `origin/main`，线上核验见交付回执。
