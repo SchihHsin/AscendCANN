@@ -10314,3 +10314,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户指定参考图的左右布局。只改 `cann-usability-v2-lite.html` 第 20 页 `p15c`，左侧沿用参考图的开发者、外部编程工具、CANNBot 入口与分支。右上保留 `d1f05e73` 工具表的四行输入输出，把长文件生成中断的续写提示放在工具层标题右边。右下使用用户所选参考稿的通用接口与 RegBase Broadcast 对照，附适用范围、规则来源和审核要求。未带回反汇编、性能采集或评测层。页标题、概述、导航、其余 45 页及完整版不变。
 - 依据为用户截图、前一版公开 HTML、对应的 `cannbot-layers-b.html` 样稿和 `reports/cannbot-skills-audit-report.md` 第 20–22 行（H）。工具输入输出与审核要求仍为改进建议，未增加现有产品或真机验证结论，未改动 API / Host / Application 分层。
 - 已逐项比对工具表与断流提示，核实入口和知识层与参考稿一致。通过 `git diff --check`、内嵌脚本 `node --check`、Chrome 六种桌面视口边界检查、概览与第 19–21 页切换及刷新检查。报告提交 `b2361605` 随本条推送 `origin/main`，核对远端及 Pages `cann-usability-v2-lite.html?rev=b2361605#20` 正文和截图。
+
+### 2026-12-21（精简版第 14 页 CANNBot 定位与问题图讨论）
+
+- 用户指出第 14 页 `p07b` 不能把 CANNBot 简化为封闭内置助手。左图仍要突出选手遇到的具体问题，单独画产品入口和优点会失去与右图的对应关系。第 13 页提到外部模型，不能据此推断选手弃用 CANNBot。
+- 产品资料（H）为 CANN-PUB 发布的 [Toolkit 2.1.1](https://open-vsx.org/api/CANN-PUB/cannbot-toolkit/2.1.1/file/readme.md) 和 [工作流安装器 1.11.2](https://www.npmjs.com/package/@cannbot-plugin/cannbot/v/1.11.2)。Toolkit 支持调起算子开发 Agent，Codex、OpenCode 等工具也能安装特定 CANNBot 工作流。Toolkit 接入 MCP 服务与外部工具安装工作流是不同方向，未实机验证各端功能等价性。
+- 在仓库外制作两份讨论稿。A 将评测提交与 Skill 适用性分别对应右图的工具与知识。B 聚焦 CANNBot 长文件中断和不同输入形状的调优瓶颈。依据来自 `【4】12-5南大易用性调研/【1】逐字稿` 的 UCD2 10:43–11:02、昇腾 CANN 开发体验调研 04:47–05:59、UCD 4 04:23–04:29 及 05:16–05:31、算子&CANNBot 03 05:43（受访者陈述可复核，不推及全部用户）。评测提交的操作成本不归因于 CANNBot。
+- 仅讨论，正式报告未修改。两稿均比对右图及其余 45 页，Chrome 核对六种桌面尺寸的文字边界和页码。无页面序列或 API / Host / Application 分层变化。仅交接记录执行 `git diff --check`、单独提交并推送 `origin/main`，核对远端和 Pages。等用户选定左图的表达方式。
