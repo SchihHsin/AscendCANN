@@ -10620,3 +10620,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户询问推送是否使用 Cloudflare 免费额度。核对 `.github/workflows/cann-usability-pages.yml`、控制台实际构建记录、Workers Builds 限额与路径规则。报告由 GitHub Actions 生成后直接上传，静态访问免费。另有既存 Worker 监听全仓库，文档推送也可能使用 Workers 构建分钟数。不要把平台的 Pages 每月构建次数直接当成所有 git push 的次数。若要缩小其他项目的监听范围，先核对该项目所需文件及用户意向。
 - 本轮仅更新交接记录，使用 `git diff --cached --check` 校验后按规则推送。未改变报告、自动发布配置、其他服务、页面顺序或 API / Host / Application 边界。
+
+### 2026-12-21（易用性报告本地文件定位）
+
+- 已核对本地正式精简版 `cann-usability-report-9843bcf8d586.html`（源文件最近修改 `029e5c08`），含 42 页、UCD DEV LAB 两行署名与内嵌图片，可直接离线打开。发布用的本地构建副本是 `tools/cann-reader/dist/cann-reader.zip`，同目录下的 `site/index.html` 对应在线阅读器入口，不能单独当成离线报告。云端版本由 GitHub Actions 重新生成。
+- 本轮通过 `rg` 和本地文件检查确认页数、署名与资源路径，仅记录位置，未改报告、序列、构建设置或 API / Host / Application 边界。交接条目按规则单独检查与推送。
