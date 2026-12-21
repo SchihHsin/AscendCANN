@@ -10401,3 +10401,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户明确指示，仅从 `cann-usability-v2-lite.html` 第 43 页标题和 Verdict 中去掉 MindStudio，保留章节名、导航及其余内容。无新增研究结论，页序及 API / Host / Application 分层不变。
 - 已核对两行差异、`node --check`、`git diff --check`、Chrome 六种桌面尺寸及翻页、刷新与概览。随报告提交推送至 `origin/main`，提交号及 Pages 发布核验见交付回执。
+
+### 2026-12-21（精简版第 43 页文字）
+
+- 将第 43 页“按算子返回结构化数据”改为“返回结构化数据”，其余内容、页序和 API / Host / Application 分层不变。此项为文字调整，无新增研究结论。
+- 检查变更范围和文字显示，提交推送至 `origin/main`，Pages 核验结果见交付回执。
