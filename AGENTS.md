@@ -10632,3 +10632,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户要求节省 Cloudflare 额度，替代此前每次推送自动同步的约定。保留原有 git push 习惯，`.github/workflows/cann-usability-pages.yml` 只保留 `workflow_dispatch`。用户需要更新 https://cann-usability.pages.dev/ 时运行 `gh workflow run cann-usability-pages.yml --ref main`，核对生成、上传及正式站校验步骤。未发版时不把本地新内容称为 Cloudflare 已上线。
 - 已在 Cloudflare 的 ascend-cann Worker 设置中开启 Disable builds 并刷新核实，保留仓库连接与当前部署。日常推送不重新启用该开关。未更改 GitHub Pages、其他工作流、报告正文、页面顺序或 API / Host / Application 边界。
 - Ruby YAML 校验确认只允许 main 的手动触发，使用 `git diff --cached --check` 检查后随本次配置提交推送。验证以推送对应的 GitHub 工作流、Cloudflare 构建记录及线上报告清单为准。
+
+### 2026-12-21（CANN 易用性精简版 GitHub Pages 入口）
+
+- 已通过 curl 下载比对 `https://schihhsin.github.io/AscendCANN/cann-usability-report-9843bcf8d586.html#1` 与本地正式原稿，字节一致。对应 `029e5c08` 的 42 页和 UCD DEV LAB 两行署名。此地址提供可离线保存的完整 HTML，Cloudflare 地址提供按页加载的阅读版，两者按各自发布方式更新。
+- 只记录已核验入口，随本次交接推送。未修改报告、页序、构建配置或 API / Host / Application 边界，未触发手动发布。
