@@ -10551,3 +10551,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户提供的署名，将 `cann-usability-v2-lite.html` 首页作者更新为“Author：时昕昱、许天歌、张敬文”。其余页面内容、页序及 API / Host / Application 边界不变。
 - 已检查 `git diff --check`、署名文字和五种桌面尺寸的封面排版。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 42 页标题措辞）
+
+- 按用户要求，将 `cann-usability-v2-lite.html` 第 42 页标题中的“指标锁在客户端”改为“数据锁在客户端”，其他文字、页序及 API / Host / Application 边界不变。
+- 已检查 `git diff --check` 和桌面页面显示。随记录提交推送至 `origin/main`，线上核验见交付回执。
