@@ -20,10 +20,11 @@ async function render(page) {
     'html{scroll-behavior:auto!important;scroll-snap-type:none!important;scrollbar-width:none}',
     '*,*::before,*::after{transition:none!important;animation:none!important}'
   ].join('\n')});
-  await page.waitForFunction(() => document.querySelector('.p21c-card.is-active'));
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('[data-carousel]'))
+    .every(track => track.querySelector('.is-active')));
   const slides = await page.locator('.slide').evaluateAll(nodes => nodes.map(s => ({
     id: s.id, dark: s.matches('.s-cover,.s-glow'),
-    count: s.querySelectorAll('.p21c-card').length || 1
+    count: s.querySelector('[data-carousel]')?.children.length || 1
   })));
   if (!slides.length) throw Error('No report pages found');
   for (const [index, slide] of slides.entries()) {

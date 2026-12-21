@@ -1,0 +1,14 @@
+{
+  "name": "cann-report-reader",
+  "private": true,
+  "scripts": {
+    "build": "node render.cjs ../../cann-usability-report-9843bcf8d586.html dist && node pack.cjs ../../cann-usability-report-9843bcf8d586.html dist",
+    "verify": "node verify.cjs"
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "playwright": "1.62.1",
+    "sharp": "0.35.6",
+    "wrangler": "4.176.0"
+  }
+}
