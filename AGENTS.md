@@ -10476,3 +10476,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户反馈，去除第 41 页三张原声卡的重复外层容器，收紧卡片留白。原声内容、其余页面、页序和 API / Host / Application 边界不变。
 - 已检查六种桌面尺寸、页面导航和刷新，以及 `git diff --check`。提交并推送到 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 19 页标题修改）
+
+- 按用户指定，将 `cann-usability-v2-lite.html` 第 19 页 `p15c` 标题改为“把被外部调用的原子能力与知识做硬”。仅修改标题，正文、页序和 API / Host / Application 边界不变，无新增实测。
+- 已检查 `git diff --check` 和桌面页面显示，提交并推送到 `origin/main`，线上核验见交付回执。
