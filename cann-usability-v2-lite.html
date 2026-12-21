@@ -4280,7 +4280,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
               </div>
 
             </div>
-          </div><div class="perf-example" style="background:white;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden"><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 246" role="img" aria-label="选手将真机性能指标和反汇编指令清单交给 AI 对照源码分析。若计算在等数据搬入，可提前搬入下一块数据，再由选手重新编译上机复测。">
+          </div><div class="perf-example" style="background:white;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden"><svg style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 246" role="img" aria-label="选手将真机性能指标（如 CSV 性能报表）和反汇编指令文本交给 AI 对照源码分析。若计算在等数据搬入，可提前搬入下一块数据，再由选手重新编译上机复测。">
               <text x="21" y="32" fill="#4949B8" font-size="15.3" font-weight="800">现状：选手把两份结果交给 AI，对照源码找瓶颈</text>
               <text x="815" y="31" text-anchor="end" font-size="12.2" fill="#64748B">调优示意</text>
               <path d="M21 48H819" stroke="#E4E7F0"/>
@@ -4288,12 +4288,14 @@ body.overview #panel,body.overview #toggle{display:none!important}
                 <rect width="42" height="42" rx="11" fill="#E7F6F3"/><path d="M9 29H33M12 24v-5m8 5V11m8 13v-9" stroke="#137D70" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                 <text x="56" y="14" font-size="14.4" font-weight="750" fill="#172236">真机分析 · msprof</text>
                 <text x="56" y="38" font-size="13" fill="#526079">查看哪段流水在等待</text>
+                <text x="56" y="57" font-size="12.3" fill="#526079">输出示例：CSV 性能报表</text>
               </g>
               <path d="M23 145H239" stroke="#E2E7EF"/>
               <g transform="translate(23 163)">
                 <rect width="42" height="42" rx="11" fill="#FFF1DD"/><path d="m15 14-7 7 7 7m12-14 7 7-7 7m-4-16-4 18" stroke="#A65711" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                 <text x="56" y="14" font-size="14.4" font-weight="750" fill="#172236">反汇编 · 指令清单</text>
                 <text x="56" y="38" font-size="13" fill="#526079">核对编译生成了哪些指令</text>
+                <text x="56" y="57" font-size="12.3" fill="#526079">输出：汇编文本，可保存为 .txt</text>
               </g>
               <g stroke="#929FB7" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round">
                 <path d="M250 105h9q10 0 10 10v20q0 10 10 10h16m-8-6 8 6-8 6M250 184h9q10 0 10-10v-19q0-10 10-10"/>
