@@ -10561,3 +10561,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，仅在 `cann-usability-v2-lite.html` 第 41 页右下图的真机分析与反汇编两路增加输出格式。根据 `cann-dashboard/ascendc-agent-main/AscendC算子开发指南/03-算子实践参考/性能分析/获取性能数据.md`，上板 `msprof op` 可有 `PipeUtilization.csv` 性能报表，仿真流水图可有 `trace.json`，故图中写“输出示例：CSV 性能报表”而不宣称为唯一格式。反汇编为可读指令文本，写“可保存为 .txt”，未将文件扩展名当作工具固有输出。沿用图中示意与原始页面其余内容，未做 NPU 实测，页序及 API / Host / Application 边界不变。
 - 页面右上“读不到文件”是原有表述，可能与可生成 CSV 形成过度绝对的表述，本轮未改动。已检查 `git diff --check`、六种桌面尺寸及刷新翻页、概览，随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版开发者画像去除指定诉求）
+
+- 按用户要求，从 `cann-usability-v2-lite.html` 第 3 页 AI-Native 极客画像的“核心诉求”中删除“可信真机反馈与 CANN Bench”整条文案，其余画像内容、页序与 API / Host / Application 边界不变。完整报告及画像来源文件保留。
+- 已核对其余三项诉求并检查 `git diff --check` 与五种桌面尺寸下的画像排版。随记录提交推送至 `origin/main`，线上核验见交付回执。
