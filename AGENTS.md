@@ -10531,3 +10531,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，在 `cann-usability-v2-lite.html` 第 41 页右下图标题前增加“现状：”。其余内容、页序和 API / Host / Application 边界不变。
 - 已检查 `git diff --check`、六种桌面尺寸及翻页、刷新与概览。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 33 页卡片标题）
+
+- 根据用户反馈，核对第 31–32 页的环境配置、提交操作及评测差异问题，仅改 `cann-usability-v2-lite.html` 第 33 页三个卡片的 H2，让标题分别点明环境配置检查、命令行提交及本地与评测机条件对齐。卡片正文和示意图原有信息保留，页序与 API / Host / Application 边界不变，无新增实测。
+- 已检查 `git diff --check`、六种桌面尺寸以及翻页、刷新和概览，随记录提交推送到 `origin/main`。线上核验见交付回执。

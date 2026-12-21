@@ -3651,7 +3651,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <div class="lite-grid">
         <article class="card lite-stage">
           <div class="lite-kicker"><em>01</em>环境自检</div>
-          <h2>运行前，先找出不匹配的配置</h2>
+          <h2>运行前检查环境配置是否匹配</h2>
           <p>自动识别芯片子型号和驱动，检查 CANN 版本与镜像是否匹配。给出修复建议，调整后用加法算子验证环境。</p>
           <div class="lite-example">
             <div><span>芯片子型号</span><strong>已识别 910B4</strong></div>
@@ -3662,7 +3662,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </article>
         <article class="card lite-stage">
           <div class="lite-kicker"><em>02</em>命令行提交</div>
-          <h2>在本地提交，直接取回成绩</h2>
+          <h2>本地通过命令行提交与取回结果</h2>
           <p>提供官方 CLI，让选手和 AI 都能提交代码、查看排队进度、获取评测结果。统一返回格式，方便 AI 读取精度和耗时。</p>
           <div class="lite-example terminal">
             <code>$ cann-lab submit ./add.py</code>
@@ -3673,7 +3673,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
         </article>
         <article class="card lite-stage">
           <div class="lite-kicker"><em>03</em>复现评测</div>
-          <h2>用同一套条件复测优化效果</h2>
+          <h2>对齐本地与评测机条件，复测优化效果</h2>
           <p>公开评测用例的运行方式，提供配套镜像和复测脚本。用相同卡型、版本和预热次数重复运行，对比耗时中位数。</p>
           <figure class="lite-example retest-chart" aria-label="复测示意。本地和评测机均使用 910C 和同一镜像，各运行 5 次。耗时中位数分别为 1.87 和 1.91 毫秒，相差 0.04 毫秒。">
             <figcaption>耗时中位数 <span>相差 <b>0.04 ms</b></span></figcaption>
