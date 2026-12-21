@@ -10471,3 +10471,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户指定 UCD 4 的 12:52–12:55 问答独立呈现。已在 `cann-usability-v2-lite.html` 第 41 页左侧两张原卡之间插入同样式的原声卡，保留评委提问和选手回应，第一张卡的时间恢复为 12:25–12:42。比对 `afdb6690` 仅新增一张卡，其他内容、页序、API / Host / Application 边界均不变。
 - `git diff --check`、六种桌面尺寸下三卡内容与间距、刷新、翻页和概览检查通过。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 41 页原声卡片收紧）
+
+- 按用户反馈，去除第 41 页三张原声卡的重复外层容器，收紧卡片留白。原声内容、其余页面、页序和 API / Host / Application 边界不变。
+- 已检查六种桌面尺寸、页面导航和刷新，以及 `git diff --check`。提交并推送到 `origin/main`，线上核验见交付回执。
