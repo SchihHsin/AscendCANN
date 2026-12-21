@@ -43,23 +43,15 @@ jobs:
           npm run build
           npm run verify
       - name: Publish only the online reader
-        id: publish
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CANN_PAGES_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CANN_PAGES_API_TOKEN }}
           WRANGLER_SEND_METRICS: 'false'
         run: |
-          if [[ -z "$CLOUDFLARE_ACCOUNT_ID" && -z "$CLOUDFLARE_API_TOKEN" ]]; then
-            echo "::warning::Build only. Cloudflare publishing has not been configured."
-            echo "Built and verified the reader. No deployment credentials configured." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID}"
           : "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare Pages token}"
           node_modules/.bin/wrangler pages deploy dist/site --project-name cann-usability --branch main --commit-hash "$GITHUB_SHA"
-          echo "deployed=true" >> "$GITHUB_OUTPUT"
       - name: Verify the production URL
-        if: steps.publish.outputs.deployed == 'true'
         run: |
           node verify.cjs --live
           echo "[Open the verified report](https://cann-usability.pages.dev/)" >> "$GITHUB_STEP_SUMMARY"
