@@ -10591,3 +10591,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求使旧 GitHub Pages 路径 `cann-usability-v2-lite.html` 失效，将正式精简版原样重命名为 `cann-usability-report-9843bcf8d586.html`。这是公开页面地址的更换，旧地址所有 hash 和查询参数不再有对应页面。页面内容、42 页序及 API / Host / Application 边界不变。其他版本与仓库历史保留，已缓存或已下载副本不受此操作控制。
 - 通过文件逐字节比较、`git diff --check`、首页、画像、第 13、41、42 页及深链刷新检查。随记录提交推送至 `origin/main`，新页面及旧地址状态见交付回执。
+
+### 2026-12-21（LearningHub 第 24 页改为开发者诉求口径）
+
+- 按用户反馈，仅将 `cann-usability-report-9843bcf8d586.html` 第 24 页标题及开头结论改成开发者从入门到实践的需求。正文明确环境配置指引、报错帮助、循序渐进和成果迁移等诉求，不将其概括为 LearningHub 当前存在的问题。原有六张方案卡、页序与 API / Host / Application 边界不变，未新增实测。
+- 已检查 `git diff --check` 及五种桌面尺寸、六张卡片和标题文本，随记录提交推送至 `origin/main`，线上核验见交付回执。六张卡内部及前一页仍保留原来的“现状”等表述，本次未改。
