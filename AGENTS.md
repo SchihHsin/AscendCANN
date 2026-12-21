@@ -10308,3 +10308,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户选择 A 版。在 `cann-usability-v2-lite.html` 的 `p15c` 左栏用「调用工具、传入内容、返回给 Agent 的信息」表展示查询算子、编译检查、单步调试、对比调优改动，底部单列长文件中断续写。同步修改概述和图形描述。右侧知识层、上方调用关系、其余 45 页与完整版不变。承接上一条访谈依据（H），工具及其输入输出为改进建议。无 API / Host / Application 分层和页序变化。
 - 按确认样稿逐字节比对，核对导航目标和全部 46 页，执行 `git diff --check`、内嵌脚本 `node --check` 及 Chrome 第 19–21 页切换、概览、刷新检查。报告提交 `d1f05e73` 随本条推送 `origin/main`，核对远端和 Pages `cann-usability-v2-lite.html?rev=d1f05e73#20` 文件与截图。
+
+### 2026-12-21（精简版第 20 页组合左右布局、当前工具表和 TQue 规则对照）
+
+- 用户指定参考图的左右布局。只改 `cann-usability-v2-lite.html` 第 20 页 `p15c`，左侧沿用参考图的开发者、外部编程工具、CANNBot 入口与分支。右上保留 `d1f05e73` 工具表的四行输入输出，把长文件生成中断的续写提示放在工具层标题右边。右下使用用户所选参考稿的通用接口与 RegBase Broadcast 对照，附适用范围、规则来源和审核要求。未带回反汇编、性能采集或评测层。页标题、概述、导航、其余 45 页及完整版不变。
+- 依据为用户截图、前一版公开 HTML、对应的 `cannbot-layers-b.html` 样稿和 `reports/cannbot-skills-audit-report.md` 第 20–22 行（H）。工具输入输出与审核要求仍为改进建议，未增加现有产品或真机验证结论，未改动 API / Host / Application 分层。
+- 已逐项比对工具表与断流提示，核实入口和知识层与参考稿一致。通过 `git diff --check`、内嵌脚本 `node --check`、Chrome 六种桌面视口边界检查、概览与第 19–21 页切换及刷新检查。报告提交 `b2361605` 随本条推送 `origin/main`，核对远端及 Pages `cann-usability-v2-lite.html?rev=b2361605#20` 正文和截图。
