@@ -10481,3 +10481,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户指定，将 `cann-usability-v2-lite.html` 第 19 页 `p15c` 标题改为“把被外部调用的原子能力与知识做硬”。仅修改标题，正文、页序和 API / Host / Application 边界不变，无新增实测。
 - 已检查 `git diff --check` 和桌面页面显示，提交并推送到 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 15 页措辞修改）
+
+- 按用户要求，将 `cann-usability-v2-lite.html` 第 15 页 CANNBot & Skill 章节页副标题改为“入门能打 6–8 分，高阶性能调优仍难突破”。保留前半句和其他内容，页序及 API / Host / Application 边界不变，无新增实测。
+- 已检查 `git diff --check` 和桌面页面显示，提交并推送至 `origin/main`，线上核验见交付回执。
