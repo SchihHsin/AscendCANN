@@ -10571,3 +10571,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，在 `cann-usability-v2-lite.html` 第 3 页 AI-Native 极客画像上方加入“说白了就是看说明书呀，你看说明书感觉没有什么，我现在基本不看文档。”，保留原先引语，标注“冠军选手 · UCD2 02:15”。原话见 `【4】12-5南大易用性调研/【1】逐字稿/UCD2：CANN调研3 人含冠军：12月5日13点11分_实时转写.md` 02:15；身份关联按同目录综合报告 UCD2 01:58–02:15 的冠军标注。无新增实测，页序和 API / Host / Application 边界不变。
 - `git diff --check`、五种桌面尺寸下的引用及版面检查通过。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 27 页 PR 标题）
+
+- 按用户确认，将 `cann-usability-v2-lite.html` 第 27 页标题改为“有价值的优化思路散落在各队 PR 中，选手需要自行搜集、整理”。依据 UCD2 00:31–01:41 的比赛 PR 搜索、优化方法与整理 Wiki 原声，及算子&CANNBot 05 关于参考代码和整理知识库的访谈。正文、页序和 API / Host / Application 边界不变。
+- 已检查 `git diff --check` 和桌面页面显示。随记录提交推送至 `origin/main`，线上核验见交付回执。
