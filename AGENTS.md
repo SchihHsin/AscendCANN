@@ -10416,3 +10416,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户截图，将 `cann-usability-v2-lite.html` 第 17 页的“02 完整工程 / 长文件可能中断”台阶底色从淡蓝改为淡红，保留文字、其他台阶配色和页面序列。无新增研究结论，不影响 API / Host / Application 分层。
 - 已检查桌面画面及 `git diff --check`；报告和本记录一并提交推送至 `origin/main`，Pages 核验见交付回执。
+
+### 2026-12-21（精简版删除消融探针页）
+
+- 按用户要求从 `cann-usability-v2-lite.html` 删除原第 12 页 `p12b`“主动打几百个消融探针，摸出 3 个反直觉硬件规律”，精简版由 43 页变为 42 页，后续页面自动前移。完整版、其他页面内容和 API / Host / Application 分层不变，无新增研究结论。
+- 已检查内嵌脚本、`git diff --check`、第 11–12 页翻页、刷新、页数与概览；报告和本记录一并提交推送至 `origin/main`，线上核验见交付回执。
