@@ -10431,3 +10431,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，从 `cann-usability-v2-lite.html` 第 19 页 `p15c` 删除评测层，适当缩短并居中内核容器，将结论中四项改为三项并移除评测层相关描述；其余图文及页序不变。无新增研究结论，不影响 API / Host / Application 分层。
 - 已核查桌面画面、页面内容、内嵌脚本和 `git diff --check`；与本记录提交并推送至 `origin/main`，Pages 核验见交付回执。
+
+### 2026-12-21（精简版第 33 页复测对比图）
+
+- 将 `cann-usability-v2-lite.html` 第 33 页 `p23c` 第三张卡片的复测表格改为共用耗时刻度的双点对比图。沿用原示例的 910C、同一镜像、各运行 5 次，以及本地 1.87 ms 和评测机 1.91 ms 两个中位数，标出差值 0.04 ms。数据仅为方案示意，无新增实测或研究结论，页序与 API / Host / Application 分层不变。
+- 已核对页面差异、四种桌面尺寸的文字边界和 `git diff --check`，随本记录提交推送至 `origin/main`，Pages 核验见交付回执。

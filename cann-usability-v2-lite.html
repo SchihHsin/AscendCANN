@@ -599,12 +599,12 @@ body.overview #panel,body.overview #toggle{display:none!important}
 .lite-example .warn{color:#b54826}
 .lite-example.terminal{background:#202531;color:#bbc6d8;font:500 var(--fs-sm)/1.5 'JetBrains Mono',monospace;overflow-wrap:anywhere}
 .lite-example.terminal code{color:#a7f3d0;font:inherit}
-.lite-example table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
-.lite-example th{color:#5b6679;font-weight:600}
-.lite-example td{font-size:var(--fs-body);font-weight:700;color:#383990}
-.lite-example td,.lite-example th{padding:1vh .2vw}
-.lite-example tr+tr{border-top:1px solid #d9dee9}
-.lite-example caption{caption-side:bottom;margin-top:.7vh;color:#5b6679}
+#p23c .retest-chart{gap:.7vh;padding-block:1.35vh;font-variant-numeric:tabular-nums;color:#526078}
+#p23c .retest-chart figcaption{display:flex;justify-content:space-between;align-items:baseline;color:#202B41;font-weight:700}
+#p23c .retest-chart figcaption span{color:#536077;font-weight:500}
+#p23c .retest-chart figcaption b{color:#37398F;font-size:1.16em}
+#p23c .retest-chart svg{display:block;width:100%;height:auto}
+#p23c .retest-chart>span{text-align:center}
 </style>
 <style>
 /* 官网与 GitCode · 赛事检索、PR 分流与排错对照 */
@@ -3657,14 +3657,30 @@ body.overview #panel,body.overview #toggle{display:none!important}
           <div class="lite-kicker"><em>03</em>复现评测</div>
           <h2>用同一套条件复测优化效果</h2>
           <p>公开评测用例的运行方式，提供配套镜像和复测脚本。用相同卡型、版本和预热次数重复运行，对比耗时中位数。</p>
-          <div class="lite-example">
-            <table aria-label="本地和评测机复测示意">
-              <thead><tr><th>环境</th><th>卡型</th><th>耗时中位数</th></tr></thead>
-              <tbody><tr><th scope="row">本地</th><td>910C</td><td>1.87 ms</td></tr>
-                <tr><th scope="row">评测机</th><td>910C</td><td>1.91 ms</td></tr></tbody>
-              <caption>使用同一镜像，各运行 5 次</caption>
-            </table>
-          </div>
+          <figure class="lite-example retest-chart" aria-label="复测示意。本地和评测机均使用 910C 和同一镜像，各运行 5 次。耗时中位数分别为 1.87 和 1.91 毫秒，相差 0.04 毫秒。">
+            <figcaption>耗时中位数 <span>相差 <b>0.04 ms</b></span></figcaption>
+            <svg viewBox="0 0 340 80" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="#CBD3E2" stroke-width="1">
+                <path d="M20 53H320M20 49V57M80 49V57M140 49V57M200 49V57M260 49V57M320 49V57"/>
+                <path d="M110 34V53M230 34V53" stroke="#98A5BA" stroke-dasharray="3 3"/>
+              </g>
+              <g fill="#59677D" text-anchor="middle" font-size="12">
+                <text x="20" y="72">1.84</text><text x="80" y="72">1.86</text>
+                <text x="140" y="72">1.88</text><text x="200" y="72">1.90</text>
+                <text x="260" y="72">1.92</text><text x="320" y="72">1.94</text>
+              </g>
+              <path d="M110 34H230" stroke="#A3AECE" stroke-width="3.5" stroke-linecap="round"/>
+              <g fill="#514DBB">
+                <circle cx="110" cy="34" r="7" stroke="white" stroke-width="2"/>
+                <text x="110" y="16" text-anchor="middle" font-weight="700" font-size="14">本地 1.87 ms</text>
+              </g>
+              <g fill="#087A70">
+                <circle cx="230" cy="34" r="7" stroke="white" stroke-width="2"/>
+                <text x="230" y="16" text-anchor="middle" font-weight="700" font-size="14">评测机 1.91 ms</text>
+              </g>
+            </svg>
+            <span>910C · 同一镜像 · 各运行 5 次</span>
+          </figure>
         </article>
       </div>
       <div class="lite-note">方案示意，命令和耗时数据仅用于说明操作流程。</div>
