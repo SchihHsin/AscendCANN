@@ -10406,3 +10406,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 将第 43 页“按算子返回结构化数据”改为“返回结构化数据”，其余内容、页序和 API / Host / Application 分层不变。此项为文字调整，无新增研究结论。
 - 检查变更范围和文字显示，提交推送至 `origin/main`，Pages 核验结果见交付回执。
+
+### 2026-12-21（精简版删除 CANN Bench 章节）
+
+- 按用户要求从 `cann-usability-v2-lite.html` 移除 CANN Bench 的两页内容及其章节封面，46 页变为 43 页。同步移除章节导航入口，并将现状与阻点封面的载体数改为 6。其他业务内容和完整版未改；API / Host / Application 分层不变，无新增研究结论。
+- 已检查内嵌脚本、`git diff --check`、章节封面、43 页计数、末页切换、刷新与概览。报告与本记录一并提交并推送到 `origin/main`，Pages 核验结果见交付回执。
