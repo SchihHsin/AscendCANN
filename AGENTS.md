@@ -10368,3 +10368,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户指定将“CANNBot 获 6–8 分，生成长文件时出现断流”换成微信文件的第 17 页。链接原文件名在指定目录中未找到，同目录唯一匹配的文件是 `cann-usability-v2-lite-cannbot-change.html`。该文件第 17 页与正式版均为 `p13`。仅将这一页原样换入 `cann-usability-v2-lite.html`，标题为“CANNBot 能生成可运行算子，复杂长任务与深度调优仍不稳定”。
 - 访谈和图示沿用参考文件，NSJLoop 与 Allright 的实践、泛化成绩保留队伍自报口径，未对案例另作性能实测。以原章节内容为准，未同步参考文件中其他页和导航脚本。其余 45 页、完整版、API / Host / Application 分层均不变。
 - 逐字节比对第 17 页和页外内容，执行 `git diff --check`、内嵌脚本 `node --check`。Chrome 五种桌面尺寸的截图与参考文件完全相同，已核对 16–18 页翻页、刷新、概览、导航及全部三条访谈。与本条一起提交并推送至 `origin/main`，线上核验结果和带版本的第 17 页链接见本次交付回执。
+
+### 2026-12-21（精简版第 17 页左侧四张原声卡片）
+
+- 用户指定截图中的四条内容按 2×2 展示，并要求卡片和字都小一些。`cann-usability-v2-lite.html` 第 17 页 `p13` 上排保留可运行算子 · NSJLoop 和泛化验证 · Allright，下排用 `cann-usability-v2-persona.html` 第 18 页 UCD 7 · 02:23、算子与 CANNBot 03 · 05:43 两张原声卡替换合并概述。逐字保留四张原卡及其出处、头像与加粗部分，不另作访谈推断。
+- 仅对 `#p13` 左栏设置两列，缩小头像、内边距、正文和来源字号，重点短语保持在同一行。标题、结论、右图及其他 45 页均未改动，不涉及 API / Host / Application 分层。
+- 已执行 `git diff --check`、内嵌脚本 `node --check`，核对四张卡与来源完全一致。Chrome 八种桌面尺寸检查 2×2 排列、边界、文字及右图位置，验证 16–18 页切换、刷新和概览。与报告一同提交并推送至 `origin/main`，线上第 17 页核验结果见本轮交付回执。
