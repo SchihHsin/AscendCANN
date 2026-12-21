@@ -10446,3 +10446,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 仅替换 `cann-usability-v2-lite.html` 第 31 页 `p23b` 第一张原声卡。按用户截图和完整版 `cann-usability-v2-before.html` 恢复入门探索学生的头像、署名、时间及 910B 与 cann-samples 文字。UCD 4 的 03:36、19:14 支持子型号差异与部署麻烦，未核到“跑了一晚上”的逐字表述，故注明“整理”。页序及 API / Host / Application 分层不变。第 41 页仍待选图，未改动。
 - 已核对变更范围、五种桌面尺寸的头像和文字边界及 `git diff --check`。随交接记录提交并推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 18 页恢复 Skill 仓库核查旧稿）
+
+- 按用户明确要求，保留 `cann-usability-v2-lite.html` 第 18 页 `p15-audit` 当前标题，副标签与正文整体恢复自 `76d366b0:cann-usability-v2-before.html` 的 `p15b`。保留现有页锚点与导航，其他 41 页及 API / Host / Application 分层不变。
+- 本次为原文恢复。旧页三张卡片为概括性表述，旧页文件数为 7,633，链接所指 `reports/cannbot-skills-audit-report.md` 记为 7,644。未把历史表述当作重新核验的研究结果。已比对正文、标题、页序并检查六种桌面尺寸及 `git diff --check`。本记录与精简版提交并推送至 `origin/main`，Pages 核验见交付回执。
