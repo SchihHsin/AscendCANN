@@ -2143,58 +2143,72 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="split-lr">
         <div class="svg-box">
-          <svg viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
+          <svg role="img" aria-label="CANNBot 可运行算子与长文件中断案例，以及从生成代码到性能调优的四层能力" viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
             <!-- Balanced outcomes: successful generation vs long-file interruption -->
-            <rect x="8" y="8" width="354" height="180" rx="14" fill="#F0FDF4" stroke="#A7F3D0"/>
-            <circle cx="30" cy="30" r="9" fill="#10B981"/>
+            <rect x="8" y="8" width="354" height="180" rx="14" fill="#FFF6F5" stroke="#FFC7C3"/>
+            <circle cx="30" cy="30" r="9" fill="#DF3547"/>
             <path d="M26,30 L29,33 L35,26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="48" y="35" fill="#065F46" font-size="13" font-weight="800">能生成：可运行算子</text>
+            <text x="48" y="35" fill="#B62438" font-size="13" font-weight="800">能生成：可运行算子</text>
             <text x="26" y="65" fill="#16191E" font-size="18" font-weight="800">NSJLoop 队伍实践</text>
-            <rect x="24" y="78" width="322" height="68" rx="8" fill="#FFFFFF" stroke="#D1FAE5"/>
+            <rect x="24" y="78" width="322" height="68" rx="8" fill="#FFFFFF" stroke="#FFDCDB"/>
             <text x="36" y="99" fill="#475569" font-size="11" font-family="monospace">UB / GM / Tiling / 流水线知识辅助</text>
             <text x="36" y="119" fill="#475569" font-size="11" font-family="monospace">API 检索 → 算子编写 → 正常运行</text>
-            <text x="36" y="138" fill="#065F46" font-size="10.5" font-weight="700">✓ 新手也能较快开发出可运行算子</text>
+            <text x="36" y="138" fill="#B62438" font-size="10.5" font-weight="700">✓ 新手也能较快开发出可运行算子</text>
             <text x="26" y="170" fill="#64748B" font-size="10.5">NSJLoop：降低 Ascend C 算子开发门槛（队伍自报）</text>
 
-            <rect x="378" y="8" width="354" height="180" rx="14" fill="#FFFBEB" stroke="#FCD34D"/>
-            <circle cx="400" cy="30" r="9" fill="#F59E0B"/>
+            <rect x="378" y="8" width="354" height="180" rx="14" fill="#FFF1F2" stroke="#FDA4AF"/>
+            <circle cx="400" cy="30" r="9" fill="#E11D42"/>
             <rect x="396" y="25" width="3" height="10" rx="1" fill="#FFFFFF"/><rect x="402" y="25" width="3" height="10" rx="1" fill="#FFFFFF"/>
-            <text x="418" y="35" fill="#92400E" font-size="13" font-weight="800">长文件任务：部分案例中断</text>
+            <text x="418" y="35" fill="#B11235" font-size="13" font-weight="800">长文件任务：部分案例中断</text>
             <text x="396" y="62" fill="#475569" font-size="11" font-family="monospace">kernel_flash_attn.cpp</text>
             <rect x="394" y="75" width="322" height="65" rx="8" fill="#181C24"/>
             <text x="406" y="95" fill="#93C5FD" font-size="10.5" font-family="monospace">084  __aicore__ void ComputeStage() {</text>
             <text x="406" y="115" fill="#CBD5E1" font-size="10.5" font-family="monospace">142  PipeBarrier&lt;PIPE_V&gt;();</text>
-            <text x="406" y="134" fill="#FCD34D" font-size="10.5" font-family="monospace" font-weight="700">184  [STREAM TRUNCATED]</text>
-            <rect x="396" y="149" width="236" height="9" rx="4.5" fill="#FEF3C7"/>
-            <rect x="396" y="149" width="161" height="9" rx="4.5" fill="#F59E0B"/>
-            <text x="642" y="158" fill="#B45309" font-size="10" font-weight="700">68% 中断</text>
+            <text x="406" y="134" fill="#FF9DAA" font-size="10.5" font-family="monospace" font-weight="700">184  [STREAM TRUNCATED]</text>
+            <rect x="396" y="149" width="236" height="9" rx="4.5" fill="#FFD6DC"/>
+            <rect x="396" y="149" width="161" height="9" rx="4.5" fill="#E11D42"/>
+            <text x="642" y="158" fill="#BC1436" font-size="10" font-weight="700">68% 中断</text>
             <text x="396" y="176" fill="#64748B" font-size="10.2">UCD7／CANNBot03：停止输出，且不会自动续写恢复</text>
 
-            <!-- Capability levels -->
-            <rect x="8" y="204" width="724" height="172" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <!-- The rising steps represent task complexity, not measured scores. -->
+            <rect x="8" y="204" width="724" height="172" rx="14" fill="#FBFCFF" stroke="#E2E8F0"/>
             <text x="26" y="230" fill="#16191E" font-size="13" font-weight="800">从“能生成”到“调得好”，是不同能力层级</text>
-
-            <rect x="24" y="247" width="158" height="78" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
-            <text x="38" y="268" fill="#065F46" font-size="10" font-weight="800">01 生成代码</text>
-            <text x="38" y="290" fill="#16191E" font-size="12" font-weight="800">基础算子可生成</text>
-            <text x="38" y="310" fill="#64748B" font-size="10">领域知识与 API 检索有帮助</text>
-
-            <rect x="198" y="247" width="158" height="78" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
-            <text x="212" y="268" fill="#9A3412" font-size="10" font-weight="800">02 完整工程</text>
-            <text x="212" y="290" fill="#16191E" font-size="12" font-weight="800">长文件可能中断</text>
-            <text x="212" y="310" fill="#64748B" font-size="10">复杂任务续写与恢复不足</text>
-
-            <rect x="372" y="247" width="158" height="78" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
-            <text x="386" y="268" fill="#065F46" font-size="10" font-weight="800">03 功能泛化</text>
-            <text x="386" y="290" fill="#16191E" font-size="12" font-weight="800">150/150 通过</text>
-            <text x="386" y="310" fill="#64748B" font-size="10">ascendc-st-design · 队伍自报</text>
-
-            <rect x="546" y="247" width="170" height="78" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
-            <text x="560" y="268" fill="#92400E" font-size="10" font-weight="800">04 性能调优</text>
-            <text x="560" y="290" fill="#16191E" font-size="12" font-weight="800">高阶结果不稳定</text>
-            <text x="560" y="310" fill="#64748B" font-size="10">微架构与指令调度建议偏通用</text>
-
-            <text x="370" y="355" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">能生成不代表所有长任务都能完成；能运行也不代表能达到高阶性能</text>
+            <defs>
+              <linearGradient id="p13-level-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#DCE4FE"/><stop offset="1" stop-color="#EFF2FE"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 294H190Q196 294 196 288V282Q196 276 202 276H362Q368 276 368 270V264Q368 258 374 258H534Q540 258 540 252V246Q540 240 546 240H716V331Q716 338 709 338H31Q24 338 24 331Z" fill="url(#p13-level-fill)"/>
+            <path d="M24 294H190Q196 294 196 288V282Q196 276 202 276H362Q368 276 368 270V264Q368 258 374 258H534Q540 258 540 252V246Q540 240 546 240H716" fill="none" stroke="#7586D4" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M202 276H362" fill="none" stroke="#E33C52" stroke-width="2.6" stroke-linecap="round"/>
+            <g transform="translate(24 294)">
+              <g transform="translate(12 -25)" fill="none" stroke="#414FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4-5 5 5 5m6-10 5 5-5 5M10.5 2 7.5 16"/></g>
+              <text x="36" y="-11" fill="#414FA5" font-size="11.5" font-weight="800">01 生成代码</text>
+              <text x="12" y="19" fill="#18223B" font-size="12.5" font-weight="800">基础算子可生成</text>
+              <text x="12" y="35" fill="#53607C" font-size="10">领域知识与 API 检索有帮助</text>
+            </g>
+            <path d="M196 301V332" stroke="#B8C3E6" stroke-dasharray="3 3"/>
+            <g transform="translate(196 276)">
+              <g transform="translate(12 -25)" fill="none" stroke="#BA1939" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1h7l4 4v4M11 1v5h4M4 1a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M6 8h5M6 11h2M12 12v5m4-5v5"/></g>
+              <text x="36" y="-11" fill="#BA1939" font-size="11.5" font-weight="800">02 完整工程</text>
+              <text x="12" y="19" fill="#B11235" font-size="12.5" font-weight="800">长文件可能中断</text>
+              <text x="12" y="35" fill="#53607C" font-size="10">复杂任务续写与恢复不足</text>
+            </g>
+            <path d="M368 283V332" stroke="#B8C3E6" stroke-dasharray="3 3"/>
+            <g transform="translate(368 258)">
+              <g transform="translate(12 -25)" fill="none" stroke="#414FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="14" height="14" rx="3"/><path d="m5 9 2.5 2.5L13 6"/></g>
+              <text x="36" y="-11" fill="#414FA5" font-size="11.5" font-weight="800">03 功能泛化</text>
+              <text x="12" y="19" fill="#18223B" font-size="12.5" font-weight="800">150/150 通过</text>
+              <text x="12" y="35" fill="#53607C" font-size="10">ascendc-st-design · 队伍自报</text>
+            </g>
+            <path d="M540 265V332" stroke="#B8C3E6" stroke-dasharray="3 3"/>
+            <g transform="translate(540 240)">
+              <g transform="translate(12 -25)" fill="none" stroke="#414FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14a8 8 0 1 1 14 0H2ZM9 10l4-4M3 8l1.5.5M9 3v1.5m6 3.5-1.5.5"/><circle cx="9" cy="10" r="1"/></g>
+              <text x="36" y="-11" fill="#414FA5" font-size="11.5" font-weight="800">04 性能调优</text>
+              <text x="12" y="19" fill="#18223B" font-size="12.5" font-weight="800">高阶结果不稳定</text>
+              <text x="12" y="35" fill="#53607C" font-size="10">微架构与指令调度建议偏通用</text>
+            </g>
+            <text x="370" y="360" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">能生成不代表所有长任务都能完成；能运行也不代表能达到高阶性能</text>
           </svg>
         </div>
         <div class="voice-stack">
