@@ -10441,3 +10441,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，删除 `cann-usability-v2-lite.html` 第 39 页 `p22c` 的版本层和配套矩阵。保留路线层、事实层、抽象层，分别通过任务选型分支图、源码与反汇编对照、数据搬运与计算并行时间轴解释。页序和其他 41 页未变，不影响 API / Host / Application 分层。
 - 参考南大《昇腾CANN开发体验调研访谈》反汇编与流水线反馈和《昇腾算子开发体验反馈交流》搬运指令讨论。图中为选型建议、指令及调度示意，没有新增真机实测。已完成内嵌脚本、逐页差异、六种桌面尺寸、翻页、刷新和概览检查。随记录提交推送至 `origin/main`，Pages 核验见交付回执。
+
+### 2026-12-21（精简版第 31 页配置环境原声）
+
+- 仅替换 `cann-usability-v2-lite.html` 第 31 页 `p23b` 第一张原声卡。按用户截图和完整版 `cann-usability-v2-before.html` 恢复入门探索学生的头像、署名、时间及 910B 与 cann-samples 文字。UCD 4 的 03:36、19:14 支持子型号差异与部署麻烦，未核到“跑了一晚上”的逐字表述，故注明“整理”。页序及 API / Host / Application 分层不变。第 41 页仍待选图，未改动。
+- 已核对变更范围、五种桌面尺寸的头像和文字边界及 `git diff --check`。随交接记录提交并推送至 `origin/main`，线上核验见交付回执。
