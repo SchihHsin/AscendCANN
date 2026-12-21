@@ -10576,3 +10576,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户确认，将 `cann-usability-v2-lite.html` 第 27 页标题改为“有价值的优化思路散落在各队 PR 中，选手需要自行搜集、整理”。依据 UCD2 00:31–01:41 的比赛 PR 搜索、优化方法与整理 Wiki 原声，及算子&CANNBot 05 关于参考代码和整理知识库的访谈。正文、页序和 API / Host / Application 边界不变。
 - 已检查 `git diff --check` 和桌面页面显示。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 16 页能力层级标题）
+
+- 按用户要求，将 `cann-usability-v2-lite.html` 第 16 页图中“从‘能生成’到‘调得好’，是不同能力层级”改为“‘能生成’->‘调得好’”。其他内容、页序及 API / Host / Application 边界不变。
+- 已检查 `git diff --check` 和桌面页面显示。随记录提交推送至 `origin/main`，线上核验见交付回执。
