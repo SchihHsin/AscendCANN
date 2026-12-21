@@ -10496,3 +10496,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，仅将 `cann-usability-v2-lite.html` 第 19 页 `p15c` 工具层的底色、描边、图标和文字改为绿色。保留 `9a61f662` 已推送的确认稿、橙色知识层及现有布局，页序和 API / Host / Application 边界不变。
 - 已核对四种桌面尺寸、确认稿及 `git diff --check`。随本记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 41 页采用 A 版调优流程图）
+
+- 按用户确认，仅替换 `cann-usability-v2-lite.html` 第 41 页 `p19c` 右下图。删除 A 版中的耗时、占比与指令条数两行示例，保留 msprof 真机采集、离线反汇编、三份文本输入、瓶颈诊断和底层改法两项预期输出及重新编译复测。图示为综合流程示例，5%–10% 来自《昇腾算子开发体验反馈交流》12:29、13:36 的技术交流，限定为部分底层指令优化的潜在收益。页序和 API / Host / Application 边界不变。
+- `git diff --check`、六种桌面尺寸下的排版与内容、翻页、刷新、概览均检查通过。随记录提交并推送至 `origin/main`，线上核验见交付回执。

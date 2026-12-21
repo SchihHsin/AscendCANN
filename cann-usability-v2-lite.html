@@ -4279,50 +4279,42 @@ body.overview #panel,body.overview #toggle{display:none!important}
               </div>
 
             </div>
-          </div><div style="flex:1;min-height:0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 15px;display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:12px;font-weight:800;color:#5B5BD6">现状 · 编译 → 两个分析路径 → 喂 AI</div>
-            <div style="flex:1;min-height:0;display:flex;align-items:center"><svg viewBox="0 0 860 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
-            <defs><marker id="p19cArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
-            <marker id="p19cBack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B5BD6"/></marker></defs>
-
-            <rect x="8" y="66" width="150" height="82" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
-            <text x="83" y="92" text-anchor="middle" fill="#3730A3" font-size="14.6" font-weight="800">① 编译</text>
-            <text x="83" y="111" text-anchor="middle" fill="#5B5BD6" font-size="10.7">Ascend C 源码</text>
-            <text x="83" y="126" text-anchor="middle" fill="#5B5BD6" font-size="10.7">→ 毕昇 → 二进制</text>
-
-            <path d="M162,107 C182,107 182,52 200,52" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#p19cArrow)"/>
-            <path d="M162,107 C182,107 182,162 200,162" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#p19cArrow)"/>
-
-            <rect x="202" y="18" width="190" height="68" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="216" y="42" fill="#16191E" font-size="12.8" font-weight="800">路径 A · 跑 msprof</text>
-            <text x="216" y="60" fill="#525965" font-size="10.5">上机真跑：耗时 50μs</text>
-            <text x="216" y="75" fill="#94A3B8" font-size="10.2">Vector 60% · 搬运 30%</text>
-
-            <rect x="202" y="130" width="190" height="68" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="216" y="154" fill="#16191E" font-size="12.8" font-weight="800">路径 B · 做反汇编</text>
-            <text x="216" y="172" fill="#525965" font-size="10.5">不上机：翻出指令清单</text>
-            <text x="216" y="187" fill="#94A3B8" font-size="10.2">10 条搬运 · 20 条计算</text>
-
-            <path d="M396,52 L412,52 L412,107" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
-            <path d="M396,162 L412,162 L412,110" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
-            <line x1="412" y1="107" x2="424" y2="107" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#p19cArrow)"/>
-
-            <rect x="428" y="66" width="170" height="82" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
-            <text x="513" y="92" text-anchor="middle" fill="#16191E" font-size="14.0" font-weight="800">③ 喂给 AI</text>
-            <text x="513" y="111" text-anchor="middle" fill="#525965" font-size="10.7">源码 + 指标 + 指令清单</text>
-            <text x="513" y="126" text-anchor="middle" fill="#94A3B8" font-size="10.5">三份纯文本</text>
-
-            <line x1="602" y1="107" x2="624" y2="107" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#p19cArrow)"/>
-
-            <rect x="628" y="40" width="222" height="134" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
-            <text x="739" y="66" text-anchor="middle" fill="#16191E" font-size="14.0" font-weight="800">④ AI 输出</text>
-            <text x="644" y="90" fill="#525965" font-size="10.7">① 瓶颈诊断：哪条指令多余、哪里在等</text>
-            <text x="644" y="108" fill="#525965" font-size="10.7">② 底层改法：删冗余 API、重排指令</text>
-            <text x="644" y="130" fill="#94A3B8" font-size="10.5">回编后复测，常再抠 5–10%</text>
-
-            <path d="M739,176 L739,214 L83,214 L83,152" fill="none" stroke="#5B5BD6" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#p19cBack)"/>
-            <text x="410" y="228" text-anchor="middle" fill="#5B5BD6" font-size="10.7">回编复测 · 常再抠 5–10%</text>
-          </svg></div>
+          </div><div class="perf-example" style="background:white;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden"><svg role="img" aria-label="从编译到复测，AI 如何帮选手定位瓶颈？由毕昇编译得到二进制，在真机采集性能指标、离线反汇编生成指令清单。由 AI 对照三份文本，选手改完代码再复测。" viewBox="0 0 860 312" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;font-family:inherit"><defs><marker id="p19cFlow" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#94A3B8"/></marker></defs><defs><marker id="p19cLoop" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#605BDB"/></marker></defs>
+            <text x="20" y="30" font-size="17.5" font-weight="780" fill="#4B46C2" text-anchor="start">从编译到复测，AI 如何帮选手定位瓶颈？</text>
+            <text x="838" y="29" font-size="13.5" font-weight="550" fill="#60718B" text-anchor="end">流程示例</text>
+            <path d="M20 45H840" fill="none" stroke="#E3E7F0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+            <rect x="19" y="79" width="131" height="127" rx="12" fill="#F2F3FF" stroke="#D4D7FF"/>
+            <text x="84.5" y="109" font-size="15.4" font-weight="750" fill="#4B46C2" text-anchor="middle">Ascend C 源码</text>
+            <path d="M84 118V160" fill="none" stroke="#605BDB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" marker-end="url(#p19cLoop)"/>
+            <rect x="31" y="128" width="108" height="22" rx="0" fill="#F2F3FF" stroke="none"/>
+            <text x="84.5" y="143" font-size="14" font-weight="550" fill="#41516A" text-anchor="middle">毕昇编译</text>
+            <text x="84.5" y="186" font-size="16" font-weight="750" fill="#4B46C2" text-anchor="middle">二进制</text>
+            <path d="M151 143H168Q178 143 178 133V104Q178 94 188 94H201" fill="none" stroke="#94A3B8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#p19cFlow)"/>
+            <path d="M151 143H168Q178 143 178 153V182Q178 192 188 192H201" fill="none" stroke="#94A3B8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#p19cFlow)"/>
+            <rect x="211" y="76" width="35" height="35" rx="8" fill="#E3F6F2" stroke="none"/>
+            <g transform="translate(216 81)"><path d="M1 21H23M5 15V9M12 15V2M19 15V6" fill="none" stroke="#08796A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></g>
+            <text x="257" y="91" font-size="16.5" font-weight="760" fill="#08796A" text-anchor="start">真机跑 msprof</text>
+            <text x="257" y="112" font-size="14.5" font-weight="650" fill="#41516A" text-anchor="start">时间花在哪？</text>
+            <path d="M210 143H488" fill="none" stroke="#E3E7F0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+            <rect x="211" y="174" width="35" height="35" rx="8" fill="#FFF2DF" stroke="none"/>
+            <g transform="translate(216 179)"><path d="M8 5L1 12L8 19M16 5L23 12L16 19M14 2L10 22" fill="none" stroke="#B55510" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></g>
+            <text x="257" y="189" font-size="16.5" font-weight="760" fill="#B55510" text-anchor="start">离线反汇编</text>
+            <text x="257" y="210" font-size="14.5" font-weight="650" fill="#41516A" text-anchor="start">编译器生成了哪些指令？</text>
+            <path d="M492 94H501Q511 94 511 104V133Q511 143 521 143H539" fill="none" stroke="#94A3B8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#p19cFlow)"/>
+            <path d="M492 192H501Q511 192 511 182V153Q511 143 521 143" fill="none" stroke="#94A3B8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+            <rect x="547" y="62" width="293" height="166" rx="12" fill="#F4F4FE" stroke="#DDDFF7"/>
+            <text x="564" y="87" font-size="14.6" font-weight="680" fill="#41516A" text-anchor="start">交给 AI 的三份纯文本</text>
+            <text x="564" y="110" font-size="14.4" font-weight="590" fill="#1F2B40" text-anchor="start">源码 + 性能指标 + 指令清单</text>
+            <path d="M564 123H822" fill="none" stroke="#D8DBF5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+            <text x="564" y="150" font-size="18" font-weight="800" fill="#4B46C2" text-anchor="start">希望 AI 输出</text>
+            <text x="564" y="179" font-size="14.4" font-weight="680" fill="#1F2B40" text-anchor="start">① 瓶颈诊断：哪条指令多余、哪里在等</text>
+            <text x="564" y="206" font-size="14.4" font-weight="680" fill="#1F2B40" text-anchor="start">② 底层改法：删冗余 API、重排指令</text>
+            <path d="M695 230V255H85V210" fill="none" stroke="#605BDB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" stroke-dasharray="5 5" marker-end="url(#p19cLoop)"/>
+            <rect x="220" y="241" width="353" height="27" rx="0" fill="#FFF" stroke="none"/>
+            <text x="397" y="260" font-size="14.5" font-weight="720" fill="#4B46C2" text-anchor="middle">选手修改源码，重新编译，在相同条件下复测</text>
+            <path d="M20 277H840" fill="none" stroke="#E3E7F0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+            <text x="20" y="298" font-size="13" font-weight="520" fill="#60718B" text-anchor="start">技术交流中提到，部分底层指令优化可能带来 5%–10% 的收益，实际提升以复测为准。</text>
+          </svg>
           </div>
 
         </div>
