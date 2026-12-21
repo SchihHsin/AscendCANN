@@ -10516,3 +10516,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，仅在 `cann-usability-v2-lite.html` 第 41 页右下图的“瓶颈诊断”和“底层改法”两行末尾各加“……”，表明所列内容为示例。无新增实测，页序及 API / Host / Application 边界不变。
 - `git diff --check`、六种桌面尺寸、翻页刷新和概览检查通过。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 41 页省略号表示还有其他方面）
+
+- 按用户澄清，撤掉 `cann-usability-v2-lite.html` 第 41 页右下图两项标题末尾的省略号，改为在两项示例下方、复测分隔线上方居中独立一行“……”，表达 AI 的建议还可包括其他方面。仅微调该组间距，内容、页序及 API / Host / Application 边界不变。
+- 上一版 `67257c04` 已上线。本版通过 `git diff --check`、六种桌面尺寸的排版和翻页、刷新、概览检查，随记录提交推送至 `origin/main`，线上核验见交付回执。
