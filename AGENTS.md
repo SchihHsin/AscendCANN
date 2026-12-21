@@ -10586,3 +10586,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户指出右侧三层架构在此前调整中被未经要求地改写。将 `cann-usability-v2-lite.html` 第 13 页 `p07b` 的右侧 SVG 逐字恢复为 `aa3deae5^` 中的版本，该版本与用户提供截图及完整版对应内容一致。保留后续用户确认的左侧官网与 GitCode、CANNBot、CANN Judge 三块及页面其余内容。未改页序，恢复原有架构表达，未新增 API / Host / Application 机制事实或实测。
 - 已通过原始片段逐字比对、`git diff --check` 和五种桌面尺寸下左侧、右侧和页面边界检查。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（更换 CANN 易用性精简版公开地址）
+
+- 按用户要求使旧 GitHub Pages 路径 `cann-usability-v2-lite.html` 失效，将正式精简版原样重命名为 `cann-usability-report-9843bcf8d586.html`。这是公开页面地址的更换，旧地址所有 hash 和查询参数不再有对应页面。页面内容、42 页序及 API / Host / Application 边界不变。其他版本与仓库历史保留，已缓存或已下载副本不受此操作控制。
+- 通过文件逐字节比较、`git diff --check`、首页、画像、第 13、41、42 页及深链刷新检查。随记录提交推送至 `origin/main`，新页面及旧地址状态见交付回执。
