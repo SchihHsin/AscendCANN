@@ -10526,3 +10526,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户指定第 41 页右下图独立的省略号与 ①、② 左对齐。仅调整 `cann-usability-v2-lite.html` 中该行的水平位置与文本锚点，保留两项下方、复测上方的位置。页序和 API / Host / Application 边界不变。
 - 已检查 `git diff --check`、六种桌面尺寸下的起始位置和文字边界、翻页、刷新与概览。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 41 页图示标题）
+
+- 按用户要求，在 `cann-usability-v2-lite.html` 第 41 页右下图标题前增加“现状：”。其余内容、页序和 API / Host / Application 边界不变。
+- 已检查 `git diff --check`、六种桌面尺寸及翻页、刷新与概览。随记录提交推送至 `origin/main`，线上核验见交付回执。
