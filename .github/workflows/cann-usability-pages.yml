@@ -1,12 +1,6 @@
 name: Publish CANN usability report
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - cann-usability-report-9843bcf8d586.html
-      - tools/cann-reader/**
-      - .github/workflows/cann-usability-pages.yml
   workflow_dispatch:
 
 permissions:

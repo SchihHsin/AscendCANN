@@ -89,6 +89,7 @@ git --git-dir=/Users/hsin/Documents/Coding/AscendCANN/.git \
    - 2026-12-20 用户明确要求：每次修改经检查后自动提交并推送，无需再次询问。核验 GitHub Pages 发布结果后，在回复中主动提供可点击的对应页面链接。修改具体幻灯片时优先附该页的稳定锚点直达链接。
    - 2026-12-20 交付时先说正式版状态。用户要求先讨论时明确「仅讨论，正式版未改」。用户选定方案或明确要求修改后，按确认范围直接改正式文件、检查并推送，不以预览代替交付，不重复索要同一确认。尚未上线时说清进度，线上核验通过后写「已上线」并附正式链接。
    - 2026-12-21 用户再次明确，每次改完自动 push，不再单独询问是否发布。检查后直接提交、推送并核对 GitHub Pages，给出带版本号与目标页码的链接。只讨论或明确暂不发布时不提前改动正式报告。
+   - 2026-12-21 最新约定：照常提交推送。为节省构建额度，CANN 易用性报告改为按需发布，日常推送不触发 Cloudflare 构建。用户明确要求发布或同步到 Cloudflare 时，再在 main 手动运行 cann-usability-pages.yml 并核验正式网址。
 2. **每次对话结束后更新本文件（AGENTS.md）**，追加本次对话的关键决策和改动摘要
 3. **视觉/设计类改动先提 2–4 个选项**让用户选，不要直接实现
 4. **用中文**与用户交流
@@ -10625,3 +10626,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 已核对本地正式精简版 `cann-usability-report-9843bcf8d586.html`（源文件最近修改 `029e5c08`），含 42 页、UCD DEV LAB 两行署名与内嵌图片，可直接离线打开。发布用的本地构建副本是 `tools/cann-reader/dist/cann-reader.zip`，同目录下的 `site/index.html` 对应在线阅读器入口，不能单独当成离线报告。云端版本由 GitHub Actions 重新生成。
 - 本轮通过 `rg` 和本地文件检查确认页数、署名与资源路径，仅记录位置，未改报告、序列、构建设置或 API / Host / Application 边界。交接条目按规则单独检查与推送。
+
+### 2026-12-21（停止推送时自动构建，报告按需发布）
+
+- 用户要求节省 Cloudflare 额度，替代此前每次推送自动同步的约定。保留原有 git push 习惯，`.github/workflows/cann-usability-pages.yml` 只保留 `workflow_dispatch`。用户需要更新 https://cann-usability.pages.dev/ 时运行 `gh workflow run cann-usability-pages.yml --ref main`，核对生成、上传及正式站校验步骤。未发版时不把本地新内容称为 Cloudflare 已上线。
+- 已在 Cloudflare 的 ascend-cann Worker 设置中开启 Disable builds 并刷新核实，保留仓库连接与当前部署。日常推送不重新启用该开关。未更改 GitHub Pages、其他工作流、报告正文、页面顺序或 API / Host / Application 边界。
+- Ruby YAML 校验确认只允许 main 的手动触发，使用 `git diff --cached --check` 检查后随本次配置提交推送。验证以推送对应的 GitHub 工作流、Cloudflare 构建记录及线上报告清单为准。
