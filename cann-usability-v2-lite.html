@@ -559,7 +559,25 @@ body.overview #panel,body.overview #toggle{display:none!important}
 #p19e .verdict .vv b{white-space:nowrap}
 </style>
 <style>
-  #p22c b{font-weight:800;color:#1F2937;background:none;padding:0}
+  /* Ascend C / PyPTO · 从选型到局部调优 */
+  #p22c .verdict .vv{text-wrap:balance}
+  #p22c .layers{padding:0 2.1vw;background:rgba(255,255,255,.82);border:1px solid #fff;border-radius:18px;box-shadow:0 12px 32px -24px #46567566}
+  #p22c .layer{display:grid;grid-template-columns:12% 41% 1fr;column-gap:2.4vw;align-items:center;position:relative;padding:2.1vh 0;min-height:18.5vh;--tone:#514DB7;--soft:#EBEBFF}
+  #p22c .layer+.layer{border-top:1px solid #DDE2EA}
+  #p22c .layer.asm{--tone:#AA560B;--soft:#FFF0D5}
+  #p22c .layer.pipe{--tone:#067461;--soft:#D9F5EC}
+  #p22c .level{display:flex;align-items:center;gap:.82vw;color:var(--tone);font-size:clamp(15px,1.24vw,22px);font-weight:800;white-space:nowrap}
+  #p22c .level svg{width:clamp(34px,3.1vw,52px);height:auto;flex:none;display:block;padding:.52em;border-radius:50%;background:var(--soft);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #p22c .layer:not(:last-child) .level::after{content:"";position:absolute;top:calc(50% + clamp(17px,1.55vw,26px) + 6px);left:clamp(17px,1.55vw,26px);height:calc(100% - clamp(34px,3.1vw,52px) - 12px);border-left:1.5px dashed #BAC2D2}
+  #p22c .detail h2{font-size:clamp(16px,1.28vw,22px);font-weight:800;line-height:1.4;letter-spacing:-.01em}
+  #p22c .detail p{font-size:clamp(13px,1.03vw,18px);color:#465369;line-height:1.65;margin-top:.7vh;text-wrap:pretty}
+  #p22c .sample{width:100%;display:block;max-height:15.5vh;font-family:inherit}
+  #p22c .mapping{border-radius:11px;background:#1B2231;padding:1.5vh 1.45vw;color:#E0E8F9;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.15vw}
+  #p22c .mapping small{display:block;color:#BEC9DD;font-size:clamp(11px,.89vw,16px);line-height:1.5}
+  #p22c .mapping code{display:block;color:#F1F5FF;font:600 clamp(12px,1vw,17px)/1.55 'JetBrains Mono',monospace;white-space:nowrap;margin-top:.55vh}
+  #p22c .mapping code i{color:#B7B9FF;font-style:normal}
+  #p22c .mapping code em{color:#6FE5BD;font-style:normal}
+  #p22c .mapping svg{width:2.65vw;min-width:28px}
 </style>
 <style>
   #p22d b{font-weight:800;color:#1F2937;background:none;padding:0}
@@ -4114,62 +4132,62 @@ body.overview #panel,body.overview #toggle{display:none!important}
       </div>
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span></div><div class="sub-tabs" aria-label="二级板块"><span data-go="c1">CANNBot&Skill</span><span data-go="c2">LearningHub</span><span data-go="c3">官网&GitCode</span><span data-go="c4">Lab&Judge</span><span class="active" data-go="c5">Ascend C/PyPTO</span><span data-go="c6">MindStudio</span></div></div>
     </div>
-    <div class="body-area" style="justify-content:center">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">Ascend C / PyPTO 的四个问题其实是<b>同一摞东西的不同高度</b>：越往下越接近硬件，也越难够到。四层各留一个出口，冲顶才有路。</span></div>
-
-
-
-      <div style="display:flex;gap:10px;margin-top:1vh;align-items:stretch">
-        <div style="flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:64px">
-          <span style="font-size:9px;color:#94A3B8;line-height:1.3;text-align:center">冲顶<br>下探</span>
-          <svg viewBox="0 0 26 210" width="26" height="210" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="p22cArrowGrad" gradientUnits="userSpaceOnUse" x1="13" y1="0" x2="13" y2="206">
-                <stop offset="0%" stop-color="#4338CA"/>
-                <stop offset="35%" stop-color="#0369A1"/>
-                <stop offset="68%" stop-color="#B45309"/>
-                <stop offset="100%" stop-color="#047857"/>
-              </linearGradient>
-            </defs>
-            <line x1="13" y1="4" x2="13" y2="184" stroke="url(#p22cArrowGrad)" stroke-width="2.4" stroke-dasharray="7 5"/>
-            <path d="M13 206 L5 184 L21 184 Z" fill="#047857"/>
+    <div class="body-area">
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">开发者可以按任务选择开发方式。遇到性能瓶颈时，先<b>对照源码与编译生成的指令</b>，再用 <b>Ascend C 底层 API</b> 调整关键代码。</span></div>
+      <div class="layers">
+        <div class="layer">
+          <div class="level">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9m0-1.5c0-5 12-1 12-7.5"/></svg>
+            路线层
+          </div>
+          <div class="detail">
+            <h2>按任务选开发方式</h2>
+            <p>在同一份指南里，先说明哪些需求能用现成算子解决。需要自定义算子时，再对照 PyPTO 和 Ascend C 的适用场景与代码示例。</p>
+          </div>
+          <svg class="sample" viewBox="0 0 480 102" role="img" aria-label="选型示例。复用融合算子可用 torch_npu，用 Python 描述计算可选 PyPTO，精细控制流水可用 Ascend C 底层 API。">
+            <g fill="none" stroke="#9C9AD8" stroke-width="1.7" stroke-linecap="round">
+              <path d="M17 51H37M37 51V25Q37 15 47 15H65M37 51H65M37 51V77Q37 87 47 87H65"/>
+              <path d="M237 15H278m-6-5 6 5-6 5M237 51H278m-6-5 6 5-6 5M237 87H278m-6-5 6 5-6 5"/>
+            </g>
+            <g fill="#615BC4"><circle cx="14" cy="51" r="5"/><circle cx="65" cy="15" r="3"/><circle cx="65" cy="51" r="3"/><circle cx="65" cy="87" r="3"/></g>
+            <g fill="#3E4A60" font-size="14.5" font-weight="550"><text x="79" y="20">复用现有融合算子</text><text x="79" y="56">用 Python 描述计算</text><text x="79" y="92">精细控制搬运与同步</text></g>
+            <g fill="#433EA1" font-size="15.5" font-weight="750"><text x="298" y="20">torch_npu</text><text x="298" y="56">PyPTO</text><text x="298" y="92">Ascend C 底层 API</text></g>
           </svg>
         </div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:8px">
-          <div style="display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#EEF1FE,#FAFBFF);border:1px solid #DDE3F8;border-radius:10px;padding:13px 16px">
-            <span style="flex:none;display:flex;align-items:center;justify-content:center;background:#4338CA;color:#fff;border-radius:6px;padding:5px 0;width:76px;font-size:13.5px;font-weight:800;letter-spacing:.02em">路线层</span>
-            <span style="flex:1;font-size:12.2px;color:#334155;line-height:1.6;font-weight:500"><b>默认一条主线</b>（框架开发者走 <b>torch_npu + 融合算子</b>）；冲顶再按场景切 <b>Ascend C / PyPTO</b>，不给低频需求维护多套 DSL。</span>
-            <span style="flex:none;width:300px;display:flex;flex-direction:column;gap:5px">
-            <span style="display:flex;align-items:center;gap:6px;font-size:9px;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:6px;padding:4px 8px;color:#3730A3">默认 · torch_npu + 融合算子</span>
-            <span style="display:flex;align-items:center;gap:6px;font-size:9px;background:#fff;border:1px solid #E2E8F0;border-radius:6px;padding:4px 8px;color:#475569">冲顶 · Ascend C / PyPTO 按场景选</span>
-          </span>
+        <div class="layer asm">
+          <div class="level">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h13M3 9h7M3 14h4M3 19h5"/><circle cx="15.5" cy="14.5" r="5"/><path d="m19 18 3.2 3.2"/></svg>
+            事实层
           </div>
-          <div style="display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#E8F4FE,#F9FCFF);border:1px solid #D3E9F8;border-radius:10px;padding:13px 16px">
-            <span style="flex:none;display:flex;align-items:center;justify-content:center;background:#0369A1;color:#fff;border-radius:6px;padding:5px 0;width:76px;font-size:13.5px;font-weight:800;letter-spacing:.02em">版本层</span>
-            <span style="flex:1;font-size:12.2px;color:#334155;line-height:1.6;font-weight:500"><b>CANN / GE / AF / torch_npu 一张配套矩阵</b>，文档<b>随 PR 同步更新</b>，不再靠社区猜。</span>
-            <span style="flex:none;width:300px;font-family:'JetBrains Mono',monospace;font-size:8.4px;line-height:1.7;display:flex;flex-direction:column;gap:4px">
-            <span style="display:flex;gap:6px;background:#fff;border:1px solid #E2E8F0;border-radius:5px;padding:3px 7px"><b style="color:#0369A1;font-weight:700">910B/C</b><span style="color:#64748B">CANN 9.0</span><span style="color:#64748B">GE 9.0</span><span style="color:#64748B">2.5.1</span></span>
-            <span style="display:flex;gap:6px;background:#fff;border:1px solid #E2E8F0;border-radius:5px;padding:3px 7px"><b style="color:#0369A1;font-weight:700">950</b><span style="color:#64748B">CANN 9.2</span><span style="color:#64748B">AF 9.2</span><span style="color:#64748B">2.6.0</span></span>
-          </span>
+          <div class="detail">
+            <h2>从一行源码查到实际生成的指令</h2>
+            <p>建议随开发包提供反汇编工具，让开发者在 CANN 9.0 环境中就能查看指令。按源码行导出纯文本，方便 Agent 核对是否生成了向量指令。</p>
           </div>
-          <div style="display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#FEF6E0,#FFFEFA);border:1px solid #F3E3B5;border-radius:10px;padding:13px 16px">
-            <span style="flex:none;display:flex;align-items:center;justify-content:center;background:#B45309;color:#fff;border-radius:6px;padding:5px 0;width:76px;font-size:13.5px;font-weight:800;letter-spacing:.02em">事实层</span>
-            <span style="flex:1;font-size:12.2px;color:#334155;line-height:1.6;font-weight:500"><b>反汇编与指令清单随包提供</b>，9.0 也能跑；结果是<b>纯文本</b>，AI 可以直接读、直接对照。</span>
-            <span style="flex:none;width:300px;background:#0F172A;border-radius:8px;padding:7px 10px;font-family:'JetBrains Mono',monospace;font-size:8.4px;line-height:1.6;color:#E2E8F0">
-            <div><span style="color:#64748B">$</span> ccec --dump-asm add.o</div>
-            <div style="color:#34D399">VADD.FP16 V0, V1, V2</div>
-            <div style="color:#94A3B8">LD.UB R3,[R1] · 共 30 条 · 等 4 次</div>
-          </span>
+          <div class="mapping" role="img" aria-label="源码与反汇编对照示意。查看向量加法是否生成对应的向量指令。">
+            <div><small>源码 · 向量加法</small><code><i>Add</i>(dst, x, y, n)</code></div>
+            <svg viewBox="0 0 40 22" aria-hidden="true"><path d="M2 11H37m-8-7 8 7-8 7" fill="none" stroke="#9CAAC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><small>反汇编示意</small><code><em>VADD</em> V0, V1, V2</code></div>
           </div>
-          <div style="display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#E9FAF1,#F9FFFC);border:1px solid #C6EBD9;border-radius:10px;padding:13px 16px">
-            <span style="flex:none;display:flex;align-items:center;justify-content:center;background:#047857;color:#fff;border-radius:6px;padding:5px 0;width:76px;font-size:13.5px;font-weight:800;letter-spacing:.02em">抽象层</span>
-            <span style="flex:1;font-size:12.2px;color:#334155;line-height:1.6;font-weight:500">高层封装之外<b>保留原子操作与指令视图</b>：默认用高层，需要时<b>能直接下探</b>，不必重写工程。</span>
-            <span style="flex:none;width:300px;display:flex;flex-direction:column;gap:4px;font-size:8.8px">
-            <span style="background:#ECFDF5;border:1px solid #6EE7B7;border-radius:5px;padding:3px 7px;color:#065F46">高层 API · Add/Mul</span>
-            <span style="background:#D1FAE5;border:1px solid #34D399;border-radius:5px;padding:3px 7px;color:#047857">原子操作 · DataCopy / SetFlag</span>
-            <span style="background:#fff;border:1px solid #A7F3D0;border-radius:5px;padding:3px 7px;color:#047857">指令 · VADD / LD.UB</span>
-          </span>
+        </div>
+        <div class="layer pipe">
+          <div class="level">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+            抽象层
           </div>
+          <div class="detail">
+            <h2>保留高层写法，局部调整搬运和同步</h2>
+            <p>用 DataCopy 控制每次搬运的数据量，用 SetFlag 和 WaitFlag 协调读写。计算第一块数据时，可提前搬入第二块，减少等待。</p>
+          </div>
+          <svg class="sample" viewBox="0 0 480 105" role="img" aria-label="流水示意。计算第一块数据时，同时搬入第二块数据。">
+            <rect x="193" y="2" width="135" height="100" rx="8" fill="#E1F6F0"/>
+            <g stroke="#BDCAD4" fill="none" stroke-width="1.2"><path d="M61 89H459l-6-4m6 4-6 4"/><path d="M193 5V89M328 5V89" stroke="#76BFAF" stroke-dasharray="3 3"/></g>
+            <g fill="#41536A" font-size="14.5" font-weight="600"><text x="10" y="31">搬运</text><text x="10" y="68">计算</text></g>
+            <g fill="#C6E9E0"><rect x="61" y="11" width="129" height="28" rx="5"/><rect x="196" y="11" width="129" height="28" rx="5"/></g>
+            <g fill="#117D6C"><rect x="196" y="48" width="129" height="28" rx="5"/><rect x="331" y="48" width="129" height="28" rx="5"/></g>
+            <g text-anchor="middle" font-size="14" font-weight="650"><text x="125.5" y="30" fill="#095F52">搬入第 1 块</text><text x="260.5" y="30" fill="#095F52">搬入第 2 块</text><text x="260.5" y="67" fill="#FFF">计算第 1 块</text><text x="395.5" y="67" fill="#FFF">计算第 2 块</text></g>
+            <rect x="221" y="79" width="79" height="23" rx="5" fill="#E1F6F0"/>
+            <text x="260.5" y="95" text-anchor="middle" font-size="13.5" font-weight="700" fill="#086A58">同时进行</text>
+          </svg>
         </div>
       </div>
     </div>
