@@ -10511,3 +10511,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户截图和要求，仅将 `cann-usability-v2-lite.html` 第 41 页 `p19c` 右下角调优示意图内的字号缩小约 10%。内容、图形尺寸、其他区域、页序与 API / Host / Application 边界不变。
 - 已核对仅字号变更，`git diff --check`、六种桌面尺寸及翻页刷新、概览检查通过。随记录提交并推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 41 页补充省略号）
+
+- 按用户要求，仅在 `cann-usability-v2-lite.html` 第 41 页右下图的“瓶颈诊断”和“底层改法”两行末尾各加“……”，表明所列内容为示例。无新增实测，页序及 API / Host / Application 边界不变。
+- `git diff --check`、六种桌面尺寸、翻页刷新和概览检查通过。随记录提交推送至 `origin/main`，线上核验见交付回执。
