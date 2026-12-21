@@ -10411,3 +10411,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求从 `cann-usability-v2-lite.html` 移除 CANN Bench 的两页内容及其章节封面，46 页变为 43 页。同步移除章节导航入口，并将现状与阻点封面的载体数改为 6。其他业务内容和完整版未改；API / Host / Application 分层不变，无新增研究结论。
 - 已检查内嵌脚本、`git diff --check`、章节封面、43 页计数、末页切换、刷新与概览。报告与本记录一并提交并推送到 `origin/main`，Pages 核验结果见交付回执。
+
+### 2026-12-21（精简版第 17 页长文件问题底色）
+
+- 按用户截图，将 `cann-usability-v2-lite.html` 第 17 页的“02 完整工程 / 长文件可能中断”台阶底色从淡蓝改为淡红，保留文字、其他台阶配色和页面序列。无新增研究结论，不影响 API / Host / Application 分层。
+- 已检查桌面画面及 `git diff --check`；报告和本记录一并提交推送至 `origin/main`，Pages 核验见交付回执。
