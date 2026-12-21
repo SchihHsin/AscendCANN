@@ -10601,3 +10601,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户确认，在 Cloudflare Pages 创建直接上传项目 `cann-usability`，将 `cann-usability-report-9843bcf8d586.html` 原样作为 `index.html` 发布至 https://cann-usability.pages.dev/。该版本对应仓库提交 `3a16c94d`，包含 42 页，未修改报告内容、页序或 API / Host / Application 边界。
 - 已核对源文件逐字节一致、首页作者、第 24 页新版 LearningHub 文案和 42 页深链。该项目采用直接上传，GitHub 推送不会自动更新 Cloudflare 站点。后续用户要求修改时，除仓库提交推送外，应重新将最新报告打包为根目录 `index.html` 并通过用户已登录的 Chrome 更新 Cloudflare Pages，然后核对新站。旧 GitHub 报告地址仍可访问，GitHub 仓库为公开仓库。
+
+### 2026-12-21（易用性报告封面署名与 Cloudflare 在线阅读版）
+
+- 按用户要求，`cann-usability-report-9843bcf8d586.html` 只将封面署名改成第一行 UCD DEV LAB、第二行时昕昱、许天歌、张敬文。提交 `029e5c08` 已推送 origin/main 并核对 GitHub Pages。保留 42 页，未改变正文、页序与 API / Host / Application 边界。
+- Cloudflare 正式站 https://cann-usability.pages.dev/ 改为在线逐页绘制，普通另存 HTML 仅有播放器。画面采用固定 16:9，正文不能选中或搜索，无法阻止截图和提取单页资源。原公开 GitHub 文件和 Cloudflare 历史部署未清除。本次没有变更访问权限。
+- 后续修改用 `node tools/cann-reader/render.cjs <正式原稿> <全新临时目录>` 和 `node tools/cann-reader/pack.cjs <正式原稿> <同一临时目录>` 生成 `cann-reader.zip`（需 Playwright、Chrome、sharp、jszip），用 Chrome 上传到原项目 Production，勿再把原始 HTML 直接上传。脚本仅生成临时发布包，未将画面或逐字稿加入仓库。
+- 已用 `node --check`、`git diff --check`、本地浏览器核对导航、概览、24 页六张卡片、末页刷新与保存的网页离线仅显示在线查看提示。Cloudflare 已确认 92 个文件上传与部署成功，线上 Chrome 核对两行署名，`curl` 与 `cmp` 核对入口、导航、封面、第 24 页最后一张卡及第 42 页资源与本地一致。
