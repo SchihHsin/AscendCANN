@@ -10491,3 +10491,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户确认的文案更新 `cann-usability-v2-lite.html` 第 19 页 `p15c` 的工具层和知识层标题及正文。工具层说明按需组合调用与中断恢复，知识层说明适用条件、真机验证记录及按环境加载。移除无核查依据的“下线 42 · 合并 8”示例，未加入 TQue 对照。其余图文、页序及 API / Host / Application 边界不变。内容为改进建议，无新增实测。
 - 已逐字核对确认稿，四种桌面尺寸下文字无重叠或溢出，`git diff --check` 通过。随本条记录提交推送到 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版第 19 页工具层配色）
+
+- 按用户要求，仅将 `cann-usability-v2-lite.html` 第 19 页 `p15c` 工具层的底色、描边、图标和文字改为绿色。保留 `9a61f662` 已推送的确认稿、橙色知识层及现有布局，页序和 API / Host / Application 边界不变。
+- 已核对四种桌面尺寸、确认稿及 `git diff --check`。随本记录提交推送至 `origin/main`，线上核验见交付回执。
