@@ -2148,15 +2148,15 @@ body.overview #panel,body.overview #toggle{display:none!important}
         <div class="svg-box">
           <svg role="img" aria-label="CANNBot 可运行算子与长文件中断案例，以及从生成代码到性能调优的四层能力" viewBox="0 0 740 385" xmlns="http://www.w3.org/2000/svg">
             <!-- Balanced outcomes: successful generation vs long-file interruption -->
-            <rect x="8" y="8" width="354" height="180" rx="14" fill="#FFF6F5" stroke="#FFC7C3"/>
-            <circle cx="30" cy="30" r="9" fill="#DF3547"/>
+            <rect x="8" y="8" width="354" height="180" rx="14" fill="#F0FDF4" stroke="#A7F3D0"/>
+            <circle cx="30" cy="30" r="9" fill="#10B981"/>
             <path d="M26,30 L29,33 L35,26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="48" y="35" fill="#B62438" font-size="13" font-weight="800">能生成：可运行算子</text>
+            <text x="48" y="35" fill="#065F46" font-size="13" font-weight="800">能生成：可运行算子</text>
             <text x="26" y="65" fill="#16191E" font-size="18" font-weight="800">NSJLoop 队伍实践</text>
-            <rect x="24" y="78" width="322" height="68" rx="8" fill="#FFFFFF" stroke="#FFDCDB"/>
+            <rect x="24" y="78" width="322" height="68" rx="8" fill="#FFFFFF" stroke="#D1FAE5"/>
             <text x="36" y="99" fill="#475569" font-size="11" font-family="monospace">UB / GM / Tiling / 流水线知识辅助</text>
             <text x="36" y="119" fill="#475569" font-size="11" font-family="monospace">API 检索 → 算子编写 → 正常运行</text>
-            <text x="36" y="138" fill="#B62438" font-size="10.5" font-weight="700">✓ 新手也能较快开发出可运行算子</text>
+            <text x="36" y="138" fill="#065F46" font-size="10.5" font-weight="700">✓ 新手也能较快开发出可运行算子</text>
             <text x="26" y="170" fill="#64748B" font-size="10.5">NSJLoop：降低 Ascend C 算子开发门槛（队伍自报）</text>
 
             <rect x="378" y="8" width="354" height="180" rx="14" fill="#FFF1F2" stroke="#FDA4AF"/>
@@ -2179,6 +2179,9 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <defs>
               <linearGradient id="p13-level-fill" x1="0" y1="0" x2="0" y2="1">
                 <stop stop-color="#DCE4FE"/><stop offset="1" stop-color="#EFF2FE"/>
+              </linearGradient>
+              <linearGradient id="p13-tuning-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#FFE3C4"/><stop offset="1" stop-color="#FFF4E8"/>
               </linearGradient>
             </defs>
             <path d="M24 294H190Q196 294 196 288V282Q196 276 202 276H362Q368 276 368 270V264Q368 258 374 258H534Q540 258 540 252V246Q540 240 546 240H716V331Q716 338 709 338H31Q24 338 24 331Z" fill="url(#p13-level-fill)"/>
@@ -2204,12 +2207,14 @@ body.overview #panel,body.overview #toggle{display:none!important}
               <text x="12" y="19" fill="#18223B" font-size="12.5" font-weight="800">150/150 通过</text>
               <text x="12" y="35" fill="#53607C" font-size="10">ascendc-st-design · 队伍自报</text>
             </g>
-            <path d="M540 265V332" stroke="#B8C3E6" stroke-dasharray="3 3"/>
+            <path d="M540 252V246Q540 240 546 240H716V331Q716 338 709 338H540Z" fill="url(#p13-tuning-fill)"/>
+            <path d="M540 252V246Q540 240 546 240H716" fill="none" stroke="#ED832A" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M540 265V332" stroke="#E6AB76" stroke-dasharray="3 3"/>
             <g transform="translate(540 240)">
-              <g transform="translate(12 -25)" fill="none" stroke="#414FA5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14a8 8 0 1 1 14 0H2ZM9 10l4-4M3 8l1.5.5M9 3v1.5m6 3.5-1.5.5"/><circle cx="9" cy="10" r="1"/></g>
-              <text x="36" y="-11" fill="#414FA5" font-size="11.5" font-weight="800">04 性能调优</text>
-              <text x="12" y="19" fill="#18223B" font-size="12.5" font-weight="800">高阶结果不稳定</text>
-              <text x="12" y="35" fill="#53607C" font-size="10">微架构与指令调度建议偏通用</text>
+              <g transform="translate(12 -25)" fill="none" stroke="#B94C09" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14a8 8 0 1 1 14 0H2ZM9 10l4-4M3 8l1.5.5M9 3v1.5m6 3.5-1.5.5"/><circle cx="9" cy="10" r="1"/></g>
+              <text x="36" y="-11" fill="#B94C09" font-size="11.5" font-weight="800">04 性能调优</text>
+              <text x="12" y="19" fill="#9A3C08" font-size="12.5" font-weight="800">高阶结果不稳定</text>
+              <text x="12" y="35" fill="#785339" font-size="10">微架构与指令调度建议偏通用</text>
             </g>
             <text x="370" y="360" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">能生成不代表所有长任务都能完成；能运行也不代表能达到高阶性能</text>
           </svg>
