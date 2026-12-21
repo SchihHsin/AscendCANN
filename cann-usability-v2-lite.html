@@ -1941,7 +1941,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
   <section id="p07b" class="slide s-gray">
     <div class="head">
       <div class="head-l">
-        <div class="brand"><span class="ttl">只做封闭助手接不住强模型，CANN 需要开放原子底座</span></div>
+        <div class="brand"><span class="ttl">为什么有选手只从 CANNBot 的工作流中摘取调优建议？</span></div>
         <div class="subttl">Part 01 · 基模与底座（架构演进）</div>
       </div>
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span class="active" data-go="s1">01 高效 AI 协作范式</span><span data-go="s2">02 现状与阻点</span></div><div class="sub-tabs" aria-label="二级板块"><span data-go="p09">并发调度</span><span data-go="p10">Handoff接力</span><span data-go="p11">文件级Git</span><span data-go="p12">探针闭环</span><span class="active" data-go="p07">基模与底座</span></div></div>
@@ -1950,7 +1950,7 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
       <div class="verdict">
         <span class="vk">架构推论</span>
-        <span class="vv">交互对象已从“人”转向<b>“人 + AI 中介”</b>：只做封闭内置助手，<b>对上追不上外部最强模型的迭代，对下又没给外部 AI 留出标准接口</b>，最后两头落空。</span>
+        <span class="vv">CANNBot 已支持跨平台调用，但受<b>长文件生成中断、Skill 规则冲突</b>等问题影响，<br>部分选手难以直接复用完整工作流，<b>只能手动提取其中有用的知识和调优建议</b>，交给自己的 Agent 使用。</span>
       </div>
       <!-- Direction 1: Frameless minimalist pyramid on gray canvas (Muted gray Before vs Crisp White/Indigo/Black Foundation After) -->
       <div class="svg-box" style="flex:1.18">
@@ -1972,50 +1972,50 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
           <!-- ===== LEFT: BEFORE (2-Layer Reality: No Native AI Base, Users Manually Hack & Dismantle Bridges) ===== -->
           <circle cx="26" cy="24" r="4.5" fill="#94A3B8"/>
-          <text x="38" y="29" fill="#64748B" font-size="13" font-weight="700" letter-spacing="0.03em">BEFORE · 现存模式（无原生底座，靠人手动拆装搭桥）</text>
+          <text x="38" y="29" fill="#64748B" font-size="13" font-weight="700" letter-spacing="0.03em">BEFORE · 选手手动挑出建议，再交给自己的 Agent</text>
 
           <!-- Top-Left: Developer -->
           <rect x="18" y="54" width="206" height="62" rx="12" fill="rgba(255,255,255,.78)" stroke="#CBD5E1" stroke-width="1.2"/>
-          <text x="121" y="79" text-anchor="middle" fill="#334155" font-size="14.5" font-weight="700">开发者（人）</text>
-          <text x="121" y="99" text-anchor="middle" fill="#64748B" font-size="11.5">追随外部最强 AI，被迫自建桥</text>
+          <text x="121" y="79" text-anchor="middle" fill="#334155" font-size="14.5" font-weight="700">参赛选手</text>
+          <text x="121" y="99" text-anchor="middle" fill="#64748B" font-size="11.5">从 Skill 文档中挑出适用的建议</text>
 
           <!-- Horizontal connector: Dev <-> External AI -->
           <line x1="226" y1="85" x2="264" y2="85" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr7bg)"/>
 
           <!-- Top-Right: External Strong AI -->
           <rect x="268" y="54" width="222" height="62" rx="12" fill="rgba(238,242,255,.65)" stroke="#CBD5E1" stroke-width="1.2"/>
-          <text x="379" y="79" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">外部最强 AI（Gemini 等）</text>
-          <text x="379" y="99" text-anchor="middle" fill="#64748B" font-size="11.5">能写能调，但缺现成 CANN 接口</text>
+          <text x="379" y="79" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">常用的 Agent（如 Codex）</text>
+          <text x="379" y="99" text-anchor="middle" fill="#64748B" font-size="11.5">根据选手提供的建议修改代码</text>
 
           <!-- Left vertical arrow: Dev -> Manual Hacking / Web -->
           <line x1="121" y1="118" x2="121" y2="212" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr7bg)"/>
-          <text x="132" y="158" fill="#64748B" font-size="11" font-weight="600">普通用户：手点网页</text>
-          <text x="132" y="175" fill="#64748B" font-size="11" font-weight="600">或被内置助手断流卡死</text>
+          <text x="132" y="158" fill="#64748B" font-size="11" font-weight="600">运行完整工作流</text>
+          <text x="132" y="175" fill="#64748B" font-size="11" font-weight="600">生成算子代码</text>
 
           <!-- Right vertical dashed workaround bridge: External AI -> Floating action text -> CANN -->
           <line x1="379" y1="118" x2="379" y2="212" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr7br)"/>
           <circle cx="390" cy="154" r="3" fill="#DC2626"/>
-          <text x="398" y="158" fill="#B91C1C" font-size="11" font-weight="700">手动拆装搭桥</text>
-          <text x="398" y="175" fill="#EF4444" font-size="10.5" font-weight="500">抓包封 CLI · 扒 PR</text>
+          <text x="398" y="158" fill="#B91C1C" font-size="11" font-weight="700">加载调优 Skill</text>
+          <text x="398" y="175" fill="#EF4444" font-size="10.5" font-weight="500">难判断哪条适用</text>
 
           <!-- Bottom Single Layer: Existing Human-Facing CANN Ecosystem -->
           <rect x="18" y="216" width="472" height="136" rx="15" fill="rgba(255,255,255,.58)" stroke="#CBD5E1" stroke-width="1.3"/>
-          <text x="254" y="244" text-anchor="middle" fill="#475569" font-size="14.5" font-weight="700">现存 CANN 生态（面向人手点 · 未给外部 AI 留底座）</text>
+          <text x="254" y="244" text-anchor="middle" fill="#475569" font-size="14.5" font-weight="700">CANNBot（昇腾开发 Agent）</text>
 
           <!-- Inner Box 1: Official Black-box Bot -->
           <rect x="34" y="260" width="212" height="76" rx="10" fill="rgba(226,232,240,.58)" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4 3"/>
-          <text x="140" y="287" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">官方内置助手（CANNBot）</text>
-          <text x="140" y="307" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="600">基模代差 · 高阶选手弃用</text>
-          <text x="140" y="324" text-anchor="middle" fill="#64748B" font-size="10.5">长文件断流 · 算不出硬调优</text>
+          <text x="140" y="287" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">长文件生成中断</text>
+          <text x="140" y="307" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="600">代码写到一半停止输出</text>
+          <text x="140" y="324" text-anchor="middle" fill="#64748B" font-size="10.5">未能从中断处自动续写</text>
 
           <!-- Inner Box 2: Human-click Web Docs & Tools -->
           <rect x="262" y="260" width="212" height="76" rx="10" fill="rgba(226,232,240,.58)" stroke="#CBD5E1" stroke-width="1.1"/>
-          <text x="368" y="287" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">面向人手点的网页与工具</text>
-          <text x="368" y="307" text-anchor="middle" fill="#64748B" font-size="11">SPA 难爬 · 缺官方 CLI</text>
-          <text x="368" y="324" text-anchor="middle" fill="#64748B" font-size="10.5">评测日志不面向 AI 机读</text>
+          <text x="368" y="287" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">Skill 规则冲突</text>
+          <text x="368" y="307" text-anchor="middle" fill="#64748B" font-size="11">不同调优建议可能相互矛盾</text>
+          <text x="368" y="324" text-anchor="middle" fill="#64748B" font-size="10.5">需逐条核对算子和硬件条件</text>
 
           <!-- Before Bottom Caption (Frameless) -->
-          <text x="254" y="384" text-anchor="middle" fill="#64748B" font-size="12" font-weight="500">结果：外部强 AI 虽能强行接上，但全靠选手手动拆包、自建脚手架，门槛极高</text>
+          <text x="254" y="384" text-anchor="middle" fill="#64748B" font-size="12" font-weight="500">“用他那个 Skill，就是调优的一些建议……就文档按需复制给他。”  UCD 4 · 04:23–04:29</text>
 
           <!-- ===== CENTER SUBTLE HAIRLINE + TRANSITION ===== -->
           <line x1="538" y1="42" x2="538" y2="366" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4"/>
@@ -2024,62 +2024,62 @@ body.overview #panel,body.overview #toggle{display:none!important}
 
           <!-- ===== RIGHT: AFTER (Frameless 3-Tier Progressive Pyramid: White -> Indigo -> Solid Black Foundation) ===== -->
           <circle cx="604" cy="24" r="4.5" fill="#5B5BD6"/>
-          <text x="616" y="29" fill="#3730A3" font-size="13" font-weight="800" letter-spacing="0.03em">AFTER · AI-Native 通用三层渐进架构</text>
+          <text x="616" y="29" fill="#3730A3" font-size="13" font-weight="800" letter-spacing="0.03em">AFTER · 建议让 Agent 按需调用工具、筛选适用的调优规则</text>
 
           <!-- After Tier 1 (Top · Narrowest · Crisp White Card, w=280, cx=872) -->
           <rect x="732" y="46" width="280" height="54" rx="12" fill="#FFFFFF" stroke="#DCE1EC" stroke-width="1.2" filter="url(#p07b_sh)"/>
-          <text x="872" y="69" text-anchor="middle" fill="#16191E" font-size="14.5" font-weight="800">开发者（意图与决策层）</text>
-          <text x="872" y="88" text-anchor="middle" fill="#64748B" font-size="11.5">定目标、做验收，始终选择最强外部 AI</text>
+          <text x="872" y="69" text-anchor="middle" fill="#16191E" font-size="14.5" font-weight="800">开发者</text>
+          <text x="872" y="88" text-anchor="middle" fill="#64748B" font-size="11.5">选择常用的 Agent，明确调优目标</text>
 
           <!-- Connector 1 -> 2 -->
           <line x1="872" y1="102" x2="872" y2="132" stroke="#5B5BD6" stroke-width="2" marker-end="url(#arr7bi)"/>
-          <text x="888" y="121" fill="#5B5BD6" font-size="11.5" font-weight="600">目标拆解与验收</text>
+          <text x="888" y="121" fill="#5B5BD6" font-size="11.5" font-weight="600">提交代码和任务要求</text>
 
           <!-- After Tier 2 (Middle · Medium · Indigo-Violet Bridge, w=416, cx=872) -->
           <rect x="664" y="136" width="416" height="62" rx="14" fill="url(#p07bai)" filter="url(#p07b_sh)"/>
-          <text x="872" y="162" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">外部最强 AI 中介（理解与执行层）</text>
-          <text x="872" y="184" text-anchor="middle" fill="rgba(255,255,255,.88)" font-size="11.5">查资料、写代码、跑调优 · 基模持续轮换（今天 Gemini，明天新模型）</text>
+          <text x="872" y="162" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800">开发者常用的 Agent</text>
+          <text x="872" y="184" text-anchor="middle" fill="rgba(255,255,255,.88)" font-size="11.5">根据算子和运行环境查找调优建议，修改代码并验证效果</text>
 
           <!-- Connector 2 -> 3 -->
           <line x1="872" y1="200" x2="872" y2="230" stroke="#1E222B" stroke-width="2.2" marker-end="url(#arr7bk)"/>
-          <text x="888" y="219" fill="#1E222B" font-size="11.5" font-weight="700">标准原子接口调用</text>
+          <text x="888" y="219" fill="#1E222B" font-size="11.5" font-weight="700">按需调用工具和知识</text>
 
           <!-- After Tier 3 (Bottom · Widest · Solid Charcoal-Black Foundation, w=552, cx=872) -->
           <rect x="596" y="236" width="552" height="126" rx="16" fill="url(#p07b_dark)" filter="url(#p07b_sh_d)"/>
           <rect x="597" y="237" width="550" height="124" rx="15" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
-          <text x="872" y="261" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="800">CANN 开放原子底座<tspan fill="#94A3B8" font-size="12" font-weight="500">　能力与反馈层 · 供任意 AI 集成</tspan></text>
+          <text x="872" y="261" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="800">CANNBot 的工具与知识<tspan fill="#94A3B8" font-size="12" font-weight="500">　可单独调用，无需接入整套工作流</tspan></text>
 
           <!-- Card 1: Atomic Tools (3 crisp pills, no extra feedback bar) -->
           <rect x="612" y="274" width="254" height="76" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)"/>
-          <text x="624" y="293" fill="#FFFFFF" font-size="12" font-weight="700">原子操作（Tools）</text>
+          <text x="624" y="293" fill="#FFFFFF" font-size="12" font-weight="700">代码生成工具</text>
           <rect x="774" y="280" width="80" height="17" rx="8.5" fill="rgba(56,189,248,.16)" stroke="rgba(56,189,248,.32)" stroke-width="0.8"/>
-          <text x="814" y="292" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">轻量 CLI 优先</text>
+          <text x="814" y="292" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="600">支持中断恢复</text>
 
           <rect x="624" y="305" width="58" height="33" rx="7" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
-          <text x="653" y="325" text-anchor="middle" fill="#E2E8F0" font-size="10.2" font-weight="600">连接执行</text>
+          <text x="653" y="325" text-anchor="middle" fill="#E2E8F0" font-size="10.2" font-weight="600">分段写入</text>
           <rect x="687" y="305" width="70" height="33" rx="7" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
-          <text x="722" y="325" text-anchor="middle" fill="#E2E8F0" font-size="10.2" font-weight="600">Judge 评测</text>
+          <text x="722" y="325" text-anchor="middle" fill="#E2E8F0" font-size="10.2" font-weight="600">保存进度</text>
           <rect x="762" y="305" width="92" height="33" rx="7" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
-          <text x="808" y="325" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">采集/反汇编/探针</text>
+          <text x="808" y="325" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">从断点续写</text>
 
           <!-- Card 2: Atomic Resources (2x2 structured knowledge pills) -->
           <rect x="878" y="274" width="254" height="76" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.14)"/>
-          <text x="890" y="293" fill="#FFFFFF" font-size="12" font-weight="700">原子实战知识（Resources）</text>
+          <text x="890" y="293" fill="#FFFFFF" font-size="12" font-weight="700">调优知识（Skills）</text>
           <rect x="1046" y="280" width="74" height="17" rx="8.5" fill="rgba(167,139,250,.18)" stroke="rgba(167,139,250,.36)" stroke-width="0.8"/>
-          <text x="1083" y="292" text-anchor="middle" fill="#DDD6FE" font-size="9.5" font-weight="600">按型号检索</text>
+          <text x="1083" y="292" text-anchor="middle" fill="#DDD6FE" font-size="9.5" font-weight="600">标明适用条件</text>
 
           <rect x="890" y="303" width="112" height="19" rx="5.5" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
-          <text x="946" y="316" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">历届标杆代码</text>
+          <text x="946" y="316" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">适用算子</text>
           <rect x="1008" y="303" width="112" height="19" rx="5.5" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
-          <text x="1064" y="316" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">硬件规格与公式</text>
+          <text x="1064" y="316" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">芯片型号</text>
 
           <rect x="890" y="326" width="112" height="19" rx="5.5" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
-          <text x="946" y="339" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">高频 API 避坑库</text>
+          <text x="946" y="339" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">CANN 版本</text>
           <rect x="1008" y="326" width="112" height="19" rx="5.5" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.16)" stroke-width="0.8"/>
-          <text x="1064" y="339" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">高并发实景案例</text>
+          <text x="1064" y="339" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="600">调优建议与出处</text>
 
           <!-- After Bottom Caption (Frameless) -->
-          <text x="872" y="386" text-anchor="middle" fill="#16191E" font-size="12.5" font-weight="700">结果：无论外部最强模型如何轮换，都能无缝接入 CANN 生态干活</text>
+          <text x="872" y="386" text-anchor="middle" fill="#16191E" font-size="12.5" font-weight="700">选手可以沿用自己的工作流，减少手动筛选和复制调优建议的步骤。</text>
         </svg>
       </div>
 
