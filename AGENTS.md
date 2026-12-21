@@ -10357,3 +10357,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 依据为南大调研逐字稿中昇腾 CANN 开发体验调研 26:59（主动给 AI 提供链接）、UCD2 00:31–00:51（往届代码分散在 PR）、10:43–11:02（封装本地提交命令，页底摘录 11:02），以及上文列出的 UCD 4、算子与 CANNBot 03、Skill 规则冲突的访谈和仓库核查。访谈反映不同选手的做法，不能据此推算比例或认定同一人的因果关系。
 - `git diff --check`、内嵌脚本 `node --check` 以及 Chrome 六种桌面尺寸的文字边界和图形位置检查通过。核对了第 13–15 页切换、刷新、概览和 46 个导航点。其余 45 页和完整版未变，未调整 API / Host / Application 分层。
 - 报告提交 `848323ec` 已推送并确认远端 `origin/main`。GitHub Pages `cann-usability-v2-lite.html?rev=848323ec#14` 已核对线上内容和页码，无本轮未决项。
+
+### 2026-12-21（第 14 页红色箭头说明选手如何手动搭桥）
+
+- 按用户建议，仅将 `cann-usability-v2-lite.html` 的 `p07b` 红色虚线旁两行改为“手动拆分、搭桥”和“摘取建议，封装命令”。下方三块继续说明各自的问题和做法。依据为上文 UCD 4 的调优建议摘取和 UCD2 的提交命令访谈，两行是对不同选手做法的归纳。
+- 字节比对确认只有两处文字变化，三块、图形、其他页面与 API / Host / Application 分层不变。`git diff --check` 及 Chrome 六种桌面尺寸的图形位置与文字边界检查通过。本条与报告一并提交、推送到 `origin/main`，Pages 直达链接和线上核验结果见本轮交付回执。
