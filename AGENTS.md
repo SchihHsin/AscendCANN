@@ -10596,3 +10596,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户反馈，仅将 `cann-usability-report-9843bcf8d586.html` 第 24 页标题及开头结论改成开发者从入门到实践的需求。正文明确环境配置指引、报错帮助、循序渐进和成果迁移等诉求，不将其概括为 LearningHub 当前存在的问题。原有六张方案卡、页序与 API / Host / Application 边界不变，未新增实测。
 - 已检查 `git diff --check` 及五种桌面尺寸、六张卡片和标题文本，随记录提交推送至 `origin/main`，线上核验见交付回执。六张卡内部及前一页仍保留原来的“现状”等表述，本次未改。
+
+### 2026-12-21（CANN 易用性报告发布至 Cloudflare Pages）
+
+- 按用户确认，在 Cloudflare Pages 创建直接上传项目 `cann-usability`，将 `cann-usability-report-9843bcf8d586.html` 原样作为 `index.html` 发布至 https://cann-usability.pages.dev/。该版本对应仓库提交 `3a16c94d`，包含 42 页，未修改报告内容、页序或 API / Host / Application 边界。
+- 已核对源文件逐字节一致、首页作者、第 24 页新版 LearningHub 文案和 42 页深链。该项目采用直接上传，GitHub 推送不会自动更新 Cloudflare 站点。后续用户要求修改时，除仓库提交推送外，应重新将最新报告打包为根目录 `index.html` 并通过用户已登录的 Chrome 更新 Cloudflare Pages，然后核对新站。旧 GitHub 报告地址仍可访问，GitHub 仓库为公开仓库。
