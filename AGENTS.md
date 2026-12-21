@@ -10451,3 +10451,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户明确要求，保留 `cann-usability-v2-lite.html` 第 18 页 `p15-audit` 当前标题，副标签与正文整体恢复自 `76d366b0:cann-usability-v2-before.html` 的 `p15b`。保留现有页锚点与导航，其他 41 页及 API / Host / Application 分层不变。
 - 本次为原文恢复。旧页三张卡片为概括性表述，旧页文件数为 7,633，链接所指 `reports/cannbot-skills-audit-report.md` 记为 7,644。未把历史表述当作重新核验的研究结果。已比对正文、标题、页序并检查六种桌面尺寸及 `git diff --check`。本记录与精简版提交并推送至 `origin/main`，Pages 核验见交付回执。
+
+### 2026-12-21（精简版第 39 页恢复事实层与抽象层原文）
+
+- 按用户反馈，对照 `8342656a^` 的原稿，仅将 `cann-usability-v2-lite.html` 第 39 页 `p22c` 的事实层与抽象层改回原有措辞，按现有小标题和正文断句。保留路线层、配图和三层布局。页序及 API / Host / Application 分层不变，无新增实测。
+- 已对照原稿逐字检查，六种桌面尺寸、刷新、翻页和概览检查通过。执行 `git diff --check` 后随本条记录提交推送到 `origin/main`，发布核验见交付回执。

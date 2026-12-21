@@ -4160,8 +4160,8 @@ body.overview #panel,body.overview #toggle{display:none!important}
             事实层
           </div>
           <div class="detail">
-            <h2>从一行源码查到实际生成的指令</h2>
-            <p>建议随开发包提供反汇编工具，让开发者在 CANN 9.0 环境中就能查看指令。按源码行导出纯文本，方便 Agent 核对是否生成了向量指令。</p>
+            <h2>反汇编与指令清单随包提供</h2>
+            <p>9.0 也能跑。结果是纯文本，AI 可以直接读、直接对照。</p>
           </div>
           <div class="mapping" role="img" aria-label="源码与反汇编对照示意。查看向量加法是否生成对应的向量指令。">
             <div><small>源码 · 向量加法</small><code><i>Add</i>(dst, x, y, n)</code></div>
@@ -4175,8 +4175,8 @@ body.overview #panel,body.overview #toggle{display:none!important}
             抽象层
           </div>
           <div class="detail">
-            <h2>保留高层写法，局部调整搬运和同步</h2>
-            <p>用 DataCopy 控制每次搬运的数据量，用 SetFlag 和 WaitFlag 协调读写。计算第一块数据时，可提前搬入第二块，减少等待。</p>
+            <h2>高层封装之外，保留原子操作与指令视图</h2>
+            <p>默认用高层，需要时能直接下探，不必重写工程。</p>
           </div>
           <svg class="sample" viewBox="0 0 480 105" role="img" aria-label="流水示意。计算第一块数据时，同时搬入第二块数据。">
             <rect x="193" y="2" width="135" height="100" rx="8" fill="#E1F6F0"/>
