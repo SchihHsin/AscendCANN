@@ -2449,107 +2449,58 @@ body.overview #panel,body.overview #toggle{display:none!important}
       <div class="head-r"><div class="section-tabs" aria-label="当前章节"><span data-go="p02">00 序章与分层</span><span data-go="s1">01 高效 AI 协作范式</span><span class="active" data-go="s2">02 现状与阻点</span></div><div class="sub-tabs" aria-label="二级板块"><span class="active" data-go="p13">CANNBot&Skill</span><span data-go="p20">LearningHub</span><span data-go="p18a">官网&GitCode</span><span data-go="p16">Lab&Judge</span><span data-go="p19a">Ascend C/PyPTO</span><span data-go="p19c">MindStudio</span></div></div>
     </div>
     <div class="body-area">
-      <div class="verdict"><span class="vk">改进方向</span><span class="vv">CANNBot 已支持 MCP、Agent Skills 和 CLI。建议让外部 Agent <b>按需调用算子查询、编译、调试等工具</b>，查询 Skill 时<b>同时获取规则和适用条件</b>。</span></div>
+      <div class="verdict"><span class="vk">改进方向</span><span class="vv">CANNBot 本身已经是<b>可被不同 Harness 调用的跨平台 Agent</b>（支持 MCP / Agent Skills / CLI），卡点不在形态，而在<b>底座内容与调用体验</b>：Skill 不可审计、评测结果出不来、默认入口长文件易断流。四个改造点——<b>无缝对接外部强基模 Harness</b>、<b>入口标准化开放</b>、<b>知识可审计</b>、<b>评测可回写</b>。</span></div>
       <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
-        <svg viewBox="0 0 1240 465" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;font-family:inherit" role="img" aria-labelledby="p15c-diagram-title p15c-diagram-desc">
-          <title id="p15c-diagram-title">外部开发工具如何调用 CANNBot 的工具和知识</title>
-          <desc id="p15c-diagram-desc">左侧展示开发者通过外部编程工具接入 CANNBot。右上列出查询算子、编译检查、单步调试和对比调优改动的输入输出，保留长文件中断续写。右下对照通用接口与 RegBase Broadcast 的 TQue 规则、适用范围和出处。</desc>
-          <path d="M47 81V163" fill="none" stroke="#aeb8c9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M47 134V156m-5 -8 5 8 5 -8" fill="none" stroke="#8f9db3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M47 226V314" fill="none" stroke="#aeb8c9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M47 278V307m-5 -8 5 8 5 -8" fill="none" stroke="#8f9db3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="24" y="37" width="46" height="46" rx="11" fill="#ffffff" stroke="none" stroke-width="1"/>
-          <g transform="translate(33.2 46.2) scale(1.15)">
-          <path d="M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 22v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1M3 9A9 9 0 0 1 21 9" fill="none" stroke="#425269" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="85" y="55" text-anchor="start" font-size="17.8" font-weight="740" fill="#1e2635">开发者</text>
-          <text x="85" y="82" text-anchor="start" font-size="14.4" font-weight="510" fill="#425269">提出算子开发任务</text>
-          <text x="85" y="105" text-anchor="start" font-size="14.4" font-weight="510" fill="#425269">确认最终结果</text>
-          <rect x="24" y="170" width="46" height="46" rx="11" fill="#ffffff" stroke="none" stroke-width="1"/>
-          <g transform="translate(33.2 179.2) scale(1.15)">
-          <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M2 8h20M6 12l3 3-3 3M13 18h5" fill="none" stroke="#425269" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="85" y="188" text-anchor="start" font-size="17.8" font-weight="740" fill="#1e2635">外部编程工具</text>
-          <text x="85" y="215" text-anchor="start" font-size="14.4" font-weight="510" fill="#425269">Claude Code / Codex</text>
-          <text x="85" y="238" text-anchor="start" font-size="14.4" font-weight="510" fill="#425269">Cursor 等</text>
-          <rect x="24" y="322" width="46" height="46" rx="11" fill="#e2e2ff" stroke="none" stroke-width="1"/>
-          <g transform="translate(33.2 331.2) scale(1.15)">
-          <path d="M10 13a5 5 0 0 0 7.3.3l3-3a5 5 0 0 0-7.1-7.1L11.5 5M14 11a5 5 0 0 0-7.3-.3l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.8" fill="none" stroke="#5149bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="85" y="340" text-anchor="start" font-size="17.8" font-weight="740" fill="#1e2635">CANNBot 入口</text>
-          <text x="85" y="367" text-anchor="start" font-size="14.4" font-weight="510" fill="#425269">MCP / Agent Skills / CLI</text>
-          <path d="M263 343H276Q288 343 288 331V126Q288 111 303 111H318" fill="none" stroke="#94a1b7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M309 105l9 6-9 6" fill="none" stroke="#94a1b7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M288 343H318m-8 -5 8 5 -8 5" fill="none" stroke="#94a1b7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="288" cy="343" r="3.6" fill="#94a1b7" stroke="none" stroke-width="1"/>
-          <rect x="329" y="7" width="899" height="216" rx="16" fill="#ffffff" stroke="#ced4df" stroke-width="1"/>
-          <rect x="329" y="241" width="899" height="216" rx="16" fill="#ffffff" stroke="#ced4df" stroke-width="1"/>
-          <rect x="352" y="22" width="36" height="36" rx="11" fill="#eef0ff" stroke="none" stroke-width="1"/>
-          <g transform="translate(359.2 29.2) scale(0.9)">
-          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="#475acb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="399" y="47" text-anchor="start" font-size="19" font-weight="770" fill="#475acb">工具层</text>
-          <text x="480" y="46" text-anchor="start" font-size="16.8" font-weight="710" fill="#1e2635">外部 Agent 可以按需调用哪些工具？</text>
-          <rect x="783" y="23" width="422" height="34" rx="7" fill="#eff2ff" stroke="none" stroke-width="1"/>
-          <g transform="translate(794 31) scale(0.75)">
-          <path d="M3 5v6h6M3.4 11a9 9 0 1 1 2.25 7M12 8V13L16 15" fill="none" stroke="#475acb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="819" y="45" text-anchor="start" font-size="12.7" font-weight="700" fill="#475acb">长文件生成中断</text>
-          <path d="M919 32V48" fill="none" stroke="#c6cce6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="930" y="45" text-anchor="start" font-size="12.9" font-weight="530" fill="#425269">保留已写入的代码，从上次保存的位置续写。</text>
-          <rect x="352" y="67" width="853" height="26" rx="5" fill="#f1f4fa" stroke="none" stroke-width="1"/>
-          <text x="365" y="85" text-anchor="start" font-size="13.6" font-weight="650" fill="#62728a">调用工具</text>
-          <text x="581" y="85" text-anchor="start" font-size="13.6" font-weight="650" fill="#62728a">传入内容</text>
-          <text x="864" y="85" text-anchor="start" font-size="13.6" font-weight="650" fill="#62728a">返回给 Agent 的信息</text>
-          <g transform="translate(365 99) scale(0.74)">
-          <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6m-3-3v6" fill="none" stroke="#475acb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="394" y="113" text-anchor="start" font-size="14.6" font-weight="680" fill="#1e2635">查询算子</text>
-          <text x="581" y="113" text-anchor="start" font-size="14.3" font-weight="530" fill="#425269">算子名、CANN 版本</text>
-          <text x="864" y="113" text-anchor="start" font-size="14.3" font-weight="530" fill="#425269">功能、核心公式、调用接口</text>
-          <path d="M354 122H1202" fill="none" stroke="#e0e4ec" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-          <g transform="translate(365 128) scale(0.74)">
-          <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M2 8h20M6 12l3 3-3 3M13 18h5" fill="none" stroke="#475acb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="394" y="142" text-anchor="start" font-size="14.6" font-weight="680" fill="#1e2635">编译检查</text>
-          <text x="581" y="142" text-anchor="start" font-size="14.3" font-weight="530" fill="#425269">源码、编译配置</text>
-          <text x="864" y="142" text-anchor="start" font-size="14.3" font-weight="530" fill="#425269">编译产物或报错行和日志</text>
-          <path d="M354 151H1202" fill="none" stroke="#e0e4ec" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-          <g transform="translate(365 157) scale(0.74)">
-          <path d="M8 8h8a3 3 0 0 1 3 3v3a7 7 0 0 1-14 0v-3a3 3 0 0 1 3-3M9 8V6a3 3 0 0 1 6 0v2M12 13v8M2 7l3 3m-3 4h3m-3 7 4-4M22 7l-3 3m3 4h-3m3 7-4-4" fill="none" stroke="#475acb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="394" y="171" text-anchor="start" font-size="14.6" font-weight="680" fill="#1e2635">单步调试</text>
-          <text x="581" y="171" text-anchor="start" font-size="14.3" font-weight="530" fill="#425269">代码位置、变量名</text>
-          <text x="864" y="171" text-anchor="start" font-size="14.3" font-weight="530" fill="#425269">执行前后的变量值</text>
-          <path d="M354 180H1202" fill="none" stroke="#e0e4ec" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-          <g transform="translate(365 186) scale(0.74)">
-          <path d="M6 4v12a4 4 0 0 0 4 4h5M3 6l3-3 3 3M18 20V8a4 4 0 0 0-4-4h-2M15 17l3 3 3-3" fill="none" stroke="#475acb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="394" y="200" text-anchor="start" font-size="14.6" font-weight="680" fill="#1e2635">对比调优改动</text>
-          <text x="581" y="200" text-anchor="start" font-size="14.3" font-weight="530" fill="#425269">两版算子代码</text>
-          <text x="864" y="200" text-anchor="start" font-size="14.3" font-weight="530" fill="#425269">代码差异、参数变化</text>
-          <rect x="352" y="258" width="36" height="36" rx="11" fill="#fff3d8" stroke="none" stroke-width="1"/>
-          <g transform="translate(359.2 265.2) scale(0.9)">
-          <path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" fill="none" stroke="#a35310" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="399" y="283" text-anchor="start" font-size="19" font-weight="770" fill="#a35310">知识层</text>
-          <text x="480" y="282" text-anchor="start" font-size="17.5" font-weight="710" fill="#1e2635">同样是 TQue，先看规则适用的场景</text>
-          <path d="M352 304H1205" fill="none" stroke="#e0e4ec" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="354" y="331" text-anchor="start" font-size="13.4" font-weight="590" fill="#62728a">通用接口示例</text>
-          <text x="354" y="355" text-anchor="start" font-size="15.8" font-weight="690" fill="#1e2635">使用 TQue 管理队列</text>
-          <text x="354" y="391" text-anchor="start" font-size="13.4" font-weight="640" fill="#a35310">RegBase · Broadcast 算子</text>
-          <text x="354" y="416" text-anchor="start" font-size="15.6" font-weight="700" fill="#1e2635">用 TBuf 管理 UB，禁用 TQue</text>
-          <path d="M597 344H609Q621 344 621 356V365Q621 375 635 375H648M597 404H609Q621 404 621 392V383Q621 375 635 375" fill="none" stroke="#bb8b52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M635 375H665m-8 -5 8 5 -8 5" fill="none" stroke="#bb8b52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="678" y="321" width="527" height="119" rx="10" fill="#fff7e9" stroke="none" stroke-width="1"/>
-          <text x="697" y="348" text-anchor="start" font-size="15.5" font-weight="730" fill="#a35310">给 Agent 的规则需注明适用条件和出处</text>
-          <text x="697" y="375" text-anchor="start" font-size="13.6" font-weight="620" fill="#62728a">适用范围</text>
-          <text x="782" y="375" text-anchor="start" font-size="14.2" font-weight="570" fill="#1e2635">RegBase 编程方式下的 Broadcast 算子</text>
-          <text x="697" y="400" text-anchor="start" font-size="13.6" font-weight="620" fill="#62728a">规则来源</text>
-          <text x="782" y="400" text-anchor="start" font-size="13.1" font-weight="540" fill="#1e2635">ascendc-regbase-best-practice / broadcast / patterns.md</text>
-          <text x="697" y="425" text-anchor="start" font-size="13.6" font-weight="620" fill="#62728a">审核要求</text>
-          <text x="782" y="425" text-anchor="start" font-size="14.1" font-weight="560" fill="#1e2635">核对版本和规则冲突，附真机验证记录</text>
-        </svg>
+        <svg viewBox="0 148 1240 456" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:100%">
+            <defs>
+              <linearGradient id="p15cModel" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B5BD6"/></linearGradient>
+              <marker id="p15cArw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#94A3B8"/></marker>
+              <marker id="p15cArwV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7C3AED"/></marker>
+            </defs>
+
+            <line x1="992" y1="344" x2="1030" y2="344" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#p15cArwV)"/>
+            <rect x="1036" y="292" width="196" height="104" rx="14" fill="#E2E8F0" stroke="#CBD5E1"/>
+            <text x="1134" y="322" text-anchor="middle" fill="#334155" font-size="16.8" font-weight="800">外部主流 Harness</text>
+            <text x="1134" y="346" text-anchor="middle" fill="#64748B" font-size="12.9">Claude Code / Codex / Cursor</text>
+            <text x="1134" y="366" text-anchor="middle" fill="#94A3B8" font-size="11.2">任意平台经 MCP/CLI 调用</text>
+            <circle cx="1208" cy="310" r="12" fill="#7C3AED"/><text x="1208" y="315" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">①</text>
+
+            <rect x="520" y="160" width="470" height="424" rx="18" fill="#FFFFFF" stroke="#D4D8DF"/>
+            <text x="542" y="194" fill="#16191E" font-size="15.7" font-weight="800">CANNBot 内核</text>
+
+            <rect x="540" y="208" width="430" height="96" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+            <g transform="translate(550,220) scale(0.86)" fill="none" stroke="#5B5BD6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><text x="584" y="236" fill="#3730A3" font-size="15.1" font-weight="800">工具层 · 原子操作</text>
+            <text x="560" y="260" fill="#5B5BD6" font-size="12.3">把编译、跑 judge、采数据、拿反汇编都做成命令，</text>
+            <text x="560" y="280" fill="#5B5BD6" font-size="12.3">模型按需组合调用，人不用再一个个点界面。</text>
+
+            <rect x="540" y="312" width="430" height="126" rx="12" fill="#FEF3C7" stroke="#FCD34D"/>
+            <g transform="translate(550,324) scale(0.86)" fill="none" stroke="#B45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></g><text x="584" y="340" fill="#92400E" font-size="15.1" font-weight="800">知识层 · 可审计 Skill（cann/cannbot-skills）</text>
+            <text x="560" y="364" fill="#B45309" font-size="12.3">237 个 SKILL 先过三关：真机实测过、互相不打架、</text>
+            <text x="560" y="384" fill="#B45309" font-size="12.3">版本标清楚；没过的条目下线，AI 只读剩下的。</text>
+            <text x="560" y="410" fill="#92400E" font-size="11.8" font-family="'JetBrains Mono',monospace">$ skill-audit --ci → 下线 42 · 合并 8</text>
+            <circle cx="948" cy="330" r="13" fill="#F59E0B"/><text x="948" y="335" text-anchor="middle" fill="#fff" font-size="12.3" font-weight="800">③</text>
+
+            <rect x="540" y="446" width="430" height="126" rx="12" fill="#D1FAE5" stroke="#6EE7B7"/>
+            <g transform="translate(550,458) scale(0.86)" fill="none" stroke="#047857" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g><text x="584" y="474" fill="#065F46" font-size="15.1" font-weight="800">评测层 · 跑分与探针</text>
+            <text x="560" y="498" fill="#047857" font-size="12.3">跑分、探针、消融结果不再锁在工具里，而是变成</text>
+            <text x="560" y="518" fill="#047857" font-size="12.3">AI 能直接读的 JSON，回流成下一轮的知识。</text>
+            <text x="560" y="544" fill="#065F46" font-size="11.8" font-family="'JetBrains Mono',monospace">$ probe run --case 12 --json → 写回知识仓</text>
+            <circle cx="948" cy="464" r="13" fill="#10B981"/><text x="948" y="469" text-anchor="middle" fill="#fff" font-size="12.3" font-weight="800">④</text>
+
+            <rect x="20" y="310" width="170" height="110" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+            <text x="105" y="352" text-anchor="middle" fill="#334155" font-size="16.8" font-weight="800">开发者（人）</text>
+            <text x="105" y="376" text-anchor="middle" fill="#64748B" font-size="12.3">定目标 · 给方向 · 验收</text>
+
+            <rect x="200" y="310" width="280" height="110" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
+            <text x="240" y="338" fill="#3730A3" font-size="16.8" font-weight="800">入口层</text>
+            <text x="218" y="362" fill="#5B5BD6" font-size="12.3">MCP 试点转正，任何 Harness 都能直接调；</text>
+            <text x="218" y="382" fill="#5B5BD6" font-size="12.3">起环境、提交、取评测一条命令完成。</text>
+            <text x="218" y="406" fill="#3730A3" font-size="11.2" font-family="'JetBrains Mono',monospace">$ cannbot run --task op --json</text>
+            <circle cx="462" cy="328" r="13" fill="#5B5BD6"/><text x="462" y="333" text-anchor="middle" fill="#fff" font-size="12.3" font-weight="800">②</text>
+
+            <line x1="192" y1="365" x2="196" y2="365" stroke="#94A3B8" stroke-width="2" marker-end="url(#p15cArw)"/>
+            <line x1="484" y1="365" x2="514" y2="365" stroke="#94A3B8" stroke-width="2" marker-end="url(#p15cArw)"/>
+          </svg>
       </div>
     </div>
   </section>

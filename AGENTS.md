@@ -10421,3 +10421,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求从 `cann-usability-v2-lite.html` 删除原第 12 页 `p12b`“主动打几百个消融探针，摸出 3 个反直觉硬件规律”，精简版由 43 页变为 42 页，后续页面自动前移。完整版、其他页面内容和 API / Host / Application 分层不变，无新增研究结论。
 - 已检查内嵌脚本、`git diff --check`、第 11–12 页翻页、刷新、页数与概览；报告和本记录一并提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版恢复 CANNBot 改进方向页）
+
+- 按用户截图，将 `cann-usability-v2-lite.html` 当前第 19 页 `p15c` 恢复为 `c2cb038e` 原第 21 页的正文和图形，包括原有工具、知识与评测三层及原文示例。保留当前导航，以免重新引入已删除的 CANN Bench 入口。截图中的命令与数字为原页面示意，不视为已上线接口或实测结果。
+- Skill 仓库核查页及其文字未更改，页数仍为 42；API / Host / Application 分层未改。已核验桌面画面、页面刷新与 `git diff --check`，报告与本记录推送至 `origin/main`，Pages 核验见交付回执。
