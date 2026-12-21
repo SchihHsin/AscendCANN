@@ -10456,3 +10456,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户反馈，对照 `8342656a^` 的原稿，仅将 `cann-usability-v2-lite.html` 第 39 页 `p22c` 的事实层与抽象层改回原有措辞，按现有小标题和正文断句。保留路线层、配图和三层布局。页序及 API / Host / Application 分层不变，无新增实测。
 - 已对照原稿逐字检查，六种桌面尺寸、刷新、翻页和概览检查通过。执行 `git diff --check` 后随本条记录提交推送到 `origin/main`，发布核验见交付回执。
+
+### 2026-12-21（精简版第 39 页抽象层采用 B 版）
+
+- 按用户确认的 B 版，仅替换 `cann-usability-v2-lite.html` 第 39 页 `p22c` 右下角 SVG。同一份算子代码分为默认用高层和局部下探两条路径，后者可调同步、调搬运、看指令。图示沿用原稿的改进建议，未新增实测。正文、其余配图、页序和 API / Host / Application 边界不变。
+- 正式文件与 B 版逐字节一致，`git diff --check`、六种桌面尺寸、刷新、翻页和概览检查通过。随本条记录提交推送到 `origin/main`，发布核验见交付回执。

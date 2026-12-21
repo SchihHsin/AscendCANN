@@ -4178,15 +4178,26 @@ body.overview #panel,body.overview #toggle{display:none!important}
             <h2>高层封装之外，保留原子操作与指令视图</h2>
             <p>默认用高层，需要时能直接下探，不必重写工程。</p>
           </div>
-          <svg class="sample" viewBox="0 0 480 105" role="img" aria-label="流水示意。计算第一块数据时，同时搬入第二块数据。">
-            <rect x="193" y="2" width="135" height="100" rx="8" fill="#E1F6F0"/>
-            <g stroke="#BDCAD4" fill="none" stroke-width="1.2"><path d="M61 89H459l-6-4m6 4-6 4"/><path d="M193 5V89M328 5V89" stroke="#76BFAF" stroke-dasharray="3 3"/></g>
-            <g fill="#41536A" font-size="14.5" font-weight="600"><text x="10" y="31">搬运</text><text x="10" y="68">计算</text></g>
-            <g fill="#C6E9E0"><rect x="61" y="11" width="129" height="28" rx="5"/><rect x="196" y="11" width="129" height="28" rx="5"/></g>
-            <g fill="#117D6C"><rect x="196" y="48" width="129" height="28" rx="5"/><rect x="331" y="48" width="129" height="28" rx="5"/></g>
-            <g text-anchor="middle" font-size="14" font-weight="650"><text x="125.5" y="30" fill="#095F52">搬入第 1 块</text><text x="260.5" y="30" fill="#095F52">搬入第 2 块</text><text x="260.5" y="67" fill="#FFF">计算第 1 块</text><text x="395.5" y="67" fill="#FFF">计算第 2 块</text></g>
-            <rect x="221" y="79" width="79" height="23" rx="5" fill="#E1F6F0"/>
-            <text x="260.5" y="95" text-anchor="middle" font-size="13.5" font-weight="700" fill="#086A58">同时进行</text>
+          <svg class="sample" viewBox="0 0 480 105" role="img" aria-label="同一份算子代码默认使用高层封装，自动安排同步与搬运。需要时只在局部调整同步、搬运，查看指令。">
+            <rect x="1" y="22" width="83" height="61" rx="7" fill="#F1F5F9" stroke="#C6D0DF" stroke-width="1.35"/>
+            <text x="42.5" y="46.90" fill="#334155" font-size="14" font-weight="650" text-anchor="middle">同一份</text>
+            <text x="42.5" y="68.25" fill="#334155" font-size="15" font-weight="750" text-anchor="middle">算子代码</text>
+            <path d="M85 52.5H99V24.5" stroke="#91A1B6" stroke-width="1.7" fill="none"/>
+            <path d="M98 24.5H112" stroke="#91A1B6" stroke-width="1.6"/><path d="M110 20.8L116 24.5l-6 3.7Z" fill="#91A1B6"/>
+            <rect x="117" y="5" width="100" height="39" rx="7" fill="#334155" stroke="#334155" stroke-width="1.35"/><text x="167.0" y="29.75" fill="#FFFFFF" font-size="15" font-weight="650" text-anchor="middle">默认用高层</text>
+            <path d="M218 24.5H231" stroke="#91A1B6" stroke-width="1.6"/><path d="M229 20.8L235 24.5l-6 3.7Z" fill="#91A1B6"/>
+            <rect x="236" y="5" width="177" height="39" rx="7" fill="#F1F5F9" stroke="#C6D0DF" stroke-width="1.35" stroke-dasharray="4 3"/><text x="324.5" y="29.40" fill="#64748B" font-size="14" font-weight="650" text-anchor="middle">自动安排同步与搬运</text>
+            <path d="M414 24.5H426V52.5" stroke="#91A1B6" stroke-width="1.7" fill="none"/>
+            <path d="M85 52.5H99V80.5" stroke="#067461" stroke-width="1.7" fill="none"/>
+            <path d="M98 80.5H112" stroke="#067461" stroke-width="1.6"/><path d="M110 76.8L116 80.5l-6 3.7Z" fill="#067461"/>
+            <rect x="117" y="61" width="100" height="39" rx="7" fill="#067461" stroke="#067461" stroke-width="1.35"/><text x="167.0" y="85.75" fill="#FFFFFF" font-size="15" font-weight="650" text-anchor="middle">局部下探</text>
+            <path d="M218 80.5H231" stroke="#067461" stroke-width="1.6"/><path d="M229 76.8L235 80.5l-6 3.7Z" fill="#067461"/>
+            <rect x="236" y="63" width="55" height="35" rx="7" fill="#EFFBF7" stroke="#309B86" stroke-width="1.35"/><text x="263.5" y="85.40" fill="#067461" font-size="14" font-weight="650" text-anchor="middle">调同步</text>
+            <rect x="297" y="63" width="55" height="35" rx="7" fill="#EFFBF7" stroke="#309B86" stroke-width="1.35"/><text x="324.5" y="85.40" fill="#067461" font-size="14" font-weight="650" text-anchor="middle">调搬运</text>
+            <rect x="358" y="63" width="55" height="35" rx="7" fill="#EFFBF7" stroke="#309B86" stroke-width="1.35"/><text x="385.5" y="85.40" fill="#067461" font-size="14" font-weight="650" text-anchor="middle">看指令</text>
+            <path d="M414 80.5H426V52.5" stroke="#067461" stroke-width="1.7" fill="none"/>
+            <path d="M426 52.5H435" stroke="#91A1B6" stroke-width="1.6"/><path d="M433 48.8L439 52.5l-6 3.7Z" fill="#91A1B6"/>
+            <rect x="440" y="22" width="39" height="61" rx="7" fill="#E9EEF5" stroke="#D6DFEA" stroke-width="1.35"/><text x="459.5" y="57.05" fill="#334155" font-size="13" font-weight="650" text-anchor="middle">NPU</text>
           </svg>
         </div>
       </div>
