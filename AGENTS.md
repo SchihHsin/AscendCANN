@@ -10541,3 +10541,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，移除 `cann-usability-v2-lite.html` 第 41 页第二张原声卡中“评委”“选手”标签，保留问句及“对对。”的原文与来源时间。逐字稿 UCD 4 12:52–12:55 中问句为评委提问、回答来自选手。页序及 API / Host / Application 边界不变，无新增实测。
 - `git diff --check`、六种桌面尺寸及翻页刷新和概览检查通过。随记录提交推送至 `origin/main`，线上核验见交付回执。
+
+### 2026-12-21（精简版封面补充作者）
+
+- 按用户提供的署名，在 `cann-usability-v2-lite.html` 首页封面添加“Author：时昕昱、许天歌”，置于访谈概况下方。页序及 API / Host / Application 边界不变。
+- 已检查 `git diff --check`、署名文字和五种桌面尺寸的封面排版。随记录提交推送至 `origin/main`，线上核验见交付回执。
