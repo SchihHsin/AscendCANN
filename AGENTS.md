@@ -10608,3 +10608,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - Cloudflare 正式站 https://cann-usability.pages.dev/ 改为在线逐页绘制，普通另存 HTML 仅有播放器。画面采用固定 16:9，正文不能选中或搜索，无法阻止截图和提取单页资源。原公开 GitHub 文件和 Cloudflare 历史部署未清除。本次没有变更访问权限。
 - 后续修改用 `node tools/cann-reader/render.cjs <正式原稿> <全新临时目录>` 和 `node tools/cann-reader/pack.cjs <正式原稿> <同一临时目录>` 生成 `cann-reader.zip`（需 Playwright、Chrome、sharp、jszip），用 Chrome 上传到原项目 Production，勿再把原始 HTML 直接上传。脚本仅生成临时发布包，未将画面或逐字稿加入仓库。
 - 已用 `node --check`、`git diff --check`、本地浏览器核对导航、概览、24 页六张卡片、末页刷新与保存的网页离线仅显示在线查看提示。Cloudflare 已确认 92 个文件上传与部署成功，线上 Chrome 核对两行署名，`curl` 与 `cmp` 核对入口、导航、封面、第 24 页最后一张卡及第 42 页资源与本地一致。
+
+### 2026-12-21（CANN 易用性报告自动同步到 Cloudflare）
+
+- 用户明确授权全自动发布，工作流只更新 Cloudflare Pages 的 `cann-usability`，正式地址 https://cann-usability.pages.dev/。此条替代此前默认手动用 Chrome 上传的步骤。以后修改 `cann-usability-report-9843bcf8d586.html` 后仍按要求检查并推送 `origin/main`，随后核对自动发布结果并交付这个网址和对应锚点。仅本地存盘不会触发发布。
+- `.github/workflows/cann-usability-pages.yml` 仅在 main 的正式报告、`tools/cann-reader/` 或工作流自身发生变化时触发，也可在 main 手动重跑。使用 GitHub 托管的 macOS、Chrome 和锁定的依赖渲染，`verify.cjs` 核对顺序、跳转、逐页图片及上传目录，再用 Wrangler 仅发布 `dist/site`，校验正式网址的播放器、导航清单和封面。直接上传项目不变，保留按页加载，勿将可编辑原稿作 index.html。未改变报告正文、页序或 API / Host / Application 边界。
+- GitHub 环境 `cann-usability-pages` 仅允许 main，保存 `CANN_PAGES_ACCOUNT_ID` 变量与 `CANN_PAGES_API_TOKEN` 加密密钥。用户已同意 Cloudflare 的 Pages 编辑授权以账号为范围，专用令牌由 Cloudflare 管理，未设置到期时间，未授予 DNS 等额外权限。凭据变更只在上述环境中处理，不写入代码或日志。
+- `36e39e5e`、`e5df3041` 已推送 `origin/main`。本地 `npm run build`、`npm run verify` 与语法检查通过，42 页、92 个文件。首次正式推送触发的 GitHub Actions 运行 `50793332221` 在 2 分 10 秒内成功发布并核对正式站。Chrome 核对封面和第 24 页，线上 42 页、6 帧轮播和 281 个跳转操作与原稿一致。无待处理发布项。
