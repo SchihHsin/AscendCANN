@@ -10391,3 +10391,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户的两张截图，`cann-usability-v2-lite.html` 第 17 页 `p13` 右图左上的 NSJLoop 可运行算子案例恢复绿色，右下第四级“性能调优”改用橙色图标、标题、台阶线和浅橙底。长文件中断保留红色。仅调整这两处，沿用原文和案例，原文拆段、原声、右图其他配色、页序及 API / Host / Application 分层均不变。
 - 与 `5763c1e4` 的 1359×700 截图逐像素比对，变化只在用户指定的两块。八种桌面尺寸检查台阶、原声卡布局、文字边界，验证内嵌脚本 `node --check`、翻页、刷新、概览和 `git diff --check`。本条和报告一并提交并推送至 `origin/main`，Pages 链接和线上核验结果见交付回执。
+### 2026-12-21（精简版第 43 页 MindStudio 改进方向）
+
+- 仅调整 `cann-usability-v2-lite.html` 第 43 页 `p19e`。移除探针行和概述、示例里的探针内容。指标行以 flash_attn 的 JSON 示意总耗时、MTE2 与 Vector 占比，调用行用流程图展示 Agent 指定输入、真机采集、取回诊断和同条件复测。其余 45 页、页序、完整版和 API / Host / Application 分层不变。
+- 依据南大逐字稿 UCD 4（12:21–12:49）和《昇腾CANN开发体验调研访谈》（08:23）中关于 AI 读取工具和获取真机结果的需求。字段、流程为建议，数字沿用原页示例，不代表实测或已发布接口。
+- 已做内嵌脚本 `node --check`、逐页内容比对、Chrome 六种桌面尺寸布局检查和第 42–44 页翻页、刷新、概览验证。以 `git diff --cached --check` 核验后和本记录一并提交推送至 `origin/main`，提交号与 Pages 核验见交付回执。
