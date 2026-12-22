@@ -10758,3 +10758,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户确认只调整文字链接。H 级依据为 [GitCode CANN 首页](https://gitcode.com/cann)「核心组件」文字链接的浏览器计算色 rgb(8, 119, 255) 和用户选定范围。上一轮主导航直角下划线已随 17537276 上线，Pages 50996781637 成功。
 - `cann-learning-hub/css/hub.css` 新增独立的 `--link-color`，用于原有蓝色文字链接和原本悬浮时变蓝的链接。弹窗内只给可点击的课程标题和操作链接用新色，日期、搜索光标、搜索箭头和其他非链接蓝色保留。顶部红色文字及 2px 直角下划线、页内 Tab、普通按钮不变。`cann-learning-hub/index.html` 样式版本升至 14，未改脚本、页面顺序、深链和 API / Host / Application 分层。
 - `git diff --check`、本地 `node link-audit.cjs local after links`（临时 Playwright 脚本）通过。Chrome 1359 / 1920px 覆盖五个页面的链接、悬浮、弹窗、导航、搜索和按钮，另用 Pixel 7 模拟移动导航。随本次样式提交 `Use #0877FF for Learning Hub text links only` 推送至 `origin/main`，发布状态和正式站复测见本轮 Git 及 Pages 回执。[正式入口](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=14#overview)。
+
+### 2026-12-22（AI Coding 与 CANN 易用性调研的合并讨论）
+
+- 用户希望以 AI 时代用户的开发范式为重点，弱化产品建议与改进。仅讨论，未改两份正式报告、页序、深链或 API / Host / Application 分层。建议以「人怎样决定交给 AI 做什么、看到什么再介入」串起日常开发和竞赛调优。先对照详设约束与多轮试验，再讲逐轮审查、按测试结果自动修正、先做小实验三种方式如何切换，最后回到任务完成与个人学会的差别。多 Agent 并行属于赛场个案。18 页提纲为本地讨论材料，尚未选定正式结构。
+- H 级依据为指定的 `cann-usability-v2-before.html`（54 页）及 `outputs/019fc599-4de5-77a1-9612-6cbb4caa6090/AI-Coding访谈分析/AI-Coding用户访谈分析.html`（57 页）正文、同目录上层的访谈记录与南大 UCD2 转写。CANN 第 28 页已复用前期 6 人访谈的错误样例材料。日常 6 人访谈、其中 3 人的工具调用日志与赛场 20 场访谈分列，不累加。案例按访谈自述或脱敏日志区分，协作方式的归纳属于解释，未实测设备或推断总体采用率。
+- 两份原页用 curl 和 shasum -a 256 对照线上与本地文件一致。Python HTMLParser 和页序检查核对提纲 18 页及 44 处引用目标。只将本条交接经 git diff --cached --check 检查后独立提交推送至 origin/main（Record the discussion on AI development practices across two studies），结果见本轮 Git 回执。未运行 Cloudflare 发布。
