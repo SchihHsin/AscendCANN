@@ -10731,3 +10731,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户选定按 [CANN 组织首页](https://gitcode.com/cann) 的两档响应式字体改造当前五个 Tab，替代此前的连续缩放标题及零散字号。H 级依据为上条桌面 Chrome 对比和本轮实测。视口宽度低于 1920 CSS px 时，主标题 / 简介 / 板块标题 / 卡片标题 / 正文 / 标签依次为 18 / 14 / 16 / 14 / 12 / 12px，达到 1920px 时为 24 / 16 / 20 / 16 / 14 / 12px。标题字重 700 / 700 / 600，行高和其他细项见 `cann-learning-hub/README.md`。
 - `cann-learning-hub/css/hub.css` 统一设置字号、字重和行高，移除旧的组件及手机标题覆盖。总览标题、简介、按钮间距统一为 12px。对齐时间、标签和课程列表，保留无字背景、插图等比显示、竖纹、布局和搜索交互。手机搜索输入框保留 16px。搜索和弹窗复用同一套样式。`js/hub.js` 移除支持说明内联字号，`index.html` 更新样式版本 11 和脚本版本 8。未改数据、页面顺序、深链或 API / Host / Application 边界。
 - `node --check cann-learning-hub/js/hub.js`、差异检查和本地 Chrome 320–2560px 的 23 种宽度 × 14 个状态通过，含 1919px 与 1920px 双向切换、课程时间、首卡和竖纹检查。另核验搜索键盘及 12 种视口、支持弹窗与两种模拟触屏设备，未做手机真机测试。修复和交接一并提交至 `origin/main`（`Match Learning Hub typography to both CANN homepage viewport tiers`），发布和正式站复测见本轮 Git 及 Pages 回执。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=11#overview 。
+
+### 2026-12-22（Learning Hub 与 GitCode CANN 首页按钮尺寸核对）
+
+- 用户询问按钮大小是否一致。仅核对并记录，未调整页面。H 级依据为浏览器对 [Learning Hub](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=e0a75ecc#overview) 五个 Tab 与 [CANN 组织首页](https://gitcode.com/cann) 的计算样式和按钮边框尺寸，按 1440px / 1920px 两种视口对照。
+- Hub 页首两个按钮均高 38px，字号 14 / 16px。总览和自主学习的「开始学习」均高 34px，字号 12 / 14px，左右内边距 15px。GitCode 页首关注按钮高 36px，字号 14px。快速部署模型示例按钮高约 30.6 / 33.7px，字号 12 / 14px，左右内边距 16px。Hub 课程、教学和资料分类切换按钮均高 36px，GitCode 模型切换为 30 / 36px。对照按功能位置选取，不能推定两站使用同一组件。上次字体修改已随 e0a75ecc 上线，Pages 50990883797 和正式站回归通过。
