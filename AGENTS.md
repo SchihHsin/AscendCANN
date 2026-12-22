@@ -10794,3 +10794,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户认可跨场景研究启发并要求加入。新增独立合并报告 `reports/ai-development-paradigms.md` 及自包含阅读版 `reports/ai-development-paradigms.html`，四部分、24 节，稳定锚点 #p01–#p24。#p02 开发者正在怎样工作，#p06 人机协作，#p13 体验矛盾，#p19 设计视角变化，#p20–#p23 依次讨论探索、认知与判断、自主与掌控、成长与协作。#p24 回到两张加速卡等待不一致的案例。本地同名合并提纲由 20 页调整为 24 页，旧提纲已单独保留。两份原报告、原始资料、API / Host / Application 分层均未更改。
 - 依据为前述三组材料共 55 份文件、原报告及其脱敏日志统计。排除 Agent 方案访谈。访谈按自述、预沟通和去重后的场景使用，设计命题为待验证推论。新增正式正文仅含匿名转述与来源代号，具名时间索引和逐字稿仅存本地。以两卡等待引入发现问题、动态分工、开发者自造工具、独立复核、试错代价、探索收敛与经验传递，保留比赛压力等解释，不以单一入口、产品改进或净效率收益为结论。
 - Python 核对公开版 31 个原报告引用及本地 56 个证据链接、24 节对应关系和隐私，内联 JS 经 node --check。本地 Chrome 在 320、390、768、1024、1440px 下验证目录、锚点、刷新、材料展开、表格和横向溢出。仅三项任务文件经 git diff --cached --check 后提交推送 origin/main（Merge three developer studies into a research report on AI and developer experience）。上轮交接 6402fd15 的 Pages 51010349984 已成功。本轮推送、GitHub Pages 和正式链接核验见本轮回执，未运行 Cloudflare 发布。
+
+### 2026-12-22（用户纠正流程，本轮只把三组研究启发加进 Markdown 提纲）
+
+- 用户明确「加进去」指加入原有 Markdown 提纲。当前仅允许整理本地提纲供确认，未经用户确认不得开始可视化、制作或发布报告。用户确认提纲后才按 Report PPT Skill 制作可视化报告。此条覆盖上条的交付状态。
+- 上次误将内容确认当作成稿授权，4303b6b5 新增的独立报告随 Pages 51012578705 上线。本次仅撤回该提交新增的 reports/ai-development-paradigms.html 和同名 .md 正文，保留两份原报告、逐字稿及既有无关改动。原本地提纲按四部分编排三组案例和四个体验命题，不纳入公开发布。继续排除 Agent 方案访谈，证据口径、API / Host / Application 边界不变。
+- git diff 比对确认两份撤回文件均与 4303b6b5 一致。仅提交两份撤回和交接记录，执行 git diff --cached --check、推送 origin/main、核对 Pages 撤回。实际回执见本轮，不改写历史。
