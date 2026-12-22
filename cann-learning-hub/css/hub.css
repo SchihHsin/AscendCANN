@@ -135,7 +135,6 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   left: 0; right: 0; bottom: 0;
   height: 2px;
   background: var(--brand);
-  border-radius: 2px 2px 0 0;
 }
 .nav-tools { margin-left: auto; display: flex; align-items: center; gap: 22px; }
 .search-trigger {
