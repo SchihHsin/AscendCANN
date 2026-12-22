@@ -10678,3 +10678,11 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 2026-12-22 依用户要求将 `3d-persona-skill` 同步集成至 `~/.codex/skills/report-ppt-skill/`（commit `70f00cb`，已推送 `origin/main`）：
   - 在 `SKILL.md` 与 `references/components.md` 中新增 **`§6d 用户画像·形式四（纯白开放底面 + 3D 潮牌人物，去卡片汇报推荐）`**，列为单人用户画像的默认推荐形式（与既有 §6a/§6b/§6c 并列四选一）；
   - 随包拷贝基础参考图、7 角色样例库与 `cutout_white_bg.py` 到 `report-ppt-skill/assets/3d-persona/`，独立 `3d-persona-skill` 仍完整保留。
+
+### 2026-12-22（CANN Learning Hub 五页视觉与课程信息）
+
+- 按用户 32 项标注更新正式入口 `cann-learning-hub/index.html`、`css/hub.css`、`js/hub.js`、`assets/hub/`、`scripts/sync_content.py` 和 `README.md`。五个 Tab 统一 48/20、24/16、20/14、12px 层级，调整卡片与板块间距，删除指定的冗余文案和入口。导航、子分区及 hash 顺序保留，未改变 API / Host / Application 层边界。
+- 用户要求优先使用无字切图。首屏使用 `learninghub-images/背景-无文字.zip` 三张 5112×2624 图原尺寸无损转码，标题、说明与操作保留网页元素。自主学习和贡献专区用 CSS 补充竖纹，教学和资料共用方格，地图用于总览。两枚 SVG 来自 `钻石图标.zip`。模型训练、通识培训、专题类培训的原始 PNG 来自 `CANN-Learing-Hub-高保真/切图-背景/`。原始压缩包和设计稿不入库。
+- H 级来源为 GitCode 课表及仓内 `data/site.json`。启航营默认区展示 4 套通识和 6 个专题，保留 2 个大纲已就绪与 4 个待规划的区别，标题承接原链接。单节时间优先用课表或标题明确时长。缺失时按第一课、阶段或扣除公共基础后的主线均分，区间取中值，显示「约」和估算依据。这些值仅为学习节奏估算，后续有单节时长列时优先自动同步。
+- 已通过 `node --check`、`git diff --cached --check`、Python 解析当前 GitCode README 与时长字段测试。Chrome 检查 320–1920px 共 11 种宽度、五条学习主线、教学和资料子页、间距、时长、弹窗、搜索、加载更多与刷新恢复。页面提交 `f1349b6b` 已推送 `origin/main`，同步工作流 `50947795732` 成功，自动提交 `ef8136ff` 仅更新来源与时间。首轮 Pages 在同步后被取消。
+- 后续 GitHub Pages 运行 `50947925979` 成功。用 curl 逐字节比对线上入口、样式、脚本及全部 8 个新增素材，并用 Chrome 复测五个 Tab 和交互，均通过。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=f1349b6b#overview 。尚无源数据的单节时长继续标注估算。
