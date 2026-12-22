@@ -10714,3 +10714,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户截图指出自主学习页竖纹在第一张卡片上方提前结束。H 级证据为正式站 Chrome 实测及 `f1349b6b`、`791cd6eb`、`6667cb29` 样式差异。恢复紧凑布局时主内容的上内边距已恢复，页首竖纹仍只覆盖标题区，导致桌面 24px、手机 16px 的断层。贡献专区使用同一规则。
 - 仅修改 `cann-learning-hub/css/hub.css` 与 `cann-learning-hub/index.html`（样式版本 9）。竖纹下沿与主内容共用 `--page-content-top`，延伸到首卡边缘。背景图、文本、布局尺寸、导航、数据和 API / Host / Application 层边界不变。
 - `git diff --cached --check` 和 Chrome 320–1920px 共 10 种宽度、两页 20 组对照通过。断层均为 0，标题、副标题、首卡纵坐标与页面高度不变。修复与交接合并提交至 `origin/main`（`Extend Learning Hub hero stripes through the restored content padding`），推送及 Pages 核验以同次 Git 和发布回执为准。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=9#learn 。
+
+### 2026-12-22（Learning Hub 总览第一课插图比例）
+
+- 用户反馈「CANN 基础（第一课）」背景横向压缩。H 级依据为原始切图 `assets/hub/feature-bg.webp`（2018×656）、旧版 CSS 和 Chrome 实测。视口宽 1359px 时卡片背景区域为 885×326px，原先按宽高分别铺满会将插图横向压窄约 12%。
+- 修改 `cann-learning-hub/css/hub.css` 的 `.feature-card`，使用 `65% bottom / cover` 等比缩放并裁切边缘，保留右侧插图的三个标签和左侧正文空间。`cann-learning-hub/index.html` 样式版本升为 10。窄屏渐变、卡片尺寸、文字、导航、数据及 API / Host / Application 边界不变。
+- Chrome 在 320–1920px 共 18 种宽度与旧版对照，卡片、文字和课程动态位置不变，展示插图时标签完整，无整页横向溢出。修复与交接一并提交至 `origin/main`（`Preserve the aspect ratio of the Learning Hub first-course artwork`），推送及 Pages 核验以本轮 Git 和发布回执为准。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=10#overview 。

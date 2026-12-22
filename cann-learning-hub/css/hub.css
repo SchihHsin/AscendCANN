@@ -276,7 +276,8 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius);
-  background: #fff url("../assets/hub/feature-bg.webp?v=3") right bottom / 100% 100% no-repeat;
+  /* Crop both edges proportionally to keep the illustration clear of the copy. */
+  background: #fff url("../assets/hub/feature-bg.webp?v=3") 65% bottom / cover no-repeat;
   box-shadow: var(--shadow-sm);
 }
 .feature-card::before {
