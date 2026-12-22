@@ -10668,9 +10668,13 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户决定删除新建的信息卡片副本。已移除本地 `cann-usability-v2-view.html` 和本轮创建的隔离发布目录；该副本此前未推送、未发布 GitHub Pages。原 `cann-usability-v2-lite.html` 保持不变，页面序列与层级边界不受影响。
 
-### 2026-12-21（沉淀复用技能 `3d-persona-skill`）
+### 2026-12-21（沉淀复用技能 `3d-persona-skill` 并集成至 `report-ppt-skill`）
 
 - 依用户要求将本轮打磨定型的用户画像视觉与制作体系沉淀为全局可复用 Skill：`~/.codex/skills/3d-persona-skill/`，包含：
   - `SKILL.md`：纯白开放底面 + 顶部单行水印 + 防撞色 7 色谱 + 不规则混搭 9 枚贴纸 + 4 步横向路径 + 斜纹经典滑块刻度 + 对称无框卡点/诉求的完整规范，以及极简潮牌 3D 人物生图 Prompt 模板与避坑指南；
+  - `assets/style-ref-base.jpg` 与 `assets/examples/`（7 角色定稿透明 PNG 样例）；
   - `scripts/cutout_white_bg.py`：纯白底 3D 人物边缘羽化透明抠底脚本；
   - `templates/build_3d_persona.py`：经 1440×900 桌面核验的双场景 7 页画像 HTML 生成器参考模板。
+- 2026-12-22 依用户要求将 `3d-persona-skill` 同步集成至 `~/.codex/skills/report-ppt-skill/`（commit `70f00cb`，已推送 `origin/main`）：
+  - 在 `SKILL.md` 与 `references/components.md` 中新增 **`§6d 用户画像·形式四（纯白开放底面 + 3D 潮牌人物，去卡片汇报推荐）`**，列为单人用户画像的默认推荐形式（与既有 §6a/§6b/§6c 并列四选一）；
+  - 随包拷贝基础参考图、7 角色样例库与 `cutout_white_bg.py` 到 `report-ppt-skill/assets/3d-persona/`，独立 `3d-persona-skill` 仍完整保留。
