@@ -10686,3 +10686,11 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - H 级来源为 GitCode 课表及仓内 `data/site.json`。启航营默认区展示 4 套通识和 6 个专题，保留 2 个大纲已就绪与 4 个待规划的区别，标题承接原链接。单节时间优先用课表或标题明确时长。缺失时按第一课、阶段或扣除公共基础后的主线均分，区间取中值，显示「约」和估算依据。这些值仅为学习节奏估算，后续有单节时长列时优先自动同步。
 - 已通过 `node --check`、`git diff --cached --check`、Python 解析当前 GitCode README 与时长字段测试。Chrome 检查 320–1920px 共 11 种宽度、五条学习主线、教学和资料子页、间距、时长、弹窗、搜索、加载更多与刷新恢复。页面提交 `f1349b6b` 已推送 `origin/main`，同步工作流 `50947795732` 成功，自动提交 `ef8136ff` 仅更新来源与时间。首轮 Pages 在同步后被取消。
 - 后续 GitHub Pages 运行 `50947925979` 成功。用 curl 逐字节比对线上入口、样式、脚本及全部 8 个新增素材，并用 Chrome 复测五个 Tab 和交互，均通过。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=f1349b6b#overview 。尚无源数据的单节时长继续标注估算。
+
+### 2026-12-22（CANN Learning Hub 五页排版规范更新）
+
+- 依用户最新标注替换上一条记录里的字号及页首间距。修改 `cann-learning-hub/css/hub.css`、`cann-learning-hub/index.html`（样式版本 6）和 `cann-learning-hub/README.md`。五页共用字号 / 行高变量，页面标题 24/32、板块标题 20/28 均为 Bold，副标题 16/24，卡片标题 16/24 SemiBold，正文 14/22，提示和标签 12/20。
+- 顶部导航到标题 32px，标题、副标题和按钮依次间隔 12px，整组到首块内容 64px。板块标题与副标题之间沿用 16px，整组距内容 24px。第一课横幅沿用板块层级。总览地图随标题区上移，继续使用无字背景与网页文字。修复平板教学卡片双列布局和长学习主线按钮换行问题。
+- H 级依据为用户给出的尺寸、仓内样式和 Chrome 实测。页面顺序、深链、课程数据来源和 API / Host / Application 边界均保持原有约定。上一条记录中缺失源时长的课程仍按估算标注。
+- `node --check cann-learning-hub/js/hub.js` 与 `git diff --cached --check` 通过。Chrome 在 320–1920px 的 11 种宽度下核验 14 个页面状态的首屏间距与溢出，并检查字体、行高、课程主线、教学子页、资料加载、弹窗、搜索和刷新恢复。正式页面提交 `791cd6eb` 已推送至 `origin/main`，远端提交号已核对。
+- GitCode 同步运行 `50958461161` 及 GitHub Pages 运行 `50958459100` 均成功。使用 curl 核对正式版入口、CSS、JS 与 8 个素材，逐字节一致。Chrome 复测正式站五个 Tab、学习主线、教学分区及资料交互通过。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=791cd6eb#overview 。
