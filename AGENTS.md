@@ -10782,3 +10782,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户质疑用 IDE 作为开发范式的默认入口。前期样本确有工程师通过 IDE 工作，不能据此将其当作前沿体验的叙事中心，也不推断没有人用 IDE。讨论提纲第 18 页改由「Agent 能通宵跑，为什么开发者还在熬夜看日志？」引出人不持续在场时的体验，关注持续协作中的意图、注意力和主导权。末页呼应该案例。属于讨论提议，未改正式报告、导航或 API / Host / Application 分层。
 - 复核南大调研逐字稿 UCD2 08:04–08:28、12:33–13:15。看各个 Worker 提交的是主 Agent，选手本人自述可夜间挂机、冲刺期仍熬夜看日志，也提到成绩压力。避免写成选手本人只看跑分，或把熬夜归因于某一产品。原始转写可查，行为属受访者自述，关于委托与注意力的关系为设计研究问题。
 - Python 核对本地 20 页讨论提纲及 50 处原页引用。仅将本条交接经 git diff --cached --check 后提交推送至 origin/main（Ground the experience discussion in overnight agent work），结果见本轮 Git 回执。不触发手动 Cloudflare 发布。
+
+### 2026-12-22（三组访谈交叉阅读，先不纳入 Agent 方案访谈）
+
+- 用户补充本地访谈总目录，要求整体看开发者体验设计的启发，并明确暂不看 Agent 方案访谈。按最后范围只分析 AI Coding 6 份、南大现场 22 份、训练推理 27 份，共 55 份文件。六份方案材料不参与检索、归纳或引用。文件数不是人数或场次数，南大两组录音存在重合，训练推理有同场多版本、分段、续访、团队交流与预沟通。原稿、摘录及本地讨论材料不纳入 Git。
+- 仅讨论，不改原有报告、页序、API / Host / Application 分层。设计解读为前述分工研究补入「问题如何被发现和共同界定、尝试的成本与可逆性、判断依据如何独立核对和传递、个人与团队如何获得能力」。这些是基于自述提出的研究方向，无总体普及率或实测收益结论。具体故事与时间定位只在本地讨论材料保留。
+- 本地使用 Python ZipFile、ElementTree、文本重叠检查与发言时间核对。前两次交接 e946d611、941d27f9 的 Pages 任务 51007870859、51008094557 均成功。本轮只更新交接，经 git diff --cached --check 后提交推送 origin/main（Note research scope and developer experience discussion），结果见本轮 Git 回执，不手动发布 Cloudflare。
