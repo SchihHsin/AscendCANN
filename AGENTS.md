@@ -10764,3 +10764,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户希望以 AI 时代用户的开发范式为重点，弱化产品建议与改进。仅讨论，未改两份正式报告、页序、深链或 API / Host / Application 分层。建议以「人怎样决定交给 AI 做什么、看到什么再介入」串起日常开发和竞赛调优。先对照详设约束与多轮试验，再讲逐轮审查、按测试结果自动修正、先做小实验三种方式如何切换，最后回到任务完成与个人学会的差别。多 Agent 并行属于赛场个案。18 页提纲为本地讨论材料，尚未选定正式结构。
 - H 级依据为指定的 `cann-usability-v2-before.html`（54 页）及 `outputs/019fc599-4de5-77a1-9612-6cbb4caa6090/AI-Coding访谈分析/AI-Coding用户访谈分析.html`（57 页）正文、同目录上层的访谈记录与南大 UCD2 转写。CANN 第 28 页已复用前期 6 人访谈的错误样例材料。日常 6 人访谈、其中 3 人的工具调用日志与赛场 20 场访谈分列，不累加。案例按访谈自述或脱敏日志区分，协作方式的归纳属于解释，未实测设备或推断总体采用率。
 - 两份原页用 curl 和 shasum -a 256 对照线上与本地文件一致。Python HTMLParser 和页序检查核对提纲 18 页及 44 处引用目标。只将本条交接经 git diff --cached --check 检查后独立提交推送至 origin/main（Record the discussion on AI development practices across two studies），结果见本轮 Git 回执。未运行 Cloudflare 发布。
+
+### 2026-12-22（合并报告的落点确认为增强开发者体验）
+
+- 用户认可整体思路，明确结尾应回答怎样增强开发者用户体验。保留开发范式为主线、弱化具体产品改进。仅讨论，未改两份正式报告、页序、深链或 API / Host / Application 分层。上轮交接 a917ef45 已推送，GitHub Pages 51004838023 成功，两份原报告线上与本地一致。
+- 本地《AI 时代的开发范式》讨论提纲保留前 17 页主题，将末页展开为第六章 18–20 页。先区分反复巡查、手搬数据、重建上下文与必要的人工复核，再从交办、执行、验收、复用四个时刻说明期望体验。收尾回到性能下降时保留还是放弃优化分支，建议同时看定位与复测耗时、判断正确率和手动搬运次数。20 页安排为建议，尚未定稿。
+- 依据为上条两份报告的访谈自述和案例，属于定性研究。改进方式和效果指标为待验证假设，未宣称实测收益。Python 核对本地讨论提纲 20 页连续编号及 52 处引用的页码与原页锚点。仓库只更新本条，经 git diff --cached --check 后独立提交推送至 origin/main（Record developer experience as the focus of the study conclusion），提交与推送结果见本轮 Git 回执。未手动发布至 Cloudflare。
