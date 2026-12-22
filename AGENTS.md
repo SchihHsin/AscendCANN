@@ -10752,3 +10752,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户明确要求取消顶部选中 Tab 下划线圆角。移除 `cann-learning-hub/css/hub.css` 的 `.primary-nav a.active::after` 圆角，`cann-learning-hub/index.html` 样式版本升至 13。保留原有红色、宽度和 2px 高度，页内胶囊 Tab 和交互不变。
 - H 级依据为 Chrome 在 1359px、1920px 下切换五个主导航的实测，四角半径均为 0，位置、颜色及高度通过检查。与交接同次推送，Pages 及正式页复测见本轮回执。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=13#learn 。
+
+### 2026-12-22（Learning Hub 仅文字链接采用 #0877FF）
+
+- 用户确认只调整文字链接。H 级依据为 [GitCode CANN 首页](https://gitcode.com/cann)「核心组件」文字链接的浏览器计算色 rgb(8, 119, 255) 和用户选定范围。上一轮主导航直角下划线已随 17537276 上线，Pages 50996781637 成功。
+- `cann-learning-hub/css/hub.css` 新增独立的 `--link-color`，用于原有蓝色文字链接和原本悬浮时变蓝的链接。弹窗内只给可点击的课程标题和操作链接用新色，日期、搜索光标、搜索箭头和其他非链接蓝色保留。顶部红色文字及 2px 直角下划线、页内 Tab、普通按钮不变。`cann-learning-hub/index.html` 样式版本升至 14，未改脚本、页面顺序、深链和 API / Host / Application 分层。
+- `git diff --check`、本地 `node link-audit.cjs local after links`（临时 Playwright 脚本）通过。Chrome 1359 / 1920px 覆盖五个页面的链接、悬浮、弹窗、导航、搜索和按钮，另用 Pixel 7 模拟移动导航。随本次样式提交 `Use #0877FF for Learning Hub text links only` 推送至 `origin/main`，发布状态和正式站复测见本轮 Git 及 Pages 回执。[正式入口](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=14#overview)。
