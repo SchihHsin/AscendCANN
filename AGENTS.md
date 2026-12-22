@@ -10701,3 +10701,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 结果列表用图标区分内容类型，标题与摘要分行，匹配词高亮。支持方向键、回车、Esc、清空、无结果换词和触屏操作。修复「技术博客」「科研案例」无结果，补充第一课单节索引，选择后定位对应路线、教学卡片或课程章节。保留原 Tab 与深链顺序，搜索在浏览器本地完成，未改变 API / Host / Application 边界。
 - H 级依据为用户确认的方案、仓内 `data/site.json` 与 Chrome 实测。已通过 `node --check cann-learning-hub/js/hub.js`、`git diff --cached --check`、12 种尺寸搜索检查及 11 种宽度的页面回归。触屏、输入法选字与短视口使用浏览器模拟，未做真机测试。页面提交 `5502f976` 已推送 `origin/main` 并核对远端。
 - GitCode 同步 `50960255050`、GitHub Pages 发布 `50960252854` 成功，线上入口、样式、脚本及 8 个素材已比对。正式站复测发现选择结果后缩小可视区可能遮住选中行。跟进修改 `js/hub.js` 和 `index.html`（脚本版本 7），可视高度变小时保留选中行可见。先选择再缩小和先缩小再选择两种顺序，本地连续 12 次检查均通过。该修复与本条记录同一提交，推送及正式站复测结果以本轮 Git 和 Pages 回执为准。
+
+### 2026-12-22（Learning Hub 恢复对话开始前的整体尺寸）
+
+- 用户要求恢复这次对话首次改版前的字号和卡片大小。以 `f1349b6b` 的父提交 `dcfbf8d8` 为基准，更新 `cann-learning-hub/css/hub.css`、`index.html`（样式版本 8）与 `README.md`。本条取代此前两个版本的字号、卡片和留白规范。总览标题 26–30px，其他页 22–26px，板块标题 18px，多数卡片标题 15–16px、正文 12–13px。搜索恢复 13px 结果标题及 12px 摘要，保留用户选择的 A 方案及键盘交互。
+- 仅调整整体排版尺寸。沿用无字页首素材、难度图标、动态时长、培训专题及此前确定的内容取舍。通识培训在宽屏恢复四列，课程目录给时长预留宽度，部分卡片按内容换行增高。窄卡片使用紧凑浅色底，避免第一课插图与文字重叠。页面顺序、深链、数据源与 API / Host / Application 边界不变。
+- H 级依据为 Git 存档和 Chrome 实测。通过 `node --check cann-learning-hub/js/hub.js`、`git diff --cached --check`。Chrome 在 11 种宽度与旧版逐项比对字号、字重、行高及主要卡片内边距，并在 320–1920px 的 17 种宽度检查 14 个页面状态。1440px 下总览首组 328px、教学入口卡 146px、资源卡 112px、自主学习首卡 498px 和技术博客卡 142px 与旧版一致。搜索交互及触屏模拟通过。
+- 页面及交接一并提交至 `origin/main`（`Restore pre-review Learning Hub typography and card sizing`）。发布入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=8#overview ，推送与 GitHub Pages 核验记录见同次提交及本轮回执。未做真机测试。
