@@ -10720,3 +10720,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户反馈「CANN 基础（第一课）」背景横向压缩。H 级依据为原始切图 `assets/hub/feature-bg.webp`（2018×656）、旧版 CSS 和 Chrome 实测。视口宽 1359px 时卡片背景区域为 885×326px，原先按宽高分别铺满会将插图横向压窄约 12%。
 - 修改 `cann-learning-hub/css/hub.css` 的 `.feature-card`，使用 `65% bottom / cover` 等比缩放并裁切边缘，保留右侧插图的三个标签和左侧正文空间。`cann-learning-hub/index.html` 样式版本升为 10。窄屏渐变、卡片尺寸、文字、导航、数据及 API / Host / Application 边界不变。
 - Chrome 在 320–1920px 共 18 种宽度与旧版对照，卡片、文字和课程动态位置不变，展示插图时标签完整，无整页横向溢出。修复与交接一并提交至 `origin/main`（`Preserve the aspect ratio of the Learning Hub first-course artwork`），推送及 Pages 核验以本轮 Git 和发布回执为准。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=10#overview 。
+
+### 2026-12-22（只读对比 Learning Hub 与 GitCode CANN 组织页字体）
+
+- 用户询问字体层级是否一致。H 级依据为桌面 Chrome 对 [Learning Hub 总览](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=474fab1c#overview) 和 [CANN 组织首页](https://gitcode.com/cann) 的实际计算样式。对比总览「启航营」和组织页「开发与成长」里的 CANN-Learning-hub 卡片。按主标题、简介、板块标题、卡片标题、卡片正文、标签排序，1440px 宽时总览字号为 28.8 / 14 / 18 / 16 / 12 / 11px，组织页为 18 / 14 / 16 / 14 / 12 / 12px。两页三级标题字重均为 700 / 700 / 600。
+- 1919px 到 1920px 时组织页字号切换为 24 / 16 / 20 / 16 / 14 / 12px，总览在这两种宽度均为 30 / 14 / 18 / 16 / 12 / 11px。实测仅适用于所列元素和视口，未确认新的改版方案。仅更新交接并检查差异，正式页面、顺序、深链和 API / Host / Application 分层不变。第一课修复 474fab1c 的 Pages 任务 50966662041 已成功，正式站 18 种宽度核验通过。
