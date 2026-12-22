@@ -10776,3 +10776,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户明确团队是开发者领域的用户体验设计师。上一条把落点放在单次任务改善和定位用时、判断正确率等验证指标上，层级不符，已从讨论提纲结尾移除。先研究开发者的工作范式，再讨论人与 AI 的协作怎样改变开发者体验设计。继续弱化具体产品建设建议。上一条交接 be7dea8e 已推送，Pages 51007338003 成功。
 - 本地讨论稿建议将第 18–20 页组织为体验边界（人与 AI 如何接触技术生态）、设计对象（人与 AI 随意图切换分工及主导权）、体验价值（拓展探索能力、掌控感和成长空间）。这是对前述访谈与日志的设计解读，非已验证的因果结论或已确认的新页序。仅讨论，两份正式报告、导航、深链及 API / Host / Application 分层不变。
 - Python 核对本地提纲 20 页编号和 51 处原页引用。仓库只提交本条，经 git diff --cached --check 检查后推送 origin/main（Clarify the developer experience design perspective of the discussion），结果见本轮 Git 回执。未运行 Cloudflare 发布。
+
+### 2026-12-22（开发者体验设计讨论不默认以 IDE 为中心）
+
+- 用户质疑用 IDE 作为开发范式的默认入口。前期样本确有工程师通过 IDE 工作，不能据此将其当作前沿体验的叙事中心，也不推断没有人用 IDE。讨论提纲第 18 页改由「Agent 能通宵跑，为什么开发者还在熬夜看日志？」引出人不持续在场时的体验，关注持续协作中的意图、注意力和主导权。末页呼应该案例。属于讨论提议，未改正式报告、导航或 API / Host / Application 分层。
+- 复核南大调研逐字稿 UCD2 08:04–08:28、12:33–13:15。看各个 Worker 提交的是主 Agent，选手本人自述可夜间挂机、冲刺期仍熬夜看日志，也提到成绩压力。避免写成选手本人只看跑分，或把熬夜归因于某一产品。原始转写可查，行为属受访者自述，关于委托与注意力的关系为设计研究问题。
+- Python 核对本地 20 页讨论提纲及 50 处原页引用。仅将本条交接经 git diff --cached --check 后提交推送至 origin/main（Ground the experience discussion in overnight agent work），结果见本轮 Git 回执。不触发手动 Cloudflare 发布。
