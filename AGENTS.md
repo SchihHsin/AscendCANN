@@ -10708,3 +10708,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 仅调整整体排版尺寸。沿用无字页首素材、难度图标、动态时长、培训专题及此前确定的内容取舍。通识培训在宽屏恢复四列，课程目录给时长预留宽度，部分卡片按内容换行增高。窄卡片使用紧凑浅色底，避免第一课插图与文字重叠。页面顺序、深链、数据源与 API / Host / Application 边界不变。
 - H 级依据为 Git 存档和 Chrome 实测。通过 `node --check cann-learning-hub/js/hub.js`、`git diff --cached --check`。Chrome 在 11 种宽度与旧版逐项比对字号、字重、行高及主要卡片内边距，并在 320–1920px 的 17 种宽度检查 14 个页面状态。1440px 下总览首组 328px、教学入口卡 146px、资源卡 112px、自主学习首卡 498px 和技术博客卡 142px 与旧版一致。搜索交互及触屏模拟通过。
 - 页面及交接一并提交至 `origin/main`（`Restore pre-review Learning Hub typography and card sizing`）。发布入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=8#overview ，推送与 GitHub Pages 核验记录见同次提交及本轮回执。未做真机测试。
+
+### 2026-12-22（Learning Hub 竖纹断层回归）
+
+- 用户截图指出自主学习页竖纹在第一张卡片上方提前结束。H 级证据为正式站 Chrome 实测及 `f1349b6b`、`791cd6eb`、`6667cb29` 样式差异。恢复紧凑布局时主内容的上内边距已恢复，页首竖纹仍只覆盖标题区，导致桌面 24px、手机 16px 的断层。贡献专区使用同一规则。
+- 仅修改 `cann-learning-hub/css/hub.css` 与 `cann-learning-hub/index.html`（样式版本 9）。竖纹下沿与主内容共用 `--page-content-top`，延伸到首卡边缘。背景图、文本、布局尺寸、导航、数据和 API / Host / Application 层边界不变。
+- `git diff --cached --check` 和 Chrome 320–1920px 共 10 种宽度、两页 20 组对照通过。断层均为 0，标题、副标题、首卡纵坐标与页面高度不变。修复与交接合并提交至 `origin/main`（`Extend Learning Hub hero stripes through the restored content padding`），推送及 Pages 核验以同次 Git 和发布回执为准。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=9#learn 。
