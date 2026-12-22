@@ -38,6 +38,7 @@
     blogLimit: 8,
     mobileOpen: false,
     searchResults: [],
+    searchActive: -1,
     lastTrigger: null,
   };
   let searchItems = [];
@@ -50,6 +51,8 @@
 
   const ICONS = {
     search: '<circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path>',
+    code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"></path>',
+    route: '<circle cx="5" cy="6" r="2.5"></circle><circle cx="19" cy="18" r="2.5"></circle><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"></path>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"></path>',
     close: '<path d="M6 6l12 12M18 6 6 18"></path>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"></path>',
@@ -1043,20 +1046,27 @@
         kind: "first", hay: [first.title, first.desc, "CANN 第一课 入门"].join(" "),
       });
     }
+    (first.lessons || []).forEach(function (lesson, i) {
+      items.push({
+        type: "课程", title: lesson.title, desc: lesson.desc || first.title, kind: "first", lesson: i,
+        hay: [lesson.title, lesson.desc, first.title].join(" "),
+      });
+    });
     (D.tracks || []).forEach(function (t) {
       items.push({
-        type: "路线", title: t.name, desc: (t.output || "") + " · " + formatDuration(t.duration),
-        kind: "track", trackId: t.id, hay: [t.name, t.audience, t.output, t.summary].join(" "),
+        type: "路线", title: t.name, desc: [t.output, formatDuration(t.duration)].filter(Boolean).join(" · "),
+        kind: "track", trackId: t.id, stages: (t.stages || []).length, duration: formatDuration(t.duration),
+        color: t.color, hay: [t.name, t.audience, t.output, t.summary].join(" "),
       });
       (t.stages || []).forEach(function (s, i) {
         items.push({
           type: "阶段", title: s.title, desc: t.name + " · " + (s.goal || s.duration || ""),
           kind: "stage", trackId: t.id, stage: i, hay: [s.title, s.goal, t.name, s.level].join(" "),
         });
-        (s.courses || []).forEach(function (c) {
+        (s.courses || []).forEach(function (c, j) {
           items.push({
-            type: "课程", title: c.title, desc: (c.desc || "") + " · " + t.name,
-            kind: "stage", trackId: t.id, stage: i, hay: [c.title, c.desc, t.name, s.title].join(" "),
+            type: "课程", title: c.title, desc: [c.desc, t.name].filter(Boolean).join(" · "),
+            kind: "stage", trackId: t.id, stage: i, lesson: j, hay: [c.title, c.desc, t.name, s.title].join(" "),
           });
         });
       });
@@ -1079,10 +1089,18 @@
       items.push({ type: "共建课", title: p.title, desc: p.school + " · " + p.category, kind: "teach", tab: "bootcamp", hay: [p.title, p.school, p.category].join(" ") });
     });
     (D.materials && D.materials.research || []).forEach(function (p) {
-      items.push({ type: "案例", title: p.title, desc: p.desc || "", kind: "external", url: p.path, hay: [p.title, p.desc, p.author].join(" ") });
+      items.push({ type: "案例", title: p.title, desc: p.desc || "", kind: "external", url: p.path, hay: [p.title, p.desc, p.author, (p.tags || []).join(" ")].join(" ") });
     });
     (D.materials && D.materials.blogs || []).forEach(function (p) {
-      items.push({ type: "博客", title: p.title, desc: (p.date || "") + " · " + (p.desc || ""), kind: "external", url: p.path, hay: [p.title, p.desc, p.category, (p.tags || []).join(" ")].join(" ") });
+      items.push({ type: "博客", title: p.title, desc: [p.date, p.desc].filter(Boolean).join(" · "), kind: "external", url: p.path, hay: [p.title, p.desc, p.category, (p.tags || []).join(" ")].join(" ") });
+    });
+    // Include the visible category names so shortcuts always resolve to real content.
+    const categories = { "案例": "科研案例", "博客": "技术博客", "路线": "学习路线", "共建课": "课程共建" };
+    items.forEach(function (item) {
+      const tab = TEACH_TABS.find(function (entry) { return entry[0] === item.tab; });
+      const category = categories[item.type] || (tab && tab[1]) || "";
+      const alias = category.includes("起航营") ? category.replace("起航营", "启航营") : "";
+      item.hay = [item.hay, item.title, item.type, category, alias].join(" ").toLowerCase();
     });
     return items;
   }
@@ -1091,9 +1109,23 @@
     const raw = String(text || "");
     const q = String(query || "").trim();
     if (!q) return esc(raw);
-    const index = raw.toLowerCase().indexOf(q.toLowerCase());
-    if (index < 0) return esc(raw);
-    return esc(raw.slice(0, index)) + "<mark>" + esc(raw.slice(index, index + q.length)) + "</mark>" + esc(raw.slice(index + q.length));
+    const lower = raw.toLowerCase();
+    const terms = lower.includes(q.toLowerCase()) ? [q.toLowerCase()] : q.toLowerCase().split(/\s+/);
+    let html = "", start = 0;
+    while (start < raw.length) {
+      let next = raw.length, length = 0;
+      terms.forEach(function (term) {
+        const pos = lower.indexOf(term, start);
+        if (pos >= 0 && (pos < next || (pos === next && term.length > length))) {
+          next = pos;
+          length = term.length;
+        }
+      });
+      html += esc(raw.slice(start, next));
+      if (length) html += "<mark>" + esc(raw.slice(next, next + length)) + "</mark>";
+      start = next + length;
+    }
+    return html;
   }
 
   function computeSearch(query) {
@@ -1102,8 +1134,7 @@
     const terms = q.split(/\s+/).filter(Boolean);
     return searchItems
       .filter(function (item) {
-        const hay = item.hay.toLowerCase();
-        return terms.every(function (term) { return hay.indexOf(term) >= 0; });
+        return terms.every(function (term) { return item.hay.includes(term); });
       })
       .map(function (item) {
         let score = 0;
@@ -1111,80 +1142,157 @@
         if (title === q) score += 100;
         if (title.startsWith(q)) score += 40;
         if (title.indexOf(q) >= 0) score += 25;
-        if (item.type === "路线") score += 6;
+        terms.forEach(function (term) {
+          if (title.includes(term)) score += 10;
+          else if ((item.desc || "").toLowerCase().includes(term)) score += 3;
+        });
+        if (item.kind === "track") score += 6;
         return [score, item];
       })
       .sort(function (a, b) { return b[0] - a[0]; })
-      .slice(0, 18)
       .map(function (x) { return x[1]; });
   }
 
+  const trackIcons = { training: "layers", inference: "cpu", operator: "code", appdev: "grid", recsys: "bars" };
+  const resultIcons = { "课程": "book-open", "阶段": "route", "教学": "graduation", "共建课": "users", "案例": "folder", "博客": "file" };
+
+  function searchKeywords() {
+    const words = ["CANN 入门", "Ascend C", "LoRA", "启航营", "科研案例", "技术博客"];
+    const chips = words.filter(function (word) { return computeSearch(word).length; }).map(function (word) {
+      return '<button type="button" class="search-chip" data-action="fill-search" data-query="' + esc(word) + '">' + esc(word) + '</button>';
+    }).join("");
+    return chips ? '<div class="search-chips">' + chips + "</div>" : "";
+  }
+
   function searchResultHtml(item, index, query) {
+    const isTrack = item.kind === "track";
+    const glyph = isTrack ? trackIcons[item.trackId] || "route" : resultIcons[item.type] || "file";
+    const tint = isTrack && /^#[a-f0-9]{6}$/i.test(item.color) ? ' style="--sr-tint:' + item.color + '"' : "";
+    const detail = query ? item.type : [item.stages && item.stages + " 个阶段", item.duration].filter(Boolean).join(" · ");
+    const external = item.kind === "external";
     return (
-      '<button type="button" class="search-result" data-action="activate-search" data-index="' + index + '">' +
-      '<span class="sr-type">' + esc(item.type) + "</span>" +
+      '<div class="search-result" id="searchOption' + index + '" role="option" aria-selected="false" ' +
+      'data-action="activate-search" data-index="' + index + '"' + tint + '>' +
+      '<span class="sr-icon">' + icon(glyph, 18) + "</span>" +
       '<span class="sr-main"><span class="sr-title">' + highlightMatch(item.title, query) + "</span>" +
-      '<span class="sr-desc">' + esc(item.desc || "") + "</span></span>" +
-      '<span class="sr-arrow">' + icon("chevron", 15) + "</span></button>"
+      (query && item.desc ? '<span class="sr-desc">' + highlightMatch(item.desc, query) + "</span>" : "") + "</span>" +
+      '<span class="sr-type">' + esc(detail) + (external ? '<span class="sr-only">，在新标签页打开</span>' : "") + "</span>" +
+      '<span class="sr-arrow">' + icon(external ? "arrow-up-right" : "chevron", 16) + "</span></div>"
     );
+  }
+
+  function selectSearchOption(index, scroll) {
+    const input = document.getElementById("searchInput");
+    const previous = document.getElementById("searchOption" + state.searchActive);
+    if (previous) previous.setAttribute("aria-selected", "false");
+    const row = document.getElementById("searchOption" + index);
+    state.searchActive = row ? index : -1;
+    if (!row) {
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    row.setAttribute("aria-selected", "true");
+    input.setAttribute("aria-activedescendant", row.id);
+    if (scroll) row.scrollIntoView({ block: "nearest" });
   }
 
   function updateSearchResults() {
     const input = document.getElementById("searchInput");
     const out = document.getElementById("searchResults");
-    if (!input || !out) return;
     const q = input.value.trim();
-    const results = computeSearch(q);
+    const results = q ? computeSearch(q) : searchItems.filter(function (item) { return item.kind === "track"; });
     state.searchResults = results;
-    if (!q) {
-      out.innerHTML =
-        '<div class="search-hint">输入关键词，搜索课程、学习路线、教学方案、科研案例与技术博客。</div>' +
-        '<div class="search-group-label">快捷搜索</div>' +
-        ["大模型推理", "启航营", "算子开发", "技术博客", "科研案例"].map(function (word) {
-          return '<button type="button" class="search-result" data-action="fill-search" data-query="' + esc(word) + '">' +
-            '<span class="sr-type">试试</span><span class="sr-main"><span class="sr-title">' + esc(word) + '</span><span class="sr-desc">点击填入搜索</span></span><span class="sr-arrow">' +
-            icon("chevron", 15) + "</span></button>";
-        }).join("");
-      return;
-    }
-    out.innerHTML = results.length
-      ? '<div class="search-group-label">找到 ' + results.length + ' 条相关结果</div>' + results.map(function (r, i) { return searchResultHtml(r, i, q); }).join("")
-      : '<div class="search-empty"><strong>没有找到相关结果</strong>换个关键词试试，或直接访问 GitCode 源仓库。</div>';
+    searchRoot.querySelector(".search-clear").hidden = !input.value;
+    const heading = q ? "搜索结果 · " + results.length : "学习路线";
+    const empty = q && !results.length;
+    const suggestions = !q || empty ? searchKeywords() : "";
+    const intro = empty
+      ? '<div class="search-empty">' + icon("search", 24) + '<strong>没有找到匹配的内容</strong><span>试试更短的关键词，或选择下方建议</span></div>'
+      : suggestions ? '<div class="search-label">常用关键词</div>' : "";
+    const label = results.length
+      ? '<div class="search-label">' + heading + '<span class="search-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd>选择<kbd>↵</kbd>打开</span></div>'
+      : "";
+    out.innerHTML = intro + suggestions + label +
+      '<div id="searchOptions" role="listbox" aria-label="' + heading + '" class="' + (q ? "search-matches" : "search-tracks") + '">' +
+      results.map(function (item, i) { return searchResultHtml(item, i, q); }).join("") + "</div>";
+    out.scrollTop = 0;
+    input.setAttribute("aria-expanded", String(!!results.length));
+    searchRoot.querySelector(".search-status").textContent = empty ? "没有找到匹配的内容" : heading;
+    selectSearchOption(q && results.length ? 0 : -1, false);
   }
 
-  function openSearch(trigger, prefill) {
+  function searchKeydown(event) {
+    if (event.isComposing || event.keyCode === 229) return;
+    const count = state.searchResults.length;
+    if (!count) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const current = state.searchActive;
+      const next = event.key === "ArrowDown" ? (current + 1) % count : (current <= 0 ? count : current) - 1;
+      selectSearchOption(next, true);
+    } else if (event.key === "Enter" && state.searchActive >= 0) {
+      event.preventDefault();
+      activateSearchResult(state.searchActive);
+    }
+  }
+
+  // The on-screen keyboard can shrink the visible area without resizing the layout.
+  function fitSearchViewport() {
+    const viewport = window.visualViewport;
+    const layer = searchRoot.firstElementChild;
+    if (!layer || !viewport) return;
+    layer.style.height = viewport.scale === 1 ? viewport.height + "px" : "";
+    layer.style.top = viewport.scale === 1 ? viewport.offsetTop + "px" : "";
+  }
+
+  function openSearch(trigger) {
+    const existing = document.getElementById("searchInput");
+    if (existing) {
+      existing.focus();
+      existing.select();
+      return;
+    }
     closeModal();
-    state.lastTrigger = trigger || document.activeElement;
+    closeMobileNav();
+    state.lastTrigger = trigger && trigger.isConnected && trigger !== document.body ? trigger : header.querySelector(".search-trigger");
     searchRoot.innerHTML =
       '<div class="search-layer" data-action="close-search" data-overlay="true">' +
       '<div class="search-panel" role="dialog" aria-modal="true" aria-label="全站搜索">' +
-      '<div class="search-field">' + icon("search", 20) +
-      '<input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索课程、学习阶段、教学方案、博客…" aria-label="搜索全站内容">' +
-      "<kbd>ESC</kbd></div>" +
-      '<div class="search-results" id="searchResults"></div></div></div>';
+      '<div class="search-field">' + icon("search", 22) +
+      '<input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索课程、路线或资料" ' +
+      'aria-label="搜索全站内容" role="combobox" aria-autocomplete="list" aria-controls="searchOptions" aria-expanded="false">' +
+      '<button class="search-clear" type="button" data-action="fill-search" aria-label="清空搜索" hidden>' + icon("close", 14) + '</button>' +
+      '<button class="search-close" type="button" data-action="close-search" aria-label="关闭搜索"><kbd>Esc</kbd><span>取消</span></button></div>' +
+      '<div class="search-status sr-only" role="status"></div><div class="search-results" id="searchResults"></div></div></div>';
     lockBody();
     const input = document.getElementById("searchInput");
-    const layer = searchRoot.querySelector(".search-layer");
-    if (layer) {
-      layer.addEventListener("click", function (event) {
-        if (event.target === layer) closeSearch();
-      });
+    const out = document.getElementById("searchResults");
+    if (window.visualViewport) {
+      fitSearchViewport();
+      window.visualViewport.addEventListener("resize", fitSearchViewport);
+      window.visualViewport.addEventListener("scroll", fitSearchViewport);
     }
     input.addEventListener("input", updateSearchResults);
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" && state.searchResults.length) {
-        event.preventDefault();
-        activateSearchResult(0);
-      }
+    input.addEventListener("keydown", searchKeydown);
+    out.addEventListener("pointermove", function (event) {
+      const row = event.target.closest(".search-result");
+      if (!row || event.pointerType !== "mouse" || (!event.movementX && !event.movementY)) return;
+      const index = Number(row.dataset.index);
+      if (index !== state.searchActive) selectSearchOption(index, false);
     });
-    input.value = prefill || "";
     updateSearchResults();
     input.focus({ preventScroll: true });
   }
 
   function closeSearch() {
     if (!searchRoot.children.length) return;
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener("resize", fitSearchViewport);
+      window.visualViewport.removeEventListener("scroll", fitSearchViewport);
+    }
     searchRoot.innerHTML = "";
+    state.searchResults = [];
+    state.searchActive = -1;
     lockBody();
     if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
       try { state.lastTrigger.focus(); } catch (e) {}
@@ -1200,22 +1308,35 @@
       if (item.url) window.open(item.url, "_blank", "noopener,noreferrer");
       return;
     }
-    if (item.kind === "first") {
-      goToView("learn");
-      openFirstModal();
+    if (item.kind === "first" || item.kind === "stage") {
+      if (item.kind === "first") {
+        goToView("learn");
+        openFirstModal();
+      } else {
+        reopenStageFromRoute(item.trackId, item.stage);
+      }
+      const lesson = modalRoot.querySelectorAll(".modal-course-title")[item.lesson];
+      if (lesson) {
+        lesson.scrollIntoView({ block: "nearest" });
+        lesson.focus({ preventScroll: true });
+      }
       return;
     }
     if (item.kind === "track") {
       goToView("learn", [item.trackId]);
-      return;
-    }
-    if (item.kind === "stage") {
-      reopenStageFromRoute(item.trackId, item.stage);
+      const active = main.querySelector(".track-switch-wrap .active");
+      if (active) {
+        active.focus({ preventScroll: true });
+        active.scrollIntoView({ block: "start", inline: "nearest" });
+      }
       return;
     }
     if (item.kind === "teach") {
       state.teachTab = item.tab || "bootcamp";
       goToView("teach", [state.teachTab]);
+      const titles = main.querySelectorAll(item.type === "共建课" ? ".collab-card h3" : ".teach-tab-panel h4, .course-tile h3");
+      const title = Array.from(titles).find(function (el) { return el.textContent === item.title.replace(" · 通识培训", ""); });
+      if (title) title.closest("article").scrollIntoView({ block: "center" });
     }
   }
 
@@ -1386,6 +1507,7 @@
   });
 
   document.addEventListener("keydown", function (event) {
+    if (event.isComposing || event.keyCode === 229) return;
     const key = String(event.key || "").toLowerCase();
     if ((event.metaKey || event.ctrlKey) && key === "k") {
       event.preventDefault();
