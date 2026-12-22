@@ -1241,8 +1241,13 @@
     const viewport = window.visualViewport;
     const layer = searchRoot.firstElementChild;
     if (!layer || !viewport) return;
+    const shrinking = viewport.height < parseFloat(layer.style.height);
     layer.style.height = viewport.scale === 1 ? viewport.height + "px" : "";
     layer.style.top = viewport.scale === 1 ? viewport.offsetTop + "px" : "";
+    if (shrinking && viewport.scale === 1 && state.searchActive >= 0) {
+      const active = document.getElementById("searchOption" + state.searchActive);
+      if (active) active.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function openSearch(trigger) {

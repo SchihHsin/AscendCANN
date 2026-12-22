@@ -10694,3 +10694,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - H 级依据为用户给出的尺寸、仓内样式和 Chrome 实测。页面顺序、深链、课程数据来源和 API / Host / Application 边界均保持原有约定。上一条记录中缺失源时长的课程仍按估算标注。
 - `node --check cann-learning-hub/js/hub.js` 与 `git diff --cached --check` 通过。Chrome 在 320–1920px 的 11 种宽度下核验 14 个页面状态的首屏间距与溢出，并检查字体、行高、课程主线、教学子页、资料加载、弹窗、搜索和刷新恢复。正式页面提交 `791cd6eb` 已推送至 `origin/main`，远端提交号已核对。
 - GitCode 同步运行 `50958461161` 及 GitHub Pages 运行 `50958459100` 均成功。使用 curl 核对正式版入口、CSS、JS 与 8 个素材，逐字节一致。Chrome 复测正式站五个 Tab、学习主线、教学分区及资料交互通过。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=791cd6eb#overview 。
+
+### 2026-12-22（CANN Learning Hub 站内搜索交互）
+
+- 用户选定 A 方案。修改 `cann-learning-hub/index.html`、`css/hub.css`、`js/hub.js`、`README.md`，保留右上角入口。居中搜索框默认提供常用关键词和可直达的学习路线。阶段数、时长和主线配色跟随仓库数据。关键词是预设示例，按实际命中情况展示，不代表热度统计。
+- 结果列表用图标区分内容类型，标题与摘要分行，匹配词高亮。支持方向键、回车、Esc、清空、无结果换词和触屏操作。修复「技术博客」「科研案例」无结果，补充第一课单节索引，选择后定位对应路线、教学卡片或课程章节。保留原 Tab 与深链顺序，搜索在浏览器本地完成，未改变 API / Host / Application 边界。
+- H 级依据为用户确认的方案、仓内 `data/site.json` 与 Chrome 实测。已通过 `node --check cann-learning-hub/js/hub.js`、`git diff --cached --check`、12 种尺寸搜索检查及 11 种宽度的页面回归。触屏、输入法选字与短视口使用浏览器模拟，未做真机测试。页面提交 `5502f976` 已推送 `origin/main` 并核对远端。
+- GitCode 同步 `50960255050`、GitHub Pages 发布 `50960252854` 成功，线上入口、样式、脚本及 8 个素材已比对。正式站复测发现选择结果后缩小可视区可能遮住选中行。跟进修改 `js/hub.js` 和 `index.html`（脚本版本 7），可视高度变小时保留选中行可见。先选择再缩小和先缩小再选择两种顺序，本地连续 12 次检查均通过。该修复与本条记录同一提交，推送及正式站复测结果以本轮 Git 和 Pages 回执为准。
