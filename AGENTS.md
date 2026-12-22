@@ -10742,3 +10742,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户截图指出选择「算子开发」时悬浮「大模型推理」仍呈青色。H 级依据为 99de7bb9、eda7826f、f1349b6b 的样式记录和浏览器实测。先前仅统一了选中态，未选中项悬浮时仍读各主线颜色，推理为 #088CB9。参照 [CANN 首页](https://gitcode.com/cann) 中模型部署和模型训练的悬浮效果，三组分类 Tab 均用 80% 黑色文字、500 字重及浅灰渐变，只在支持悬浮的设备上作用于未选中项。保留已选中项的彩色渐变和白字。
 - 修改 `cann-learning-hub/css/hub.css`、`js/hub.js` 和 `index.html`（样式 12、脚本 9）。清理自主学习、教学专区和资料案例 Tab 的旧配色注入。保留总览场景卡和搜索路线的独立配色。未改变按钮尺寸、两档字号、主导航、深链、数据或 API / Host / Application 边界。
 - `node --check cann-learning-hub/js/hub.js`、差异检查和 Chrome 390 / 860 / 1359 / 1440 / 1919 / 1920px 的 12 个 Tab 悬浮、移出、点击和键盘切换检查通过，另用 Pixel 7 模拟触屏切换。与交接一并推送至 `origin/main`（`Unify Learning Hub tab hover colors and preserve the selected gradient`）。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=12#learn/operator ，上线和复测见本轮发布回执。
+
+### 2026-12-22（Learning Hub 顶部导航选中下划线核对）
+
+- 用户询问「自主学习」下方红线两端为何呈圆角。H 级依据为正式页 Chrome 计算样式与 Git 历史。自 99de7bb9 起，`cann-learning-hub/css/hub.css` 的 `.primary-nav a.active::after` 用高度 2px 的色条绘制下划线，左右上角半径各 2px，底角为 0。1359px 下五个导航项及 1920px 下自主学习页均已核对，与上一轮页内分类 Tab 悬浮调整无关。
+- 仅追加核对记录，未改正式页和交互。上次悬浮修复已随 565b2003 发布，Pages 50995315295 成功，12 个分类 Tab 线上复测通过。
