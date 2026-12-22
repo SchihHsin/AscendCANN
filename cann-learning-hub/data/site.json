@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-22T01:47:48+00:00",
+    "generatedAt": "2026-12-22T06:30:24+00:00",
     "source": {
       "name": "cann/cann-learning-hub",
       "url": "https://gitcode.com/cann/cann-learning-hub",
       "branch": "master",
-      "commit": "7d08678833c1",
-      "commitTitle": "CI规范性整改",
-      "commitDate": "2026-12-21T19:24:34+08:00",
+      "commit": "ae36d48b0ba5",
+      "commitTitle": "docs(bootcamp): 对齐两周营实践日期与课程表",
+      "commitDate": "2026-12-22T14:29:38+08:00",
       "display": "cann/cann-learning-hub",
       "readme": "https://gitcode.com/cann/cann-learning-hub/blob/master/README.md"
     },
