@@ -142,11 +142,6 @@
     }
   }
 
-  function sourceLink(path) {
-    const branch = encodeURIComponent(D.meta.source.branch || "master");
-    return D.meta.source.url + "/blob/" + branch + "/" + String(path || "").split("/").map(encodeURIComponent).join("/");
-  }
-
   function tagPills(tags) {
     const styles = ["amber", "green", "purple"];
     return (tags || []).map(function (tag, index) {
@@ -180,16 +175,16 @@
   function pageHero(title, subtitle) {
     return (
       '<header class="hero-band page-hero"><div class="container hero-center">' +
-      '<h1 class="hero-title">' + esc(title) + "</h1>" +
+      '<h1 class="hero-title" id="' + state.view + 'Title">' + esc(title) + "</h1>" +
       '<p class="hero-lead">' + esc(subtitle) + "</p>" +
       "</div></header>"
     );
   }
 
-  function sectionHead(title, desc) {
+  function sectionHead(id, title, desc) {
     return (
       '<div class="section-head">' +
-      "<h2>" + esc(title) + "</h2>" +
+      '<h2 id="' + esc(id) + '">' + esc(title) + "</h2>" +
       (desc ? "<p>" + esc(desc) + "</p>" : "") +
       "</div>"
     );
@@ -214,9 +209,7 @@
     const tracks = D.tracks || [];
     const source = D.meta.source || {};
     const teaching = D.teaching || {};
-    const atomic = teaching.atomic || { total: 135, levels: [] };
-    const collab = teaching.collaboration || [];
-    const stats = D.meta.stats || {};
+    const atomicCount = teaching.atomic && teaching.atomic.total;
 
     const newsHtml = news.length
       ? news.map(function (n, i) {
@@ -266,7 +259,7 @@
       },
       {
         cls: "teach-bg-5", title: "原子课程",
-        desc: "135 门原子课，技术栈四层 × 难度三级的可组合教学积木。",
+        desc: (atomicCount ? atomicCount + " 门原子课，" : "") + "技术栈四层 × 难度三级的可组合教学积木。",
         role: "高校学生 / 教师", color: "#d16b2e", action: "open-atomic", iconName: "layers",
       },
       {
@@ -282,7 +275,7 @@
       return (
         '<button class="teach-tile ' + tile.cls + '" type="button" style="--role-color:' + tile.color + '"' + attrs + ">" +
         '<span class="tile-arrow">' + icon("arrow-up-right", 16) + "</span>" +
-        "<h3>" + tile.title + "</h3><p>" + tile.desc + "</p>" +
+        "<h3>" + esc(tile.title) + "</h3><p>" + esc(tile.desc) + "</p>" +
         '<span class="role-tag">' + tile.role + "</span></button>"
       );
     }).join("");
@@ -323,7 +316,6 @@
     return (
       '<section class="view view-overview" aria-labelledby="overviewTitle">' +
       '<div class="hero-band overview-hero">' +
-      '<span class="hero-dots" aria-hidden="true"></span>' +
       '<div class="container hero-center">' +
       '<h1 class="hero-title" id="overviewTitle">CANN Learning Hub</h1>' +
       '<p class="hero-lead">' + esc(D.intro) + "</p>" +
@@ -335,7 +327,7 @@
       '<article class="feature-card">' +
       '<h2 class="feature-title">' + esc(first.title || "CANN 基础（第一课）") + "</h2>" +
       '<p class="feature-meta"><span>难度：' + diamondRating(first.level) + '<b>' + esc(first.level || "入门级") + "</b></span>" +
-      "<span>预计时长：<b>" + esc(first.duration || "约 2 小时") + "</b></span></p>" +
+      (first.duration ? "<span>预计时长：<b>" + esc(first.duration) + "</b></span>" : "") + "</p>" +
       '<p class="feature-desc">' + esc(first.desc || "") + "</p>" +
       '<div class="feature-actions">' +
       '<a class="btn" href="' + esc(safeUrl(first.online || first.path)) + '"' + extAttrs(first.online || first.path) + '>' +
@@ -359,12 +351,12 @@
       '<div class="scenario-grid">' + scenarioHtml + "</div></div></section>" +
       '<section class="ov-section" aria-labelledby="teachPreviewTitle">' +
       '<div class="section-head"><h2 id="teachPreviewTitle">教学专区</h2>' +
-      "<p>从原子课程到学分课与教材，支持组课、排课和实验教学。以 " + esc(atomic.total || 135) +
-      " 门原子课程为基础积木，覆盖从短期集训到高校学分课的完整学习路径。</p></div>" +
+      "<p>从原子课程到学分课与教材，支持组课、排课和实验教学。以" + (atomicCount ? " " + esc(atomicCount) + " 门" : "") +
+      "原子课程为基础积木，覆盖从短期集训到高校学分课的完整学习路径。</p></div>" +
       '<div class="teaching-grid">' + tileHtml + "</div>" +
       '<div class="section-foot-link"><a href="#teach">前往教学专区 ' + icon("chevron", 14) + "</a></div></section>" +
       '<section class="ov-section" id="overviewMapSection" aria-labelledby="mapTitle">' +
-      sectionHead("基于 CANN 组织的可教学知识地图", "三级难度梯度，从入门到精通：初级 → 中级 → 高级") +
+      sectionHead("mapTitle", "基于 CANN 组织的可教学知识地图", "三级难度梯度，从入门到精通：初级 → 中级 → 高级") +
       '<div class="knowledge-wrap"><div class="km-grid">' +
       '<div class="km-head"></div><div class="km-head">初级</div><div class="km-head">中级</div><div class="km-head">高级</div>' +
       kmRows + "</div>" +
@@ -381,15 +373,15 @@
       '<div class="related-grid">' +
       '<a class="related-card research" href="#materials">' +
       "<h3>资料案例</h3><p>" + esc(D.sections.materialsIntro) + "</p>" +
-      '<span class="related-link">查看详情 ' + icon("arrow", 14) + "</span></a>" +
+      '<span class="related-link">查看详情</span></a>' +
       '<a class="related-card contribute" href="#contribute">' +
       "<h3>参与贡献</h3><p>欢迎贡献教程、文档与案例，共建开放共享的 CANN 开发者生态。</p>" +
-      '<span class="related-link">查看详情 ' + icon("arrow", 14) + "</span></a>" +
+      '<span class="related-link">查看详情</span></a>' +
       '<a class="related-card skill" href="' + esc(safeUrl(pathSkill)) + '" download>' +
       "<h3>下载路径 Skill</h3>" +
       '<span class="related-meta">ZIP · 3.0MB</span>' +
       "<p>输入学习方向，生成分阶段 CANN 学习路径图 · 含 Skill 指令、目录抓取脚本与配套资源</p>" +
-      '<span class="related-link">查看详情 ' + icon("arrow", 14) + "</span></a>" +
+      '<span class="related-link">查看详情</span></a>' +
       "</div></section>" +
       '</div></section>'
     );
@@ -399,21 +391,46 @@
   /* Self study                                                          */
   /* ------------------------------------------------------------------ */
 
+  // Use published lesson times first. Shared totals are only a pacing estimate.
+  function durationMinutes(value) {
+    const match = String(value || "").match(/(\d+(?:\.\d+)?)(?:\s*[-–~～]\s*(\d+(?:\.\d+)?))?\s*(小时|h\b|分钟|min\b)/i);
+    if (!match) return 0;
+    const minutes = /小时|h/i.test(match[3]) ? 60 : 1;
+    return (Number(match[1]) + Number(match[2] || match[1])) * minutes / 2;
+  }
+
+  function timeLabel(text, hint) {
+    if (!text) return "";
+    return '<span class="course-time"' + (hint ? ' title="' + esc(hint) + '"' : "") + ">" +
+      icon("clock", 14) + esc(text) + "</span>";
+  }
+
+  function lessonTime(course, total, count, source) {
+    if (course.duration) return timeLabel(formatDuration(course.duration));
+    const minutes = durationMinutes(course.title);
+    if (minutes) return timeLabel(minutes + " 分钟");
+    if (!total || !count) return "";
+    const average = Math.max(1, Math.round(total / count));
+    const text = average % 60 ? average + " 分钟" : average / 60 + " 小时";
+    return timeLabel("约 " + text, "按" + source + "平均估算，实际用时因人而异");
+  }
+
   function renderLearnView() {
     const first = D.firstCourse || {};
     const track = findTrack(state.learnTrack);
     if (track && state.learnTrack !== track.id) state.learnTrack = track.id;
     const lessonIcons = ["book", "cpu", "layers", "terminal", "spark"];
     const firstLessons = first.lessons || [];
+    const firstMinutes = durationMinutes(first.duration);
     const lessonHtml = firstLessons.map(function (lesson, i) {
       const url = lesson.online || lesson.path;
       return (
         '<li class="first-course-item">' +
         '<span class="first-course-icon">' + icon(lessonIcons[i % lessonIcons.length] || "book", 20) + "</span>" +
-        '<span class="first-course-copy">' +
-        '<a href="' + esc(safeUrl(url)) + '"' + extAttrs(url) + ">" + esc(lesson.title) + "</a>" +
-        "<small>" + esc(lesson.desc || "") + "</small></span>" +
-        '<span class="course-go">' + icon("chevron", 16) + "</span></li>"
+        '<div class="first-course-copy">' +
+        linkHtml(url, esc(lesson.title)) +
+        lessonTime(lesson, firstMinutes, firstLessons.length, "第一课总时长") +
+        "<small>" + esc(lesson.desc || "") + "</small></div></li>"
       );
     }).join("");
 
@@ -427,26 +444,30 @@
     }).join("");
 
     const stages = (track && track.stages) || [];
-    const stageHtml = stages.length ? stages.map(function (stage, index) {
+    const trackMinutes = Math.max(0, durationMinutes(track && track.duration) - firstMinutes);
+    const trackCount = stages.reduce(function (n, stage) { return n + (stage.courses || []).length; }, 0);
+    const stageHtml = stages.length ? stages.map(function (stage) {
       const courses = stage.courses || [];
       const firstCourse = courses[0] || {};
       const startUrl = firstCourse.online || firstCourse.path || track.readme || D.meta.source.readme;
       const desc = stage.goal || "按课程顺序完成本阶段学习与实践。";
-      const visibleCourses = courses.slice(0, 4);
-      const lessons = visibleCourses.map(function (course) {
-        const title = esc(course.title || "");
-        const body = course.path
-          ? '<a href="' + esc(safeUrl(course.path)) + '"' + extAttrs(course.path) + ">" + title + "</a>"
-          : "<span>" + title + "</span>";
-        return '<li><span class="lesson-bullet"></span>' + body + "</li>";
+      const stageMinutes = durationMinutes(stage.duration);
+      const lessons = courses.map(function (course) {
+        const title = esc(course.title);
+        const url = course.path || course.online;
+        const body = url ? linkHtml(url, title) : "<span>" + title + "</span>";
+        const time = stageMinutes
+          ? lessonTime(course, stageMinutes, courses.length, "阶段时长")
+          : lessonTime(course, trackMinutes, trackCount, "主线扣除公共基础后的时长");
+        return "<li>" + body + time + "</li>";
       }).join("");
       return (
         '<article class="stage-card">' +
         '<div class="stage-head"><h3>' + esc(stage.title) + "</h3>" + levelBadge(stage.level) + "</div>" +
         '<p class="stage-meta"><span>难度：' + diamondRating(stage.level) + "</span>" +
-        "<span>预计时长<b>" + esc(stage.duration || "按阶段学习") + "</b></span>" +
-        "<span>课程数<b>" + courses.length + " 节</b></span></p>" +
-        '<p class="stage-desc' + (desc ? "" : " is-empty") + '">' + esc(desc || "按阶段循序学习。") + "</p>" +
+        (stageMinutes ? "<span>预计时长：<b>" + esc(formatDuration(stage.duration)) + "</b></span>" : "") +
+        "<span>课程数：<b>" + courses.length + " 节</b></span></p>" +
+        '<p class="stage-desc">' + esc(desc) + "</p>" +
         '<div class="stage-actions">' +
         '<a class="btn" href="' + esc(safeUrl(startUrl)) + '"' + extAttrs(startUrl) + ">开始学习</a></div>" +
         '<ul class="stage-lessons">' + lessons + "</ul></article>"
@@ -465,16 +486,14 @@
       '<div class="container learn-main">' +
       '<article class="learn-hero-card">' +
       '<div class="learn-hero-main">' +
-      '<h2 class="feature-title" id="learnTitle">' + esc(first.title || "CANN 基础（第一课）") + "</h2>" +
+      '<h2 class="feature-title">' + esc(first.title || "CANN 基础（第一课）") + "</h2>" +
       '<p class="feature-meta"><span>难度：' + diamondRating(first.level) + '<b>' + esc(first.level || "入门级") + "</b></span>" +
-      "<span>预计时长：<b>" + esc(first.duration || "约 2 小时") + "</b></span>" +
+      (first.duration ? "<span>预计时长：<b>" + esc(first.duration) + "</b></span>" : "") +
       "<span>课程数：<b>" + (first.count || firstLessons.length) + " 节课</b></span></p>" +
       '<p class="feature-desc">' + esc(first.desc || "") + "</p>" +
       '<div class="feature-actions">' +
       '<a class="btn" href="' + esc(safeUrl(first.online || first.path)) + '"' + extAttrs(first.online || first.path) + ">开始学习</a></div></div>" +
-      '<div class="course-list-panel"><h3>课程列表</h3><ol class="first-course-list">' + lessonHtml + "</ol>" +
-      '<button class="first-course-more" type="button" data-action="open-first">查看完整课程目录 ' + icon("arrow", 13) + "</button></div>" +
-      "</article>" +
+      '<div class="course-list-panel"><h3>课程列表</h3><ol class="first-course-list">' + lessonHtml + "</ol></div></article>" +
       '<div class="track-switch-wrap">' +
       '<div class="switcher" role="tablist" aria-label="选择技术主线">' + tabs + "</div>" +
       trackNote +
@@ -488,53 +507,54 @@
   /* ------------------------------------------------------------------ */
 
   function renderPlanCard(plan) {
-    const outline = plan.outline
-      ? '<a class="plan-link" href="' + esc(safeUrl(plan.outline)) + '"' + extAttrs(plan.outline) + ">查看详细大纲 " + icon("arrow-up-right", 12) + "</a>"
-      : "";
+    const allocation = esc(plan.allocation).replace(
+      /(\d+(?:\.\d+)?(?:\s*[~～–-]\s*\d+(?:\.\d+)?)?)\s*(h\b|小时)/gi,
+      '<span class="plan-hours"><b>$1</b>$2</span>'
+    );
     function fact(label, value, cls) {
       if (!value) return "";
       return '<div class="plan-fact"><span class="fact-label ' + cls + '">' + label + "</span><span>" + esc(value) + "</span></div>";
     }
     return (
       '<article class="plan-card">' +
-      '<div class="plan-top"><h4>' + esc(plan.name) + "</h4><span>" + esc(formatDuration(plan.duration)) + "</span></div>" +
-      '<p class="plan-allocation">' + esc(plan.allocation || "") + "</p>" +
+      '<div class="plan-top"><h4>' + (plan.outline ? linkHtml(plan.outline, esc(plan.name)) : esc(plan.name)) +
+      "</h4>" + timeLabel(formatDuration(plan.duration)) + "</div>" +
+      '<p class="plan-allocation">' + allocation + "</p>" +
       '<p class="plan-mainline">' + esc(plan.mainline || "") + "</p>" +
       '<div class="plan-facts">' +
       fact("目标学员", plan.audience, "blue") +
       fact("前置要求", plan.prerequisites, "purple") +
       fact("结业标准", plan.outcome, "amber") +
-      "</div>" + outline + "</article>"
+      "</div></article>"
+    );
+  }
+
+  function renderTopicCard(topic) {
+    const ready = topic.ready || /已就绪/.test(topic.status || "");
+    const detail = (topic.status || "").replace(/^(?:大纲)?(?:已就绪|待规划)(?:——|（(.*)）$)?/, "$1");
+    const title = topic.link ? linkHtml(topic.link, esc(topic.title)) : esc(topic.title);
+    return (
+      '<article class="topic-card"><h4>' + title + "</h4>" +
+      (detail ? "<p>" + esc(detail) + "</p>" : "") +
+      '<span class="topic-status pill ' + (ready ? "pill-green" : "pill-grey") + '">' +
+      (ready ? "大纲已就绪" : "大纲待规划") + "</span></article>"
     );
   }
 
   function renderTeachTabContent(tab) {
     const T = D.teaching || {};
-    if (tab === "bootcamp") {
-      const plans = T.general || [];
-      return (
-        '<div class="training-wrap">' +
-        '<section class="training-block">' +
-        '<div class="training-label tone-blue"><h3>通识培训</h3><p>全链路认知 + 算子开发入门，按学习周期分档。</p></div>' +
-        '<div class="training-body" style="--plan-count:' + Math.max(1, plans.length) + '">' +
-        plans.map(renderPlanCard).join("") + "</div></section>" +
-        '<button class="training-topic-note" type="button" data-action="set-teach-tab" data-tab="topics" style="text-align:left;border:0">' +
-        "专题类培训 · " + (T.topics || []).length + " 个专业方向，从模型部署与优化到 Ascend C 算子开发，选择专题查看大纲 →</button>" +
-        "</div>"
-      );
-    }
-    if (tab === "topics") {
-      const topics = T.topics || [];
-      return '<div class="topic-grid">' + topics.map(function (topic) {
-        const ready = topic.ready || /已就绪/.test(topic.status || "");
-        return (
-          '<article class="topic-card"><h3>' + esc(topic.title) + "</h3>" +
-          '<p>' + esc(topic.status) + "</p>" +
-          '<span class="topic-status pill ' + (ready ? "pill-green" : "pill-grey") + '">' + (ready ? "大纲已就绪" : "待规划") + "</span>" +
-          (topic.link ? '<a class="topic-link" href="' + esc(safeUrl(topic.link)) + '"' + extAttrs(topic.link) + ">查看专题大纲 " + icon("arrow-up-right", 12) + "</a>" : "") +
-          "</article>"
-        );
-      }).join("") + "</div>";
+    if (tab === "bootcamp" || tab === "topics") {
+      const general = tab === "bootcamp" && T.general && T.general.length
+        ? '<section class="training-block">' +
+          '<div class="training-label tone-blue"><h3>通识培训</h3></div>' +
+          '<div class="training-body">' + T.general.map(renderPlanCard).join("") + "</div></section>"
+        : "";
+      const topics = T.topics && T.topics.length
+        ? '<section class="training-block">' +
+          '<div class="training-label tone-warm"><h3>专题类培训</h3></div>' +
+          '<div class="training-body topic-grid">' + T.topics.map(renderTopicCard).join("") + "</div></section>"
+        : "";
+      return '<div class="training-wrap">' + general + topics + "</div>";
     }
     if (tab === "traditional") {
       const courses = T.traditional || [];
@@ -579,7 +599,6 @@
       );
     }).join("");
     const collab = T.collaboration || [];
-    const atomic = T.atomic || { total: 135, levels: [] };
     const collabCards = collab.map(function (c, i) {
       return (
         '<article class="collab-card">' +
@@ -587,10 +606,6 @@
         '<p class="collab-school">' + esc(c.school) + "</p>" +
         "</article>"
       );
-    }).join("");
-
-    const atomicFacts = (atomic.levels || []).map(function (lv) {
-      return '<span class="atomic-fact"><b>' + esc(lv.total) + "</b>" + esc(lv.name) + "</span>";
     }).join("");
 
     return (
@@ -608,10 +623,6 @@
           "<h3>共建课程接入指南 · 提交新课</h3><p class=\"collab-school\">SIG 评审</p></a>"
         : "") +
       "</div></section>" +
-      '<div class="atomic-strip"><p><strong>原子课程 · 灵活组合的教学积木</strong>' +
-      "按技术栈四层 × 难度三级组织，每门课 45–90 分钟，可作为启航营、传统课堂、学分课与教材的共同内容来源。</p>" +
-      '<div class="atomic-facts">' + atomicFacts + "</div></div>" +
-      '<div class="section-foot-link"><a href="' + esc(safeUrl(T.links && T.links.atomic)) + '"' + extAttrs(T.links && T.links.atomic) + ">查看原子课程总纲 " + icon("arrow-up-right", 14) + "</a></div>" +
       "</div></section>"
     );
   }
@@ -626,7 +637,6 @@
       return (
         '<a class="material-card" href="' + esc(safeUrl(item.path)) + '"' + extAttrs(item.path) + ">" +
         "<h3>" + esc(item.title) + "</h3><p>" + esc(item.desc) + "</p>" +
-        '<p class="material-author">' + esc(item.author || "") + "</p>" +
         '<div class="material-meta">' + tagPills(item.tags) + "</div></a>"
       );
     }).join("");
@@ -634,8 +644,7 @@
       '<div class="material-card research-cta">' +
       "<h3>科研案例持续征集中</h3>" +
       "<p>高校教师与科研团队的真实 CANN 实践，正在这里被更多人看到。欢迎投稿你的案例、模型与实验记录。</p>" +
-      '<a class="related-link" href="' + esc(sourceLink("contrib/blogs/research_cases/README.md")) + '" target="_blank" rel="noopener noreferrer">查看投稿指南 ' +
-      icon("arrow-up-right", 13) + "</a></div>"
+      "</div>"
     );
     return '<div class="material-grid">' + (cards || "") + cta + "</div>";
   }
@@ -724,11 +733,6 @@
       '<a class="contribute-resource ask" href="' + esc(safeUrl(bug.url)) + '"' + extAttrs(bug.url) + ">" +
       "<h3>提问 / 反馈 Bug</h3><p>在 GitCode Issues 提交问题、反馈缺陷，与社区一起把课程和工具打磨得更好。</p>" +
       '<span class="resource-link">前往 Issues ' + icon("arrow", 14) + "</span></a>" +
-      "</div>" +
-      '<div class="contribute-bottom-note"><span>开始之前：</span>' +
-      linkHtml(C.guide || D.links.guide, "阅读贡献指南 ↗", "link-blue") +
-      "<span>·</span>" + linkHtml(C.community || D.links.community, "了解行为准则与 CLA ↗", "link-blue") +
-      "<span>·</span>" + linkHtml(D.teaching.links.guide, "查看课程接入指南 ↗", "link-blue") +
       "</div></section></div></section>"
     );
   }
@@ -913,7 +917,7 @@
     const lessons = first.lessons || [];
     const body =
       '<div class="modal-meta"><span>难度<b>' + esc(first.level || "入门级") + "</b></span>" +
-      "<span>预计时长<b>" + esc(first.duration || "约 2 小时") + "</b></span>" +
+      (first.duration ? "<span>预计时长<b>" + esc(first.duration) + "</b></span>" : "") +
       "<span>课程数<b>" + lessons.length + " 节课</b></span></div>" +
       '<p class="modal-lead">' + esc(first.desc || "") + "</p>" +
       '<span class="modal-section-label">课程目录</span>' +
@@ -1265,10 +1269,6 @@
       case "open-news-all":
         openAllNewsModal(el);
         break;
-      case "open-first":
-        closeSearch();
-        openFirstModal(el);
-        break;
       case "open-prereqs":
         openPrereqModal(el);
         break;
@@ -1367,7 +1367,7 @@
         // Click inside a panel should never be treated as a click on its backdrop.
       } else {
         if (action === "close-modal" || action === "close-search" || action === "open-search" ||
-            action === "open-support" || action === "open-first" || action === "open-prereqs" ||
+            action === "open-support" || action === "open-prereqs" ||
             action === "open-news" || action === "open-news-all" || action === "open-stage" ||
             action === "open-atomic" || action === "open-km" || action === "activate-search" ||
             action === "fill-search" || action === "toggle-mobile-nav" || action === "scroll-map" ||

@@ -234,6 +234,16 @@ def dedupe(items: list[dict], keys: tuple[str, ...]) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 
+def lesson_duration(header: list[str], row: list[str]) -> dict[str, str]:
+    """Keep an explicit per-lesson time if the source table supplies one."""
+    for index, label in enumerate(header):
+        if "时长" in clean_inline(label):
+            value = clean_inline(cell(row, index))
+            if re.search(r"\d", value):
+                return {"duration": value}
+    return {}
+
+
 def parse_quick_links(section: list[str]) -> list[dict[str, Any]]:
     for header, rows in tables_in(section):
         if any("课程" in h for h in header) and any("运行" in h for h in header):
@@ -263,6 +273,7 @@ def parse_quick_links(section: list[str]) -> list[dict[str, Any]]:
                     {
                         "title": clean_inline(title_link[0]),
                         "desc": desc[:160],
+                        **lesson_duration(header, row),
                         "path": title_link[1],
                         "online": run_link[1] if run_link else "",
                     }
@@ -342,6 +353,7 @@ def parse_courses_from_rows(
             {
                 "title": title_plain,
                 "desc": desc[:220],
+                **lesson_duration(header, row),
                 "path": title_link[1] if title_link else "",
                 "online": run_link[1] if run_link else "",
             }
@@ -619,6 +631,11 @@ def parse_first_course(
 ) -> dict[str, Any]:
     section = section_between(readme, '<a id="cann-basics"></a>', '<a id="mainline-training"></a>')
     rows = parse_quick_links(section)
+    total = re.search(r"约\s*(\d+(?:\.\d+)?)\s*(小时|分钟|h\b)", "\n".join(section), re.I)
+    duration = ""
+    if total:
+        unit = "小时" if total[2].lower() == "h" else total[2]
+        duration = f"约 {total[1]} {unit}"
     course_readme = source / "quick_start" / "cann_basics" / "README.md"
     desc = ""
     if course_readme.exists():
@@ -638,7 +655,7 @@ def parse_first_course(
         "subtitle": "CANN 基础与环境",
         "desc": desc or "CANN 生态的入门通识课，面向零基础初学者，理解 AI、NPU 与 CANN 的关系，并在浏览器中跑通第一个 NPU 实践。",
         "level": "入门级",
-        "duration": "约 2 小时",
+        "duration": duration,
         "count": len(rows),
         "path": resolve_url("quick_start/cann_basics/", repo, branch),
         "online": rows[0].get("online", "") if rows else "",
