@@ -1029,7 +1029,7 @@
       '<div class="support-grid">' + links.filter(function (x) { return x[2]; }).map(function (x) {
         return '<a class="support-link" href="' + esc(safeUrl(x[2])) + '"' + extAttrs(x[2]) + "><strong>" + esc(x[0]) + "</strong><span>" + esc(x[1]) + "</span></a>";
       }).join("") + "</div>" +
-      '<p class="modal-lead" style="margin-top:20px;font-size:13px;line-height:22px;color:#777">本页内容会在 GitHub Actions 中自动读取 GitCode 的 cann/cann-learning-hub 仓库并重新生成，页面显示的提交号与同步时间可帮助你确认数据版本。</p>';
+      '<p class="modal-lead">本页内容会在 GitHub Actions 中自动读取 GitCode 的 cann/cann-learning-hub 仓库并重新生成，页面显示的提交号与同步时间可帮助你确认数据版本。</p>';
     openModal(modalShell("SUPPORT", "支持与帮助", body, '<a class="footer-action" href="' + esc(safeUrl(D.meta.source.readme)) + '" target="_blank" rel="noopener noreferrer">打开源仓库 README ' + icon("arrow-up-right", 13) + "</a>"), trigger);
   }
 

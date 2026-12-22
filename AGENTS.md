@@ -10725,3 +10725,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户询问字体层级是否一致。H 级依据为桌面 Chrome 对 [Learning Hub 总览](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=474fab1c#overview) 和 [CANN 组织首页](https://gitcode.com/cann) 的实际计算样式。对比总览「启航营」和组织页「开发与成长」里的 CANN-Learning-hub 卡片。按主标题、简介、板块标题、卡片标题、卡片正文、标签排序，1440px 宽时总览字号为 28.8 / 14 / 18 / 16 / 12 / 11px，组织页为 18 / 14 / 16 / 14 / 12 / 12px。两页三级标题字重均为 700 / 700 / 600。
 - 1919px 到 1920px 时组织页字号切换为 24 / 16 / 20 / 16 / 14 / 12px，总览在这两种宽度均为 30 / 14 / 18 / 16 / 12 / 11px。实测仅适用于所列元素和视口，未确认新的改版方案。仅更新交接并检查差异，正式页面、顺序、深链和 API / Host / Application 分层不变。第一课修复 474fab1c 的 Pages 任务 50966662041 已成功，正式站 18 种宽度核验通过。
+
+### 2026-12-22（Learning Hub 采用 GitCode CANN 首页的两档字号）
+
+- 用户选定按 [CANN 组织首页](https://gitcode.com/cann) 的两档响应式字体改造当前五个 Tab，替代此前的连续缩放标题及零散字号。H 级依据为上条桌面 Chrome 对比和本轮实测。视口宽度低于 1920 CSS px 时，主标题 / 简介 / 板块标题 / 卡片标题 / 正文 / 标签依次为 18 / 14 / 16 / 14 / 12 / 12px，达到 1920px 时为 24 / 16 / 20 / 16 / 14 / 12px。标题字重 700 / 700 / 600，行高和其他细项见 `cann-learning-hub/README.md`。
+- `cann-learning-hub/css/hub.css` 统一设置字号、字重和行高，移除旧的组件及手机标题覆盖。总览标题、简介、按钮间距统一为 12px。对齐时间、标签和课程列表，保留无字背景、插图等比显示、竖纹、布局和搜索交互。手机搜索输入框保留 16px。搜索和弹窗复用同一套样式。`js/hub.js` 移除支持说明内联字号，`index.html` 更新样式版本 11 和脚本版本 8。未改数据、页面顺序、深链或 API / Host / Application 边界。
+- `node --check cann-learning-hub/js/hub.js`、差异检查和本地 Chrome 320–2560px 的 23 种宽度 × 14 个状态通过，含 1919px 与 1920px 双向切换、课程时间、首卡和竖纹检查。另核验搜索键盘及 12 种视口、支持弹窗与两种模拟触屏设备，未做手机真机测试。修复和交接一并提交至 `origin/main`（`Match Learning Hub typography to both CANN homepage viewport tiers`），发布和正式站复测见本轮 Git 及 Pages 回执。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=11#overview 。
