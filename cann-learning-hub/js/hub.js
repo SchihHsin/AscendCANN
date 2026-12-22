@@ -19,11 +19,11 @@
 
   const VIEWS = ["overview", "learn", "teach", "contribute", "materials"];
   const TEACH_TABS = [
-    ["bootcamp", "起航营通识类", "#5b6df5"],
-    ["topics", "起航营专题", "#1399b5"],
-    ["traditional", "CANN接入传统课程案例", "#6e59e7"],
-    ["brand-general", "CANN通识品牌课", "#b98127"],
-    ["brand-professional", "CANN专业品牌课", "#c15a7a"],
+    ["bootcamp", "起航营通识类"],
+    ["topics", "起航营专题"],
+    ["traditional", "CANN接入传统课程案例"],
+    ["brand-general", "CANN通识品牌课"],
+    ["brand-professional", "CANN专业品牌课"],
   ];
   const MATERIAL_TABS = [
     ["research", "科研案例"],
@@ -441,7 +441,7 @@
       const active = t.id === state.learnTrack;
       return (
         '<button type="button" role="tab" aria-selected="' + active + '" ' +
-        'class="' + (active ? "active" : "") + '" style="--track-color:' + esc(t.color) + '" ' +
+        'class="' + (active ? "active" : "") + '" ' +
         'data-action="set-track" data-track="' + esc(t.id) + '">' + esc(t.name) + "</button>"
       );
     }).join("");
@@ -597,7 +597,7 @@
       const active = entry[0] === state.teachTab;
       return (
         '<button type="button" role="tab" aria-selected="' + active + '" class="' + (active ? "active" : "") +
-        '" style="--track-color:' + entry[2] + '" data-action="set-teach-tab" data-tab="' + entry[0] + '">' +
+        '" data-action="set-teach-tab" data-tab="' + entry[0] + '">' +
         esc(entry[1]) + "</button>"
       );
     }).join("");

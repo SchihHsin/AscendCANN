@@ -10736,3 +10736,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户询问按钮大小是否一致。仅核对并记录，未调整页面。H 级依据为浏览器对 [Learning Hub](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=e0a75ecc#overview) 五个 Tab 与 [CANN 组织首页](https://gitcode.com/cann) 的计算样式和按钮边框尺寸，按 1440px / 1920px 两种视口对照。
 - Hub 页首两个按钮均高 38px，字号 14 / 16px。总览和自主学习的「开始学习」均高 34px，字号 12 / 14px，左右内边距 15px。GitCode 页首关注按钮高 36px，字号 14px。快速部署模型示例按钮高约 30.6 / 33.7px，字号 12 / 14px，左右内边距 16px。Hub 课程、教学和资料分类切换按钮均高 36px，GitCode 模型切换为 30 / 36px。对照按功能位置选取，不能推定两站使用同一组件。上次字体修改已随 e0a75ecc 上线，Pages 50990883797 和正式站回归通过。
+
+### 2026-12-22（Learning Hub 修复分类 Tab 悬浮残留色）
+
+- 用户截图指出选择「算子开发」时悬浮「大模型推理」仍呈青色。H 级依据为 99de7bb9、eda7826f、f1349b6b 的样式记录和浏览器实测。先前仅统一了选中态，未选中项悬浮时仍读各主线颜色，推理为 #088CB9。参照 [CANN 首页](https://gitcode.com/cann) 中模型部署和模型训练的悬浮效果，三组分类 Tab 均用 80% 黑色文字、500 字重及浅灰渐变，只在支持悬浮的设备上作用于未选中项。保留已选中项的彩色渐变和白字。
+- 修改 `cann-learning-hub/css/hub.css`、`js/hub.js` 和 `index.html`（样式 12、脚本 9）。清理自主学习、教学专区和资料案例 Tab 的旧配色注入。保留总览场景卡和搜索路线的独立配色。未改变按钮尺寸、两档字号、主导航、深链、数据或 API / Host / Application 边界。
+- `node --check cann-learning-hub/js/hub.js`、差异检查和 Chrome 390 / 860 / 1359 / 1440 / 1919 / 1920px 的 12 个 Tab 悬浮、移出、点击和键盘切换检查通过，另用 Pixel 7 模拟触屏切换。与交接一并推送至 `origin/main`（`Unify Learning Hub tab hover colors and preserve the selected gradient`）。正式入口 https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=12#learn/operator ，上线和复测见本轮发布回执。

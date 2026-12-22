@@ -610,7 +610,13 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   font: var(--subtitle);
   transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
-.switcher button:hover { color: var(--track-color, var(--blue)); background: rgba(255, 255, 255, 0.7); }
+@media (hover: hover) {
+  .switcher button:not(.active):hover {
+    color: rgb(0 0 0 / 80%);
+    background: linear-gradient(128deg, rgb(25 25 25 / 15%), rgb(25 25 25 / 12%) 99%);
+    font-weight: 500;
+  }
+}
 .switcher button.active { background: linear-gradient(90deg, #8ebdff 0%, #9a9fff 35%, #d2a9ff 60%, #e6adff 74%, #f2c7e0 86%, #fdf8b5 100%); color: #fff; font-weight: 600; box-shadow: 0 5px 16px rgba(128, 128, 255, 0.18); }
 .switcher button:focus-visible { outline-offset: 1px; }
 .track-note { display: flex; align-items: flex-start; justify-content: center; gap: 14px; margin: 14px auto 0; color: var(--text-2); font: var(--body-copy); text-align: center; }
@@ -722,7 +728,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 /* ------------------------------------------------------------------ */
 /* Materials view                                                      */
 /* ------------------------------------------------------------------ */
-.materials-tabs { width: min(360px, 100%); margin: 4px auto 28px; --track-color: #566bf4; }
+.materials-tabs { width: min(360px, 100%); margin: 4px auto 28px; }
 .material-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
 .blog-filter { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter-chip {
