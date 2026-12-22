@@ -10788,3 +10788,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户补充本地访谈总目录，要求整体看开发者体验设计的启发，并明确暂不看 Agent 方案访谈。按最后范围只分析 AI Coding 6 份、南大现场 22 份、训练推理 27 份，共 55 份文件。六份方案材料不参与检索、归纳或引用。文件数不是人数或场次数，南大两组录音存在重合，训练推理有同场多版本、分段、续访、团队交流与预沟通。原稿、摘录及本地讨论材料不纳入 Git。
 - 仅讨论，不改原有报告、页序、API / Host / Application 分层。设计解读为前述分工研究补入「问题如何被发现和共同界定、尝试的成本与可逆性、判断依据如何独立核对和传递、个人与团队如何获得能力」。这些是基于自述提出的研究方向，无总体普及率或实测收益结论。具体故事与时间定位只在本地讨论材料保留。
 - 本地使用 Python ZipFile、ElementTree、文本重叠检查与发言时间核对。前两次交接 e946d611、941d27f9 的 Pages 任务 51007870859、51008094557 均成功。本轮只更新交接，经 git diff --cached --check 后提交推送 origin/main（Note research scope and developer experience discussion），结果见本轮 Git 回执，不手动发布 Cloudflare。
+
+### 2026-12-22（将三组研究启发合入《AI 时代的开发范式演变与开发者体验设计》）
+
+- 用户认可跨场景研究启发并要求加入。新增独立合并报告 `reports/ai-development-paradigms.md` 及自包含阅读版 `reports/ai-development-paradigms.html`，四部分、24 节，稳定锚点 #p01–#p24。#p02 开发者正在怎样工作，#p06 人机协作，#p13 体验矛盾，#p19 设计视角变化，#p20–#p23 依次讨论探索、认知与判断、自主与掌控、成长与协作。#p24 回到两张加速卡等待不一致的案例。本地同名合并提纲由 20 页调整为 24 页，旧提纲已单独保留。两份原报告、原始资料、API / Host / Application 分层均未更改。
+- 依据为前述三组材料共 55 份文件、原报告及其脱敏日志统计。排除 Agent 方案访谈。访谈按自述、预沟通和去重后的场景使用，设计命题为待验证推论。新增正式正文仅含匿名转述与来源代号，具名时间索引和逐字稿仅存本地。以两卡等待引入发现问题、动态分工、开发者自造工具、独立复核、试错代价、探索收敛与经验传递，保留比赛压力等解释，不以单一入口、产品改进或净效率收益为结论。
+- Python 核对公开版 31 个原报告引用及本地 56 个证据链接、24 节对应关系和隐私，内联 JS 经 node --check。本地 Chrome 在 320、390、768、1024、1440px 下验证目录、锚点、刷新、材料展开、表格和横向溢出。仅三项任务文件经 git diff --cached --check 后提交推送 origin/main（Merge three developer studies into a research report on AI and developer experience）。上轮交接 6402fd15 的 Pages 51010349984 已成功。本轮推送、GitHub Pages 和正式链接核验见本轮回执，未运行 Cloudflare 发布。
