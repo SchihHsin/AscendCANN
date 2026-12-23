@@ -167,6 +167,21 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   --hero-art: url("../assets/hub/hero-grid.webp");
   --hero-top: -520px;
 }
+/* At 2× the first grid row starts 10px above the hero. Continue its
+   40px pitch behind the nav without moving the gradient or the lower rows. */
+.view-teach::after, .view-materials::after {
+  --grid-line: rgb(255 255 255 / 60%);
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--nav-h)) 0 auto;
+  height: calc(var(--nav-h) - 10px);
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--grid-line), transparent 1px 39px, var(--grid-line)) center top / 40px 40px,
+    linear-gradient(0deg, var(--grid-line) 1px, transparent 1px) center bottom -1px / 40px 40px;
+  mask: linear-gradient(90deg, transparent, #000 18% 82%, transparent) center / 1360px 100% no-repeat;
+}
 .view-learn, .view-contribute {
   --hero-art: url("../assets/hub/hero-pastel.webp");
   --hero-top: -450px;
