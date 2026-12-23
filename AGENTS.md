@@ -11145,3 +11145,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - Docs 首次输入后由 Worker 读取 VitePress 全文索引（2,701 页、18,675 条章节记录）。按页展示最匹配章节，可通过「通信库」等栏目别名找到栏目和有效文档。search-excerpts.py 在本地预览和 Pages 部署时从预构建文档提取页面摘要，结果保留原文锚点。
 - Learning Hub 与 Ascend C 共用 cann-learning-hub/assets/navigation/search.js、search.css。独立发布的 Docs 在 .vitepress/dist-static/navigation/ 保留相同副本，后续改公共交互时两仓一起更新并用 cmp 核对。三站分别检索，Learning Hub 保留学习路线、课程和资料，Ascend C 使用目录、入口说明与 Agent 能力。仅在打开结果后将最近 5 条检索词按站保存在本机，可清空。
 - 已在 Chrome 本地验证快捷键、结果高亮与分批显示、正文命中、章节和栏目跳转、学习路线及课时定位、Agent 能力详情、暗色和窄屏。模拟增加至 9–12 个栏目及 28 个长标题，检查首页与正文栏目位置、「更多」、手机菜单和芯片选择。
+- 补测浏览器中文输入法发现，Chrome 选词的最后一次 input 仍可能处于组字状态，已在两个仓库通过 compositionend 主动刷新。Chrome 输入法模拟验证三站选词后能直接检索，另核对历史隔离、索引加载失败重试和收起侧栏后检索。
