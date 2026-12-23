@@ -10852,3 +10852,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户核对卡片、渐变、背景、装饰配图及其他设计规则是否写明使用场景。原版已记录排版、控件与素材实现，缺少跨页面的判断依据。用户对抽象选项表示没看懂，未选择新视觉方向。本轮仅补充个人 Skill 文档和现有页面实图，未改网页、附带 CSS 或交互。
 - 用户级 `~/.codex/skills/cann-gitcode-skill/SKILL.md` 增加按阅读、比较、分类、入口与主任务选样式的说明。`references/visual-choices.md` 和 `references/examples/` 按白底、浅色分类、分组面板、三种页头纹理、立体物件、界面预览与协作人物提供 9 张实图。另说明渐变用途、图标和标签、视觉主次、对齐与密度、边框与阴影、触控与窄屏取舍。H 级依据为 97480b10 样式及五个页面的 Chrome 实测。1512px 截图取样只作近似色，1540px 实图只作参照。由实例归纳的场景建议不代表用户逐项确认或 GitCode 官方标准。
 - `quick_validate.py`、9 张 JPEG 解码及 Markdown 链接检查、渐变色标与 SVG 参数对照、`git diff --check` 通过。上轮 Pages 51224707021 成功。本轮只推送交接记录 `Document visual selection guidance for the personal CANN skill` 至 `origin/main`，回执见 Git 和 Pages。无页面顺序、深链、数据或 API / Host / Application 分层改动。
+
+### 2026-12-23（CANN GitCode 设计 Skill 与图像生成能力核对）
+
+- 用户询问能否按 `$cann-gitcode-skill` 生成背景图或装饰图。当前会话可由 Codex 读取视觉规则、按明确的出图任务调用内置 `image_gen`。现有 Skill 没有要求设计页面时自动补图，单独的插画任务也不保证自动选中这套网页规范。H 级依据为实际工具清单、`imagegen/SKILL.md`、个人设计 Skill 的入口、视觉细则和 UI 配置。
+- 本轮仅解答使用方式，未发起生图，未修改 Skill、正式页、页面顺序或 API / Host / Application 分层。前轮 Pages 51225823951 已成功。交接单独通过 `git diff --cached --check` 后，以 `Record how CANN visual guidance works with image generation` 推送至 `origin/main`。无待发布的图像或网页改动。
