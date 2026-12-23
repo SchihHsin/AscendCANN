@@ -11182,3 +11182,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户确认由四张时序图分别带出案例。P02 全篇架构、P06 四范式总览。P07、11、15、19 各用一张多参与者时序图开篇，紧跟三页展开。P23 对照四次交接，归纳建立共同理解、组织执行和管理成果，再展开个人工作流与经验差异。新增观点优先局部补页，保留主线。
 - P30 回看全篇架构。P31–39 讲 Agent 体验，P40–48 讲昇腾计算与 CANN 生态体验，P49–50 共同检验开发者能力。仅更新本地 Markdown 提纲与 50 页配图包，已校验新旧页码、原声、图件和链接。样张和正式报告未改，仓库只记匿名摘要。
+
+### 2026-12-23（Docs 正文提示采用方案 A）
+
+- 用户已选 A。ascend-doc 正式提交 4d266e0b，同步 .vitepress/theme/ascend-theme.css 与 .vitepress/dist-static/ascend-theme.css。正文短提示与正式提示共用 12px 圆角、4px 色条、5% 同色底及 8px 相邻间距。灯泡短提示省略自动添加的标题，正式说明保留信息图标和标题，原有小标题、风险文字和普通引用保留。正文 14/22px，图标与文字分列。
+- 《Ascend C概述与学习路径》短提示里的选择指南原先指向站内缺失文档，正式站返回 404。由 .vitepress/dist-static/ascend-sidebar-search.js 将此处链接指向已核验的 https://asc.gitcode.com/asc_how_to_choose_api.html ，原文案不变。
+- Chrome 核验 1360、1920、390px，Firefox 核验 1360px。已测试灯泡链接跳转及返回、型号列表、带标题的绿色提示、橙色注意、含代码的说明、普通引用与首页。正式页面位于 /ascend-doc/guide/入门教程/Ascend-C概述与学习路径.html?v=4d266e0b#ascend-c简介 。
