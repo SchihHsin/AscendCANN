@@ -19,8 +19,8 @@
 
   const VIEWS = ["overview", "learn", "teach", "contribute", "materials"];
   const TEACH_TABS = [
-    ["bootcamp", "起航营通识类"],
-    ["topics", "起航营专题"],
+    ["bootcamp", "启航营通识类"],
+    ["topics", "启航营专题"],
     ["traditional", "CANN接入传统课程案例"],
     ["brand-general", "CANN通识品牌课"],
     ["brand-professional", "CANN专业品牌课"],
@@ -552,7 +552,7 @@
           '<div class="training-label tone-blue"><h3>通识培训</h3></div>' +
           '<div class="training-body">' + T.general.map(renderPlanCard).join("") + "</div></section>"
         : "";
-      const topics = T.topics && T.topics.length
+      const topics = tab === "topics" && T.topics && T.topics.length
         ? '<section class="training-block">' +
           '<div class="training-label tone-warm"><h3>专题类培训</h3></div>' +
           '<div class="training-body topic-grid">' + T.topics.map(renderTopicCard).join("") + "</div></section>"
@@ -1099,7 +1099,7 @@
     items.forEach(function (item) {
       const tab = TEACH_TABS.find(function (entry) { return entry[0] === item.tab; });
       const category = categories[item.type] || (tab && tab[1]) || "";
-      const alias = category.includes("起航营") ? category.replace("起航营", "启航营") : "";
+      const alias = category.includes("启航营") ? category.replace("启航营", "起航营") : "";
       item.hay = [item.hay, item.title, item.type, category, alias].join(" ").toLowerCase();
     });
     return items;

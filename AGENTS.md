@@ -10857,3 +10857,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户询问能否按 `$cann-gitcode-skill` 生成背景图或装饰图。当前会话可由 Codex 读取视觉规则、按明确的出图任务调用内置 `image_gen`。现有 Skill 没有要求设计页面时自动补图，单独的插画任务也不保证自动选中这套网页规范。H 级依据为实际工具清单、`imagegen/SKILL.md`、个人设计 Skill 的入口、视觉细则和 UI 配置。
 - 本轮仅解答使用方式，未发起生图，未修改 Skill、正式页、页面顺序或 API / Host / Application 分层。前轮 Pages 51225823951 已成功。交接单独通过 `git diff --cached --check` 后，以 `Record how CANN visual guidance works with image generation` 推送至 `origin/main`。无待发布的图像或网页改动。
+
+### 2026-12-23（教学专区更正启航营名称并分开通识和专题，个人 Skill 自动配图）
+
+- 用户要求先交付截图中的教学专区修改，再验证 Skill。H 级依据为截图、`cann-learning-hub/js/hub.js` 和同步数据。将两个页签改为「启航营通识类」「启航营专题」，仅专题页渲染专题培训，搜索兼容旧写法。通识四类营和六门专题课仍来自各自数据源。原有深链、共建区及其他分类不变。`index.html` 的脚本升至 v10，同步修订 `README.md`。未改 CSS、课程数据、页面顺序或 API / Host / Application 分层。
+- `node --check cann-learning-hub/js/hub.js`、`git diff --check` 和临时 Playwright 脚本 `node teach-check.cjs` 通过。390 / 1440 / 1920px 检查两个页签的名称、互斥内容、刷新、链接与共建课程，另查总览入口、搜索和其他三项。提交 `Separate general and topic courses under the corrected 启航营 tabs` 推送至 `origin/main`。上次 Pages 51226360314 已成功，本轮线上结果见发布回执。
+- 用户明确希望设计页面时自动判断哪里需要图、使用何种风格、并实际调用 imagegen。已更新个人 `~/.codex/skills/cann-gitcode-skill/SKILL.md`、`agents/openai.yaml` 与 `references/generate-assets.md`，默认选图、复用合适原图、自动生成缺失素材、接入及验收。局部文案修正、纯核对和用户限定不生图的任务除外。内置工具已返回下载物件试图，按要求等网页修复后继续核验实际效果，独立试图不得写入 Learning Hub。
