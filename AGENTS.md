@@ -11056,3 +11056,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户希望三个站共用统一导航规范，询问 1920px 是否也要减高，要求先讨论。实测 1920px 三站导航均高 64px，1360px 下 Docs 高 56px，Learning Hub、Ascend C 高 64px。两个宽度下，站名到菜单间距分别为 Docs 48px、其余两站 102px。
 - 本地 `cann-nav-three-sites.html` 对照三站首页和 Docs 正文在 1360、1920px 下的现状与 48、56、64px 方案。建议常规桌面 56px、宽屏 64px，共用站标后 48px 间距、菜单文字 14px 和工具框高 32px。预览中的站名及图标按两档切换。尺寸方案尚未选定，三个站均未修改。
+
+### 2026-12-23（三站统一导航 48 / 64px 讨论）
+
+- 用户提出常规屏 48px、宽屏 64px 的两档方案，仍为讨论。本地预览 `cann-nav-three-sites-48-64.html` 以 1360px 和 1920px 分别展示两档。没有修改 Docs、Learning Hub 或 Ascend C 的正式文件。
+- 本地在 1140、1366、1440、1919、1920px 宽度及回切时检查三站。统一的 32px 搜索框或筛选框上下分别留 8px 和 16px。跨过 1920px 时导航中心移动 8px，Docs 面包屑移动 16px。同一宽度下 Docs 首页与正文各栏目位置一致。手机未纳入本次对比。
