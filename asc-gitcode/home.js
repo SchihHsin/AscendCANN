@@ -213,10 +213,6 @@
   });
 
   // Index only titles from the public navigation tree. Give curated entry points priority.
-  const search = $('#search');
-  const input = $('#query');
-  const results = $('#results');
-  const more = $('#more');
   const shortcuts = [documents[8], documents[0], documents[10], documents[6]];
   const guideSections = {
     getting_started:'入门教程', programming_guide:'编程指南', operator_practice:'算子实践参考',
@@ -248,6 +244,11 @@
     catalog.push({title, path, desc:breadcrumb, icon:guide ? 'file' : 'code'});
   }
   for (const item of catalog) {
+    if (item.path) {
+      item.href = site + item.path;
+      item.external = true;
+      item.type = item.path.startsWith('/api/') ? 'API' : '开发指南';
+    } else item.type = 'Agent 能力';
     item.key = normalize(item.title);
     item.context = normalize(`${item.title} ${item.desc}`);
   }
@@ -261,122 +262,25 @@
     }
     return buckets.flat();
   }
-  let matched = [], selected = -1;
-  function selectResult(index, scroll = false) {
-    const previous = results.children[selected];
-    if (previous) previous.setAttribute('aria-selected', 'false');
-    selected = index;
-    const row = results.children[index];
-    if (!row || row.role !== 'option') {
-      input.removeAttribute('aria-activedescendant');
-      return;
+  const search = window.createCannSearch({
+    site: 'asc', placeholder: '搜索 API、开发指南或 Agent 能力',
+    keywords: ['DataCopy', 'Add', 'Tiling', 'SIMT', '性能分析'],
+    heading: '常用文档',
+    shortcuts: () => shortcuts,
+    search: query => matches(normalize(query)),
+    icon: item => icon(item.icon),
+    activate: item => openDetail(item.index),
+    beforeOpen() {
+      if (detail.open) return false;
+      toggleNav(false);
+      toast.hidden = true;
     }
-    row.setAttribute('aria-selected', 'true');
-    input.setAttribute('aria-activedescendant', row.id);
-    if (scroll) row.scrollIntoView({block:'nearest',behavior:'instant'});
-  }
-  function showMore() {
-    const start = results.childElementCount;
-    matched.slice(start, start + 24).forEach((item, offset) => {
-      const row = document.createElement(item.path ? 'a' : 'button');
-      row.id = `result-${start + offset}`;
-      row.className = 'result';
-      row.setAttribute('role','option');
-      row.setAttribute('aria-selected','false');
-      row.tabIndex = -1;
-      if (item.path) {
-        row.href = site + item.path;
-        row.onclick = () => search.close();
-      } else {
-        row.onclick = () => { search.close(); openDetail(item.index); };
-      }
-      row.innerHTML = `<span class="result-icon">${icon(item.icon)}</span>
-        <span class="result-text"><b></b><small></small></span>${icon(item.path ? 'diagonal' : 'right')}`;
-      row.style.setProperty('--tint', item.color || (item.icon === 'code' ? '#4c65dd' : '#098a82'));
-      row.querySelector('b').textContent = item.title;
-      row.querySelector('small').textContent = item.desc;
-      row.onpointermove = event => {
-        if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) selectResult(start + offset);
-      };
-      results.append(row);
-    });
-    more.hidden = results.childElementCount >= matched.length;
-  }
-  function refreshSearch() {
-    const query = normalize(input.value);
-    matched = query ? matches(query) : shortcuts;
-    $('#suggestions').hidden = Boolean(query);
-    $('#clear').hidden = !input.value;
-    $('#matches').textContent = query ? `${matched.length} 个结果` : '常用文档';
-    $('.results-heading span').hidden = !matched.length;
-    results.replaceChildren();
-    showMore();
-    if (!matched.length) {
-      results.innerHTML = '<p class="no-results">未找到相关条目，试试 API 名称或更短的关键词。</p>';
-    }
-    selectResult(query && matched.length ? 0 : -1);
-    input.setAttribute('aria-expanded', String(matched.length > 0));
-    $('.search-body').scrollTop = 0;
-  }
-  function setQuery(text) {
-    input.value = text;
-    input.focus();
-    refreshSearch();
-  }
-  for (const term of ['DataCopy','Add','Tiling','SIMT','性能分析']) {
-    const keyword = document.createElement('button');
-    keyword.textContent = term;
-    keyword.onclick = () => setQuery(term);
-    $('#keywords').append(keyword);
-  }
-  more.onclick = () => {
-    const start = results.childElementCount;
-    showMore();
-    input.focus({preventScroll:true});
-    selectResult(start, true);
-  };
-  input.oninput = refreshSearch;
-  $('#clear').onclick = () => setQuery('');
-  const openSearch = () => {
-    if (detail.open) return;
-    toggleNav(false);
-    toast.hidden = true;
-    search.showModal();
-    setQuery('');
-  };
-  $('#open-search').onclick = openSearch;
-  const shortcut = $('.search-trigger kbd');
-  if (shortcut && !/Mac|iPad|iPhone/.test(navigator.platform)) shortcut.textContent = 'Ctrl K';
+  });
+  $('#open-search').onclick = search.open;
   document.addEventListener('keydown', event => {
-    if (event.isComposing) return;
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
+    if (!event.isComposing && event.key === 'Escape' && nav.classList.contains('open')) {
       toggleNav(false);
       menu.focus();
     }
-    if (search.open || detail.open) return;
-    if ((event.key === '/' && !event.metaKey && !event.ctrlKey) ||
-        ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')) {
-      event.preventDefault();
-      openSearch();
-    }
   });
-  input.onkeydown = event => {
-    if (event.isComposing) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      search.close();
-      return;
-    }
-    if (!matched.length) return;
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      results.children[Math.max(0, selected)]?.click();
-    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      const down = event.key === 'ArrowDown';
-      if (down && selected === results.childElementCount - 1 && !more.hidden) showMore();
-      const count = results.childElementCount;
-      selectResult(down ? (selected + 1) % count : selected <= 0 ? count - 1 : selected - 1, true);
-    }
-  };
 })();

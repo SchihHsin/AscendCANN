@@ -6,7 +6,6 @@
   const main = document.getElementById("view-root");
   const header = document.getElementById("siteHeader");
   const modalRoot = document.getElementById("modal-root");
-  const searchRoot = document.getElementById("search-root");
   const primaryNav = document.getElementById("primaryNav");
   const menuButton = header.querySelector(".mobile-menu-trigger");
   const footerSource = document.getElementById("footerSource");
@@ -38,8 +37,6 @@
     blogCat: "all",
     blogLimit: 8,
     mobileOpen: false,
-    searchResults: [],
-    searchActive: -1,
     lastTrigger: null,
   };
   let searchItems = [];
@@ -874,7 +871,7 @@
   /* ------------------------------------------------------------------ */
 
   function lockBody() {
-    const hasLayer = modalRoot.children.length || searchRoot.children.length;
+    const hasLayer = modalRoot.children.length;
     document.body.classList.toggle("modal-open", Boolean(hasLayer));
   }
 
@@ -1110,32 +1107,10 @@
       const tab = TEACH_TABS.find(function (entry) { return entry[0] === item.tab; });
       const category = categories[item.type] || (tab && tab[1]) || "";
       const alias = category.includes("启航营") ? category.replace("启航营", "起航营") : "";
+      item.external = item.kind === "external";
       item.hay = [item.hay, item.title, item.type, category, alias].join(" ").toLowerCase();
     });
     return items;
-  }
-
-  function highlightMatch(text, query) {
-    const raw = String(text || "");
-    const q = String(query || "").trim();
-    if (!q) return esc(raw);
-    const lower = raw.toLowerCase();
-    const terms = lower.includes(q.toLowerCase()) ? [q.toLowerCase()] : q.toLowerCase().split(/\s+/);
-    let html = "", start = 0;
-    while (start < raw.length) {
-      let next = raw.length, length = 0;
-      terms.forEach(function (term) {
-        const pos = lower.indexOf(term, start);
-        if (pos >= 0 && (pos < next || (pos === next && term.length > length))) {
-          next = pos;
-          length = term.length;
-        }
-      });
-      html += esc(raw.slice(start, next));
-      if (length) html += "<mark>" + esc(raw.slice(next, next + length)) + "</mark>";
-      start = next + length;
-    }
-    return html;
   }
 
   function computeSearch(query) {
@@ -1166,159 +1141,23 @@
   const trackIcons = { training: "layers", inference: "cpu", operator: "code", appdev: "grid", recsys: "bars" };
   const resultIcons = { "课程": "book-open", "阶段": "route", "教学": "graduation", "共建课": "users", "案例": "folder", "博客": "file" };
 
-  function searchKeywords() {
-    const words = ["CANN 入门", "Ascend C", "LoRA", "启航营", "科研案例", "技术博客"];
-    const chips = words.filter(function (word) { return computeSearch(word).length; }).map(function (word) {
-      return '<button type="button" class="search-chip" data-action="fill-search" data-query="' + esc(word) + '">' + esc(word) + '</button>';
-    }).join("");
-    return chips ? '<div class="search-chips">' + chips + "</div>" : "";
-  }
+  const {open: openSearch, close: closeSearch} = window.createCannSearch({
+    site: "learning-hub", placeholder: "搜索课程、路线或资料",
+    keywords: ["CANN 入门", "Ascend C", "LoRA", "启航营", "科研案例", "技术博客"],
+    heading: "学习路线",
+    shortcuts: () => searchItems.filter(item => item.kind === "track").map(item => ({
+      ...item, desc: "", type: [item.stages && item.stages + " 个阶段", item.duration].filter(Boolean).join(" · "),
+    })),
+    search: computeSearch,
+    icon: item => icon(item.kind === "track" ? trackIcons[item.trackId] || "route" : resultIcons[item.type] || "file", 18),
+    activate: activateSearchResult,
+    beforeOpen() {
+      closeModal();
+      closeMobileNav();
+    },
+  });
 
-  function searchResultHtml(item, index, query) {
-    const isTrack = item.kind === "track";
-    const glyph = isTrack ? trackIcons[item.trackId] || "route" : resultIcons[item.type] || "file";
-    const tint = isTrack && /^#[a-f0-9]{6}$/i.test(item.color) ? ' style="--sr-tint:' + item.color + '"' : "";
-    const detail = query ? item.type : [item.stages && item.stages + " 个阶段", item.duration].filter(Boolean).join(" · ");
-    const external = item.kind === "external";
-    return (
-      '<div class="search-result" id="searchOption' + index + '" role="option" aria-selected="false" ' +
-      'data-action="activate-search" data-index="' + index + '"' + tint + '>' +
-      '<span class="sr-icon">' + icon(glyph, 18) + "</span>" +
-      '<span class="sr-main"><span class="sr-title">' + highlightMatch(item.title, query) + "</span>" +
-      (query && item.desc ? '<span class="sr-desc">' + highlightMatch(item.desc, query) + "</span>" : "") + "</span>" +
-      '<span class="sr-type">' + esc(detail) + (external ? '<span class="sr-only">，在新标签页打开</span>' : "") + "</span>" +
-      '<span class="sr-arrow">' + icon(external ? "arrow-up-right" : "chevron", 16) + "</span></div>"
-    );
-  }
-
-  function selectSearchOption(index, scroll) {
-    const input = document.getElementById("searchInput");
-    const previous = document.getElementById("searchOption" + state.searchActive);
-    if (previous) previous.setAttribute("aria-selected", "false");
-    const row = document.getElementById("searchOption" + index);
-    state.searchActive = row ? index : -1;
-    if (!row) {
-      input.removeAttribute("aria-activedescendant");
-      return;
-    }
-    row.setAttribute("aria-selected", "true");
-    input.setAttribute("aria-activedescendant", row.id);
-    if (scroll) row.scrollIntoView({ block: "nearest" });
-  }
-
-  function updateSearchResults() {
-    const input = document.getElementById("searchInput");
-    const out = document.getElementById("searchResults");
-    const q = input.value.trim();
-    const results = q ? computeSearch(q) : searchItems.filter(function (item) { return item.kind === "track"; });
-    state.searchResults = results;
-    searchRoot.querySelector(".search-clear").hidden = !input.value;
-    const heading = q ? "搜索结果 · " + results.length : "学习路线";
-    const empty = q && !results.length;
-    const suggestions = !q || empty ? searchKeywords() : "";
-    const intro = empty
-      ? '<div class="search-empty">' + icon("search", 24) + '<strong>没有找到匹配的内容</strong><span>试试更短的关键词，或选择下方建议</span></div>'
-      : suggestions ? '<div class="search-label">常用关键词</div>' : "";
-    const label = results.length
-      ? '<div class="search-label">' + heading + '<span class="search-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd>选择<kbd>↵</kbd>打开</span></div>'
-      : "";
-    out.innerHTML = intro + suggestions + label +
-      '<div id="searchOptions" role="listbox" aria-label="' + heading + '" class="' + (q ? "search-matches" : "search-tracks") + '">' +
-      results.map(function (item, i) { return searchResultHtml(item, i, q); }).join("") + "</div>";
-    out.scrollTop = 0;
-    input.setAttribute("aria-expanded", String(!!results.length));
-    searchRoot.querySelector(".search-status").textContent = empty ? "没有找到匹配的内容" : heading;
-    selectSearchOption(q && results.length ? 0 : -1, false);
-  }
-
-  function searchKeydown(event) {
-    if (event.isComposing || event.keyCode === 229) return;
-    const count = state.searchResults.length;
-    if (!count) return;
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      const current = state.searchActive;
-      const next = event.key === "ArrowDown" ? (current + 1) % count : (current <= 0 ? count : current) - 1;
-      selectSearchOption(next, true);
-    } else if (event.key === "Enter" && state.searchActive >= 0) {
-      event.preventDefault();
-      activateSearchResult(state.searchActive);
-    }
-  }
-
-  // The on-screen keyboard can shrink the visible area without resizing the layout.
-  function fitSearchViewport() {
-    const viewport = window.visualViewport;
-    const layer = searchRoot.firstElementChild;
-    if (!layer || !viewport) return;
-    const shrinking = viewport.height < parseFloat(layer.style.height);
-    layer.style.height = viewport.scale === 1 ? viewport.height + "px" : "";
-    layer.style.top = viewport.scale === 1 ? viewport.offsetTop + "px" : "";
-    if (shrinking && viewport.scale === 1 && state.searchActive >= 0) {
-      const active = document.getElementById("searchOption" + state.searchActive);
-      if (active) active.scrollIntoView({ block: "nearest" });
-    }
-  }
-
-  function openSearch(trigger) {
-    const existing = document.getElementById("searchInput");
-    if (existing) {
-      existing.focus();
-      existing.select();
-      return;
-    }
-    closeModal();
-    closeMobileNav();
-    state.lastTrigger = trigger && trigger.isConnected && trigger !== document.body ? trigger : header.querySelector(".search-trigger");
-    searchRoot.innerHTML =
-      '<div class="search-layer" data-action="close-search" data-overlay="true">' +
-      '<div class="search-panel" role="dialog" aria-modal="true" aria-label="全站搜索">' +
-      '<div class="search-field">' + icon("search", 22) +
-      '<input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索课程、路线或资料" ' +
-      'aria-label="搜索全站内容" role="combobox" aria-autocomplete="list" aria-controls="searchOptions" aria-expanded="false">' +
-      '<button class="search-clear" type="button" data-action="fill-search" aria-label="清空搜索" hidden>' + icon("close", 14) + '</button>' +
-      '<button class="search-close" type="button" data-action="close-search" aria-label="关闭搜索"><kbd>Esc</kbd><span>取消</span></button></div>' +
-      '<div class="search-status sr-only" role="status"></div><div class="search-results" id="searchResults"></div></div></div>';
-    lockBody();
-    const input = document.getElementById("searchInput");
-    const out = document.getElementById("searchResults");
-    if (window.visualViewport) {
-      fitSearchViewport();
-      window.visualViewport.addEventListener("resize", fitSearchViewport);
-      window.visualViewport.addEventListener("scroll", fitSearchViewport);
-    }
-    input.addEventListener("input", updateSearchResults);
-    input.addEventListener("keydown", searchKeydown);
-    out.addEventListener("pointermove", function (event) {
-      const row = event.target.closest(".search-result");
-      if (!row || event.pointerType !== "mouse" || (!event.movementX && !event.movementY)) return;
-      const index = Number(row.dataset.index);
-      if (index !== state.searchActive) selectSearchOption(index, false);
-    });
-    updateSearchResults();
-    input.focus({ preventScroll: true });
-  }
-
-  function closeSearch() {
-    if (!searchRoot.children.length) return;
-    if (window.visualViewport) {
-      window.visualViewport.removeEventListener("resize", fitSearchViewport);
-      window.visualViewport.removeEventListener("scroll", fitSearchViewport);
-    }
-    searchRoot.innerHTML = "";
-    state.searchResults = [];
-    state.searchActive = -1;
-    lockBody();
-    if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
-      try { state.lastTrigger.focus(); } catch (e) {}
-    }
-    state.lastTrigger = null;
-  }
-
-  function activateSearchResult(index) {
-    const item = state.searchResults[Number(index)];
-    if (!item) return;
-    closeSearch();
+  function activateSearchResult(item) {
     if (item.kind === "external") {
       if (item.url) window.open(item.url, "_blank", "noopener,noreferrer");
       return;
@@ -1381,10 +1220,7 @@
   function handleAction(action, el, event) {
     switch (action) {
       case "open-search":
-        openSearch(el);
-        break;
-      case "close-search":
-        closeSearch();
+        openSearch();
         break;
       case "open-support":
         closeSearch();
@@ -1475,18 +1311,6 @@
         state.blogLimit += 8;
         render();
         break;
-      case "fill-search": {
-        const input = document.getElementById("searchInput");
-        if (input) {
-          input.value = el.getAttribute("data-query") || "";
-          updateSearchResults();
-          input.focus();
-        }
-        break;
-      }
-      case "activate-search":
-        activateSearchResult(el.getAttribute("data-index"));
-        break;
       default:
         break;
     }
@@ -1501,11 +1325,11 @@
       if (isOverlay && event.target !== actionEl) {
         // Click inside a panel should never be treated as a click on its backdrop.
       } else {
-        if (action === "close-modal" || action === "close-search" || action === "open-search" ||
+        if (action === "close-modal" || action === "open-search" ||
             action === "open-support" || action === "open-prereqs" ||
             action === "open-news" || action === "open-news-all" || action === "open-stage" ||
-            action === "open-atomic" || action === "open-km" || action === "activate-search" ||
-            action === "fill-search" || action === "toggle-mobile-nav" || action === "scroll-map" ||
+            action === "open-atomic" || action === "open-km" ||
+            action === "toggle-mobile-nav" || action === "scroll-map" ||
             action === "load-blogs" || action === "set-blog-cat") {
           event.preventDefault();
         }
@@ -1522,18 +1346,7 @@
 
   document.addEventListener("keydown", function (event) {
     if (event.isComposing || event.keyCode === 229) return;
-    const key = String(event.key || "").toLowerCase();
-    if ((event.metaKey || event.ctrlKey) && key === "k") {
-      event.preventDefault();
-      openSearch(document.activeElement);
-      return;
-    }
     if (event.key === "Escape") {
-      if (searchRoot.children.length) {
-        event.preventDefault();
-        closeSearch();
-        return;
-      }
       if (modalRoot.children.length) {
         event.preventDefault();
         closeModal();
@@ -1545,16 +1358,8 @@
       }
       return;
     }
-    if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey) {
-      const t = event.target;
-      const tag = (t && t.tagName) || "";
-      if (tag !== "INPUT" && tag !== "TEXTAREA" && !(t && t.isContentEditable)) {
-        event.preventDefault();
-        openSearch(t);
-      }
-    }
     if (event.key === "Tab") {
-      const panel = modalRoot.querySelector(".modal-panel") || searchRoot.querySelector(".search-panel");
+      const panel = modalRoot.querySelector(".modal-panel");
       if (!panel) return;
       const focusable = Array.prototype.slice.call(panel.querySelectorAll(
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
