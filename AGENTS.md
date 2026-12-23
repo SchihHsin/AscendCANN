@@ -10840,3 +10840,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 原讨论中对用户画像、旅程及时序图的取舍仅适用于这次叙事讨论。本提纲未设固定画像页。针对用户指出的图形说明不清，在本地 P03、P05、P06、P07、P14、P23、P26、P27 的标题下标明建议图形，逐页拆出画法和原声位置。情境与分工分别用对照矩阵，开发者旅程在设计章节复用，三组时序分别承接纠偏、并行核对和目标变化，最后用四行推导连接能力命题。
 - 已比对 32 页标题、正文、表格、转场、182 处候选原声与 269 个链接。仅修订本地 Markdown 编排说明，未制作或修改正式报告。提纲与访谈材料留在本地，仓库仅提交交接。
+
+### 2026-12-23（将 CANN GitCode 与 Learning Hub 网页设计规则整理为个人 Skill）
+
+- 按用户指定名称创建用户级 `~/.codex/skills/cann-gitcode-skill/`，通过 `$cann-gitcode-skill` 调用。含 `SKILL.md`、`agents/openai.yaml`、`references/learning-hub.md` 和可按需复用的局部样式 `assets/cann-gitcode.css`。沿用个人设计 Skill 的存放方式，仓库仅提交交接。未修改网页、页面序列、数据、深链或 API / Host / Application 分层。
+- H 级依据为用户已确认的设计选择、12 月 22 日 GitCode 首页实测、Learning Hub 97480b10 源码和本轮 Chrome 对照。上一轮链接色由 Pages 50999449122 成功发布。保留 1920 CSS px 两档排版和文字链接专色 #0877FF，单独记录 Hub 的红色直角下划线、渐变分类 Tab、中性悬浮、黑白按钮、轻量搜索、无字切图与竖纹衔接。具体组件按目标站点选择，避免把 Hub 专属状态推广为整个 GitCode 的规则。
+- `uv run --offline --with PyYAML python .../quick_validate.py`、UI 元数据、内部引用及 `git diff --check` 通过。临时 Playwright 脚本 `node compare.cjs` 用独立样例与现有总览、自主学习对照，在 320–2560px 共 12 种宽度（含 1919 → 1920 → 1919 跨档回测）完成 219 次计算样式比较，另验作用域、长文本溢出及模拟触屏悬浮。未做真机测试。交接提交 `Record the personal cann-gitcode-skill design baseline` 随本轮推送至 `origin/main`，回执见 Git 与 Pages。无待改页面。
