@@ -11188,3 +11188,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户已选 A。ascend-doc 正式提交 4d266e0b，同步 .vitepress/theme/ascend-theme.css 与 .vitepress/dist-static/ascend-theme.css。正文短提示与正式提示共用 12px 圆角、4px 色条、5% 同色底及 8px 相邻间距。灯泡短提示省略自动添加的标题，正式说明保留信息图标和标题，原有小标题、风险文字和普通引用保留。正文 14/22px，图标与文字分列。
 - 《Ascend C概述与学习路径》短提示里的选择指南原先指向站内缺失文档，正式站返回 404。由 .vitepress/dist-static/ascend-sidebar-search.js 将此处链接指向已核验的 https://asc.gitcode.com/asc_how_to_choose_api.html ，原文案不变。
 - Chrome 核验 1360、1920、390px，Firefox 核验 1360px。已测试灯泡链接跳转及返回、型号列表、带标题的绿色提示、橙色注意、含代码的说明、普通引用与首页。正式页面位于 /ascend-doc/guide/入门教程/Ascend-C概述与学习路径.html?v=4d266e0b#ascend-c简介 。
+
+### 2026-12-23（开发者体验研究 · 角色差异与任务变化在架构图中并列）
+
+- 用户指出“同一人换任务会改变分工”只是观察之一。总览需同时突出不同角色的职责与完成标准、组织 AI 的经验和昇腾领域经验、同一人在不同目标下的选择。用具体行为呈现差异，不把协作范式当作固定人群，不从使用规模推断两组人的水平高低。
+- 本地八页样张选用提纲的 P02、04、19、20、23、29、38、43。P04 对照算子开发的介入时机，P29 分开讨论两类经验。已检查网页演示、PPTX 和高清图。仅更新样张，保留原五章、四种范式和两个设计方向，未改正式提纲或线上报告。仓库只记匿名摘要。
