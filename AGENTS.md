@@ -10882,3 +10882,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 正式首页 `3238942e` 已推送，Pages 51234427383 成功，两个深链及依赖与本地一致，在线回归和 Add 文档跳转通过。用户指出当前芯片偏蓝，明确配图参照 Learning Hub 与 [GitCode CANN 组织首页](https://gitcode.com/cann)，不局限于 3D，不用真人。此约束适用于本轮 Ascend C 设计。
 - 本轮 H 级视觉依据为桌面 Chrome 成功显示的组织首页「模型部署」「模型训练」「算子开发」轮播和 Learning Hub「CANN 基础（第一课）」实图。新建独立 [配图对比页](https://schihhsin.github.io/AscendCANN/asc-gitcode/art-options.html)，用 HTML、CSS 与 SVG 绘制代码与文档、Agent 任务、性能曲线，保留可改文字，减少大面积蓝色。示例步骤和性能数据仅作图示。三张均无人物，没有提交人物素材。选择配图后能切换 A/B 观察放入页面的效果，参数为 `art=code|agent|performance`、`layout=a|b`、`compare=1|0`。对比页仅供选型，不改正式首页、既有深链、页面序列或 API / Host / Application 分层。
 - 已在会话可视化目录另存 `asc-art-options.html` 与 `asc-three.png`。抽取内联 JS 执行 `node --check`，临时 `node artqa.cjs` 对项目文件和本地单文件检查三图、A/B、切换、刷新、图文边界和 320、390、768、1120、1440、1920px 宽度。仅本预览和交接经 `git diff --cached --check` 后以 `Preview three interface illustrations for Ascend C` 推送 `origin/main`，回执见同名 Git 和 Pages 记录。待用户选定后再替换正式配图。
+
+### 2026-12-23（配图提示词入库，取消指定 3D 参考）
+
+- 前次配图预览 `3db8fd6a` 已推送，GitHub Pages 51238325374 成功，三套界面 Demo 与 A/B 布局的在线检查通过。用户认可界面 Demo 表现，要求保留蓝色且避免画面整体偏蓝。用户级 `cann-gitcode-skill` 新增 `references/illustration-prompts.md` 和 `scripts/measure_art_colors.py`，同步入口、示例说明、选图流程与 UI 元数据。代码与文档、Agent 任务、性能曲线各有可复用提示词，优先用可编辑的 HTML/CSS/SVG 实现。独立 3D 方案继续按具体需求生成，无人物。
+- H 级依据为用户指示、个人 Skill 的实际内容和原页面透明图片。已从用户级 `cann-3d-illustration` 移除固定图库与查看指令，三个过程稿已移入废纸篓。用户随后排除的 Learning Hub 显示器、气泡和代码叠片仍保留原网页用途，不作为本次 3D 参考。任何候选都不得自动变为固定必看图。本次待用户确认参考范围后再制作新 3D 方案。
+- 透明素材按 alpha 加权的 HSV 近似统计中，当前 `asc-gitcode/assets/asc-harness.png` 蓝色占主体 77.5%，其中高饱和蓝占主体 20.6%。新图起点暂建议中性 / 蓝 / 其他为 65% / 15% / 20%，高饱和蓝包含在蓝色内且占主体不超过 5%。此为设计建议，非用户定案或官方规范。
+- 两项个人 Skill 的 `quick_validate.py`、本地链接、已退役引用和颜色统计样例检查通过。仅交接记录经 `git diff --cached --check` 后以 `Record editable illustration prompts and retire fixed 3D references` 推送至 `origin/main`，回执见 Git 和 Pages。未更改已发布首页、对比页、页面顺序或 API / Host / Application 边界。
