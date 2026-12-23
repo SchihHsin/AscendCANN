@@ -10863,3 +10863,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户要求先交付截图中的教学专区修改，再验证 Skill。H 级依据为截图、`cann-learning-hub/js/hub.js` 和同步数据。将两个页签改为「启航营通识类」「启航营专题」，仅专题页渲染专题培训，搜索兼容旧写法。通识四类营和六门专题课仍来自各自数据源。原有深链、共建区及其他分类不变。`index.html` 的脚本升至 v10，同步修订 `README.md`。未改 CSS、课程数据、页面顺序或 API / Host / Application 分层。
 - `node --check cann-learning-hub/js/hub.js`、`git diff --check` 和临时 Playwright 脚本 `node teach-check.cjs` 通过。390 / 1440 / 1920px 检查两个页签的名称、互斥内容、刷新、链接与共建课程，另查总览入口、搜索和其他三项。提交 `Separate general and topic courses under the corrected 启航营 tabs` 推送至 `origin/main`。上次 Pages 51226360314 已成功，本轮线上结果见发布回执。
 - 用户明确希望设计页面时自动判断哪里需要图、使用何种风格、并实际调用 imagegen。已更新个人 `~/.codex/skills/cann-gitcode-skill/SKILL.md`、`agents/openai.yaml` 与 `references/generate-assets.md`，默认选图、复用合适原图、自动生成缺失素材、接入及验收。局部文案修正、纯核对和用户限定不生图的任务除外。内置工具已返回下载物件试图，按要求等网页修复后继续核验实际效果，独立试图不得写入 Learning Hub。
+
+### 2026-12-23（启航营线上回归与自动配图验证结果）
+
+- 教学专区修复 dfb26fd0 已推送，自动同步 3c1e9c2b 仅更新元信息。Pages 51227310359 成功，正式 HTML 和 v10 脚本与仓库一致。`node teach-check.cjs` 对正式页 390 / 1440 / 1920px 复测通过，[启航营通识类](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=3c1e9c2b#teach/bootcamp) 仅四类通识营，[启航营专题](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=3c1e9c2b#teach/topics) 仅六门专题课。
+- 上线后继续验证用户级 `cann-gitcode-skill`。H 级依据为 Skill Creator 校验、元数据与引用检查、内置 image_gen 实际生成记录、PNG 透明通道和 Chrome 实测。下载页示例仅在当前版本卡使用蓝紫玻璃文件夹图，历史列表不配图。生成图 1254×1254，RGBA。局部预览 `cann-auto-art/index.html` 和 `prompt.txt` 留在当前会话本地可视化目录。修正本地文件直接打开的下载方式后，临时 `node verify-art.cjs` 在 320–1920px 的 9 种宽度核验图文和溢出，四份下载文件与对应 CSS 版本逐字节一致。此为本会话按规则实测，未验证新会话自动选择 Skill 的概率。示例不进入正式站。
+- 仅记录验证结果，未变更页面顺序、深链及 API / Host / Application 边界。交接经 `git diff --cached --check`，以 `Record live bootcamp checks and automatic artwork verification` 推送至 `origin/main`。本轮无未决的网页改动。
