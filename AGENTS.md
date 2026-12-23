@@ -11081,3 +11081,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-23（三站导航站名字重讨论）
 
 - 仅讨论 CANN 标志后方的 Docs、Learning Hub、Ascend C 站名，未调整正式页面。本机 Chrome 在 1360 与 1920px 下使用 Noto Sans SC，现有 550 与测试的 600、700 均匹配 Bold，500 匹配 Regular。建议保留现有强调程度，等用户反馈。其他设备的字体匹配可能不同。
+- 复核用户原始「导航-切图.zip」的三站沉浸版、滚动版和导航组件，Logo 右侧站名均较当前网页细，更接近对比图左侧。本机 500 的效果更接近原稿，PNG 无法确认设计源文件中的精确字重。此为原稿核对，未改站点。
