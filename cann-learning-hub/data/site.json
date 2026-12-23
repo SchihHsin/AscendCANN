@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23T07:18:38+00:00",
+    "generatedAt": "2026-12-23T08:58:24+00:00",
     "source": {
       "name": "cann/cann-learning-hub",
       "url": "https://gitcode.com/cann/cann-learning-hub",
       "branch": "master",
-      "commit": "976f6a6c0d84",
-      "commitTitle": "update: 更新文件 06.03_operator_development_based_on_opensource_repo.ipynb  （替代原 PR #610，已修正 CLA 问题”）",
-      "commitDate": "2026-12-23T14:10:24+08:00",
+      "commit": "6c9cc443fb48",
+      "commitTitle": "fix(tutorials): 修正 tiling 模板示例输出描述符越界及错别字",
+      "commitDate": "2026-12-23T16:54:27+08:00",
       "display": "cann/cann-learning-hub",
       "readme": "https://gitcode.com/cann/cann-learning-hub/blob/master/README.md"
     },
