@@ -10889,3 +10889,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - H 级依据为用户指示、个人 Skill 的实际内容和原页面透明图片。已从用户级 `cann-3d-illustration` 移除固定图库与查看指令，三个过程稿已移入废纸篓。用户随后排除的 Learning Hub 显示器、气泡和代码叠片仍保留原网页用途，不作为本次 3D 参考。任何候选都不得自动变为固定必看图。本次待用户确认参考范围后再制作新 3D 方案。
 - 透明素材按 alpha 加权的 HSV 近似统计中，当前 `asc-gitcode/assets/asc-harness.png` 蓝色占主体 77.5%，其中高饱和蓝占主体 20.6%。新图起点暂建议中性 / 蓝 / 其他为 65% / 15% / 20%，高饱和蓝包含在蓝色内且占主体不超过 5%。此为设计建议，非用户定案或官方规范。
 - 两项个人 Skill 的 `quick_validate.py`、本地链接、已退役引用和颜色统计样例检查通过。仅交接记录经 `git diff --cached --check` 后以 `Record editable illustration prompts and retire fixed 3D references` 推送至 `origin/main`，回执见 Git 和 Pages。未更改已发布首页、对比页、页面顺序或 API / Host / Application 边界。
+
+### 2026-12-23（Ascend C 3D 配色对比，保留原图形状和关系）
+
+- 前次交接 `953eb606` 已推送，Pages 51239913176 成功。用户指定 [A 版首屏背景](https://schihhsin.github.io/AscendCANN/asc-gitcode/?layout=a&v=3238942e) 作为配色依据，指出改变形状损害原意。改色以原图 `asc-gitcode/assets/asc-harness.png` 为编辑对象，只从配色参考中取色。保留左侧 AI Agent 球体、中间 asc-harness 芯片和四个方块、右侧三个能力模块及连线，三组标签仍由 HTML 渲染。此前偏离主题的造型不采用。无人物，不指定固定必看样图。
+- H 级依据为用户要求、1440px 下隐藏前景的 A 版首屏截图及原始透明 PNG。背景有色区域按 HSV 近似测得蓝 / 粉紫 / 暖杏为 47.0% / 33.8% / 19.2%，02 模块分色的原始图片为 44.7% / 34.8% / 20.5%。取色方法见个人 `cann-gitcode-skill/references/illustration-prompts.md` 和 `scripts/measure_art_colors.py`。本次取色取代上条临时 65 / 15 / 20 及高饱和蓝 5% 的建议，仅适用于本主题。在两个个人 Skill 中补充改色保留原意与造型的规则，保留界面 Demo 提示词。个人 Skill 在仓库外。
+- 用 imagegen 从同一原图分别编辑三版，新增独立 [3D 配色对比页](https://schihhsin.github.io/AscendCANN/asc-gitcode/color-options.html?layout=a&color=module&compare=1&sat=120) 及 `asc-gitcode/assets/asc-harness-{gradient,module,rim}.png`。可切换原图、连续渐变、模块分色、浅色透边和 A/B 布局。预览默认 02，CSS 饱和度默认 120%，仅作用于候选，以上取色数据未计滤镜。高光和轮廓细节可能有细微差异。会话目录留存独立 HTML、三版提示词及预览图。正式首页和界面 Demo 对比页均保留原样，未改变汇报顺序或 API / Host / Application 边界。
+- 两项个人 Skill 的 quick_validate、引用检查、色相统计、两段内联脚本的 node --check 通过。Playwright 检查项目页与本地单文件在 320–1920px 的原图及三方案、A/B、浓度调整与重置、刷新保持和左右边界，另核对 390px 竖屏。仅本次对比页、三个 PNG 与交接记录经 git diff --cached --check 后提交，提交名为 `Compare three color treatments on the original Ascend C diagram`，推送和部署以 origin/main 与该提交的 Pages 回执为准。

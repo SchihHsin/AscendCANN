@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ascend C 首页 · 3D 配色对比</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="接入 Ascend C 算子开发能力，查找 SIMD 与 SIMT 接口、算子开发教程和调优参考。">
+  <link rel="icon" href="../cann-learning-hub/assets/hub/favicon.ico">
+  <script>
+    const root = document.documentElement;
+    root.dataset.layout = new URLSearchParams(location.search).get('layout') === 'b' ? 'b' : 'a';
+    try { if (localStorage.getItem('asc-color') === 'dark') root.dataset.theme = 'dark'; } catch {}
+  </script>
+  <link rel="stylesheet" href="home.css">
+  <script src="assets/docs-index.js" defer></script>
+  <script src="home.js" defer></script>
+  <style>
+
+.color-review {background:var(--surface);border-bottom:1px solid var(--line)}
+.color-tools,.color-tabs,.color-level,.toggle-colors,.sample-title {display:flex;align-items:center}
+.color-tools {min-height:64px;gap:24px;font-size:13px;padding:12px 0;flex-wrap:wrap}
+.color-tools strong,.sample-title strong {font:600 14px/24px var(--font)}
+.color-tools button {border-radius:6px;color:var(--text);font-size:13px;line-height:20px;padding:6px 12px;white-space:nowrap}
+.color-tabs {gap:3px;background:var(--soft-bg);padding:3px;border-radius:9px}
+.color-tabs button[aria-pressed=true] {background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 5px #281e441a}
+.color-level {gap:10px;font-size:12px;white-space:nowrap}
+.color-level input {width:142px;cursor:pointer;accent-color:var(--ink)}
+.color-level output {font-variant-numeric:tabular-nums;min-width:36px}
+.color-level #restore {font-size:12px;color:var(--link);padding-inline:4px}
+.color-tools .toggle-colors {margin-left:auto;gap:5px;font-size:12px;--is:14px}
+.toggle-colors[aria-expanded=false] i {transform:rotate(180deg)}
+#swatches {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:4px 0 20px}
+.sample {border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;min-width:0}
+.sample-art {display:grid;place-items:center;aspect-ratio:2.12;width:100%;background:linear-gradient(112deg,#f8fafc,#eaf1fa 25%,#eee9fb 50%,#f7f1ee 79%,#f8f9fa)}
+[data-theme=dark] .sample-art {background:linear-gradient(112deg,#1e2531,#2d2942,#342c30)}
+.sample-art img {display:block;width:88%;height:100%;object-fit:contain;min-height:0;filter:saturate(var(--intensity,1)) drop-shadow(0 6px 8px #664f8b12)}
+html[data-tint] .diagram img {object-fit:contain;aspect-ratio:1860/846;filter:saturate(var(--intensity,1)) drop-shadow(0 14px 14px #5465b51a)}
+html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)}
+.sample-title {gap:12px;padding:13px 18px;text-align:left}
+.sample-title>span {color:var(--soft);font:500 12px/20px ui-monospace,monospace}
+.sample-title i {margin-left:auto;--is:16px;color:var(--soft)}
+@media(hover:hover) {
+  .sample:hover {box-shadow:var(--hover-shadow)}
+  .sample:hover strong {color:var(--link)}
+  .color-tools button:hover {color:var(--ink);background:var(--soft-bg)}
+}
+@media(max-width:1080px) {
+  .color-tools {gap:14px}
+  .color-tools>strong {display:none}
+  .color-level input {width:120px}
+}
+@media(max-width:870px) {
+  .color-tools {gap:8px}
+  .color-tabs button {padding:6px 10px}
+  .color-tabs button span {display:none}
+  #swatches {gap:9px}
+}
+@media(max-width:730px) {
+  .color-level {order:3;flex-basis:100%;gap:8px}
+  .color-level input {flex:1;min-width:0}
+  .color-tools .toggle-colors {padding-inline:0}
+  #swatches {grid-template-columns:1fr;max-width:425px}
+  .sample-art {aspect-ratio:2.55}
+  .sample-art img {width:78%}
+  .sample-title {padding:8px 14px}
+}
+@media(max-width:380px) {
+  .color-tabs button {padding-inline:8px;font-size:12px}
+  .toggle-colors i {display:none}
+}
+
+.color-level:has(:disabled) {opacity:.45}
+.color-level :disabled {cursor:default}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+<section class="color-review" aria-label="3D 配色对比">
+  <div class="container color-tools">
+    <strong>Ascend C · 3D 配色</strong>
+    <div class="color-tabs" role="group" aria-label="选择配色">
+      <button data-color="original">原图</button>
+      <button data-color="gradient"><span>01　</span>渐变</button>
+      <button data-color="module"><span>02　</span>分色</button>
+      <button data-color="rim"><span>03　</span>透边</button>
+    </div>
+    <div class="color-level">
+      <label for="level">色彩浓度</label>
+      <input type="range" id="level" min="65" max="140" step="5" value="120">
+      <output id="amount" for="level">120%</output>
+      <button id="restore">重置</button>
+    </div>
+    <button class="toggle-colors" aria-expanded="true" aria-controls="swatches"><span>收起对比</span><i data-icon="up"></i></button>
+  </div>
+  <div class="container" id="swatches">
+    <button class="sample" data-color="gradient">
+      <span class="sample-art"><img src="assets/asc-harness-gradient.png" alt="" width="1860" height="846"></span>
+      <span class="sample-title"><span>01</span><strong>连续渐变</strong><i data-icon="right"></i></span>
+    </button>
+    <button class="sample" data-color="module">
+      <span class="sample-art"><img src="assets/asc-harness-module.png" alt="" width="1860" height="846"></span>
+      <span class="sample-title"><span>02</span><strong>模块分色</strong><i data-icon="right"></i></span>
+    </button>
+    <button class="sample" data-color="rim">
+      <span class="sample-art"><img src="assets/asc-harness-rim.png" alt="" width="1860" height="846"></span>
+      <span class="sample-title"><span>03</span><strong>浅色透边</strong><i data-icon="right"></i></span>
+    </button>
+  </div>
+</section>
+  <header class="bar">
+    <div class="nav-wrap">
+      <a class="brand" href="#top"><img src="../cann-learning-hub/assets/hub/cann-logo.png" width="58" height="21" alt="CANN"><span>Ascend C</span></a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#top" aria-current="page">首页</a>
+        <a href="https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html">Ascend C 算子开发指南</a>
+        <a href="https://asc.gitcode.com/api/README.html">Ascend C API</a>
+        <a class="mobile-source" href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener">GitCode · asc-devkit</a>
+      </nav>
+      <div class="tools">
+        <button class="search-trigger" id="open-search" aria-label="搜索文档" aria-haspopup="dialog"><i data-icon="search"></i><span>搜索文档</span><kbd>⌘ K</kbd></button>
+        <button class="icon-btn theme" id="theme" aria-label="切换深色模式"></button>
+        <a class="icon-btn git" title="在 GitCode 查看 asc-devkit" aria-label="在 GitCode 查看 asc-devkit" href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener"><img width="20" height="20" src="assets/gitcode.svg" alt=""></a>
+        <div class="compare" role="group" aria-label="首页布局">
+          <a data-layout-link="a" href="?layout=a" title="方案 A · 左右布局" aria-label="方案 A，左右布局">A</a>
+          <a data-layout-link="b" href="?layout=b" title="方案 B · 居中布局" aria-label="方案 B，居中布局">B</a>
+        </div>
+        <button class="icon-btn menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航" id="menu"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div class="container">
+        <section class="hero" id="home-prompt" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <h1 id="page-title">面向 AI Agent 的 Ascend C 知识底座</h1>
+            <p><span>让 Agent 读懂 Ascend C，</span><span>调用算子开发能力，</span><span>完成编译、验证与性能调优。</span></p>
+            <div class="actions">
+              <button class="btn primary" id="connect" title="复制接入指令，粘贴给 AI Agent"><i data-icon="copy"></i>一键接入 AI</button>
+              <a class="btn secondary" href="#home-docs"><i data-icon="book"></i>阅读文档</a>
+            </div>
+          </div>
+          <figure class="diagram">
+            <img src="assets/asc-harness.png" alt="AI Agent 通过 asc-harness 连接各项原子化能力" fetchpriority="high" width="1860" height="846">
+            <figcaption aria-hidden="true"><span>AI Agent</span><span>asc-harness</span><span>原子化能力</span></figcaption>
+          </figure>
+        </section>
+        <section class="modules" id="modules" aria-labelledby="module-title">
+          <div class="module-lead">
+            <div class="section-head">
+              <h2 id="module-title">原子化能力模块</h2>
+              <p>从知识查询到算子调优，按任务选择能力。</p>
+            </div>
+          </div>
+          <div id="capabilities"></div>
+        </section>
+      </div>
+    </div>
+    <section class="container section" id="home-docs" aria-labelledby="doc-title">
+      <div class="section-head">
+        <h2 id="doc-title">开发者文档</h2>
+        <p><span>选择 SIMD 或 SIMT 编程体系，</span><span>查看接口文档和 API 列表。</span></p>
+      </div>
+      <div class="api-groups">
+        <section class="api-group simd" aria-labelledby="simd-title">
+          <div class="group-name"><i data-icon="simd"></i><h3 id="simd-title">SIMD 编程体系</h3><span>规整向量化 · 数据并行</span></div>
+          <div class="api-cards" id="simd"></div>
+        </section>
+        <section class="api-group simt" aria-labelledby="simt-title">
+          <div class="group-name"><i data-icon="simt"></i><h3 id="simt-title">SIMT 编程体系</h3><span>不规则计算 · 线程并行</span></div>
+          <div class="api-cards" id="simt"></div>
+        </section>
+      </div>
+    </section>
+    <section class="container section" id="resources" aria-labelledby="resources-title">
+      <div class="section-head">
+        <h2 id="resources-title">从入门到调优</h2>
+        <p><span>搭建环境，编写第一个算子，</span><span>再学习性能分析与跨代迁移。</span></p>
+      </div>
+      <div class="resources" id="guide-links"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-wrap">
+      <p>文档源自 <a href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener">asc-devkit</a> 的 master 分支，持续更新，仅供预览和参考。稳定及商用资料请查阅 <a href="https://www.hiascend.com/zh/document" target="_blank" rel="noopener">昇腾社区</a>。</p>
+      <a href="https://asc.gitcode.com/" target="_blank" rel="noopener">Ascend C 文档原站 <i data-icon="diagonal"></i></a>
+    </div>
+  </footer>
+  <button class="icon-btn to-top" id="to-top" title="返回顶部" aria-label="返回顶部" hidden><i data-icon="up"></i></button>
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-head"><h2 id="detail-title"></h2><button class="icon-btn" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+    <p id="detail-desc"></p>
+    <div id="prompt-block">
+      <label id="prompt-label" for="prompt"></label>
+      <textarea id="prompt" rows="3" readonly spellcheck="false"></textarea>
+    </div>
+    <div class="detail-actions">
+      <a class="link" id="reference" target="_blank" rel="noopener"></a>
+      <button class="btn primary" id="copy-prompt"></button>
+    </div>
+    <div class="status" id="copy-status" role="status"></div>
+  </dialog>
+  <dialog id="search" aria-label="搜索文档">
+    <div class="field">
+      <i data-icon="search"></i>
+      <input type="search" id="query" autofocus placeholder="搜索 API、开发指南或 Agent 能力" aria-label="搜索 API、开发指南或 Agent 能力" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="clear" hidden aria-label="清空搜索"><i data-icon="clear"></i></button>
+      <button id="dismiss" data-close aria-label="关闭搜索"><kbd>Esc</kbd><span>取消</span></button>
+    </div>
+    <div class="search-body">
+      <div id="suggestions"><h3>常用关键词</h3><div id="keywords"></div></div>
+      <div class="results-heading"><h3 id="matches" aria-live="polite"></h3><span>↑ ↓ 选择　↵ 打开</span></div>
+      <div id="results" role="listbox" aria-labelledby="matches"></div>
+      <button class="link" id="more" hidden>显示更多结果</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" hidden><span role="status" id="message"></span><button id="inspect">查看指令</button></div>
+  <noscript>此预览需要启用 JavaScript。<a href="https://asc.gitcode.com/">打开 Ascend C 文档原站</a></noscript>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const html = document.documentElement;
+  const url = new URL(location.href);
+  const grid = document.getElementById('swatches');
+  const toggle = document.querySelector('.toggle-colors');
+  const intensity = document.getElementById('level');
+  const output = document.getElementById('amount');
+  const defaultLevel = 120;
+  const original = document.querySelector('.diagram img');
+  const options = new Map([['original', original.getAttribute('src')]]);
+  grid.querySelectorAll('.sample').forEach(button => {
+    options.set(button.dataset.color, button.querySelector('img').getAttribute('src'));
+  });
+  function updateAddress() {
+    url.searchParams.set('color', html.dataset.tint);
+    url.searchParams.set('layout', html.dataset.layout);
+    url.searchParams.set('compare', grid.hidden ? '0' : '1');
+    url.searchParams.set('sat', intensity.value);
+    url.hash = '';
+    try { history.replaceState(null, '', url.href); } catch {}
+    document.querySelectorAll('[data-layout-link]').forEach(link => {
+      const target = new URL(url);
+      target.searchParams.set('layout',link.dataset.layoutLink);
+      target.searchParams.set('compare', '0');
+      link.href = target.href;
+    });
+  }
+  function showAll(expanded) {
+    grid.hidden = !expanded;
+    intensity.disabled = !expanded && html.dataset.tint === 'original';
+    document.getElementById('restore').disabled = intensity.disabled;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.querySelector('span').textContent = expanded ? '收起对比' : '展开对比';
+  }
+  function choose(color, expanded) {
+    html.dataset.tint = color;
+    original.setAttribute('src', options.get(color));
+    document.querySelectorAll('.color-tabs button').forEach(el => {
+      el.setAttribute('aria-pressed', String(el.dataset.color === color));
+    });
+    showAll(expanded);
+    updateAddress();
+  }
+  function setLevel(value) {
+    intensity.value = value;
+    html.style.setProperty('--intensity', String(intensity.valueAsNumber / 100));
+    output.value = intensity.value + '%';
+    intensity.setAttribute('aria-valuetext',output.value);
+  }
+  document.querySelectorAll('[data-color]').forEach(el => {
+    el.onclick = () => {
+      const color = el.dataset.color;
+      choose(color, false);
+      document.querySelector('.color-tabs [data-color="'+color+'"]').focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:'instant'});
+    };
+  });
+  toggle.onclick = () => { showAll(grid.hidden); updateAddress(); };
+  intensity.oninput = () => {
+    setLevel(intensity.value);
+  };
+  intensity.onchange = updateAddress;
+  document.getElementById('restore').onclick = () => { setLevel(defaultLevel); updateAddress(); };
+  setLevel(url.searchParams.get('sat') || defaultLevel);
+  const color = url.searchParams.get('color');
+  choose(options.has(color) ? color : 'module', url.searchParams.get('compare') !== '0');
+});
+</script>
+</body></html>
