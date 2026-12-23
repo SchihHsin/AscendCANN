@@ -20,7 +20,12 @@
 .color-review {background:var(--surface);border-bottom:1px solid var(--line)}
 .color-tools,.color-tabs,.color-level,.toggle-colors,.sample-title {display:flex;align-items:center}
 .color-tools {min-height:64px;gap:24px;font-size:13px;padding:12px 0;flex-wrap:wrap}
-.color-tools strong,.sample-title strong {font:600 14px/24px var(--font)}
+.review-sets {display:flex;align-items:center;gap:16px;white-space:nowrap}
+.review-sets a {color:var(--text);position:relative;padding:5px 0}
+.review-sets a[aria-current] {color:var(--ink);font-weight:600}
+.review-sets a[aria-current]::after {content:"";position:absolute;inset:auto 0 0;height:2px;background:currentColor}
+.review-sets a:hover {color:var(--link)}
+.sample-title strong {font:600 14px/24px var(--font)}
 .color-tools button {border-radius:6px;color:var(--text);font-size:13px;line-height:20px;padding:6px 12px;white-space:nowrap}
 .color-tabs {gap:3px;background:var(--soft-bg);padding:3px;border-radius:9px}
 .color-tabs button[aria-pressed=true] {background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 5px #281e441a}
@@ -47,7 +52,6 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
 }
 @media(max-width:1080px) {
   .color-tools {gap:14px}
-  .color-tools>strong {display:none}
   .color-level input {width:120px}
 }
 @media(max-width:870px) {
@@ -57,16 +61,20 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
   #swatches {gap:9px}
 }
 @media(max-width:730px) {
+  .color-tabs {order:2;width:100%}
+  .color-tabs button {flex:1}
+  .color-tabs button span {display:inline}
   .color-level {order:3;flex-basis:100%;gap:8px}
   .color-level input {flex:1;min-width:0}
   .color-tools .toggle-colors {padding-inline:0}
   #swatches {grid-template-columns:1fr;max-width:425px}
   .sample-art {aspect-ratio:2.55}
-  .sample-art img {width:78%}
+  .sample-art img {width:82%}
   .sample-title {padding:8px 14px}
 }
-@media(max-width:380px) {
+@media(max-width:400px) {
   .color-tabs button {padding-inline:8px;font-size:12px}
+  .color-tabs button span {display:none}
   .toggle-colors i {display:none}
 }
 
@@ -76,15 +84,13 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
-<section class="color-review" aria-label="3D 配色对比">
+<section class="color-review" aria-label="Ascend C 首页 3D 插图对比">
   <div class="container color-tools">
-    <strong>Ascend C · 3D 配色</strong>
-    <div class="color-tabs" role="group" aria-label="选择配色">
-      <button data-color="original">原图</button>
-      <button data-color="gradient"><span>01　</span>渐变</button>
-      <button data-color="module"><span>02　</span>分色</button>
-      <button data-color="rim"><span>03　</span>透边</button>
+    <div class="review-sets" role="group" aria-label="对比类型">
+      <a data-set="colors" href="?set=colors">3D 配色</a>
+      <a data-set="shapes" href="?set=shapes">3D 造型</a>
     </div>
+    <div class="color-tabs" role="group" aria-label="选择插图"></div>
     <div class="color-level">
       <label for="level">色彩浓度</label>
       <input type="range" id="level" min="65" max="140" step="5" value="120">
@@ -93,20 +99,13 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
     </div>
     <button class="toggle-colors" aria-expanded="true" aria-controls="swatches"><span>收起对比</span><i data-icon="up"></i></button>
   </div>
-  <div class="container" id="swatches">
-    <button class="sample" data-color="gradient">
-      <span class="sample-art"><img src="assets/asc-harness-gradient.png" alt="" width="1860" height="846"></span>
-      <span class="sample-title"><span>01</span><strong>连续渐变</strong><i data-icon="right"></i></span>
+  <div class="container" id="swatches"></div>
+  <template id="sample-template">
+    <button class="sample">
+      <span class="sample-art"><img alt="" width="1860" height="846"></span>
+      <span class="sample-title"><span></span><strong></strong><i data-icon="right"></i></span>
     </button>
-    <button class="sample" data-color="module">
-      <span class="sample-art"><img src="assets/asc-harness-module.png" alt="" width="1860" height="846"></span>
-      <span class="sample-title"><span>02</span><strong>模块分色</strong><i data-icon="right"></i></span>
-    </button>
-    <button class="sample" data-color="rim">
-      <span class="sample-art"><img src="assets/asc-harness-rim.png" alt="" width="1860" height="846"></span>
-      <span class="sample-title"><span>03</span><strong>浅色透边</strong><i data-icon="right"></i></span>
-    </button>
-  </div>
+  </template>
 </section>
   <header class="bar">
     <div class="nav-wrap">
@@ -142,7 +141,7 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
             </div>
           </div>
           <figure class="diagram">
-            <img src="assets/asc-harness.png" alt="AI Agent 通过 asc-harness 连接各项原子化能力" fetchpriority="high" width="1860" height="846">
+            <img alt="AI Agent 通过 asc-harness 连接各项原子化能力" fetchpriority="high" width="1860" height="846">
             <figcaption aria-hidden="true"><span>AI Agent</span><span>asc-harness</span><span>原子化能力</span></figcaption>
           </figure>
         </section>
@@ -218,18 +217,60 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
   <div class="toast" id="toast" hidden><span role="status" id="message"></span><button id="inspect">查看指令</button></div>
   <noscript>此预览需要启用 JavaScript。<a href="https://asc.gitcode.com/">打开 Ascend C 文档原站</a></noscript>
 <script>
-window.addEventListener('DOMContentLoaded', () => {
+(() => {
   const html = document.documentElement;
   const url = new URL(location.href);
   const grid = document.getElementById('swatches');
   const toggle = document.querySelector('.toggle-colors');
   const intensity = document.getElementById('level');
   const output = document.getElementById('amount');
-  const defaultLevel = 120;
-  const original = document.querySelector('.diagram img');
-  const options = new Map([['original', original.getAttribute('src')]]);
-  grid.querySelectorAll('.sample').forEach(button => {
-    options.set(button.dataset.color, button.querySelector('img').getAttribute('src'));
+  const preview = document.querySelector('.diagram img');
+  const set = (url.searchParams.get('set') || html.dataset.defaultSet) === 'shapes' ? 'shapes' : 'colors';
+  const defaultLevel = set === 'shapes' ? 100 : 120;
+  const sources = {
+    original: 'assets/asc-harness.png',
+    gradient: 'assets/asc-harness-gradient.png',
+    module: 'assets/asc-harness-module.png',
+    rim: 'assets/asc-harness-rim.png',
+    tiles: 'assets/asc-harness-tiles.png',
+    layers: 'assets/asc-harness-layers.png',
+    disc: 'assets/asc-harness-disc.png'
+  };
+  // Each set starts with its reference. Both sets use the same rim artwork and saturation.
+  const choices = set === 'shapes' ? [
+    ['rim', '原版', '浅色透边'],
+    ['tiles', '芯片', '四色芯片'],
+    ['layers', '叠层', '悬浮叠层'],
+    ['disc', '圆盘', '玻璃圆盘']
+  ] : [
+    ['original', '原图', '原图'],
+    ['gradient', '渐变', '连续渐变'],
+    ['module', '分色', '模块分色'],
+    ['rim', '透边', '浅色透边']
+  ];
+  const tabs = document.querySelector('.color-tabs');
+  const activeSet = document.querySelector('[data-set="' + set + '"]');
+  activeSet.setAttribute('aria-current', 'page');
+  document.title = 'Ascend C 首页 · ' + activeSet.textContent + '对比';
+  choices.forEach(([id, name, title], index) => {
+    const tab = document.createElement('button');
+    tab.dataset.color = id;
+    tab.title = title;
+    tab.setAttribute('aria-label', title);
+    const number = String(index).padStart(2, '0');
+    if (index) {
+      const prefix = document.createElement('span');
+      prefix.textContent = number + '　';
+      tab.append(prefix);
+      const card = document.getElementById('sample-template').content.firstElementChild.cloneNode(true);
+      card.dataset.color = id;
+      card.querySelector('img').src = sources[id];
+      card.querySelector('.sample-title span').textContent = number;
+      card.querySelector('strong').textContent = title;
+      grid.append(card);
+    }
+    tab.append(name);
+    tabs.append(tab);
   });
   function updateAddress() {
     url.searchParams.set('color', html.dataset.tint);
@@ -238,6 +279,13 @@ window.addEventListener('DOMContentLoaded', () => {
     url.searchParams.set('sat', intensity.value);
     url.hash = '';
     try { history.replaceState(null, '', url.href); } catch {}
+    document.querySelectorAll('[data-set]').forEach(link => {
+      const target = new URL(url);
+      target.searchParams.set('set', link.dataset.set);
+      target.searchParams.set('compare', '1');
+      if (link.dataset.set !== set) target.searchParams.set('color', 'rim');
+      link.href = target.href;
+    });
     document.querySelectorAll('[data-layout-link]').forEach(link => {
       const target = new URL(url);
       target.searchParams.set('layout',link.dataset.layoutLink);
@@ -254,7 +302,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   function choose(color, expanded) {
     html.dataset.tint = color;
-    original.setAttribute('src', options.get(color));
+    preview.src = sources[color];
     document.querySelectorAll('.color-tabs button').forEach(el => {
       el.setAttribute('aria-pressed', String(el.dataset.color === color));
     });
@@ -283,7 +331,10 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('restore').onclick = () => { setLevel(defaultLevel); updateAddress(); };
   setLevel(url.searchParams.get('sat') || defaultLevel);
   const color = url.searchParams.get('color');
-  choose(options.has(color) ? color : 'module', url.searchParams.get('compare') !== '0');
-});
+  const fallback = set === 'shapes' ? 'tiles' : 'module';
+  choose(choices.some(([id]) => id === color) ? color : fallback, url.searchParams.get('compare') !== '0');
+  // home.js initializes the two layout links after parsing the document.
+  window.addEventListener('DOMContentLoaded', updateAddress);
+})();
 </script>
 </body></html>
