@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN" data-layout="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ascend C 首页配图对比</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="接入 Ascend C 算子开发能力，查找 SIMD 与 SIMT 接口、算子开发教程和调优参考。">
+  <link rel="icon" href="../cann-learning-hub/assets/hub/favicon.ico">
+  <script>
+    const root = document.documentElement;
+    root.dataset.layout = new URLSearchParams(location.search).get('layout') === 'b' ? 'b' : 'a';
+    try { if (localStorage.getItem('asc-color') === 'dark') root.dataset.theme = 'dark'; } catch {}
+  </script>
+  <link rel="stylesheet" href="home.css">
+  <script src="assets/docs-index.js" defer></script>
+  <script src="home.js" defer></script>
+  <style>
+/* Illustration geometry scales with its actual slot in both A and B. */
+.art {
+  display:block; width:100%; aspect-ratio:500/256; isolation:isolate; position:relative;
+  container-type:inline-size; pointer-events:none; text-align:left;
+  font-family:"HarmonyOS Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:#343139; line-height:1; font-weight:400; letter-spacing:normal;
+}
+.art .stage {
+  position:absolute; inset:0; font-size:.2cqw; --is:16em;
+  --cast:0 13em 32em -11em #62436529,0 2em 5em #82618109;
+  --edge:1em solid #ffffffd9;
+}
+.art .stage::before {
+  content:"";position:absolute;inset:0 -2%;filter:blur(19em);z-index:-1;
+  mask-image:radial-gradient(ellipse closest-side,#000 60%,transparent 113%);
+}
+.art :is(.paper,.sheet,.floating,.monitor,.agent,.bubble,.tag,.code-pane,.audit) {
+  position:absolute; border:var(--edge); box-shadow:var(--cast); border-radius:13em;
+}
+.art .row { display:flex; align-items:center }
+.art .fine { font-size:11em; font-weight:400; line-height:1.5; color:#8b8088 }
+.art .head { color:#34323a; font-size:14em; line-height:1.5; font-weight:600 }
+.art .glyph {
+  display:inline-grid; flex:none; place-items:center; width:28em; height:28em;
+  border-radius:8em; color:white; --is:17em; background:linear-gradient(140deg,var(--light),var(--dark));
+  box-shadow:inset 0 1em 1em #fff4;
+}
+.art .peach { --light:#ffc77b;--dark:#ee9245 }
+.art .lilac { --light:#c1aaff;--dark:#8f7bdc }
+.art .demo { color:#827b86; background:#ffffff95; border:1em solid #655b7915; padding:4em 8em; border-radius:12em; margin-left:auto; display:flex }
+.art .demo span { font-size:10em; line-height:1.1 }
+.art .line {height:5em;border-radius:5em;background:#dfdae1}
+.art .workspace::before {
+  background:radial-gradient(ellipse at 34% 42%,#ffb49b99,transparent 54%),radial-gradient(ellipse at 69% 52%,#d7bafa99,transparent 65%);
+}
+.art .paper { left:54em; top:36em; width:218em; height:174em; padding:17em; background:linear-gradient(162deg,#fffcf5,#ffffffd9); transform:rotate(-10deg) }
+.art .paper .row { gap:8em; --is:14em; color:#62565e }
+.art .paper span { font-size:12em; font-weight:500 }
+.art .paper .line { margin-top:12em; background:#efe7e5 }
+.art .paper .line:first-of-type { width:78% }
+.art .sheet {
+  width:318em; height:202em; left:163em; top:27em; padding:0 12em 12em;
+  background:linear-gradient(120deg,#fff2e4 0%,#fbe2e8 42%,#e4dbfe 92%); border-radius:15em;
+}
+.art .editor-head { height:40em; gap:8em; color:#39313f; padding:0 6em; --is:16em }
+.art .editor-head b { font:600 13em/1.5 ui-monospace,Menlo,monospace }
+.art .editor-head .line {height:3em; width:3em; margin-left:auto; background:#817289;box-shadow:-5em 0 #817289,5em 0 #817289}
+.art .code-pane { inset:40em 11em 11em; background:linear-gradient(118deg,#fff,#ffffffed); box-shadow:none; border-radius:9em; overflow:hidden }
+.art .lights { gap:4em; margin:10em 0 8em 13em }
+.art .lights i { border-radius:50%; width:6em; height:6em; background:#f7847d }
+.art .lights i:nth-child(2) { background:#f6bd5d }
+.art .lights i:nth-child(3) { background:#66c995 }
+.art .source { display:grid; color:#63596f; white-space:pre; font:500 10.5em/1.72 ui-monospace,Menlo,Consolas,monospace; counter-reset:ln }
+.art .source div::before { content:counter(ln);counter-increment:ln; display:inline-block;width:2.6em;text-align:center;margin-right:1em;color:#c0b9c2 }
+.art .source div:nth-child(5) { background:linear-gradient(90deg,#fff0e500,#ffecdcc9,#fff0e500) }
+.art .source b { font-weight:500;color:#aa699a }
+.art .source i { font-style:normal;color:#288e7a }
+.art .source strong { font-weight:600;color:#d77430 }
+.art .floating { width:140em;height:52em; padding:0 12em 0 10em;gap:9em;border-radius:10em;background:#fffffff5;box-shadow:0 8em 23em -5em #6b435826 }
+.art .floating .fine {font-size:9em}
+.art .floating b {display:block;font-size:12em;font-weight:600;line-height:1.45}
+.art .api-note {top:90em;left:14em}
+.art .test-note {top:157em;left:29em}
+.art .flow::before {
+  background:radial-gradient(ellipse at 25% 60%,#b4ebd5c9,transparent 58%),radial-gradient(ellipse at 67% 35%,#f7c9ddbf,transparent 63%),radial-gradient(ellipse at 74% 65%,#ffdeb085,transparent 65%);
+}
+.art .agent {top:42em;left:142em;width:313em;height:206em;background:linear-gradient(119deg,#f2ebffef,#ffecece8 60%,#fff1dbdf);border-radius:17em}
+.art .agent-head {height:52em;padding:0 17em;gap:9em}
+.art .agent-head .glyph {width:25em;height:25em}
+.art .audit {inset:52em 12em 12em;background:#fffffff0;box-shadow:none;border-radius:10em;padding:6em 15em 6em 16em;display:grid;grid-template-rows:repeat(3,1fr)}
+.art .task {gap:11em;position:relative}
+.art .task:not(:last-child)::after {content:"";position:absolute;top:calc(50% + 10em);left:8em;height:25em;width:1em;background:#e2dae8}
+.art .done,.art .next { border-radius:50%;width:17em;height:17em;display:grid;place-items:center;color:white;background:#62c29d;--is:12em }
+.art .next {background:#e8dffc;color:#8262cb}
+.art .next i {border-radius:50%;width:7em;height:7em;background:#a68ae6}
+.art .task b { font-size:12.5em;font-weight:500;white-space:nowrap }
+.art .task .fine { margin-left:auto; font-size:10.5em }
+.art .task .accent {color:#9172cc}
+.art .bubble { top:5em;left:31em; height:43em; background:#fffffff7; border-radius:14em 14em 3em 14em;gap:8em;padding:0 16em;color:#544658;--is:16em; }
+.art .bubble b {font-size:13em;font-weight:500}
+.art .bubble i {color:#d6788e}
+.art .tag { border:none;box-shadow:none;border-radius:22em;padding:8em 13em;backdrop-filter:blur(9em);display:inline-flex;align-items:center;gap:6em; --is:14em }
+.art .tag span {font-size:11em;line-height:1.15;font-weight:500}
+.art .qa-tag {top:103em;left:27em;background:#cef4e2bf;color:#36745e}
+.art .code-tag {top:146em;left:46em;background:#fbdde4c9;color:#a75a70}
+.art .perf-tag {top:191em;left:12em;background:#ffebcbcc;color:#98622c}
+.art .insights::before {
+  background:radial-gradient(ellipse at 41% 53%,#fed8c6bd,transparent 58%),radial-gradient(ellipse at 69% 50%,#efc2efb0,transparent 64%);
+}
+.art .monitor { left:90em;top:36em;width:336em;height:205em;background:linear-gradient(132deg,#fff,#fffaf7ed 54%,#fff8fdf0); border-radius:15em; padding:0 17em }
+.art .monitor-head {height:44em;border-bottom:1em solid #eee8ed;gap:8em}
+.art .pulse-dot { width:7em;height:7em;background:#63c299;border-radius:50%;box-shadow:0 0 0 4em #d7f6e580 }
+.art .monitor-head .demo {background:#fff}
+.art .plot {position:absolute; left:18em;top:57em;width:298em;height:86em;overflow:visible}
+.art .stats {position:absolute;inset:auto 18em 14em;justify-content:space-between;display:flex;align-items:center;text-align:left}
+.art .stats b {display:block;font:600 15em/1.4 var(--font);font-variant-numeric:tabular-nums}
+.art .stats small {display:block;font-size:10em; line-height:1.6; color:#847c84}
+.art .stat-focus b {color:#329d79}
+.art .flag {position:absolute;left:320em;top:5em;padding:9em 13em;gap:7em;--is:16em;background:linear-gradient(125deg,#ffeabd,#ffd8cf);border-radius:22em;border:var(--edge); color:#9b5723}
+.art .flag b {font-size:12em;font-weight:500}
+.art .vector-tag {left:10em;top:82em;color:#966059;background:#ffe2d9cf}
+.art .data-tag {left:21em;top:123em;color:#7e5996;background:#eeddf8d9}
+.art .time-label {position:absolute;top:55em;left:21em;font-size:1em;color:#958996}
+.art .time-label span {font-size:10em}
+.art .pin { position:absolute; top:79em;left:196em; border:var(--edge);border-radius:5em 5em 5em 0; background:white;padding:5em 7em;box-shadow:0 2em 10em #b17a3726; color:#bd733b }
+.art .pin span {font-size:10em;font-weight:500}
+/* This page is a comparison only. Keep the selected layout across artwork changes. */
+.preview-switch {position:relative;background:var(--surface);border-bottom:1px solid var(--line);z-index:32}
+.preview-toolbar {display:flex;align-items:center;gap:22px;min-height:60px;width:var(--width);margin:auto}
+.preview-toolbar strong {font:600 14px/22px var(--font)}
+.preview-toolbar .choices {display:flex;align-items:center;gap:4px;padding:3px;border-radius:9px;background:var(--soft-bg)}
+.choices button,#compare-all {font:500 13px/20px var(--font);padding:5px 13px;border-radius:6px;color:var(--text)}
+.choices button[aria-pressed=true] {background:var(--surface);color:var(--ink);box-shadow:0 1px 6px #28153315}
+.choices button:hover {color:var(--ink)}
+#compare-all {margin-left:auto;display:flex;align-items:center;gap:5px;font-size:12px;--is:14px;white-space:nowrap}
+#compare-all:hover {background:var(--soft-bg)}
+#compare-all[aria-expanded=false] i {transform:rotate(180deg)}
+#art-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:var(--width);margin:auto;padding:2px 0 22px}
+.art-choice {position:relative;border-radius:14px;background:#fafafa;color:#25222a;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:left;border:1px solid #281d4110}
+.art-choice:hover {box-shadow:0 4px 20px #4935580d}
+.art-choice:active {transform:none}
+.art-choice:hover .art-meta b {color:#0877ff}
+.art-choice .art {width:100%}
+.art-choice:nth-child(1) {background:linear-gradient(110deg,#fff9ef,#fff5f6 52%,#f7f4ff)}
+.art-choice:nth-child(2) {background:linear-gradient(110deg,#f0fbf9,#f9f5ff 55%,#fff8ed)}
+.art-choice:nth-child(3) {background:linear-gradient(110deg,#fff9f2,#ffeff1 54%,#f7f4ff)}
+.art-meta {display:flex;align-items:center;gap:13px;background:var(--surface);padding:13px 17px 15px;width:100%;color:var(--ink);border-top:1px solid var(--line)}
+.art-meta .number {color:var(--soft);font:500 13px/1.5 ui-monospace,monospace}
+.art-meta b {display:block;font:600 14px/23px var(--font)}
+.art-meta small {font:400 12px/19px var(--font);color:var(--text);display:block}
+.art-meta i {margin-left:auto;color:var(--soft);--is:16px}
+.art-choice .stage { transform:scale(.95) }
+.preview-switch + .bar { box-shadow:0 4px 14px #35284805 }
+:root[data-layout="a"] .intro::after { display:none }
+:root[data-layout="a"] .intro::before {opacity:.54}
+:root[data-layout="b"] .modules {background:linear-gradient(125deg,#fffaf2d9,#fff6f4d4 18%,#f4f3ffd9 41%,#fcfbfaed)}
+:root[data-layout="b"] .diagram { width:min(100%,397px) }
+:root[data-layout="a"] .diagram { width:min(100%,510px) }
+[data-theme=dark] .art .stage::before {opacity:.28}
+:root[data-theme=dark][data-layout="a"] .intro::before {opacity:.13}
+:root[data-theme=dark][data-layout="b"] .modules {background:#272734}
+[data-theme=dark] .art-choice {background:#282732}
+:root[data-layout="a"] .hero {padding-block:27px}
+:root[data-layout="b"] .module-lead {gap:8px}
+@media(max-width:960px){
+  .preview-toolbar {gap:10px}
+  .art-meta {gap:8px;padding:10px}
+  .art-meta .number {display:none}
+  #art-grid {gap:8px}
+}
+@media(max-width:755px){
+  .preview-toolbar strong {display:none}
+  #art-grid {grid-template-columns:1fr;gap:12px;max-width:430px}
+  #art-grid .art-meta .number {display:block}
+  #art-grid .art-meta {padding-inline:16px;gap:12px}
+  #art-grid .art {max-width:375px}
+  .choices button,#compare-all {padding:5px 8px;font-size:12px}
+  .preview-toolbar {gap:5px;min-height:52px}
+  :root[data-layout="a"] .diagram {width:min(100%,385px)}
+}
+@media(max-width:530px){
+  .choices button span {display:none}
+  .choices button {padding-inline:8px;white-space:nowrap}
+  .choices button:nth-child(2) {font-family:Arial,var(--font)}
+  .preview-toolbar .choices {gap:0}
+  #compare-all {font-size:11px;gap:3px;padding-inline:3px}
+  :root[data-layout="a"] .hero {padding-bottom:10px;gap:18px}
+  :root[data-layout="b"] .diagram {width:100%}
+}
+@media(max-width:365px){
+  .choices button {padding-inline:5px}
+  #compare-all i {display:none}
+}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+<section class="preview-switch" aria-label="Ascend C 配图对比">
+  <div class="preview-toolbar"><strong>Ascend C 配图对比</strong><div class="choices" role="group" aria-label="切换首页配图"><button><span>01　</span>代码与文档</button><button><span>02　</span>Agent 任务</button><button><span>03　</span>性能曲线</button></div>
+    <button id="compare-all" aria-expanded="true" aria-controls="art-grid"><span>收起对比</span><i data-icon="up"></i></button>
+  </div>
+  <div id="art-grid">
+<button type="button" class="art-choice" aria-label="代码与文档配图">
+<div class="art" aria-hidden="true">
+  <div class="stage workspace">
+    <div class="paper">
+      <div class="row"><i data-icon="book"></i><span>编程指南</span></div>
+      <div class="line"></div><div class="line"></div><div class="line"></div>
+    </div>
+    <div class="sheet">
+      <div class="row editor-head"><i data-icon="code"></i><b>add.cpp</b><div class="line"></div></div>
+      <div class="code-pane">
+        <div class="row lights"><i></i><i></i><i></i></div>
+        <div class="source"><div><b>__aicore__ inline void</b> <i>Compute</i>() {</div><div>  <b>auto</b> x = inX.<i>DeQue</i>&lt;half&gt;();</div><div>  <b>auto</b> y = inY.<i>DeQue</i>&lt;half&gt;();</div><div>  <b>auto</b> z = outZ.<i>AllocTensor</i>&lt;half&gt;();</div><div>  AscendC::<strong>Add</strong>(z, x, y, tileLength);</div><div>}</div></div>
+      </div>
+    </div>
+    <div class="floating row api-note">
+      <div class="glyph lilac"><i data-icon="file"></i></div>
+      <div><div class="fine">接口文档</div><b>AscendC::Add</b></div>
+    </div>
+    <div class="floating row test-note">
+      <div class="glyph peach"><i data-icon="code"></i></div>
+      <div><div class="fine">算子样例</div><b>AddCustom</b></div>
+    </div>
+  </div>
+</div>
+
+<span class="art-meta"><span class="number">01</span><span><b>代码与文档</b><small>参考 Learning Hub「CANN 基础（第一课）」</small></span><i data-icon="right"></i></span></button>
+<button type="button" class="art-choice" aria-label="Agent 任务配图">
+
+<div class="art" aria-hidden="true">
+  <div class="stage flow">
+    <div class="agent">
+      <div class="row agent-head"><div class="glyph lilac"><i data-icon="skills"></i></div><b class="head">Ascend C Agent</b><div class="demo"><span>任务示例</span></div></div>
+      <div class="audit">
+        <div class="row task"><div class="done"><svg class="icon" viewBox="0 0 16 16"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><b>查询接口规格</b><span class="fine">AscendC::Add</span></div>
+        <div class="row task"><div class="done"><svg class="icon" viewBox="0 0 16 16"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><b>生成算子代码</b><span class="fine">add.cpp</span></div>
+        <div class="row task"><div class="next"><i></i></div><b>编译与验证</b><span class="fine accent">等待确认</span></div>
+      </div>
+    </div>
+    <div class="tag qa-tag"><span>知识问答</span></div>
+    <div class="tag code-tag"><span>算子样例</span></div>
+    <div class="tag perf-tag"><span>审计与工具</span></div>
+    <div class="row bubble"><i data-icon="chat"></i><b>帮我写一个 Add 算子</b></div>
+  </div>
+</div>
+
+<span class="art-meta"><span class="number">02</span><span><b>Agent 任务</b><small>参考 GitCode CANN「模型部署」</small></span><i data-icon="right"></i></span></button>
+<button type="button" class="art-choice" aria-label="性能曲线配图">
+
+<div class="art" aria-hidden="true">
+  <div class="stage insights">
+    <div class="monitor">
+      <div class="row monitor-head"><i class="pulse-dot"></i><b class="head">算子性能分析</b><div class="demo"><span>示例数据</span></div></div>
+      <div class="time-label"><span>耗时（μs）</span></div>
+      <svg class="plot" viewBox="0 0 300 86" fill="none">
+        <defs>
+          <linearGradient id="warm-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffc882" stop-opacity=".65"/><stop offset="1" stop-color="#ffcf91" stop-opacity=".07"/></linearGradient>
+          <linearGradient id="warm-line"><stop stop-color="#fbb45b"/><stop offset="1" stop-color="#f78468"/></linearGradient>
+        </defs>
+        <path stroke="#ede7e4" stroke-width=".7" stroke-dasharray="3 3" d="M0 29H300M0 50H300M0 71H300"/>
+        <path fill="url(#warm-fill)" d="M0 21C20 21 29 17 44 22S68 36 85 36 112 27 126 34 164 50 181 50 204 43 218 48 252 65 270 65 290 70 300 70V86H0Z"/>
+        <path stroke="url(#warm-line)" stroke-width="2" stroke-linecap="round" d="M0 21C20 21 29 17 44 22S68 36 85 36 112 27 126 34 164 50 181 50 204 43 218 48 252 65 270 65 290 70 300 70"/>
+        <path d="M181 50V86" stroke="#ef995c" stroke-dasharray="3 2"/>
+        <circle cx="181" cy="50" r="4.2" fill="#f99559" stroke="white" stroke-width="2"/>
+      </svg>
+      <div class="pin"><span>18.0 μs</span></div>
+      <div class="stats">
+        <div><b>24.0 μs</b><small>初始耗时</small></div>
+        <div><b>15.6 μs</b><small>当前耗时</small></div>
+        <div class="stat-focus"><b>35% ↓</b><small>耗时降幅</small></div>
+      </div>
+    </div>
+    <div class="flag row"><i data-icon="tools"></i><b>性能调优</b></div>
+    <div class="tag vector-tag"><span>矢量计算</span></div>
+    <div class="tag data-tag"><span>数据搬运</span></div>
+  </div>
+</div>
+<span class="art-meta"><span class="number">03</span><span><b>性能曲线</b><small>参考 GitCode CANN「模型训练」</small></span><i data-icon="right"></i></span></button>
+  </div>
+</section>
+  <header class="bar">
+    <div class="nav-wrap">
+      <a class="brand" href="#top"><img src="../cann-learning-hub/assets/hub/cann-logo.png" width="58" height="21" alt="CANN"><span>Ascend C</span></a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#top" aria-current="page">首页</a>
+        <a href="https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html">Ascend C 算子开发指南</a>
+        <a href="https://asc.gitcode.com/api/README.html">Ascend C API</a>
+        <a class="mobile-source" href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener">GitCode · asc-devkit</a>
+      </nav>
+      <div class="tools">
+        <button class="search-trigger" id="open-search" aria-label="搜索文档" aria-haspopup="dialog"><i data-icon="search"></i><span>搜索文档</span><kbd>⌘ K</kbd></button>
+        <button class="icon-btn theme" id="theme" aria-label="切换深色模式"></button>
+        <a class="icon-btn git" title="在 GitCode 查看 asc-devkit" aria-label="在 GitCode 查看 asc-devkit" href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener"><img width="20" height="20" src="assets/gitcode.svg" alt=""></a>
+        <div class="compare" role="group" aria-label="首页布局">
+          <a data-layout-link="a" href="?layout=a" title="方案 A · 左右布局" aria-label="方案 A，左右布局">A</a>
+          <a data-layout-link="b" href="?layout=b" title="方案 B · 居中布局" aria-label="方案 B，居中布局">B</a>
+        </div>
+        <button class="icon-btn menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航" id="menu"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div class="container">
+        <section class="hero" id="home-prompt" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <h1 id="page-title">面向 AI Agent 的 Ascend C 知识底座</h1>
+            <p><span>让 Agent 读懂 Ascend C，</span><span>调用算子开发能力，</span><span>完成编译、验证与性能调优。</span></p>
+            <div class="actions">
+              <button class="btn primary" id="connect" title="复制接入指令，粘贴给 AI Agent"><i data-icon="copy"></i>一键接入 AI</button>
+              <a class="btn secondary" href="#home-docs"><i data-icon="book"></i>阅读文档</a>
+            </div>
+          </div>
+          <figure class="diagram" role="img"></figure>
+        </section>
+        <section class="modules" id="modules" aria-labelledby="module-title">
+          <div class="module-lead">
+            <div class="section-head">
+              <h2 id="module-title">原子化能力模块</h2>
+              <p>从知识查询到算子调优，按任务选择能力。</p>
+            </div>
+          </div>
+          <div id="capabilities"></div>
+        </section>
+      </div>
+    </div>
+    <section class="container section" id="home-docs" aria-labelledby="doc-title">
+      <div class="section-head">
+        <h2 id="doc-title">开发者文档</h2>
+        <p><span>选择 SIMD 或 SIMT 编程体系，</span><span>查看接口文档和 API 列表。</span></p>
+      </div>
+      <div class="api-groups">
+        <section class="api-group simd" aria-labelledby="simd-title">
+          <div class="group-name"><i data-icon="simd"></i><h3 id="simd-title">SIMD 编程体系</h3><span>规整向量化 · 数据并行</span></div>
+          <div class="api-cards" id="simd"></div>
+        </section>
+        <section class="api-group simt" aria-labelledby="simt-title">
+          <div class="group-name"><i data-icon="simt"></i><h3 id="simt-title">SIMT 编程体系</h3><span>不规则计算 · 线程并行</span></div>
+          <div class="api-cards" id="simt"></div>
+        </section>
+      </div>
+    </section>
+    <section class="container section" id="resources" aria-labelledby="resources-title">
+      <div class="section-head">
+        <h2 id="resources-title">从入门到调优</h2>
+        <p><span>搭建环境，编写第一个算子，</span><span>再学习性能分析与跨代迁移。</span></p>
+      </div>
+      <div class="resources" id="guide-links"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-wrap">
+      <p>文档源自 <a href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener">asc-devkit</a> 的 master 分支，持续更新，仅供预览和参考。稳定及商用资料请查阅 <a href="https://www.hiascend.com/zh/document" target="_blank" rel="noopener">昇腾社区</a>。</p>
+      <a href="https://asc.gitcode.com/" target="_blank" rel="noopener">Ascend C 文档原站 <i data-icon="diagonal"></i></a>
+    </div>
+  </footer>
+  <button class="icon-btn to-top" id="to-top" title="返回顶部" aria-label="返回顶部" hidden><i data-icon="up"></i></button>
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-head"><h2 id="detail-title"></h2><button class="icon-btn" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+    <p id="detail-desc"></p>
+    <div id="prompt-block">
+      <label id="prompt-label" for="prompt"></label>
+      <textarea id="prompt" rows="3" readonly spellcheck="false"></textarea>
+    </div>
+    <div class="detail-actions">
+      <a class="link" id="reference" target="_blank" rel="noopener"></a>
+      <button class="btn primary" id="copy-prompt"></button>
+    </div>
+    <div class="status" id="copy-status" role="status"></div>
+  </dialog>
+  <dialog id="search" aria-label="搜索文档">
+    <div class="field">
+      <i data-icon="search"></i>
+      <input type="search" id="query" autofocus placeholder="搜索 API、开发指南或 Agent 能力" aria-label="搜索 API、开发指南或 Agent 能力" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" id="clear" hidden aria-label="清空搜索"><i data-icon="clear"></i></button>
+      <button id="dismiss" data-close aria-label="关闭搜索"><kbd>Esc</kbd><span>取消</span></button>
+    </div>
+    <div class="search-body">
+      <div id="suggestions"><h3>常用关键词</h3><div id="keywords"></div></div>
+      <div class="results-heading"><h3 id="matches" aria-live="polite"></h3><span>↑ ↓ 选择　↵ 打开</span></div>
+      <div id="results" role="listbox" aria-labelledby="matches"></div>
+      <button class="link" id="more" hidden>显示更多结果</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" hidden><span role="status" id="message"></span><button id="inspect">查看指令</button></div>
+  <noscript>此预览需要启用 JavaScript。<a href="https://asc.gitcode.com/">打开 Ascend C 文档原站</a></noscript>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+(() => {
+  const artRoot = document.documentElement;
+  const grid = document.getElementById('art-grid');
+  const trigger = document.getElementById('compare-all');
+  const selectors = document.querySelectorAll('.choices button');
+  const examples = grid.querySelectorAll('.art-choice');
+  const slot = document.querySelector('.diagram');
+  const query = new URL(location.href);
+  const names = ['code','agent','performance'];
+
+  function displayGrid(open) {
+    grid.hidden = !open;
+    trigger.setAttribute('aria-expanded',String(open));
+    trigger.querySelector('span').textContent = open ? '收起对比' : '展开对比';
+  }
+
+  function activate(i, showAll) {
+    const graphic = examples[i].querySelector('.art').cloneNode(true);
+    // Unique SVG paint ids allow the gallery and product preview to coexist.
+    graphic.querySelectorAll('linearGradient').forEach(g => {
+      const old = g.id;
+      g.id = old + '-hero';
+      for (const key of ['fill','stroke']) {
+        graphic.querySelectorAll('['+key+']').forEach(el => {
+          if (el.getAttribute(key) === 'url(#'+old+')') el.setAttribute(key,'url(#'+g.id+')');
+        });
+      }
+    });
+    slot.replaceChildren(graphic);
+    slot.setAttribute('aria-label', examples[i].getAttribute('aria-label'));
+    selectors.forEach((btn,n) => btn.setAttribute('aria-pressed',String(n === i)));
+    displayGrid(showAll);
+    query.searchParams.set('art', names[i]);
+    query.searchParams.set('layout',artRoot.dataset.layout);
+    query.searchParams.set('compare',showAll ? '1':'0');
+    query.hash = '';
+    try { history.replaceState(null,'',query.href); } catch {}
+    document.querySelectorAll('[data-layout-link]').forEach(link => {
+      const dest = new URL(query.href);
+      dest.searchParams.set('layout',link.dataset.layoutLink);
+      dest.searchParams.set('compare','0');
+      link.href = dest.href;
+    });
+  }
+  examples.forEach((el,i) => { el.onclick = () => {
+    activate(i,false);
+    window.scrollTo({top:0,behavior:'instant'});
+    selectors[i].focus({preventScroll:true});
+  }; });
+  selectors.forEach((el,i) => { el.onclick = () => activate(i,false); });
+  trigger.onclick = () => activate(names.indexOf(query.searchParams.get('art')),grid.hidden);
+  activate(Math.max(0,names.indexOf(query.searchParams.get('art'))),query.searchParams.get('compare') !== '0');
+})();
+});
+</script>
+</body></html>

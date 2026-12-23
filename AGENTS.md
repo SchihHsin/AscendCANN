@@ -10876,3 +10876,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - H 级依据为 [Ascend C 文档原站](https://asc.gitcode.com/) 的公开导航、两条接入指令、8 个接口及 6 个教程入口，配合 Learning Hub 实现和 Skill 留存的 1920px 两档字体及文字链接规则。GitCode CANN 组织页本轮返回 418，未作实时像素对照。复用 Hub 无字页头和教程底图，按 `cann-3d-illustration` 调用内置 imagegen 新生成透明无字 `assets/asc-harness.png`。新页独立发布，不修改原站、学习页、既有汇报序列或 API / Host / Application 边界。
 - 搜索使用 `assets/docs-index.js` 的 3,495 条公开标题与路径快照及首页入口，打开正文仍跳转原站。仅总接入和知识问答复制原站指令，另五项展示自拟的接入后提问示例。未代为执行指令，未接入远程 Agent，也未逐页验证所有索引正文。
 - `node --check asc-gitcode/home.js`、`node --check asc-gitcode/assets/docs-index.js` 与临时 Playwright `node check.cjs` 已检查项目页及单文件两种布局。在 320–2560px 反复调整视口，核验 1919/1920px 字体切换、图片与卡片、14 个地址、菜单、搜索和键盘、剪贴板及手动复制、深色与布局切换。修复手机菜单误关和 Esc 冲突。仅提交本目录和交接记录，经 `git diff --cached --check` 后用 `Build two CANN-style Ascend C homepage layouts` 推送至 `origin/main`，提交及发布结果见同名 Git 和 Pages 回执。两版保留供比较，尚未指定最终取舍。
+
+### 2026-12-23（Ascend C 首页配图对比，保留正式版）
+
+- 正式首页 `3238942e` 已推送，Pages 51234427383 成功，两个深链及依赖与本地一致，在线回归和 Add 文档跳转通过。用户指出当前芯片偏蓝，明确配图参照 Learning Hub 与 [GitCode CANN 组织首页](https://gitcode.com/cann)，不局限于 3D，不用真人。此约束适用于本轮 Ascend C 设计。
+- 本轮 H 级视觉依据为桌面 Chrome 成功显示的组织首页「模型部署」「模型训练」「算子开发」轮播和 Learning Hub「CANN 基础（第一课）」实图。新建独立 [配图对比页](https://schihhsin.github.io/AscendCANN/asc-gitcode/art-options.html)，用 HTML、CSS 与 SVG 绘制代码与文档、Agent 任务、性能曲线，保留可改文字，减少大面积蓝色。示例步骤和性能数据仅作图示。三张均无人物，没有提交人物素材。选择配图后能切换 A/B 观察放入页面的效果，参数为 `art=code|agent|performance`、`layout=a|b`、`compare=1|0`。对比页仅供选型，不改正式首页、既有深链、页面序列或 API / Host / Application 分层。
+- 已在会话可视化目录另存 `asc-art-options.html` 与 `asc-three.png`。抽取内联 JS 执行 `node --check`，临时 `node artqa.cjs` 对项目文件和本地单文件检查三图、A/B、切换、刷新、图文边界和 320、390、768、1120、1440、1920px 宽度。仅本预览和交接经 `git diff --cached --check` 后以 `Preview three interface illustrations for Ascend C` 推送 `origin/main`，回执见同名 Git 和 Pages 记录。待用户选定后再替换正式配图。
