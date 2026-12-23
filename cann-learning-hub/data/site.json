@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23T02:21:54+00:00",
+    "generatedAt": "2026-12-23T07:18:38+00:00",
     "source": {
       "name": "cann/cann-learning-hub",
       "url": "https://gitcode.com/cann/cann-learning-hub",
       "branch": "master",
-      "commit": "140e32191514",
-      "commitTitle": "修正描述错误",
-      "commitDate": "2026-12-23T09:49:18+08:00",
+      "commit": "976f6a6c0d84",
+      "commitTitle": "update: 更新文件 06.03_operator_development_based_on_opensource_repo.ipynb  （替代原 PR #610，已修正 CLA 问题”）",
+      "commitDate": "2026-12-23T14:10:24+08:00",
       "display": "cann/cann-learning-hub",
       "readme": "https://gitcode.com/cann/cann-learning-hub/blob/master/README.md"
     },
