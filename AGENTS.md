@@ -10846,3 +10846,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户指定名称创建用户级 `~/.codex/skills/cann-gitcode-skill/`，通过 `$cann-gitcode-skill` 调用。含 `SKILL.md`、`agents/openai.yaml`、`references/learning-hub.md` 和可按需复用的局部样式 `assets/cann-gitcode.css`。沿用个人设计 Skill 的存放方式，仓库仅提交交接。未修改网页、页面序列、数据、深链或 API / Host / Application 分层。
 - H 级依据为用户已确认的设计选择、12 月 22 日 GitCode 首页实测、Learning Hub 97480b10 源码和本轮 Chrome 对照。上一轮链接色由 Pages 50999449122 成功发布。保留 1920 CSS px 两档排版和文字链接专色 #0877FF，单独记录 Hub 的红色直角下划线、渐变分类 Tab、中性悬浮、黑白按钮、轻量搜索、无字切图与竖纹衔接。具体组件按目标站点选择，避免把 Hub 专属状态推广为整个 GitCode 的规则。
 - `uv run --offline --with PyYAML python .../quick_validate.py`、UI 元数据、内部引用及 `git diff --check` 通过。临时 Playwright 脚本 `node compare.cjs` 用独立样例与现有总览、自主学习对照，在 320–2560px 共 12 种宽度（含 1919 → 1920 → 1919 跨档回测）完成 219 次计算样式比较，另验作用域、长文本溢出及模拟触屏悬浮。未做真机测试。交接提交 `Record the personal cann-gitcode-skill design baseline` 随本轮推送至 `origin/main`，回执见 Git 与 Pages。无待改页面。
+
+### 2026-12-23（cann-gitcode-skill 视觉规则的使用条件与实图）
+
+- 用户核对卡片、渐变、背景、装饰配图及其他设计规则是否写明使用场景。原版已记录排版、控件与素材实现，缺少跨页面的判断依据。用户对抽象选项表示没看懂，未选择新视觉方向。本轮仅补充个人 Skill 文档和现有页面实图，未改网页、附带 CSS 或交互。
+- 用户级 `~/.codex/skills/cann-gitcode-skill/SKILL.md` 增加按阅读、比较、分类、入口与主任务选样式的说明。`references/visual-choices.md` 和 `references/examples/` 按白底、浅色分类、分组面板、三种页头纹理、立体物件、界面预览与协作人物提供 9 张实图。另说明渐变用途、图标和标签、视觉主次、对齐与密度、边框与阴影、触控与窄屏取舍。H 级依据为 97480b10 样式及五个页面的 Chrome 实测。1512px 截图取样只作近似色，1540px 实图只作参照。由实例归纳的场景建议不代表用户逐项确认或 GitCode 官方标准。
+- `quick_validate.py`、9 张 JPEG 解码及 Markdown 链接检查、渐变色标与 SVG 参数对照、`git diff --check` 通过。上轮 Pages 51224707021 成功。本轮只推送交接记录 `Document visual selection guidance for the personal CANN skill` 至 `origin/main`，回执见 Git 和 Pages。无页面顺序、深链、数据或 API / Host / Application 分层改动。
