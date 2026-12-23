@@ -11077,3 +11077,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户同意试用上轮三站一致的两档方案，取代先前仅 Docs 使用的 56/64px。Docs、Learning Hub、Ascend C 均按浏览器视口宽度切换，低于 1920px 时导航高 48px、站名 18px、图标 16px，达到 1920px 时分别为 64、20、18px。菜单文字 14px，桌面站名与菜单间距 48px，搜索框和筛选框高 32px，选中项沿用 2px 直角线。三站保留首屏沉浸，滚动后固定并显示底线，Docs 正文保留当前栏目图标占位规则，手机沿用各站折叠菜单。
 - 本仓由 `cann-learning-hub/assets/navigation/nav.css` 统一驱动两站栏高、站名、图标和间距。`cann-learning-hub/css/hub.css`、`asc-gitcode/home.css` 的首屏背景和滚动定位同步取导航高度，两站入口更新样式版本。独立文档仓 `ascend-doc` 提交 `0a1b92f8` 同步两份主题样式。
 - 本地检查 320–2560px 视口、1919/1920px 来回切换、与三站预览稿的栏目坐标、Docs 首页与正文跳转、目录拖动、手机菜单和搜索、Learning Hub 五个栏目及顶部网格、Ascend C 深浅主题。未改页面内容、插画或业务逻辑。
+
+### 2026-12-23（三站导航站名字重讨论）
+
+- 仅讨论 CANN 标志后方的 Docs、Learning Hub、Ascend C 站名，未调整正式页面。本机 Chrome 在 1360 与 1920px 下使用 Noto Sans SC，现有 550 与测试的 600、700 均匹配 Bold，500 匹配 Regular。建议保留现有强调程度，等用户反馈。其他设备的字体匹配可能不同。
