@@ -10903,3 +10903,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - `asc-gitcode/color-options.html` 新增 [3D 造型](https://schihhsin.github.io/AscendCANN/asc-gitcode/color-options.html?set=shapes&layout=a&color=tiles&compare=1&sat=100) 与原有配色组切换。以 `assets/asc-harness-rim.png` 为对照，新图为 `asc-harness-tiles.png`、`asc-harness-layers.png`、`asc-harness-disc.png`。内置 imagegen 从透边图分别生成四色芯片、悬浮叠层、玻璃圆盘，后两张小图中原有的点缀色偏淡，沿用各自的形状加深了方块表面。新组默认浓度 100%，配色组保留 120% 默认值，切换组沿用当前浓度。正式首页和界面 Demo 未变，尚未选定最终造型。未改报告、页面序列或 API / Host / Application 边界。
 - H 级依据为用户指示和透明 PNG 的实际取样。临时只读 HSV 统计按 alpha 加权，S≥19%、V≥22% 时用 [39°,79°)、[79°,166°)、[166°,197°)、[317°,353°) 粗分黄绿青粉。四类合计约占三张可见主体的 9.4%、9.7%、7.2%，若仅以有色区为分母则为 18.5%、21.2%、15.5%。分组与上轮宽色相统计不同，数值只用于本次对照。个人 `cann-gitcode-skill/references/illustration-prompts.md` 补充多色透边、缩小检查和允许变形时保留关系的做法，未写死占比或造型。
 - 已另存本地单文件 `asc-harness-shape-options.html`、截图及提示词。Skill 结构、内联脚本 node --check、项目与本地单文件的 Playwright 检查通过，覆盖 320–1920px、A/B、两组与对照图、浓度、刷新、主题和搜索。仅本次预览 HTML、三张图和交接经 git diff --cached --check 后以 `Compare three Ascend C glass shapes with four small color accents` 推送，正式回执见对应提交及 Pages 记录。
+
+### 2026-12-23（Ascend C 正式首页采用 03 浅色透边，色彩浓度 100%）
+
+- 前次对比页 `ab8facfd` 已推送，Pages 51244768843 成功。用户澄清，尝试其他整体画法时，允许重新设计所有物件、构图和连接方式，仍应表达 AI Agent 通过 asc-harness 调用原子化能力。个人 `cann-gitcode-skill` 已区分改色、局部改形与整体重构。用户随即指定先用截图中的「03 浅色透边」，浓度 100%。本轮暂停新构图探索，未发布过程稿。
+- H 级依据为用户选图、明确的 100% 和已发布对比页的 `color=rim` 映射。`asc-gitcode/index.html` 两种布局共同使用已有透明图 `assets/asc-harness-rim.png`（1859 × 846），保留原投影，无额外调色。标签、按钮、其他页面和原有对比入口均不变。会话目录的单文件 `asc-gitcode.html` 已同步。
+- 本地项目页与离线 HTML 通过 Playwright 检查，核对 A/B 和切换、320–1920px 宽度、图片原始尺寸与等比显示、饱和度及标签。仅首页和本记录经 git diff --cached --check 后以 `Use the selected rim illustration at natural saturation on both Ascend C layouts` 提交到 origin/main，推送与发布结果见同名 Git 与 Pages 记录。
