@@ -10909,3 +10909,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 前次对比页 `ab8facfd` 已推送，Pages 51244768843 成功。用户澄清，尝试其他整体画法时，允许重新设计所有物件、构图和连接方式，仍应表达 AI Agent 通过 asc-harness 调用原子化能力。个人 `cann-gitcode-skill` 已区分改色、局部改形与整体重构。用户随即指定先用截图中的「03 浅色透边」，浓度 100%。本轮暂停新构图探索，未发布过程稿。
 - H 级依据为用户选图、明确的 100% 和已发布对比页的 `color=rim` 映射。`asc-gitcode/index.html` 两种布局共同使用已有透明图 `assets/asc-harness-rim.png`（1859 × 846），保留原投影，无额外调色。标签、按钮、其他页面和原有对比入口均不变。会话目录的单文件 `asc-gitcode.html` 已同步。
 - 本地项目页与离线 HTML 通过 Playwright 检查，核对 A/B 和切换、320–1920px 宽度、图片原始尺寸与等比显示、饱和度及标签。仅首页和本记录经 git diff --cached --check 后以 `Use the selected rim illustration at natural saturation on both Ascend C layouts` 提交到 origin/main，推送与发布结果见同名 Git 与 Pages 记录。
+
+### 2026-12-23（Ascend C 首页确定为 A 方案）
+
+- `0d5ed74f` 的浅色透边配图已上线，Pages 51262353973 成功。用户随后选定 A 方案。正式 `asc-gitcode/index.html` 固定左文右图，使用 03 浅色透边和 100% 原始浓度，取消导航中的 A/B 切换，旧的 layout 参数不再覆盖正式布局。独立对比页仍能查看 B 版。离线文件 `asc-gitcode.html` 同步更新。
+- Playwright 已在本地项目页和离线文件检查 320–1920px、默认和旧版链接、配图、搜索、主题及手机菜单。仅正式首页与交接记录经 git diff --cached --check 后提交，提交名为 `Finalize layout A for the Ascend C homepage`，推送和 Pages 发布见该提交回执。

@@ -8,7 +8,6 @@
   <link rel="icon" href="../cann-learning-hub/assets/hub/favicon.ico">
   <script>
     const root = document.documentElement;
-    root.dataset.layout = new URLSearchParams(location.search).get('layout') === 'b' ? 'b' : 'a';
     try { if (localStorage.getItem('asc-color') === 'dark') root.dataset.theme = 'dark'; } catch {}
   </script>
   <link rel="stylesheet" href="home.css">
@@ -30,10 +29,6 @@
         <button class="search-trigger" id="open-search" aria-label="搜索文档" aria-haspopup="dialog"><i data-icon="search"></i><span>搜索文档</span><kbd>⌘ K</kbd></button>
         <button class="icon-btn theme" id="theme" aria-label="切换深色模式"></button>
         <a class="icon-btn git" title="在 GitCode 查看 asc-devkit" aria-label="在 GitCode 查看 asc-devkit" href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener"><img width="20" height="20" src="assets/gitcode.svg" alt=""></a>
-        <div class="compare" role="group" aria-label="首页布局">
-          <a data-layout-link="a" href="?layout=a" title="方案 A · 左右布局" aria-label="方案 A，左右布局">A</a>
-          <a data-layout-link="b" href="?layout=b" title="方案 B · 居中布局" aria-label="方案 B，居中布局">B</a>
-        </div>
         <button class="icon-btn menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航" id="menu"><i data-icon="menu"></i></button>
       </div>
     </div>
