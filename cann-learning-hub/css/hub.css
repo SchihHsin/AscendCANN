@@ -25,7 +25,6 @@
   --brand: #c7000b;
   --blue: #1f69ff;
   --link-color: #0877ff;
-  --nav-h: 64px;
   --page-content-top: 24px;
   --radius: 16px;
   --radius-md: 12px;
@@ -35,10 +34,6 @@
   --shadow-hover: 0 22px 50px rgba(35, 43, 86, 0.12);
   --font: "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-
-@media (max-width: 540px) {
-  :root { --nav-h: 56px; }
 }
 
 @media (min-width: 1920px) {
@@ -51,7 +46,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 90px; }
+html { scroll-padding-top: calc(var(--nav-height) + 24px); }
 body {
   margin: 0;
   min-width: 320px;
@@ -153,11 +148,11 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .view { position: relative; isolation: isolate; }
 .view::before {
   content: "";
-  position: absolute; z-index: -1; inset: calc(-1 * var(--nav-h)) 0 auto;
-  height: calc(min(100%, 750px) + var(--nav-h));
+  position: absolute; z-index: -1; inset: calc(-1 * var(--nav-height)) 0 auto;
+  height: calc(min(100%, 750px) + var(--nav-height));
   pointer-events: none;
-  background: var(--hero-art) center calc(var(--hero-top) + var(--nav-h)) / 2556px auto no-repeat;
-  mask-image: linear-gradient(#000 calc(45% + var(--nav-h) * .55), transparent);
+  background: var(--hero-art) center calc(var(--hero-top) + var(--nav-height)) / 2556px auto no-repeat;
+  mask-image: linear-gradient(#000 calc(45% + var(--nav-height) * .55), transparent);
 }
 .view-overview {
   --hero-art: url("../assets/hub/hero-map.webp");
@@ -173,8 +168,8 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   --grid-line: rgb(255 255 255 / 60%);
   content: "";
   position: absolute;
-  inset: calc(-1 * var(--nav-h)) 0 auto;
-  height: calc(var(--nav-h) - 10px);
+  inset: calc(-1 * var(--nav-height)) 0 auto;
+  height: calc(var(--nav-height) - 10px);
   pointer-events: none;
   z-index: -1;
   background:
@@ -187,8 +182,8 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   --hero-top: -450px;
 }
 .view-teach::before, .view-materials::before {
-  height: calc(370px + var(--nav-h));
-  mask-image: linear-gradient(#000 calc(148px + var(--nav-h)), transparent);
+  height: calc(370px + var(--nav-height));
+  mask-image: linear-gradient(#000 calc(148px + var(--nav-height)), transparent);
   opacity: 0.64;
 }
 /* The shared pastel export omits the vertical fluting of the titled art. */
@@ -196,7 +191,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   content: "";
   position: absolute;
   /* Continue the stripes through the content padding to the first card. */
-  inset: calc(-1 * var(--nav-h)) 0 calc(-1 * var(--page-content-top));
+  inset: calc(-1 * var(--nav-height)) 0 calc(-1 * var(--page-content-top));
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(90deg, rgb(255 255 255 / 36%), rgb(255 255 255 / 3%)) center top / 36px 100% repeat-x;

@@ -1,4 +1,18 @@
 /* Shared Ascend C / Learning Hub header. Keep the hero behind the sticky bar. */
+:root {
+  --nav-height: 48px;
+  --nav-name-size: 18px;
+  --nav-icon-size: 16px;
+  --nav-icon-gap: 6px;
+}
+@media (min-width: 1920px) {
+  :root {
+    --nav-height: 64px;
+    --nav-name-size: 20px;
+    --nav-icon-size: 18px;
+    --nav-icon-gap: 8px;
+  }
+}
 .cann-nav {
   --nav-ink: #3b3e55;
   --nav-title: #000;
@@ -6,7 +20,7 @@
   --nav-divider: rgb(0 0 0 / 10%);
   --nav-border: rgb(0 0 0 / 25%);
   --nav-muted: rgb(0 0 0 / 40%);
-  --nav-height: var(--nav-h, var(--nav));
+  --nav-line: #e0e3ea;
   position: sticky;
   inset-block-start: 0;
   z-index: 80;
@@ -22,20 +36,22 @@
   --nav-divider: #ffffff38;
   --nav-border: #ffffff52;
   --nav-muted: #bac0cf;
+  --nav-line: #ffffff24;
 }
 .cann-nav.is-scrolled, .cann-nav:has(.primary-nav.open) { background: var(--nav-surface); }
+.cann-nav.is-scrolled { box-shadow: 0 1px 0 var(--nav-line); }
 .cann-nav .nav-shell {
   display: flex;
   align-items: center;
   height: 100%;
   padding-inline: 60px;
-  gap: 102px;
+  column-gap: 48px;
 }
 .cann-nav .brand {
   display: flex;
   align-items: center;
   color: var(--nav-title);
-  font: 500 20px/28px var(--font);
+  font: 550 var(--nav-name-size)/28px var(--font);
 }
 .cann-nav .brand img { display: block; width: 54px; height: auto; margin-inline: 2px; }
 .cann-nav .brand-name { display: flex; align-items: center; }
@@ -47,20 +63,20 @@
   margin: 0 16px 0 14px;
   background: var(--nav-divider);
 }
-.cann-nav .primary-nav { display: flex; align-self: stretch; gap: 32px; }
+.cann-nav .primary-nav { display: flex; align-self: stretch; gap: clamp(14px, 6vw - 54px, 30px); }
 .cann-nav .primary-nav a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--nav-icon-gap);
   color: var(--nav-ink);
   font: 600 14px/22px var(--font);
 }
 .cann-nav [data-nav]::before {
   content: "";
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: var(--nav-icon-size);
+  height: var(--nav-icon-size);
   background: var(--nav-icon) center / contain no-repeat;
 }
 .cann-nav [data-nav]:is(:hover, :focus-visible, [aria-current])::before { background-image: var(--nav-active); }
@@ -123,12 +139,9 @@
   .cann-nav .nav-shell { padding-inline: 40px; }
 }
 @media (max-width: 1279px) {
-  .cann-nav .nav-shell { padding-inline: 20px; gap: 40px; }
-  .cann-nav .primary-nav { gap: 22px; }
+  .cann-nav .nav-shell { padding-inline: 20px; }
 }
 @media (max-width: 1080px) {
-  .cann-nav .nav-shell { gap: 20px; }
-  .cann-nav .primary-nav { gap: 16px; }
   .cann-nav .nav-tools { gap: 10px; }
   .cann-nav .nav-tools .search-trigger { width: 34px; height: 34px; padding: 0; justify-content: center; border: 0; }
   .cann-nav .search-trigger > span:last-child { display: none; }
@@ -152,9 +165,8 @@
   .cann-nav .nav-tools .support-trigger { width: auto; }
 }
 @media (max-width: 540px) {
-  .cann-nav .nav-shell { padding-inline: 12px; }
-  .cann-nav .brand { font-size: 16px; }
+  .cann-nav .nav-shell { padding-inline: 12px 4px; }
   .cann-nav .brand img { width: 46px; }
   .cann-nav .brand-name::before { margin-inline: 8px; }
-  .cann-nav .nav-tools { gap: 6px; }
+  .cann-nav .nav-tools { gap: clamp(0px, 10vw - 32px, 6px); }
 }

@@ -7,7 +7,7 @@
   --primary: #191919; --on-primary: #fff; --soft-bg: #f4f5f8; --hover: #f1f5ff;
   --line: rgb(25 25 25 / 8%); --border: rgb(25 25 25 / 13%);
   --shadow: 0 2px 14px rgb(39 44 79 / 3.5%); --hover-shadow: 0 12px 32px rgb(35 43 79 / 8%);
-  --nav: 64px; --width: min(1492px, calc(100% - 48px)); --gap: 14px;
+  --nav: var(--nav-height, 64px); --width: min(1492px, calc(100% - 48px)); --gap: 14px;
 }
 @media (min-width:1920px) { :root { --page:24px; --section:20px; --card:16px; --copy:14px } }
 :root[data-theme="dark"] {
@@ -299,7 +299,7 @@ dialog::backdrop { background:#13182945; backdrop-filter:blur(5px) }
   .to-top { right:14px; bottom:18px }
 }
 @media (max-width:540px) {
-  :root { --gap:10px; --nav:56px; --width:calc(100% - 28px) }
+  :root { --gap:10px; --nav:var(--nav-height, 56px); --width:calc(100% - 28px) }
   .tools { gap:2px }
   .git { display:none }
   nav .mobile-source { display:flex }
