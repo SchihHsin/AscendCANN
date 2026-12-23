@@ -10914,3 +10914,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - `0d5ed74f` 的浅色透边配图已上线，Pages 51262353973 成功。用户随后选定 A 方案。正式 `asc-gitcode/index.html` 固定左文右图，使用 03 浅色透边和 100% 原始浓度，取消导航中的 A/B 切换，旧的 layout 参数不再覆盖正式布局。独立对比页仍能查看 B 版。离线文件 `asc-gitcode.html` 同步更新。
 - Playwright 已在本地项目页和离线文件检查 320–1920px、默认和旧版链接、配图、搜索、主题及手机菜单。仅正式首页与交接记录经 git diff --cached --check 后提交，提交名为 `Finalize layout A for the Ascend C homepage`，推送和 Pages 发布见该提交回执。
+
+### 2026-12-23（Ascend C 暗色主题使用专用深色玻璃图）
+
+- A 版正式首页 `73802a44` 已推送，Pages 51262757086 成功。用户指出浅色插图在深色主题上太亮，选定深色玻璃方案。以正式 `asc-gitcode/assets/asc-harness-rim.png` 为唯一输入，使用内置 imagegen 生成同尺寸透明图 `asc-harness-rim-dark.png`（1859 × 846）。改为烟色玻璃、石墨金属底座并保留蓝紫暖杏透边。主体、四块芯片、三条分支和关系保留，高光与边缘细节有细微差异。浅色图、A 版结构和 100% 浓度不变。
+- `asc-gitcode/index.html` 与 `color-options.html` 通过 `home.js` 按既有主题选择图源。仅 03 浅色透边及其对应缩略图和对照图切换，其他候选原样保留。正式首页支持 `?theme=dark` 或 `?theme=light` 直接看效果，访问不改写现有主题偏好，手动切换后移除临时参数并正常记忆。同步会话目录的首页、配色、造型三个离线 HTML 和 `asc-harness-dark-prompt.txt`。
+- H 级依据为用户截图、选择及深浅页实测。内联脚本与 home.js 已做 node --check。Playwright 对项目与离线 HTML 核验 320–1920px、主题直达、手动切换、刷新、搜索、配色与造型组 A/B、缩略图和其他候选图。仅本次页面、脚本、暗色图和交接经 git diff --cached --check 后以 `Match the Ascend C rim illustration to the active theme` 推送，部署见对应提交与 Pages 回执。

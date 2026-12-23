@@ -112,6 +112,10 @@
   const theme = $('#theme');
   function syncTheme() {
     const dark = root.dataset.theme === 'dark';
+    $$('img[data-dark-src]').forEach(image => {
+      const src = dark ? image.dataset.darkSrc : image.dataset.lightSrc;
+      if (image.getAttribute('src') !== src) image.src = src;
+    });
     theme.innerHTML = icon(dark ? 'sun' : 'moon');
     theme.setAttribute('aria-label', dark ? '切换浅色模式' : '切换深色模式');
     theme.title = theme.getAttribute('aria-label');
@@ -120,6 +124,11 @@
   theme.onclick = () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('asc-color', root.dataset.theme); } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('theme')) {
+      url.searchParams.delete('theme');
+      try { history.replaceState(history.state, '', url); } catch {}
+    }
     syncTheme();
   };
   const menu = $('#menu');

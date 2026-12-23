@@ -9,10 +9,12 @@
   <script>
     const root = document.documentElement;
     try { if (localStorage.getItem('asc-color') === 'dark') root.dataset.theme = 'dark'; } catch {}
+    const themePreview = new URLSearchParams(location.search).get('theme');
+    if (themePreview === 'dark' || themePreview === 'light') root.dataset.theme = themePreview;
   </script>
   <link rel="stylesheet" href="home.css">
   <script src="assets/docs-index.js" defer></script>
-  <script src="home.js" defer></script>
+  <script src="home.js?v=dark-glass" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -46,7 +48,7 @@
             </div>
           </div>
           <figure class="diagram">
-            <img src="assets/asc-harness-rim.png" alt="AI Agent 通过 asc-harness 连接各项原子化能力" fetchpriority="high" width="1859" height="846">
+            <img data-light-src="assets/asc-harness-rim.png" data-dark-src="assets/asc-harness-rim-dark.png" alt="AI Agent 通过 asc-harness 连接各项原子化能力" fetchpriority="high" width="1859" height="846">
             <figcaption aria-hidden="true"><span>AI Agent</span><span>asc-harness</span><span>原子化能力</span></figcaption>
           </figure>
         </section>

@@ -14,7 +14,7 @@
   </script>
   <link rel="stylesheet" href="home.css">
   <script src="assets/docs-index.js" defer></script>
-  <script src="home.js" defer></script>
+  <script src="home.js?v=dark-glass" defer></script>
   <style>
 
 .color-review {background:var(--surface);border-bottom:1px solid var(--line)}
@@ -236,6 +236,17 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
     layers: 'assets/asc-harness-layers.png',
     disc: 'assets/asc-harness-disc.png'
   };
+  function setArtwork(image, id) {
+    if (id === 'rim') {
+      image.dataset.lightSrc = sources.rim;
+      image.dataset.darkSrc = 'assets/asc-harness-rim-dark.png';
+      image.src = html.dataset.theme === 'dark' ? image.dataset.darkSrc : sources.rim;
+    } else {
+      delete image.dataset.lightSrc;
+      delete image.dataset.darkSrc;
+      image.src = sources[id];
+    }
+  }
   // Each set starts with its reference. Both sets use the same rim artwork and saturation.
   const choices = set === 'shapes' ? [
     ['rim', '原版', '浅色透边'],
@@ -264,7 +275,7 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
       tab.append(prefix);
       const card = document.getElementById('sample-template').content.firstElementChild.cloneNode(true);
       card.dataset.color = id;
-      card.querySelector('img').src = sources[id];
+      setArtwork(card.querySelector('img'), id);
       card.querySelector('.sample-title span').textContent = number;
       card.querySelector('strong').textContent = title;
       grid.append(card);
@@ -302,7 +313,7 @@ html[data-tint=original] .diagram img {filter:drop-shadow(0 14px 14px #5465b51a)
   }
   function choose(color, expanded) {
     html.dataset.tint = color;
-    preview.src = sources[color];
+    setArtwork(preview, color);
     document.querySelectorAll('.color-tabs button').forEach(el => {
       el.setAttribute('aria-pressed', String(el.dataset.color === color));
     });
