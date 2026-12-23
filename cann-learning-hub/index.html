@@ -10,19 +10,19 @@
   <meta property="og:description" content="从第一课到全栈学习路线，从高校教学到工程实践，一处读懂 CANN 学习资源。">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/hub/favicon.ico">
-  <link rel="stylesheet" href="css/hub.css?v=14">
+  <link rel="stylesheet" href="css/hub.css?v=15">
+  <link rel="stylesheet" href="assets/navigation/nav.css?v=1">
   <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
   <script src="data/site-data.js" defer></script>
-  <script src="js/hub.js?v=10" defer></script>
+  <script src="js/hub.js?v=11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#view-root">跳到主要内容</a>
 
-  <header class="site-header" id="siteHeader">
+  <header class="site-header cann-nav" id="siteHeader">
     <div class="nav-shell">
       <a class="brand" href="#overview" aria-label="CANN Learning Hub 首页">
         <img class="brand-logo" src="assets/hub/cann-logo.png" alt="CANN" width="56" height="20">
-        <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-name">Learning Hub</span>
       </a>
       <nav class="primary-nav" id="primaryNav" aria-label="主导航">
@@ -38,18 +38,11 @@
           <span>搜索</span>
         </button>
         <button class="support-trigger" type="button" data-action="open-support">支持</button>
-        <button class="mobile-menu-trigger" type="button" data-action="toggle-mobile-nav" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">
+        <button class="mobile-menu-trigger" type="button" data-action="toggle-mobile-nav" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primaryNav">
           <span class="icon" data-icon="menu" aria-hidden="true"></span>
         </button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="移动端主导航" hidden>
-      <a href="#overview" data-nav="overview">总览</a>
-      <a href="#learn" data-nav="learn">自主学习</a>
-      <a href="#teach" data-nav="teach">教学专区</a>
-      <a href="#contribute" data-nav="contribute">贡献专区</a>
-      <a href="#materials" data-nav="materials">资料案例</a>
-    </nav>
   </header>
 
   <main id="view-root" tabindex="-1">

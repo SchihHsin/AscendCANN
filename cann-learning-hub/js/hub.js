@@ -7,7 +7,8 @@
   const header = document.getElementById("siteHeader");
   const modalRoot = document.getElementById("modal-root");
   const searchRoot = document.getElementById("search-root");
-  const mobileNav = document.getElementById("mobileNav");
+  const primaryNav = document.getElementById("primaryNav");
+  const menuButton = header.querySelector(".mobile-menu-trigger");
   const footerSource = document.getElementById("footerSource");
   const footerLinks = document.getElementById("footerLinks");
   const toastEl = document.getElementById("toast");
@@ -791,11 +792,20 @@
     updateNav();
   }
 
+  function setMobileNav(open) {
+    state.mobileOpen = open;
+    primaryNav.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "收起导航菜单" : "打开导航菜单");
+    menuButton.querySelector(".icon").innerHTML = icon(open ? "close" : "menu", 18);
+  }
+
   function closeMobileNav() {
-    state.mobileOpen = false;
-    mobileNav.hidden = true;
-    const btn = header.querySelector(".mobile-menu-trigger");
-    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (state.mobileOpen) setMobileNav(false);
+  }
+
+  function syncHeader() {
+    header.classList.toggle("is-scrolled", window.scrollY > 0);
   }
 
   function routerFromHash() {
@@ -1384,9 +1394,7 @@
         closeModal();
         break;
       case "toggle-mobile-nav": {
-        state.mobileOpen = !state.mobileOpen;
-        mobileNav.hidden = !state.mobileOpen;
-        el.setAttribute("aria-expanded", String(state.mobileOpen));
+        setMobileNav(!state.mobileOpen);
         break;
       }
       case "open-news":
@@ -1485,6 +1493,7 @@
   }
 
   document.addEventListener("click", function (event) {
+    if (!menuButton.contains(event.target)) closeMobileNav();
     const actionEl = event.target.closest ? event.target.closest("[data-action]") : null;
     if (actionEl) {
       const action = actionEl.getAttribute("data-action");
@@ -1532,6 +1541,7 @@
       }
       if (state.mobileOpen) {
         closeMobileNav();
+        menuButton.focus();
       }
       return;
     }
@@ -1584,6 +1594,9 @@
   function init() {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    window.matchMedia("(max-width: 900px)").addEventListener("change", closeMobileNav);
     injectStaticIcons();
     updateChrome();
     searchItems = searchIndex();

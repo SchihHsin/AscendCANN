@@ -12,26 +12,26 @@
     const themePreview = new URLSearchParams(location.search).get('theme');
     if (themePreview === 'dark' || themePreview === 'light') root.dataset.theme = themePreview;
   </script>
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home.css?v=nav1">
+  <link rel="stylesheet" href="../cann-learning-hub/assets/navigation/nav.css?v=1">
   <script src="assets/docs-index.js" defer></script>
-  <script src="home.js?v=dark-glass" defer></script>
+  <script src="home.js?v=nav1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="bar">
-    <div class="nav-wrap">
-      <a class="brand" href="#top"><img src="../cann-learning-hub/assets/hub/cann-logo.png" width="58" height="21" alt="CANN"><span>Ascend C</span></a>
-      <nav id="nav" aria-label="主导航">
-        <a href="#top" aria-current="page">首页</a>
-        <a href="https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html">Ascend C 算子开发指南</a>
-        <a href="https://asc.gitcode.com/api/README.html">Ascend C API</a>
+  <header class="cann-nav">
+    <div class="nav-shell">
+      <a class="brand" href="#top"><img src="../cann-learning-hub/assets/hub/cann-logo.png" width="58" height="21" alt="CANN"><span class="brand-name">Ascend C</span></a>
+      <nav class="primary-nav" id="nav" aria-label="主导航">
+        <a data-nav="home" href="#top" aria-current="page">首页</a>
+        <a data-nav="guide" href="https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html">Ascend C 算子开发指南</a>
+        <a data-nav="api" href="https://asc.gitcode.com/api/README.html">Ascend C API</a>
         <a class="mobile-source" href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener">GitCode · asc-devkit</a>
       </nav>
-      <div class="tools">
-        <button class="search-trigger" id="open-search" aria-label="搜索文档" aria-haspopup="dialog"><i data-icon="search"></i><span>搜索文档</span><kbd>⌘ K</kbd></button>
+      <div class="nav-tools">
+        <button class="search-trigger" id="open-search" aria-label="搜索文档" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog"><i data-icon="search"></i><span>搜索</span></button>
         <button class="icon-btn theme" id="theme" aria-label="切换深色模式"></button>
-        <a class="icon-btn git" title="在 GitCode 查看 asc-devkit" aria-label="在 GitCode 查看 asc-devkit" href="https://gitcode.com/cann/asc-devkit/" target="_blank" rel="noopener"><img width="20" height="20" src="assets/gitcode.svg" alt=""></a>
-        <button class="icon-btn menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航" id="menu"><i data-icon="menu"></i></button>
+        <button class="icon-btn mobile-menu-trigger" aria-controls="nav" aria-expanded="false" aria-label="展开导航" id="menu"><i data-icon="menu"></i></button>
       </div>
     </div>
   </header>

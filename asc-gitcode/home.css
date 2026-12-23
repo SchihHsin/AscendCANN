@@ -36,7 +36,7 @@ p { color:var(--text); text-wrap:pretty }
 .icon { width:var(--is,18px); height:var(--is,18px) }
 .link { color:var(--link); font-weight:500; text-underline-offset:3px; display:inline-flex; align-items:center; gap:4px }
 .link:hover { text-decoration:underline }
-.skip { position:fixed; z-index:50; left:15px; top:-120px; background:var(--surface); padding:10px 16px }
+.skip { position:fixed; z-index:90; left:15px; top:-120px; background:var(--surface); padding:10px 16px }
 .skip:focus { top:12px }
 .bar { height:var(--nav); position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:blur(18px); box-shadow:0 1px 0 var(--line),0 8px 24px #20294e08 }
 .nav-wrap,.brand,nav,.tools,.icon-btn,.search-trigger,.compare,.compare a,.actions,.btn,.group-name,.api-heading,.api-foot,.footer-wrap,.footer-wrap>a,.detail-head,.detail-actions,.field,.results-heading,.result,.toast { display:flex; align-items:center }
@@ -73,6 +73,18 @@ kbd { font:400 12px/18px var(--font); color:var(--soft) }
 [data-layout=a] .intro::after { content:""; position:absolute; z-index:-1; inset:0 0 auto; height:375px; pointer-events:none;
   background-image:radial-gradient(circle,rgba(255,255,255,.94) 1px,transparent 1.3px); background-size:18px 18px;
   mask-image:radial-gradient(ellipse 49% 70% at 74% 30%, #000,transparent) }
+/* Extend the original artwork up behind the header without moving the content. */
+.cann-nav + main .intro::before {
+  top:calc(-1 * var(--nav));
+  height:calc(610px + var(--nav));
+  background-position-y:calc(-420px + var(--nav));
+  mask-image:linear-gradient(#000 calc(189px + var(--nav)), transparent calc(561px + var(--nav)));
+}
+[data-layout=a] .cann-nav + main .intro::after {
+  top:calc(-1 * var(--nav));
+  height:calc(375px + var(--nav));
+  background-position-y:var(--nav);
+}
 .hero { display:grid; grid-template-columns:1.04fr 1fr; min-height:342px; align-items:center; padding:34px clamp(22px,4.2vw,82px) 32px; gap:36px }
 .intro-copy p { margin-top:12px; font:400 var(--card)/24px var(--font); text-wrap:balance }
 .intro-copy p span,.section-head p span { display:inline-block; max-width:100% }
@@ -242,7 +254,7 @@ dialog::backdrop { background:#13182945; backdrop-filter:blur(5px) }
   .simt .api-foot { justify-content:flex-end; padding:0; border:0 }
 }
 @media (max-width:900px) {
-  :root { --nav:56px; --width:calc(100% - 36px) }
+  :root { --width:calc(100% - 36px) }
   .menu { display:flex }
   nav { display:none; position:absolute; inset:100% 0 auto; background:var(--surface); padding:10px 20px; box-shadow:0 10px 22px #12142b0d }
   nav.open { display:block }
@@ -267,6 +279,7 @@ dialog::backdrop { background:#13182945; backdrop-filter:blur(5px) }
   .diagram figcaption { margin-top:3px }
   [data-layout=a] .intro::after { mask-image:radial-gradient(ellipse 70% 55% at 50% 75%,#000,transparent) }
   .intro::before,[data-layout=b] .intro::before { background-size:1550px auto; background-position:center -195px }
+  .cann-nav + main .intro::before { background-position-y:calc(-195px + var(--nav)) }
   [data-layout=b] .hero { padding-top:36px }
   [data-layout=b] .module-lead { display:flex; gap:10px }
   [data-layout=b] .modules { padding:12px; margin-top:32px }
@@ -286,7 +299,7 @@ dialog::backdrop { background:#13182945; backdrop-filter:blur(5px) }
   .to-top { right:14px; bottom:18px }
 }
 @media (max-width:540px) {
-  :root { --gap:10px; --width:calc(100% - 28px) }
+  :root { --gap:10px; --nav:56px; --width:calc(100% - 28px) }
   .tools { gap:2px }
   .git { display:none }
   nav .mobile-source { display:flex }

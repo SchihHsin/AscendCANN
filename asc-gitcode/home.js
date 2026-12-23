@@ -145,7 +145,11 @@
   });
   matchMedia('(max-width:900px)').addEventListener('change', () => toggleNav(false));
   const topButton = $('#to-top');
-  const updateTop = () => { topButton.hidden = scrollY < 360; };
+  const header = $('.cann-nav');
+  const updateTop = () => {
+    topButton.hidden = scrollY < 360;
+    header?.classList.toggle('is-scrolled', scrollY > 0);
+  };
   window.addEventListener('scroll', updateTop, { passive:true });
   updateTop();
   topButton.onclick = () => {
@@ -341,7 +345,8 @@
     setQuery('');
   };
   $('#open-search').onclick = openSearch;
-  if (!/Mac|iPad|iPhone/.test(navigator.platform)) $('.search-trigger kbd').textContent = 'Ctrl K';
+  const shortcut = $('.search-trigger kbd');
+  if (shortcut && !/Mac|iPad|iPhone/.test(navigator.platform)) shortcut.textContent = 'Ctrl K';
   document.addEventListener('keydown', event => {
     if (event.isComposing) return;
     if (event.key === 'Escape' && nav.classList.contains('open')) {
