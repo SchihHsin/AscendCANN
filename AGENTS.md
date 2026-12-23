@@ -10869,3 +10869,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 教学专区修复 dfb26fd0 已推送，自动同步 3c1e9c2b 仅更新元信息。Pages 51227310359 成功，正式 HTML 和 v10 脚本与仓库一致。`node teach-check.cjs` 对正式页 390 / 1440 / 1920px 复测通过，[启航营通识类](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=3c1e9c2b#teach/bootcamp) 仅四类通识营，[启航营专题](https://schihhsin.github.io/AscendCANN/cann-learning-hub/?v=3c1e9c2b#teach/topics) 仅六门专题课。
 - 上线后继续验证用户级 `cann-gitcode-skill`。H 级依据为 Skill Creator 校验、元数据与引用检查、内置 image_gen 实际生成记录、PNG 透明通道和 Chrome 实测。下载页示例仅在当前版本卡使用蓝紫玻璃文件夹图，历史列表不配图。生成图 1254×1254，RGBA。局部预览 `cann-auto-art/index.html` 和 `prompt.txt` 留在当前会话本地可视化目录。修正本地文件直接打开的下载方式后，临时 `node verify-art.cjs` 在 320–1920px 的 9 种宽度核验图文和溢出，四份下载文件与对应 CSS 版本逐字节一致。此为本会话按规则实测，未验证新会话自动选择 Skill 的概率。示例不进入正式站。
 - 仅记录验证结果，未变更页面顺序、深链及 API / Host / Application 边界。交接经 `git diff --cached --check`，以 `Record live bootcamp checks and automatic artwork verification` 推送至 `origin/main`。本轮无未决的网页改动。
+
+### 2026-12-23（Ascend C 首页两种布局与 CANN 设计风格验证）
+
+- 用户要求用个人 `cann-gitcode-skill` 改造 Ascend C 首页，并同时交付两种布局。新增 `asc-gitcode/index.html`、`home.css`、`home.js` 和 `assets/`。同一份 HTML 支持 [A 左文右图](https://schihhsin.github.io/AscendCANN/asc-gitcode/?layout=a) 和 [B 居中标题与能力面板](https://schihhsin.github.io/AscendCANN/asc-gitcode/?layout=b)，右上可切换。另将内嵌资源的单文件 `asc-gitcode.html` 和生成提示词保存至本次会话本地可视化目录。
+- H 级依据为 [Ascend C 文档原站](https://asc.gitcode.com/) 的公开导航、两条接入指令、8 个接口及 6 个教程入口，配合 Learning Hub 实现和 Skill 留存的 1920px 两档字体及文字链接规则。GitCode CANN 组织页本轮返回 418，未作实时像素对照。复用 Hub 无字页头和教程底图，按 `cann-3d-illustration` 调用内置 imagegen 新生成透明无字 `assets/asc-harness.png`。新页独立发布，不修改原站、学习页、既有汇报序列或 API / Host / Application 边界。
+- 搜索使用 `assets/docs-index.js` 的 3,495 条公开标题与路径快照及首页入口，打开正文仍跳转原站。仅总接入和知识问答复制原站指令，另五项展示自拟的接入后提问示例。未代为执行指令，未接入远程 Agent，也未逐页验证所有索引正文。
+- `node --check asc-gitcode/home.js`、`node --check asc-gitcode/assets/docs-index.js` 与临时 Playwright `node check.cjs` 已检查项目页及单文件两种布局。在 320–2560px 反复调整视口，核验 1919/1920px 字体切换、图片与卡片、14 个地址、菜单、搜索和键盘、剪贴板及手动复制、深色与布局切换。修复手机菜单误关和 Esc 冲突。仅提交本目录和交接记录，经 `git diff --cached --check` 后用 `Build two CANN-style Ascend C homepage layouts` 推送至 `origin/main`，提交及发布结果见同名 Git 和 Pages 回执。两版保留供比较，尚未指定最终取舍。
