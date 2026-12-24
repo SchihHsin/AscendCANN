@@ -11252,3 +11252,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 证据：2026-12-24 直接 GET asc.gitcode.com，robots、sitemap、llms、llms-full 常见入口为 404；8 个 HTML 样本返回 200，两个 `.md` 样本为 404。未获得全站清单，不能推断全站覆盖；单模型答卷先读站后作答，非独立搜索测试。
 - 验证：检查报告本地相对链接、XML 解析、CSV 行数及 `git diff --cached --check`。功能提交 `a12b4ca7` 已推送 `origin/main`；提交本交接时 GitHub Pages 正在构建，在线状态以 Pages 实测为准。
 - 待办：由站点维护者确认抓取规则、Sitemap 收录范围、稳定版本与 llms 精选后再部署配置草案；有全站清单和独立多模型答卷后可补全未测项。
+
+### 2026-12-24（三站搜索悬浮蓝色核对，仅讨论）
+
+- 1360×820 浅色模式实测，三站共用搜索的当前行图标、箭头及关键词高亮取 `--cs-blue: #0966DB`，行底为 `#EFF5FF`。Ascend C「接口文档」与 Learning Hub「全部动态」悬浮为 `#0877FF`，Docs 正文链接为 `#0A59F7`，悬浮为 `#0A8CF7`。颜色差异来自各组件独立设色。
+- 建议区分图标和小字的颜色设置。仅核对，未修改页面或确定新配色。
