@@ -217,7 +217,7 @@
   function loadPreviews() {
     if (!previewRequest) previewRequest = new Promise(resolve => {
       const script = document.createElement('script');
-      script.src = 'assets/search-previews.js?v=2';
+      script.src = 'assets/search-previews.js?v=3';
       script.onload = () => resolve(window.ASC_PREVIEWS);
       script.onerror = () => { previewRequest = null; resolve(null); };
       document.head.append(script);
@@ -306,11 +306,14 @@
     filters: {api: 'API', guide: '开发指南', agent: 'Agent 能力'},
     loadPreviews, loadArticle, previewItem: preview,
     childSummary: url => window.ASC_PREVIEWS?.[url.pathname]?.[0],
-    spellings: () => catalog.map(item => item.title),
+    spellings: () => catalog.filter(item => !window.ASC_PREVIEWS?.[item.path]?.[2]).map(item => item.title),
     keywords: ['DataCopy', 'Add', 'Tiling', 'SIMT', '性能分析'],
     heading: '常用文档',
     shortcuts: () => shortcuts,
-    search: query => matches(normalize(query)),
+    search: async query => {
+      await loadPreviews();
+      return matches(normalize(query)).filter(item => !window.ASC_PREVIEWS?.[item.path]?.[2]);
+    },
     icon: item => icon(item.icon),
     activate: item => openDetail(item.index),
     beforeOpen() {

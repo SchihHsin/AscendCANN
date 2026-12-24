@@ -85,6 +85,18 @@ def article(path, source):
     return ''.join(html.tostring(n, encoding='unicode') for n in body)
 
 
+def is_directory(content):
+    # Keep real list-form articles. A directory contains only links after its title.
+    root = html.fragment_fromstring(content, create_parent='article')
+    children = [child for child in root if child.tag != 'h1']
+    if not children or not all(child.tag in ('ul', 'ol') for child in children):
+        return False
+    return bool(root.xpath('.//a[@href]')) and not any(
+        text.strip() for child in children
+        for text in child.xpath('.//text()[not(ancestor::a)]')
+    )
+
+
 sources = load(1, '/api-source/bundle.json')
 pages = {p[0]: p[2] for p in load(2, '/search-identifiers.json?v=8')['p']}
 catalog = json.loads((assets / 'docs-index.js').read_text(encoding='utf-8').split(' = ', 1)[1].strip().rstrip(';'))
@@ -110,7 +122,7 @@ def flush():
     target.write_text(f'// Generated from {site} by build-search-previews.py\n'
                       f'window.ASC_ARTICLES["{digest}"] = {content};\n', encoding='utf-8')
     for path in pack:
-        data[path].append(digest)
+        data[path].insert(1, digest)
     pack.clear()
 
 
@@ -120,6 +132,7 @@ for path in sorted(paths):
     content = article(path, source)
     if not content:
         raise ValueError('Empty article: ' + path)
+    data[path].append(is_directory(content))
     pack[path] = content
     size += len(content.encode())
     if size >= 160000:
