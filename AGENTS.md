@@ -11299,3 +11299,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - Docs `ascend-doc@b2669d28` 按需使用当前预构建 VitePress 模块渲染原文。升级构建时需核对 framework 文件名、createApp 与 pathToFile 的导出。Ascend C 用 `asc-gitcode/build-search-previews.py` 将公开 API 源文档和指南生成 3,509 条预览，`assets/search-pages/` 分成 121 个按需加载的文件。更新目录或上游资料时重新运行生成脚本。独立图片文件在预览中提供原文入口。
 - 本地 Chrome 核对 Add 的 Memory / Reg 切换、性能调优、DataCopy 目录、按章节打开原文、慢请求及重试、输入与返回、深色和窄屏。核对 2,701 条 Docs 索引路径、Ascend C 全部正文包、双仓同源搜索脚本和样式。
 - 线上核验发现旧 Docs 导出文件引用带构建哈希的图片名。后续修复 `ascend-doc@9fb385ef` 按实际存在的文件映射 523 张 PNG，预览按需加载。本地已核对 Add（Reg 矢量计算）公式图，缺少独立素材时仍保留原文入口。两仓共享脚本同步支持图片映射。
+
+### 2026-12-24（恢复 CANN 易用性报告 lite 原链接）
+
+- 用户要求恢复原 GitHub Pages 地址 `https://schihhsin.github.io/AscendCANN/cann-usability-v2-lite.html`。从已发布的 `cann-usability-report-9843bcf8d586.html` 原样恢复同内容的 42 页独立文件，保留 UCD DEV LAB 署名和新版 LearningHub 文案。无需重定向，兼容原页码、查询参数与本地离线打开。日后更新正式精简版时注意保持两个 GitHub 入口一致。未改动本地其他文件的更名状态，未触发 Cloudflare 发布。
+- 核对 Git 对象与线上正式原稿一致，内嵌脚本通过 `node --check`，浏览器核对原 `?rev=c2cb038e#20`、第 24 页六张轮播卡与首页作者。按规则独立提交推送，发布后核对 GitHub Pages。页序及 API / Host / Application 边界不变。
