@@ -11277,3 +11277,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户询问此前已同意的 A / B 方案是否已实施。交互在 AscendCANN `d66507ae` 和 ascend-doc `63af53a0` 落地，后续 `78aafdd6`、`e3447ea2` 只调整当前行图标和箭头颜色。本轮仅复核，未改页面。
 - 正式页实测，Docs / Ascend C 空查询保持常用入口，输入 Add 后在宽 ≥960px、高 ≥560px 时可切换 Memory / Reg 预览。验证了章节入口、选中及滚动位置恢复、DataCpy 拼写建议、AscendC 与 Ascend C 等价检索、单列课程筛选、历史词去重和窄屏单列。Docs 的 DataCopy 首条为目录，展示下级目录。
+
+### 2026-12-24（三站搜索的实现范围核对）
+
+- 用户询问 VitePress 原生搜索与定制逻辑的分工。Docs 顶部全局搜索复用 VitePress 构建的本地全文索引，`navigation/docs-search-worker.js` 在浏览器中做匹配、按页去重和排序，`search-excerpts.py` 在部署时提取预览。索引结构变化时需复核读取逻辑。
+- Ascend C 从文档目录及 Agent 能力条目检索，Learning Hub 从课程等站内数据检索，三站共用 `navigation/search.js` 交互组件。本轮只核对实现，未改页面和搜索逻辑。
