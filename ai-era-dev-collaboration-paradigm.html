@@ -260,17 +260,8 @@
     filter: brightness(1.16);
   }
 
-  .mode-pill.is-dim-mode {
-    opacity: 0.22;
-  }
-
   .mode-pill.is-active-mode {
     opacity: 1;
-  }
-
-  .mode-pill.is-active-mode path:last-of-type {
-    stroke: #38BDF8;
-    stroke-width: 2;
   }
 
   /* Individual sub-nodes inside L1/L2/L3/Eco that highlight per mode */
@@ -453,6 +444,103 @@
       grid-template-columns: 1fr;
     }
   }
+  /* Each miniature is part of the existing slab, in the diagram's coordinates. */
+  [data-key="human"] {
+    --tone: #4b46d6; --ink-node: #1e2355; --tint: #d1d9ff; --accent: #0988b6;
+  }
+  [data-key="agent"] {
+    --tone: #7737d6; --ink-node: #32165d; --tint: #e4d4ff; --accent: #2582d5;
+  }
+  [data-key="tools"] {
+    --tone: #087aba; --ink-node: #0c3858; --tint: #c0eaff; --accent: #534fd8;
+  }
+  .layer-heading { fill: var(--ink-node); font-weight: 800; font-size: 19px; }
+  .layer-note { fill: var(--tone); font-weight: 650; font-size: 14px; }
+  .layer-example { display: none; fill: var(--ink-node); font-weight: 650; font-size: 17px; }
+  .layer-example tspan:first-child { fill: var(--tone); font-weight: 800; font-size: 14px; }
+  .example-active .layer-example { display: block; }
+  .example-active .layer-note { display: none; }
+  .divider { stroke: var(--tone); opacity: .16; pointer-events: none; }
+  .atom { outline: none; }
+  .atom > * { pointer-events: none; }
+  .atom .hit {
+    pointer-events: all;
+    fill: white;
+    fill-opacity: 0;
+    stroke: var(--tone);
+    stroke-opacity: 0;
+    stroke-width: 1.7;
+    transition: fill-opacity .16s, stroke-opacity .16s;
+  }
+  .atom-name {
+    font-size: 16.5px;
+    font-weight: 700;
+    fill: var(--ink-node);
+    text-anchor: middle;
+  }
+  .mini {
+    fill: none;
+    stroke: var(--tone);
+    stroke-width: 2.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: translate .18s ease;
+  }
+  .mini .paper { fill: white; }
+  .mini .wash { fill: var(--tint); }
+  .mini .quiet { stroke: var(--tone); stroke-opacity: .6; }
+  .mini .solid { fill: var(--tone); }
+  .mini .signal { fill: var(--accent); stroke: var(--accent); }
+  .mini .bold { stroke-width: 3.3; }
+  .mini .bright { stroke: var(--accent); }
+  .mini .reverse { stroke: white; stroke-width: 2.8; }
+  .slab-3d:has(.atom):hover { transform: none; filter: url(#s3Shadow); }
+  svg.mode-active .atom { opacity: .32; }
+  svg.mode-active .atom.is-node-on { filter: none; }
+  .atom.is-node-on .hit { fill-opacity: .8; stroke-opacity: .28; }
+  .atom.is-node-on .atom-name { fill: var(--tone); }
+  .example-active .atom:not(.is-node-on) { opacity: .43; }
+  .example-active .atom.is-node-on .hit { fill-opacity: .98; stroke-opacity: .54; }
+  .example-active .atom.is-origin .hit {
+    stroke-width: 2.6;
+    stroke-opacity: 1;
+    fill-opacity: 1;
+    filter: drop-shadow(0 3px 3px rgb(31 30 101 / 14%));
+  }
+  .atom.is-origin .mini { translate: 0 -2px; }
+  .mode-active .modes-row > text:last-of-type { visibility: hidden; }
+  .atom:focus-visible:not(.is-origin) .hit { stroke-opacity: 1; stroke-dasharray: 4 3; }
+  .mode-pill:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+  .mode-pill.is-active-mode path:nth-of-type(2) { stroke: #38bdf8; stroke-width: 2.5; }
+  .mode-pill.is-dim-mode { opacity: .45; }
+  .mode-pill.is-dim-mode:hover { opacity: .8; }
+  .view-pane { overflow-x: auto; overscroll-behavior-inline: contain; }
+  .diagram-svg { min-width: 1090px; }
+  @media (max-width: 1184px) {
+    .page { padding: 16px 12px; }
+    .canvas-card { padding: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .diagram-svg * { transition: none !important; animation: none !important; }
+  }
+  .narrow-tools, .touch-hint { display: none; }
+  @media (min-width: 1136px) {
+    #exampleText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (max-width: 1135px) {
+    .narrow-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 8px; font-size: 13px; color: var(--ink-3); }
+    .narrow-tools button { cursor: pointer; border: 0; background: var(--human-bg); color: #3730a3; font: inherit; font-weight: 650; border-radius: 8px; padding: 7px 12px; }
+    .canvas-card.fit .diagram-svg { min-width: 0; }
+    .layer-example { display: none !important; }
+    .example-active .layer-note { display: block; }
+    #exampleText:not(:empty) { padding: 12px 4px 3px; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; }
+    #exampleText > div { display: grid; grid-template-columns: 58px 1fr; gap: 6px; }
+    #exampleText b { color: #4338ca; }
+    #exampleText div:nth-child(2) b { color: #6d28d9; }
+    #exampleText div:nth-child(3) b { color: #0369a1; }
+    .desktop-hint { display: none; }
+    .touch-hint { display: inline; }
+  }
 </style>
 </head>
 <body>
@@ -461,12 +549,15 @@
       <div class="title-block">
         <div class="kicker">COGNITIVE ARCHITECTURE · AI-ERA DEVELOPER COLLABORATION PARADIGM</div>
         <h1>AI 时代的开发者协作范式 · 认知架构图</h1>
-        <p class="subtitle">描绘「人 — Agent — 工具与执行环境 — 昇腾/CANN 生态」之间的双向耦合、四种动态协作方式及核心体验张力（悬浮或点击任意协作模式/层级，动态点亮跨层路径与研究发现）</p>
+        <p class="subtitle"><span class="desktop-hint">悬停节点，查看性能调优中人、Agent 和工具如何分工。点击节点或协作方式可锁定，再次点击或按 Esc 返回。</span><span class="touch-hint">点选节点，查看性能调优中人、Agent 和工具如何分工。再次点击取消选择。</span></p>
       </div>
     </header>
 
     <section class="canvas-card" aria-label="认知架构图画布">
-      <!-- ==================== 3D PERSPECTIVE ARCHITECTURE ==================== -->
+      <div class="narrow-tools">
+        <span id="scaleHint">左右滑动查看各层</span>
+        <button type="button" id="fitGraph" aria-controls="pane-3d-lite">查看全图</button>
+      </div>
       <div class="view-pane active" id="pane-3d-lite">
         <svg id="archSvg3dLite" class="diagram-svg" viewBox="0 0 1480 760" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -589,145 +680,94 @@
           </g>
           <ellipse cx="592" cy="712" rx="450" ry="22" fill="#0F172A" fill-opacity="0.09"/>
 
-          <!-- ======================================================== -->
-          <!-- LAYER 3 (BOTTOM 3D SLAB): 工具与执行环境层               -->
-          <!-- ======================================================== -->
-          <g class="slab-3d" data-key="tools" data-group="intent feedback eco" filter="url(#s3Shadow)">
-            <path d="M185.1,577.2 Q190.0,562.0 206.0,562.0 L986.0,562.0 Q1002.0,562.0 1006.9,577.2 L1039.1,678.8 Q1044.0,694.0 1028.0,694.0 L164.0,694.0 Q148.0,694.0 152.9,678.8 Z" fill="url(#s3L3Front)"/>
-            <path d="M185.1,559.2 Q190.0,544.0 206.0,544.0 L986.0,544.0 Q1002.0,544.0 1006.9,559.2 L1039.1,660.8 Q1044.0,676.0 1028.0,676.0 L164.0,676.0 Q148.0,676.0 152.9,660.8 Z" fill="url(#s3L3Top)" stroke="#38BDF8" stroke-width="1.6"/>
+          <g class="slab-3d" data-key="human" data-group="intent feedback modes eco" filter="url(#s3Shadow)">
+            <path d="M251.4,69.3 Q256.0,54.0 272.0,54.0 L920.0,54.0 Q936.0,54.0 940.6,69.3 L969.4,166.7 Q974.0,182.0 958.0,182.0 L234.0,182.0 Q218.0,182.0 222.6,166.7 Z" fill="url(#s3L1Front)"/>
+            <path d="M251.4,51.3 Q256.0,36.0 272.0,36.0 L920.0,36.0 Q936.0,36.0 940.6,51.3 L969.4,148.7 Q974.0,164.0 958.0,164.0 L234.0,164.0 Q218.0,164.0 222.6,148.7 Z" fill="url(#s3L1Top)" stroke="#818CF8" stroke-width="1.6"/>
 
-            <!-- Clean Header -->
-            <rect x="208" y="559" width="24" height="24" rx="7" fill="#0284C7"/>
-            <text x="220" y="575.5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">三</text>
-            <text x="242" y="576.5" fill="#0C4A6E" font-size="16.5" font-weight="800">工具与执行环境层</text>
-            <text x="394" y="576" fill="#0369A1" font-size="12.5" font-weight="700">· 真落地 · 出证据</text>
-            <rect x="816" y="559" width="166" height="24" rx="12" fill="#0284C7" fill-opacity="0.12"/>
-            <text x="899" y="575" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">人直操 · Agent 调 · 共同验</text>
-
-            <!-- 5 Atomic Tool & Env Sub-Nodes (highlightable per mode) -->
-            <g transform="translate(184, 598)">
-              <g class="sub-node" data-node="t-repo">
-                <rect x="0" y="4" width="150" height="54" rx="11" fill="#0369A1" fill-opacity="0.18"/>
-                <rect x="0" y="0" width="150" height="52" rx="11" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.3"/>
-                <text x="75" y="23" text-anchor="middle" fill="#0C4A6E" font-size="13" font-weight="800">代码仓库</text>
-                <text x="75" y="40" text-anchor="middle" fill="#64748B" font-size="10">源码 · 版本 · PR</text>
+            <rect x="272" y="49" width="24" height="24" rx="7" fill="var(--tone)"/>
+            <text x="284" y="66" text-anchor="middle" fill="white" font-size="13" font-weight="800">一</text>
+            <text x="306" y="67.5" class="layer-heading">人的认知与决策层</text>
+            <text x="477" y="66" class="layer-note">定方向 · 做判断</text>
+            <text x="477" y="67" class="layer-example"><tspan>示例</tspan><tspan dx="12"></tspan></text>
+            <path class="divider" d="M362 87v58 M480 87v58 M598 87v58 M716 87v58 M834 87v58"/>
+            <g class="atomic-row">
+              <g class="sub-node atom" data-node="h-goal" transform="translate(303 82)">
+                <rect class="hit" x="-49.5" y="-5" width="99" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <circle cx="33" cy="22" r="19" class="wash"/>
+                  <circle cx="33" cy="22" r="12" class="paper"/>
+                  <circle cx="33" cy="22" r="5" class="solid"/>
+                  <path d="M33 22 51 7" class="bold"/>
+                  <path d="m46 11 1-6 8-5-1 6 7 1-8 6Z" class="signal"/>
+                </g>
+                <text class="atom-name" y="64">明确目标</text>
               </g>
-              <g class="sub-node" data-node="t-build">
-                <rect x="166" y="4" width="150" height="54" rx="11" fill="#0369A1" fill-opacity="0.18"/>
-                <rect x="166" y="0" width="150" height="52" rx="11" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.3"/>
-                <text x="241" y="23" text-anchor="middle" fill="#0C4A6E" font-size="13" font-weight="800">编译构建</text>
-                <text x="241" y="40" text-anchor="middle" fill="#64748B" font-size="10">工具链 · 打包编译</text>
+              <g class="sub-node atom" data-node="h-understand" transform="translate(421 82)">
+                <rect class="hit" x="-52" y="-5" width="104" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <rect x="6" y="7" width="49" height="30" rx="5" class="wash"/>
+                  <path d="M13 15h11m-11 7h7m-7 7h11" class="quiet"/>
+                  <circle cx="42" cy="18" r="15" class="paper"/>
+                  <path d="m53 29 11 10" stroke-width="6"/>
+                  <path d="M31 20h5l4-9 5 14 3-7h5" class="bright"/>
+                </g>
+                <text class="atom-name" y="64">理解问题</text>
               </g>
-              <g class="sub-node" data-node="t-debug">
-                <rect x="332" y="4" width="160" height="54" rx="11" fill="#0369A1" fill-opacity="0.18"/>
-                <rect x="332" y="0" width="160" height="52" rx="11" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.3"/>
-                <text x="412" y="23" text-anchor="middle" fill="#0C4A6E" font-size="13" font-weight="800">调试与性能分析</text>
-                <text x="412" y="40" text-anchor="middle" fill="#64748B" font-size="10">Profiling · 探针归因</text>
+              <g class="sub-node atom" data-node="h-strategy" transform="translate(539 82)">
+                <rect class="hit" x="-52" y="-5" width="104" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M16 22h8c10 0 8 13 19 13h9" class="quiet" stroke-dasharray="3 5"/>
+                  <rect x="52" y="29" width="12" height="12" rx="3" class="wash"/>
+                  <path d="M15 22h8c10 0 9-11 19-11h7" class="bold"/>
+                  <circle cx="12" cy="22" r="7" class="paper"/>
+                  <circle cx="57" cy="11" r="10" class="solid"/>
+                  <path d="m52 11 3 3 6-7" class="reverse"/>
+                </g>
+                <text class="atom-name" y="64">选择方案</text>
               </g>
-              <g class="sub-node" data-node="t-env">
-                <rect x="508" y="4" width="154" height="54" rx="11" fill="#0369A1" fill-opacity="0.18"/>
-                <rect x="508" y="0" width="154" height="52" rx="11" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.3"/>
-                <text x="585" y="23" text-anchor="middle" fill="#0C4A6E" font-size="13" font-weight="800">算力与运行环境</text>
-                <text x="585" y="40" text-anchor="middle" fill="#64748B" font-size="10">真机 NPU · 镜像</text>
+              <g class="sub-node atom" data-node="h-assign" transform="translate(657 82)">
+                <rect class="hit" x="-52" y="-5" width="104" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M36 13v5m-20 6v-3q0-3 4-3h32q4 0 4 3v3"/>
+                  <rect x="23" y="1" width="26" height="12" rx="4" class="solid"/>
+                  <path d="M30 7h12" class="reverse"/>
+                  <circle cx="16" cy="29" r="5" class="paper"/>
+                  <path d="M6 42q0-8 10-8t10 8Z" class="wash"/>
+                  <rect x="45" y="26" width="22" height="15" rx="5" class="wash"/>
+                  <path d="M52 32v3m8-3v3" class="bold"/>
+                </g>
+                <text class="atom-name" y="64">分配任务</text>
               </g>
-              <g class="sub-node" data-node="t-eval">
-                <rect x="678" y="4" width="150" height="54" rx="11" fill="#0C4A6E" fill-opacity="0.30"/>
-                <rect x="678" y="0" width="150" height="52" rx="11" fill="#0284C7"/>
-                <text x="753" y="23" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">测试与评测系统</text>
-                <text x="753" y="40" text-anchor="middle" fill="#E0F2FE" font-size="10">精度校验 · 跑分基准</text>
+              <g class="sub-node atom" data-node="h-judge" transform="translate(775 82)">
+                <rect class="hit" x="-52" y="-5" width="104" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <rect x="10" y="5" width="42" height="35" rx="5" class="paper"/>
+                  <rect x="21" y="1" width="19" height="8" rx="3" class="wash"/>
+                  <path d="m16 18 3 3 5-6m-8 14 3 3 5-6" class="bright"/>
+                  <path d="M30 19h13m-13 11h7"/>
+                  <circle cx="53" cy="30" r="12" class="solid"/>
+                  <path d="m47 30 4 4 8-9" class="reverse"/>
+                </g>
+                <text class="atom-name" y="64">判断结果</text>
+              </g>
+              <g class="sub-node atom" data-node="h-exp" transform="translate(893 82)">
+                <rect class="hit" x="-49.5" y="-5" width="99" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M6 10q14-4 30 3 16-7 30-3v30q-16-4-30 2-14-6-30-2Z" class="wash"/>
+                  <path d="M36 10Q24 2 10 5v29q14-2 26 5 12-7 26-5V5Q48 2 36 10Z" class="paper"/>
+                  <path d="M36 10v28m-20-24 12 3m-12 5 9 2" class="quiet"/>
+                  <path d="M45 6q5-2 10-2v20l-5-4-5 5Z" class="solid"/>
+                </g>
+                <text class="atom-name" y="64">积累经验</text>
               </g>
             </g>
-          </g>
-
-          <!-- Dynamic Inter-Layer Connectors: L2 <-> L3 (separate intent/feedback groups, fade out in mode view) -->
-          <g class="flow-group default-inter-arrows" data-group="intent">
-            <path d="M389,486 L389,538" fill="none" stroke="#7C3AED" stroke-width="2.2" class="flow-soft" marker-end="url(#m3Vio)"/>
-            <rect x="274" y="502" width="102" height="24" rx="12" fill="#F5F3FF" stroke="#DDD6FE" filter="url(#s3ShadowSm)"/>
-            <text x="325" y="518" text-anchor="middle" fill="#6D28D9" font-size="11" font-weight="800">调用执行</text>
-          </g>
-          <g class="flow-group default-inter-arrows" data-group="feedback">
-            <path d="M801,542 L801,490" fill="none" stroke="#0284C7" stroke-width="2.2" class="flow-soft" marker-end="url(#m3Blu)"/>
-            <rect x="816" y="502" width="102" height="24" rx="12" fill="#F0F9FF" stroke="#BAE6FD" filter="url(#s3ShadowSm)"/>
-            <text x="867" y="518" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">回传证据</text>
-          </g>
-
-          <!-- ======================================================== -->
-          <!-- LAYER 2 (MIDDLE 3D SLAB): Agent 协作层                   -->
-          <!-- ======================================================== -->
-          <g class="slab-3d" data-key="agent" data-group="intent feedback modes eco" filter="url(#s3Shadow)">
-            <path d="M217.2,369.3 Q222.0,354.0 238.0,354.0 L954.0,354.0 Q970.0,354.0 974.8,369.3 L1005.2,466.7 Q1010.0,482.0 994.0,482.0 L198.0,482.0 Q182.0,482.0 186.8,466.7 Z" fill="url(#s3L2Front)"/>
-            <path d="M217.2,351.3 Q222.0,336.0 238.0,336.0 L954.0,336.0 Q970.0,336.0 974.8,351.3 L1005.2,448.7 Q1010.0,464.0 994.0,464.0 L198.0,464.0 Q182.0,464.0 186.8,448.7 Z" fill="url(#s3L2Top)" stroke="#A78BFA" stroke-width="1.6"/>
-
-            <rect x="240" y="351" width="24" height="24" rx="7" fill="#7C3AED"/>
-            <text x="252" y="367.5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">二</text>
-            <text x="274" y="368.5" fill="#2E1065" font-size="16.5" font-weight="800">Agent 协作层</text>
-            <text x="404" y="368" fill="#6D28D9" font-size="12.5" font-weight="700">· 拆任务 · 跑执行</text>
-
-            <!-- 7 Atomic Agent Sub-Nodes (highlightable per mode) -->
-            <g transform="translate(212, 388)">
-              <g class="sub-node" data-node="a-ctx">
-                <rect x="0" y="4" width="102" height="54" rx="10" fill="#6D28D9" fill-opacity="0.16"/>
-                <rect x="0" y="0" width="102" height="52" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.3"/>
-                <text x="51" y="23" text-anchor="middle" fill="#2E1065" font-size="12.2" font-weight="800">理解上下文</text>
-                <text x="51" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">意图与约束</text>
-              </g>
-              <g class="sub-node" data-node="a-plan">
-                <rect x="112" y="4" width="100" height="54" rx="10" fill="#6D28D9" fill-opacity="0.16"/>
-                <rect x="112" y="0" width="100" height="52" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.3"/>
-                <text x="162" y="23" text-anchor="middle" fill="#2E1065" font-size="12.2" font-weight="800">制定计划</text>
-                <text x="162" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">方案推演</text>
-              </g>
-              <g class="sub-node" data-node="a-split">
-                <rect x="222" y="4" width="100" height="54" rx="10" fill="#6D28D9" fill-opacity="0.16"/>
-                <rect x="222" y="0" width="100" height="52" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.3"/>
-                <text x="272" y="23" text-anchor="middle" fill="#2E1065" font-size="12.2" font-weight="800">拆解任务</text>
-                <text x="272" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">子任务编排</text>
-              </g>
-              <g class="sub-node" data-node="a-tool">
-                <rect x="332" y="4" width="102" height="54" rx="10" fill="#4C1D95" fill-opacity="0.28"/>
-                <rect x="332" y="0" width="102" height="52" rx="10" fill="#7C3AED"/>
-                <text x="383" y="23" text-anchor="middle" fill="#FFFFFF" font-size="12.2" font-weight="800">调用工具</text>
-                <text x="383" y="40" text-anchor="middle" fill="#EDE9FE" font-size="9.5">CLI · MCP</text>
-              </g>
-              <g class="sub-node" data-node="a-multi">
-                <rect x="444" y="4" width="112" height="54" rx="10" fill="#6D28D9" fill-opacity="0.16"/>
-                <rect x="444" y="0" width="112" height="52" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.3"/>
-                <text x="500" y="23" text-anchor="middle" fill="#2E1065" font-size="12.2" font-weight="800">多 Agent 协作</text>
-                <text x="500" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">主从并行</text>
-              </g>
-              <g class="sub-node" data-node="a-proc">
-                <rect x="566" y="4" width="100" height="54" rx="10" fill="#6D28D9" fill-opacity="0.16"/>
-                <rect x="566" y="0" width="100" height="52" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.3"/>
-                <text x="616" y="23" text-anchor="middle" fill="#2E1065" font-size="12.2" font-weight="800">过程管理</text>
-                <text x="616" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">状态与纠偏</text>
-              </g>
-              <g class="sub-node" data-node="a-mem">
-                <rect x="676" y="4" width="100" height="54" rx="10" fill="#6D28D9" fill-opacity="0.16"/>
-                <rect x="676" y="0" width="100" height="52" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.3"/>
-                <text x="726" y="23" text-anchor="middle" fill="#2E1065" font-size="12.2" font-weight="800">记忆与交接</text>
-                <text x="726" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">防失忆接力</text>
-              </g>
-            </g>
-          </g>
-
-          <!-- ======================================================== -->
-          <!-- MID-AIR BAND: 4 DARK SLEEK GLYPH CARDS (USER'S STYLE!)   -->
-          <!-- ======================================================== -->
-          <!-- Subtle ambient connectors strictly in the clean gaps above/below cards (never slicing behind cards; fade out on mode hover) -->
-          <g class="flow-group default-inter-arrows" data-group="intent">
-            <path d="M300,185 L300,196" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
-            <path d="M300,317 L300,332" fill="none" stroke="#7C3AED" stroke-width="2" class="flow-soft" marker-end="url(#m3Vio)"/>
-          </g>
-          <g class="flow-group default-inter-arrows" data-group="feedback">
-            <path d="M884,334 L884,319" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
-            <path d="M884,198 L884,187" fill="none" stroke="#4F46E5" stroke-width="2" class="flow-soft" marker-end="url(#m3Ind)"/>
           </g>
 
           <g class="modes-row" data-key="modes" data-group="modes intent feedback">
             <!-- 4 Independent Floating Collaboration Mode Cards (NOT a spanning layer!) -->
             <circle cx="226" cy="211" r="4" fill="#67E8F9"/><text x="235" y="215" fill="#334155" font-size="10.5" font-weight="700">人</text>
             <circle cx="264" cy="211" r="4" fill="#A78BFA"/><text x="273" y="215" fill="#334155" font-size="10.5" font-weight="700">AI / Agent</text>
-            <text x="614" y="215" text-anchor="middle" fill="#475569" font-size="10.8" font-weight="700">四种动态协作方式（悬浮预览 / 点击锁定对应的跨层流向路径）</text>
+            <text x="596" y="215" text-anchor="middle" fill="#475569" font-size="13.5" font-weight="700">四种动态协作方式</text>
 
             <!-- Card 1: 委托执行型 -->
             <g class="mode-pill" data-key="mode-delegate" transform="translate(210, 228)" filter="url(#s3ShadowDark)">
@@ -793,60 +833,198 @@
             </g>
           </g>
 
-          <!-- ======================================================== -->
-          <!-- LAYER 1 (TOP 3D SLAB): 人的认知与决策层                  -->
-          <!-- ======================================================== -->
-          <g class="slab-3d" data-key="human" data-group="intent feedback modes eco" filter="url(#s3Shadow)">
-            <path d="M251.4,69.3 Q256.0,54.0 272.0,54.0 L920.0,54.0 Q936.0,54.0 940.6,69.3 L969.4,166.7 Q974.0,182.0 958.0,182.0 L234.0,182.0 Q218.0,182.0 222.6,166.7 Z" fill="url(#s3L1Front)"/>
-            <path d="M251.4,51.3 Q256.0,36.0 272.0,36.0 L920.0,36.0 Q936.0,36.0 940.6,51.3 L969.4,148.7 Q974.0,164.0 958.0,164.0 L234.0,164.0 Q218.0,164.0 222.6,148.7 Z" fill="url(#s3L1Top)" stroke="#818CF8" stroke-width="1.6"/>
+          <g class="slab-3d" data-key="agent" data-group="intent feedback modes eco" filter="url(#s3Shadow)">
+            <path d="M217.2,369.3 Q222.0,354.0 238.0,354.0 L954.0,354.0 Q970.0,354.0 974.8,369.3 L1005.2,466.7 Q1010.0,482.0 994.0,482.0 L198.0,482.0 Q182.0,482.0 186.8,466.7 Z" fill="url(#s3L2Front)"/>
+            <path d="M217.2,351.3 Q222.0,336.0 238.0,336.0 L954.0,336.0 Q970.0,336.0 974.8,351.3 L1005.2,448.7 Q1010.0,464.0 994.0,464.0 L198.0,464.0 Q182.0,464.0 186.8,448.7 Z" fill="url(#s3L2Top)" stroke="#A78BFA" stroke-width="1.6"/>
 
-            <rect x="272" y="50" width="24" height="24" rx="7" fill="#4F46E5"/>
-            <text x="284" y="66.5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">一</text>
-            <text x="306" y="67.5" fill="#1E1B4B" font-size="16.5" font-weight="800">人的认知与决策层</text>
-            <text x="458" y="67" fill="#4338CA" font-size="12.5" font-weight="700">· 定方向 · 做判断</text>
-
-            <!-- 6 Atomic Human Cognitive Sub-Nodes (highlightable per mode) -->
-            <g transform="translate(248, 88)">
-              <g class="sub-node" data-node="h-goal">
-                <rect x="0" y="4" width="106" height="54" rx="10" fill="#4F46E5" fill-opacity="0.14"/>
-                <rect x="0" y="0" width="106" height="52" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
-                <text x="53" y="23" text-anchor="middle" fill="#1E1B4B" font-size="12.5" font-weight="800">形成目标</text>
-                <text x="53" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">定义方向与标准</text>
+            <rect x="240" y="349" width="24" height="24" rx="7" fill="var(--tone)"/>
+            <text x="252" y="366" text-anchor="middle" fill="white" font-size="13" font-weight="800">二</text>
+            <text x="274" y="367.5" class="layer-heading">Agent 协作层</text>
+            <text x="412" y="366" class="layer-note">拆任务 · 协调执行</text>
+            <text x="412" y="367" class="layer-example"><tspan>示例</tspan><tspan dx="12"></tspan></text>
+            <path class="divider" d="M318 387v58 M428 387v58 M538 387v58 M648 387v58 M772 387v58 M882 387v58"/>
+            <g class="atomic-row">
+              <g class="sub-node atom" data-node="a-ctx" transform="translate(263 382)">
+                <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M28 7c14 0 8 15 22 15M27 37c14 0 8-15 23-15" class="quiet"/>
+                  <path d="M28 22h22"/>
+                  <rect x="6" y="2" width="23" height="10" rx="3" class="wash"/>
+                  <rect x="6" y="17" width="23" height="10" rx="3" class="paper"/>
+                  <rect x="6" y="32" width="23" height="10" rx="3" class="wash"/>
+                  <path d="M57 8q2 12 12 14-10 2-12 14-2-12-12-14 10-2 12-14Z" class="solid"/>
+                </g>
+                <text class="atom-name" y="64">读懂上下文</text>
               </g>
-              <g class="sub-node" data-node="h-understand">
-                <rect x="118" y="4" width="106" height="54" rx="10" fill="#4F46E5" fill-opacity="0.14"/>
-                <rect x="118" y="0" width="106" height="52" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
-                <text x="171" y="23" text-anchor="middle" fill="#1E1B4B" font-size="12.5" font-weight="800">理解问题</text>
-                <text x="171" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">建立共同理解</text>
+              <g class="sub-node atom" data-node="a-plan" transform="translate(373 382)">
+                <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M11 35h29a7 7 0 0 0 0-14H25a7 7 0 0 1 0-14h8"/>
+                  <path d="M34 7h16" class="quiet" stroke-dasharray="2 5"/>
+                  <circle cx="11" cy="35" r="6" class="solid"/>
+                  <circle cx="30" cy="21" r="5" class="paper"/>
+                  <path d="M53 26V2"/>
+                  <path d="M53 3h15l-4 6 4 6H53Z" class="solid"/>
+                </g>
+                <text class="atom-name" y="64">制定计划</text>
               </g>
-              <g class="sub-node" data-node="h-strategy">
-                <rect x="236" y="4" width="106" height="54" rx="10" fill="#4F46E5" fill-opacity="0.14"/>
-                <rect x="236" y="0" width="106" height="52" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
-                <text x="289" y="23" text-anchor="middle" fill="#1E1B4B" font-size="12.5" font-weight="800">制定策略</text>
-                <text x="289" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">权衡方案路径</text>
+              <g class="sub-node atom" data-node="a-split" transform="translate(483 382)">
+                <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M36 14v15m-25 0v-5q0-3 4-3h42q4 0 4 3v5"/>
+                  <rect x="23" y="1" width="26" height="13" rx="4" class="solid"/>
+                  <rect x="2" y="29" width="18" height="12" rx="3" class="wash"/>
+                  <rect x="27" y="29" width="18" height="12" rx="3" class="paper"/>
+                  <rect x="52" y="29" width="18" height="12" rx="3" class="wash"/>
+                </g>
+                <text class="atom-name" y="64">拆解任务</text>
               </g>
-              <g class="sub-node" data-node="h-assign">
-                <rect x="354" y="4" width="106" height="54" rx="10" fill="#4F46E5" fill-opacity="0.14"/>
-                <rect x="354" y="0" width="106" height="52" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
-                <text x="407" y="23" text-anchor="middle" fill="#1E1B4B" font-size="12.5" font-weight="800">分配任务</text>
-                <text x="407" y="40" text-anchor="middle" fill="#64748B" font-size="9.5">设计协作流</text>
+              <g class="sub-node atom" data-node="a-tool" transform="translate(593 382)">
+                <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <rect x="6" y="4" width="51" height="36" rx="6" class="solid"/>
+                  <path d="m15 15 7 7-7 7m13 0h8" class="reverse"/>
+                  <path d="M51 16v-6m10 6v-6"/>
+                  <path d="M45 17h22v5a11 11 0 0 1-22 0Z" class="paper"/>
+                  <path d="M56 33v2q0 6 7 6h3" class="bold"/>
+                </g>
+                <text class="atom-name" y="64">调用工具</text>
               </g>
-              <g class="sub-node" data-node="h-judge">
-                <rect x="472" y="4" width="108" height="54" rx="10" fill="#312E81" fill-opacity="0.28"/>
-                <rect x="472" y="0" width="108" height="52" rx="10" fill="#4F46E5"/>
-                <text x="526" y="23" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">判断结果</text>
-                <text x="526" y="40" text-anchor="middle" fill="#E0E7FF" font-size="9.5">独立审查验收</text>
+              <g class="sub-node atom" data-node="a-multi" transform="translate(710 382)">
+                <rect class="hit" x="-59" y="-5" width="118" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M8 22c10 0 7-13 17-13h22c10 0 7 13 17 13M8 22c10 0 7 13 17 13h22c10 0 7-13 17-13"/>
+                  <circle cx="6" cy="22" r="4" class="solid"/>
+                  <circle cx="66" cy="22" r="4" class="signal"/>
+                  <rect x="25" y="1" width="22" height="16" rx="6" class="solid"/>
+                  <path d="M32 7v4m8-4v4" class="reverse"/>
+                  <rect x="25" y="27" width="22" height="16" rx="6" class="wash"/>
+                  <path d="M32 33v4m8-4v4" class="bold"/>
+                </g>
+                <text class="atom-name" y="64">多 Agent 协作</text>
               </g>
-              <g class="sub-node" data-node="h-exp">
-                <rect x="592" y="4" width="108" height="54" rx="10" fill="#1E1B4B" fill-opacity="0.32"/>
-                <rect x="592" y="0" width="108" height="52" rx="10" fill="#312E81"/>
-                <text x="646" y="23" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">积累经验</text>
-                <text x="646" y="40" text-anchor="middle" fill="#C7D2FE" font-size="9.5">沉淀自身能力</text>
+              <g class="sub-node atom" data-node="a-proc" transform="translate(827 382)">
+                <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M12 23h45" class="quiet"/>
+                  <path d="M60 15Q55 3 36 3 22 3 18 10m0-8v9h9"/>
+                  <circle cx="11" cy="23" r="6" class="solid"/>
+                  <circle cx="35" cy="23" r="7" class="paper"/>
+                  <path d="m32 20 6 6m0-6-6 6" class="bright"/>
+                  <path d="M35 31q0 9 12 9t12-9" class="quiet" stroke-dasharray="2 4"/>
+                  <circle cx="59" cy="23" r="9" class="solid"/>
+                  <path d="m55 23 3 3 5-6" class="reverse"/>
+                </g>
+                <text class="atom-name" y="64">跟进与纠偏</text>
+              </g>
+              <g class="sub-node atom" data-node="a-mem" transform="translate(937 382)">
+                <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <rect x="4" y="8" width="25" height="31" rx="4" class="wash"/>
+                  <rect x="10" y="2" width="25" height="31" rx="4" class="paper"/>
+                  <path d="M16 10h12m-12 7h7m-7 7h5" class="quiet"/>
+                  <rect x="47" y="12" width="21" height="29" rx="4" class="wash" stroke-dasharray="3 4"/>
+                  <path d="M29 24h25m-7-7 7 7-7 7" stroke="white" stroke-width="8"/>
+                  <path d="M29 24h25m-7-7 7 7-7 7" class="bold"/>
+                </g>
+                <text class="atom-name" y="64">记忆与交接</text>
               </g>
             </g>
           </g>
 
-          <!-- ======================================================== -->
+          <g class="slab-3d" data-key="tools" data-group="intent feedback eco" filter="url(#s3Shadow)">
+            <path d="M185.1,577.2 Q190.0,562.0 206.0,562.0 L986.0,562.0 Q1002.0,562.0 1006.9,577.2 L1039.1,678.8 Q1044.0,694.0 1028.0,694.0 L164.0,694.0 Q148.0,694.0 152.9,678.8 Z" fill="url(#s3L3Front)"/>
+            <path d="M185.1,559.2 Q190.0,544.0 206.0,544.0 L986.0,544.0 Q1002.0,544.0 1006.9,559.2 L1039.1,660.8 Q1044.0,676.0 1028.0,676.0 L164.0,676.0 Q148.0,676.0 152.9,660.8 Z" fill="url(#s3L3Top)" stroke="#38BDF8" stroke-width="1.6"/>
+
+            <rect x="208" y="557" width="24" height="24" rx="7" fill="var(--tone)"/>
+            <text x="220" y="574" text-anchor="middle" fill="white" font-size="13" font-weight="800">三</text>
+            <text x="242" y="575.5" class="layer-heading">工具与执行环境层</text>
+            <text x="414" y="574" class="layer-note">执行操作 · 返回证据</text>
+            <text x="414" y="575" class="layer-example"><tspan>示例</tspan><tspan dx="12"></tspan></text>
+            <text x="976" y="574" text-anchor="end" class="layer-note">人直接操作 · Agent 调用 · 共同验证</text>
+            <path class="divider" d="M342 597v58 M510 597v58 M682 597v58 M853 597v58"/>
+            <g class="atomic-row">
+              <g class="sub-node atom" data-node="t-repo" transform="translate(259 592)">
+                <rect class="hit" x="-71" y="-5" width="142" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M5 40V7q0-4 5-4h14l6 6h23q5 0 5 5v26Z" class="wash"/>
+                  <path d="M5 40l7-23q1-3 5-3h46q5 0 4 4l-6 19q-1 3-5 3Z" class="paper"/>
+                  <path d="M27 21v13m0-1c0-8 18 0 18-12"/>
+                  <circle cx="27" cy="21" r="2.8" class="solid"/>
+                  <circle cx="27" cy="34" r="2.8" class="solid"/>
+                  <circle cx="45" cy="21" r="2.8" class="signal"/>
+                </g>
+                <text class="atom-name" y="64">代码仓库</text>
+              </g>
+              <g class="sub-node atom" data-node="t-build" transform="translate(425 592)">
+                <rect class="hit" x="-72" y="-5" width="144" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <rect x="1" y="5" width="27" height="33" rx="4" class="paper"/>
+                  <path d="m10 17-5 5 5 5m9-10 5 5-5 5m-3-13-3 16"/>
+                  <path d="M30 22h9m-4-5 5 5-5 5" class="bold"/>
+                  <path d="m44 15 13-7 13 7v16l-13 8-13-8Z" class="wash"/>
+                  <path d="m57 22 13-7v16l-13 8Z" class="solid"/>
+                  <path d="m44 15 13 7v17"/>
+                </g>
+                <text class="atom-name" y="64">编译构建</text>
+              </g>
+              <g class="sub-node atom" data-node="t-debug" transform="translate(596 592)">
+                <rect class="hit" x="-76" y="-5" width="152" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M2 5h68M6 4v4m12-4v3m12-3v4m12-4v3m12-3v4m12-4v3"/>
+                  <rect x="5" y="13" width="24" height="6" rx="2" class="solid"/>
+                  <rect x="22" y="24" width="38" height="6" rx="2" class="wash"/>
+                  <rect x="45" y="35" width="21" height="6" rx="2" class="solid"/>
+                  <path d="M36 2v40" class="bright" stroke-dasharray="3 4"/>
+                  <circle cx="36" cy="5" r="3" class="signal"/>
+                </g>
+                <text class="atom-name" y="64">调试与性能分析</text>
+              </g>
+              <g class="sub-node atom" data-node="t-env" transform="translate(769 592)">
+                <rect class="hit" x="-75.5" y="-5" width="151" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <path d="M23 1v5m9-5v5m9-5v5m9-5v5M23 38v5m9-5v5m9-5v5m9-5v5M8 13h6m-6 9h6m-6 9h6m44-18h6m-6 9h6m-6 9h6"/>
+                  <rect x="14" y="6" width="44" height="32" rx="6" class="wash"/>
+                  <rect x="19" y="11" width="34" height="22" rx="3" class="solid"/>
+                  <text x="36" y="26" text-anchor="middle" font-size="12" font-weight="800" stroke="none" fill="white">NPU</text>
+                </g>
+                <text class="atom-name" y="64">算力与运行环境</text>
+              </g>
+              <g class="sub-node atom" data-node="t-eval" transform="translate(937 592)">
+                <rect class="hit" x="-72.5" y="-5" width="145" height="78" rx="12"/>
+                <g class="mini" transform="translate(-36 0)">
+                  <rect x="6" y="2" width="50" height="39" rx="5" class="paper"/>
+                  <rect x="14" y="21" width="6" height="12" rx="1" class="wash"/>
+                  <rect x="26" y="14" width="6" height="19" rx="1" class="solid"/>
+                  <rect x="38" y="9" width="6" height="24" rx="1" class="wash"/>
+                  <circle cx="56" cy="30" r="12" class="solid"/>
+                  <path d="m50 30 4 4 8-9" class="reverse"/>
+                </g>
+                <text class="atom-name" y="64">测试与评测</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- Shared connectors between layers -->
+          <g class="flow-group default-inter-arrows" data-group="intent">
+            <path d="M389,486 L389,538" fill="none" stroke="#7C3AED" stroke-width="2.2" class="flow-soft" marker-end="url(#m3Vio)"/>
+            <rect x="274" y="502" width="102" height="24" rx="12" fill="#F5F3FF" stroke="#DDD6FE" filter="url(#s3ShadowSm)"/>
+            <text x="325" y="518" text-anchor="middle" fill="#6D28D9" font-size="11" font-weight="800">调用执行</text>
+          </g>
+          <g class="flow-group default-inter-arrows" data-group="feedback">
+            <path d="M801,542 L801,490" fill="none" stroke="#0284C7" stroke-width="2.2" class="flow-soft" marker-end="url(#m3Blu)"/>
+            <rect x="816" y="502" width="102" height="24" rx="12" fill="#F0F9FF" stroke="#BAE6FD" filter="url(#s3ShadowSm)"/>
+            <text x="867" y="518" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">回传证据</text>
+          </g>
+          <g class="flow-group default-inter-arrows" data-group="intent">
+            <path d="M300,185 L300,196" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+            <path d="M300,317 L300,332" fill="none" stroke="#7C3AED" stroke-width="2" class="flow-soft" marker-end="url(#m3Vio)"/>
+          </g>
+          <g class="flow-group default-inter-arrows" data-group="feedback">
+            <path d="M884,334 L884,319" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+            <path d="M884,198 L884,187" fill="none" stroke="#4F46E5" stroke-width="2" class="flow-soft" marker-end="url(#m3Ind)"/>
+          </g>
+
           <!-- EMBRACING 3D CURVED DUAL-LOOP RIBBONS (NO BULKY BOXES)   -->
           <!-- ======================================================== -->
           <!-- Left Embracing Arc: Process 1 (Intent -> Execution) -->
@@ -1010,8 +1188,8 @@
             <text x="696" y="511" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">①B Agent 独立跑实验</text>
             <!-- Eco supplies ground-truth benchmark to Tools -->
             <path d="M1132,616 L1036,616" fill="none" stroke="#059669" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Eco)"/>
-            <rect x="1004" y="632" width="124" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
-            <text x="1066" y="649" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">② 生态提供基准标尺</text>
+            <rect x="1021" y="632" width="102" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
+            <text x="1072" y="649" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">② 生态提供基准</text>
             <!-- Converge to Human for Cross-Verification (clean right corridor) -->
             <path d="M994,358 C1030,302 1030,198 966,146" fill="none" stroke="#F59E0B" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Amber)"/>
             <rect x="996" y="236" width="132" height="26" rx="13" fill="#D97706" filter="url(#s3ShadowSm)"/>
@@ -1019,14 +1197,14 @@
           </g>
         </svg>
       </div>
-
+      <div id="exampleText" role="status" aria-atomic="true"></div>
     </section>
 
     <section class="bottom-grid">
       <div class="insight-panel" id="insightPanel">
         <div class="insight-head">
           <span class="insight-badge" id="insightBadge">全景核心观点</span>
-          <span class="insight-hint">点击上方任意层级、连线或协作方式，查看对应详细研究发现</span>
+          <span class="insight-hint">点击层标题或协作方式，查看研究发现</span>
         </div>
         <div class="insight-title" id="insightTitle">AI 正在重新分配开发中的认知、决策、执行与验证工作</div>
         <ul class="insight-list" id="insightList">
@@ -1191,12 +1369,10 @@
       }
     };
 
-    const svgs = [document.getElementById("archSvg3dLite")];
     const badgeEl = document.getElementById("insightBadge");
     const titleEl = document.getElementById("insightTitle");
     const listEl = document.getElementById("insightList");
     const panelEl = document.getElementById("insightPanel");
-    const filterBtns = document.querySelectorAll(".filter-btn");
 
     function renderDetail(key) {
       const d = DETAILS[key] || DETAILS.all;
@@ -1215,125 +1391,261 @@
       "mode-verify":   ["h-understand", "h-judge", "h-exp", "a-tool", "a-multi", "a-proc", "t-debug", "t-env", "t-eval", "e-tool", "e-human"]
     };
 
-    function clearModeOverlays() {
-      svgs.forEach(s => {
-        s.classList.remove("mode-active");
-        s.querySelectorAll(".mode-flow-overlay").forEach(o => o.classList.remove("is-active"));
-        s.querySelectorAll(".mode-pill").forEach(p => {
-          p.classList.remove("is-active-mode");
-          p.classList.remove("is-dim-mode");
-        });
-        s.querySelectorAll(".sub-node").forEach(n => n.classList.remove("is-node-on"));
-      });
-    }
-
-    let pinnedMode = null;
-
-    function activateMode(key) {
-      const activeLayers = MODE_LAYERS[key] || ["modes"];
-      const activeNodes = MODE_SUBNODES[key] || [];
-      clearModeOverlays();
-      filterBtns.forEach(b => b.classList.remove("active"));
-      svgs.forEach(s => {
-        s.classList.add("dimmed");
-        s.classList.add("mode-active");
-        s.querySelectorAll(".node-group, .slab-3d, .flow-group, .modes-row").forEach(n => n.classList.remove("is-highlight"));
-        activeLayers.forEach(lk => {
-          s.querySelectorAll(`[data-key="${lk}"]`).forEach(n => n.classList.add("is-highlight"));
-        });
-        s.querySelectorAll(".mode-pill").forEach(p => {
-          const isThis = p.dataset.key === key;
-          p.classList.toggle("is-active-mode", isThis);
-          p.classList.toggle("is-dim-mode", !isThis);
-        });
-        s.querySelectorAll(".sub-node").forEach(sn => {
-          sn.classList.toggle("is-node-on", activeNodes.includes(sn.dataset.node));
-        });
-        s.querySelectorAll(`.mode-flow-overlay[data-flow-mode="${key}"]`).forEach(o => o.classList.add("is-active"));
-      });
-      renderDetail(key);
-    }
-
-    function applyFilter(view) {
-      pinnedMode = null;
-      clearModeOverlays();
-      filterBtns.forEach(b => b.classList.toggle("active", b.dataset.view === view));
-      svgs.forEach(svg => {
-        const allEls = svg.querySelectorAll(".node-group, .slab-3d, .flow-group, .modes-row");
-        if (view === "all") {
-          svg.classList.remove("dimmed");
-          allEls.forEach(el => el.classList.remove("is-highlight"));
-          return;
-        }
-        svg.classList.add("dimmed");
-        allEls.forEach(el => {
-          const groups = (el.dataset.group || "").split(" ");
-          el.classList.toggle("is-highlight", groups.includes(view));
-        });
-      });
-      if (view === "modes") renderDetail("modes");
-      else if (view === "eco") renderDetail("eco");
-      else renderDetail("all");
-    }
-
-    const MODE_LAYERS = {
-      "mode-delegate": ["human", "agent", "tools", "modes"],
-      "mode-cocreate": ["human", "agent", "tools", "eco", "modes"],
-      "mode-learn":    ["eco", "agent", "human", "tools", "modes"],
-      "mode-verify":   ["human", "agent", "tools", "eco", "modes"]
+    // Each entry describes one illustrative task, read across the three layers.
+    // The selected node and its two counterparts stay independently addressable.
+    const EXAMPLES = {
+      "h-goal": [
+        "a-plan", "t-eval",
+        "设定目标：加快训练，同时保持精度",
+        "把训练耗时和精度都列入对照计划",
+        "评测报告并排展示两版耗时和精度"
+      ],
+      "h-understand": [
+        "a-ctx", "t-debug",
+        "判断慢在计算还是等数据",
+        "结合训练日志，找出频繁停顿的步骤",
+        "时间轴标出数据加载与计算之间的空档"
+      ],
+      "h-strategy": [
+        "a-plan", "t-debug",
+        "决定先改数据加载，暂不改模型",
+        "设计只改变加载线程数的对照实验",
+        "性能轨迹显示每次迭代等待数据的时长"
+      ],
+      "h-assign": [
+        "a-split", "t-env",
+        "自己保留一张卡复测，其余交给 Agent",
+        "按可用卡数分批安排不同配置的实验",
+        "设备列表显示哪些卡空闲、哪些卡已占用"
+      ],
+      "h-judge": [
+        "a-tool", "t-eval",
+        "独立复测，核对两次实验的耗时和精度",
+        "另跑一组新旧版本对照，保留原始记录",
+        "并排展示人工复测与 Agent 实验的耗时和精度"
+      ],
+      "h-exp": [
+        "a-mem", "t-repo",
+        "记下哪些数据规模适合增加线程",
+        "整理有效配置、适用范围和复现步骤",
+        "把调优笔记和对应的代码版本一起保存"
+      ],
+      "a-ctx": [
+        "h-understand", "t-repo",
+        "指出升级后训练变慢的起始版本",
+        "对照两次提交，找出改动的训练参数",
+        "版本差异标出批大小和数据加载配置的变化"
+      ],
+      "a-plan": [
+        "h-strategy", "t-env",
+        "决定用同一批数据对比两种方案",
+        "先测基线，再逐项修改参数并复测",
+        "记录卡型、镜像与框架版本，供两次运行核对"
+      ],
+      "a-split": [
+        "h-assign", "t-build",
+        "指定要对比的两个代码版本",
+        "把任务拆为拉取代码、分别编译和校验",
+        "构建系统分别保存两版安装包与编译日志"
+      ],
+      "a-tool": [
+        "h-judge", "t-debug",
+        "指定要核查的训练步骤",
+        "调用性能分析工具，采集该步骤的轨迹",
+        "按时间顺序显示计算、通信与等待区间"
+      ],
+      "a-multi": [
+        "h-assign", "t-debug",
+        "让两个 Agent 分头查计算和通信",
+        "分别分析两条轨迹，再按迭代编号汇总",
+        "同一时间轴上可对齐算子执行与集合通信"
+      ],
+      "a-proc": [
+        "h-judge", "t-env",
+        "确认设备被占用的那轮需要重测",
+        "发现异常后暂停比较，换空闲设备重跑",
+        "设备记录显示测试时有另一项任务在运行"
+      ],
+      "a-mem": [
+        "h-exp", "t-repo",
+        "从上次中断的实验继续",
+        "交接已测参数、失败原因和下一步",
+        "仓库保存对应的提交号、配置文件和实验记录"
+      ],
+      "t-repo": [
+        "h-understand", "a-ctx",
+        "确认性能回退从哪次改动开始",
+        "比对相邻提交，圈出可能影响耗时的代码",
+        "提交历史提供可回退的版本和逐行差异"
+      ],
+      "t-build": [
+        "h-strategy", "a-tool",
+        "选择只改编译选项，保持源码不变",
+        "用两组参数分别调用同一套编译工具",
+        "每个构建产物都附带对应参数和编译日志"
+      ],
+      "t-debug": [
+        "h-understand", "a-proc",
+        "判断多卡训练慢在哪里",
+        "把慢卡与其他卡的迭代起点对齐",
+        "时间轴显示各卡进入通信的先后与等待时长"
+      ],
+      "t-env": [
+        "h-assign", "a-plan",
+        "指定两组实验使用同型号的卡",
+        "检查可用设备，安排两组任务的运行时间",
+        "环境清单列出 NPU 型号、驱动与 CANN 版本"
+      ],
+      "t-eval": [
+        "h-judge", "a-tool",
+        "核对提速是否牺牲了精度",
+        "用相同测试集分别评测新旧版本",
+        "对照报告同时列出单步耗时和精度差异"
+      ]
     };
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => applyFilter(btn.dataset.view));
+    const svg = document.getElementById("archSvg3dLite");
+    const atoms = [...svg.querySelectorAll(".atom")];
+    const nodes = [...svg.querySelectorAll(".sub-node")];
+    const groups = [...svg.querySelectorAll(".slab-3d, .flow-group, .modes-row")];
+    const pills = [...svg.querySelectorAll(".mode-pill")];
+    const captions = ["human", "agent", "tools"].map(key =>
+      svg.querySelector(`[data-key="${key}"] .layer-example tspan:last-child`));
+    const overlays = [...svg.querySelectorAll(".mode-flow-overlay")];
+    const live = document.getElementById("exampleText");
+
+    const pane = svg.parentElement;
+    const fitGraph = document.getElementById("fitGraph");
+    const scaleHint = document.getElementById("scaleHint");
+    let scrollPosition = 0;
+    fitGraph.addEventListener("click", () => {
+      const previous = pane.scrollLeft;
+      const fit = pane.parentElement.classList.toggle("fit");
+      if (fit) scrollPosition = previous;
+      else pane.scrollLeft = scrollPosition;
+      fitGraph.textContent = fit ? "放大节点" : "查看全图";
+      scaleHint.textContent = fit ? "协作全景" : "左右滑动查看各层";
     });
 
-    svgs.forEach(svg => {
-      svg.querySelectorAll(".mode-pill[data-key]").forEach(pill => {
-        pill.addEventListener("mouseenter", () => {
-          activateMode(pill.dataset.key);
-        });
-        pill.addEventListener("mouseleave", () => {
-          if (pinnedMode) {
-            activateMode(pinnedMode);
-          } else {
-            applyFilter("all");
-          }
-        });
+    // A temporary preview never replaces a previously locked mode or layer.
+    let view = "all";
+    let pinnedNode = null;
+    let preview = null;
+    let timer;
+    let detailKey = "all";
+
+    function renderState() {
+      const node = preview ? preview.dataset.node : pinnedNode;
+      const key = preview?.dataset.key || view;
+      const mode = !node && MODE_SUBNODES[key];
+      const example = EXAMPLES[node];
+      const lit = example ? [node, example[0], example[1]] : mode;
+      const dim = !node && key !== "all";
+      svg.classList.toggle("example-active", !!example);
+      svg.classList.toggle("mode-active", !!mode);
+      svg.classList.toggle("dimmed", dim);
+
+      for (const element of groups) {
+        const layer = element.dataset.key;
+        const highlight = mode ? ["human", "agent", "tools", "modes", "eco"].includes(layer)
+          : layer === key || (key === "eco" && element.dataset.group?.split(" ").includes(key));
+        element.classList.toggle("is-highlight", dim && highlight);
+      }
+      for (const element of nodes) {
+        element.classList.toggle("is-node-on", !!lit && lit.includes(element.dataset.node));
+        element.classList.toggle("is-origin", element.dataset.node === node);
+      }
+      for (const pill of pills) {
+        const active = key === pill.dataset.key;
+        pill.classList.toggle("is-active-mode", active);
+        pill.classList.toggle("is-dim-mode", !!mode && !active);
+        pill.setAttribute("aria-pressed", String(view === pill.dataset.key));
+      }
+      for (const overlay of overlays) {
+        overlay.classList.toggle("is-active", !!mode && overlay.dataset.flowMode === key);
+      }
+      for (const atom of atoms) {
+        atom.setAttribute("aria-pressed", String(atom.dataset.node === pinnedNode));
+      }
+      captions.forEach((caption, i) => {
+        caption.textContent = example ? example[i + 2] : "";
       });
-
-      svg.querySelectorAll("[data-key]").forEach(el => {
-        el.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const key = el.dataset.key;
-
-          if (key.startsWith("mode-")) {
-            if (pinnedMode === key) {
-              pinnedMode = null;
-              applyFilter("all");
-            } else {
-              pinnedMode = key;
-              activateMode(key);
-            }
-            return;
-          }
-
-          pinnedMode = null;
-          clearModeOverlays();
-          filterBtns.forEach(b => b.classList.remove("active"));
-
-          svgs.forEach(s => {
-            s.classList.add("dimmed");
-            s.querySelectorAll(".node-group, .slab-3d, .flow-group, .modes-row").forEach(n => n.classList.remove("is-highlight"));
-            s.querySelectorAll(`[data-key="${key}"]`).forEach(n => n.classList.add("is-highlight"));
-            if (key === "eco") {
-              s.querySelectorAll('[data-group~="eco"]').forEach(n => n.classList.add("is-highlight"));
-            }
-          });
-          renderDetail(key);
+      live.replaceChildren();
+      if (example) {
+        ["人", "Agent", "工具"].forEach((role, i) => {
+          const line = document.createElement("div");
+          const label = document.createElement("b");
+          label.textContent = role;
+          line.append(label, example[i + 2]);
+          live.append(line);
         });
-      });
+      }
 
-      svg.addEventListener("click", () => applyFilter("all"));
+      if (key !== detailKey) {
+        renderDetail(key);
+        detailKey = key;
+      }
+    }
+
+    function showPreview(element) {
+      clearTimeout(timer);
+      preview = element;
+      renderState();
+    }
+
+    function select(element) {
+      const { node, key } = element.dataset;
+      if (node) {
+        pinnedNode = pinnedNode === node ? null : node;
+      } else {
+        pinnedNode = null;
+        view = view === key ? "all" : key;
+      }
+      showPreview(null);
+    }
+
+    for (const element of [...atoms, ...pills]) {
+      element.setAttribute("tabindex", "0");
+      element.setAttribute("role", "button");
+      element.setAttribute("aria-pressed", "false");
+      element.setAttribute("aria-label", element.querySelector(element.dataset.node ? ".atom-name" : "text").textContent);
+      element.addEventListener("pointerenter", event => {
+        if (event.pointerType === "touch") return;
+        clearTimeout(timer);
+        timer = setTimeout(() => showPreview(element), 140);
+      });
+      element.addEventListener("pointerleave", () => {
+        clearTimeout(timer);
+        if (preview === element) timer = setTimeout(() => showPreview(null), 80);
+      });
+      element.addEventListener("focus", () => {
+        if (element.matches(":focus-visible")) showPreview(element);
+      });
+      element.addEventListener("blur", () => {
+        if (preview === element) showPreview(null);
+      });
+      element.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) select(element);
+      });
+    }
+
+    svg.addEventListener("click", event => {
+      const target = event.target.closest(".atom, [data-key]");
+      if (target) select(target);
+      else {
+        pinnedNode = null;
+        view = "all";
+        showPreview(null);
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (!pinnedNode && !preview?.dataset.node) view = "all";
+      pinnedNode = null;
+      showPreview(null);
     });
   </script>
 </body>
