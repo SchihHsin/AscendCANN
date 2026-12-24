@@ -11282,3 +11282,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户询问 VitePress 原生搜索与定制逻辑的分工。Docs 顶部全局搜索复用 VitePress 构建的本地全文索引，`navigation/docs-search-worker.js` 在浏览器中做匹配、按页去重和排序，`search-excerpts.py` 在部署时提取预览。索引结构变化时需复核读取逻辑。
 - Ascend C 从文档目录及 Agent 能力条目检索，Learning Hub 从课程等站内数据检索，三站共用 `navigation/search.js` 交互组件。本轮只核对实现，未改页面和搜索逻辑。
+
+### 2026-12-24（Docs 模糊搜索能力核对）
+
+- 用户询问模糊搜索支持情况。Docs 正式页实测，DataCo 和 dataco 都能命中 DataCopy，DataCpy 和 DtaaCopy 仅给出可点击的 DataCopy 纠错建议，DatCpy 和“性能调忧”没有结果或建议。
+- 可在保留精确匹配优先的前提下展示相近的 API 名称，避免自动替换用户输入。仅讨论，未改搜索逻辑或页面。
