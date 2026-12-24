@@ -11287,3 +11287,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户询问模糊搜索支持情况。Docs 正式页实测，DataCo 和 dataco 都能命中 DataCopy，DataCpy 和 DtaaCopy 仅给出可点击的 DataCopy 纠错建议，DatCpy 和“性能调忧”没有结果或建议。
 - 可在保留精确匹配优先的前提下展示相近的 API 名称，避免自动替换用户输入。仅讨论，未改搜索逻辑或页面。
+
+### 2026-12-24（三站搜索 · Docs、Ascend C 右侧预览讨论）
+
+- 用户反馈右栏正文过短、下方“跳转到章节”的排列和交互不自然。核对后确认，Docs 的 search-excerpts.py 只取首个有效段落的前 120 个字符，Ascend C 的 build-search-previews.py 通常取功能说明首行的前 130 个字符。右栏本身没有三行截断，当前章节链接会离开搜索面板。
+- 使用 Docs 实际索引和文档做了本地 docs-search-reader.html 对比页，保留现版供切换。A 从命中章节连续阅读，B 就地展开多节，目录项补充简介。Chrome 验证悬浮、方向键、切换时保留选中项、滚动定位原文、章节展开及 390 至 1920px 视口。方案待选，未修改正式站点。
