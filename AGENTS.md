@@ -11245,3 +11245,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 共用 `cann-learning-hub/assets/navigation/search.js`、`search.css`，独立 Docs 仓 `63af53a0` 同步组件。输入时稳定结果区，分类筛选、分组、拼写建议、最近与常用词去重，重开时恢复查询、筛选、已加载行数与滚动位置。Docs 预览由 `search-excerpts.py` 从现有页面提取，目录可跳子页面，修复快速返回时已卸载的右侧目录访问空元素。
 - Ascend C 用 `asc-gitcode/build-search-previews.py` 读取 asc.gitcode.com 的公开 API 源文档与搜索索引，生成按路径匹配的 `assets/search-previews.js`，3478 条有预览信息，其中 2748 条有原型节选。宽屏首次打开搜索按需载入，缺失时使用现有目录。Learning Hub 支持 AscendC 和 Ascend C 等价检索。两仓的搜索组件保持一致。
 - 本地 Chrome 覆盖 320、390、1360、1920px，验证图标状态、同名 Add、分类、分页恢复、键盘、拼写建议、课程及章节跳转、返回、深色和窄屏。两仓搜索文件 cmp、脚本语法、git diff --check 已通过。线上核验见本轮回执。
+
+## 2026-12-24 · Ascend C GEO Checklist 诊断发布
+
+- 变更：新增 `asc-gitcode/geo-audit-2026-12-24/`，包括 Checklist、robots / Sitemap / llms 三份分项诊断、配置草案和测试题 / 答卷附件，供公开阅读；不修改受测站点配置，不影响既有页面序列或 API / Host / Application 边界。
+- 证据：2026-12-24 直接 GET asc.gitcode.com，robots、sitemap、llms、llms-full 常见入口为 404；8 个 HTML 样本返回 200，两个 `.md` 样本为 404。未获得全站清单，不能推断全站覆盖；单模型答卷先读站后作答，非独立搜索测试。
+- 验证：检查报告本地相对链接、XML 解析、CSV 行数及 `git diff --cached --check`。功能提交 `a12b4ca7` 已推送 `origin/main`；提交本交接时 GitHub Pages 正在构建，在线状态以 Pages 实测为准。
+- 待办：由站点维护者确认抓取规则、Sitemap 收录范围、稳定版本与 llms 精选后再部署配置草案；有全站清单和独立多模型答卷后可补全未测项。
