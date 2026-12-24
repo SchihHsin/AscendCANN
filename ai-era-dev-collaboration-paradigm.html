@@ -1134,10 +1134,10 @@
           <g class="flow-group eco-bridges default-inter-arrows" data-group="eco intent feedback">
             <line x1="980" y1="150" x2="1129" y2="150"/>
             <text x="1054.5" y="137">知识 · 判断</text>
-            <line x1="991" y1="368" x2="1124" y2="368"/>
-            <text x="1057.5" y="355">约束 · 能力</text>
-            <line x1="1026" y1="586" x2="1118" y2="586"/>
-            <text x="1072" y="573">标准 · 证据</text>
+            <line x1="991" y1="358" x2="1124" y2="358"/>
+            <text x="1057.5" y="345">约束 · 能力</text>
+            <line x1="1026" y1="566" x2="1118" y2="566"/>
+            <text x="1072" y="553">标准 · 证据</text>
           </g>
 
           <!-- One continuous surface for ecosystem resources. -->
@@ -1148,7 +1148,7 @@
             <rect x="1159" y="49" width="24" height="24" rx="7" fill="var(--tone)"/>
             <text x="1171" y="66" text-anchor="middle" fill="white" font-size="13" font-weight="800">四</text>
             <text x="1193" y="67.5" class="layer-heading">昇腾 / CANN 生态</text>
-            <path class="divider" d="M1177 250h158 M1177 468h158"/>
+            <path class="divider" d="M1177 254h158 M1177 462h158"/>
 
             <g class="sub-node" data-node="e-human" transform="translate(1256 150)">
               <g class="mini" transform="translate(-24.3 -56) scale(.675)" aria-hidden="true">
@@ -1159,11 +1159,12 @@
                 <path d="M42 15l5-2m-5 9q6-3 14-2m-14 9q5-3 10-2" class="quiet"/>
                 <path d="M50 3L57 2V15L53.5 12L50 16Z" class="signal"/>
               </g>
-              <text class="atom-name" y="5.5">领域知识与社区案例</text>
-              <text class="eco-use" y="31">开发者对照范例，选择方案</text>
+              <text class="atom-name" y="5.5">领域知识、范例与社区经验</text>
+              <text class="eco-use" y="31">开发者从案例中发现新方案</text>
+              <text class="eco-use" y="52">结合任务需求，独立判断取舍</text>
             </g>
 
-            <g class="sub-node" data-node="e-agent" transform="translate(1256 368)">
+            <g class="sub-node" data-node="e-agent" transform="translate(1256 358)">
               <g class="mini" transform="translate(-24.3 -56) scale(.675)" aria-hidden="true">
                 <rect x="13" y="1" width="45" height="34" rx="6" class="back"/>
                 <rect x="6" y="7" width="46" height="34" rx="6" class="frost"/>
@@ -1174,11 +1175,12 @@
                 <path d="M44 21q2-6 9-5" class="shine"/>
                 <path d="m46 24 4 4 6-8" class="bright"/>
               </g>
-              <text class="atom-name" y="5.5">可检索的 API 规范</text>
-              <text class="eco-use" y="31">Agent 核对版本和参数限制</text>
+              <text class="atom-name" y="5.5">可检索的知识与 API 约束</text>
+              <text class="eco-use" y="31">Agent 把知识转化为操作步骤</text>
+              <text class="eco-use" y="52">在新任务中复用经验和工具</text>
             </g>
 
-            <g class="sub-node" data-node="e-tool" transform="translate(1256 586)">
+            <g class="sub-node" data-node="e-tool" transform="translate(1256 566)">
               <g class="mini" transform="translate(-24.3 -56) scale(.675)" aria-hidden="true">
                 <path d="M11 35a28 28 0 1 1 55 0L62 39H14Z" class="solid"/>
                 <path d="M6 40a29 29 0 1 1 56 0Q61 43 57 43H11Q7 43 6 40Z" class="frost"/>
@@ -1188,8 +1190,9 @@
                 <path d="M32 31L51 15 37 35Z" class="solid"/>
                 <circle cx="34" cy="33" r="4" class="signal"/>
               </g>
-              <text class="atom-name" y="5.5">兼容矩阵与评测基准</text>
-              <text class="eco-use" y="31">工具复现实验，回传运行证据</text>
+              <text class="atom-name" y="5.5">软硬件、兼容矩阵与评测基准</text>
+              <text class="eco-use" y="31">工具复现实验，对照基准评测</text>
+              <text class="eco-use" y="52">将结果和日志回传社区，供人复核</text>
             </g>
 
             <a class="eco-link" href="#insightPanel" aria-label="查看生态研究发现">
@@ -1238,7 +1241,7 @@
             <text x="1062" y="253" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 人 ⇄ Agent 共创</text>
             <!-- Eco feeds both Human & Agent -->
             <path d="M1129,150 L980,150" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
-            <path d="M1124,368 L991,368" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
+            <path d="M1124,358 L991,358" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
             <!-- Agent <-> Tools iterative trial -->
             <path d="M560,470 L560,542" fill="none" stroke="#7C3AED" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Vio)"/>
             <path d="M630,544 L630,472" fill="none" stroke="#0284C7" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Blu)"/>
@@ -1249,9 +1252,9 @@
           <!-- Overlay 3: 引导学习型 (生态 → Agent → 人 → 人直连工具实践 → 回到人沉淀能力) -->
           <g class="mode-flow-overlay" data-flow-mode="mode-learn">
             <!-- Step 1: Ecosystem -> Agent (knowledge retrieval & translation) -->
-            <path d="M1124,368 L991,368" fill="none" stroke="#059669" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Eco)"/>
-            <rect x="998" y="386" width="126" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
-            <text x="1061" y="403" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 生态 → Agent 读知识</text>
+            <path d="M1124,358 L991,358" fill="none" stroke="#059669" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Eco)"/>
+            <rect x="998" y="376" width="126" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
+            <text x="1061" y="393" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 生态 → Agent 读知识</text>
             <!-- Step 2: Agent -> Human (clean right corridor, zero card overlap!) -->
             <path d="M994,358 C1030,302 1030,198 966,146" fill="none" stroke="#7C3AED" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Vio)"/>
             <rect x="994" y="236" width="136" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
@@ -1278,9 +1281,9 @@
             <rect x="620" y="494" width="152" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
             <text x="696" y="511" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">①B Agent 独立跑实验</text>
             <!-- Eco supplies ground-truth benchmark to Tools -->
-            <path d="M1118,586 L1026,586" fill="none" stroke="#059669" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Eco)"/>
-            <rect x="1033" y="604" width="90" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
-            <text x="1078" y="621" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">② 生态提供基准</text>
+            <path d="M1118,566 L1026,566" fill="none" stroke="#059669" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Eco)"/>
+            <rect x="1033" y="584" width="90" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
+            <text x="1078" y="601" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">② 生态提供基准</text>
             <!-- Converge to Human for Cross-Verification (clean right corridor) -->
             <path d="M994,358 C1030,302 1030,198 966,146" fill="none" stroke="#F59E0B" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Amber)"/>
             <rect x="996" y="236" width="132" height="26" rx="13" fill="#D97706" filter="url(#s3ShadowSm)"/>
