@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23T11:23:09+00:00",
+    "generatedAt": "2026-12-24T06:23:33+00:00",
     "source": {
       "name": "cann/cann-learning-hub",
       "url": "https://gitcode.com/cann/cann-learning-hub",
       "branch": "master",
-      "commit": "eae8241e2af3",
-      "commitTitle": "docs(计算机组成原理): 修正 README 三处文字缺陷（重复词/术语缺字/量词）",
-      "commitDate": "2026-12-23T17:31:25+08:00",
+      "commit": "a06601039cee",
+      "commitTitle": "feat(ui): 迁移 CANN Learning Hub 页面至 ui/html",
+      "commitDate": "2026-12-24T14:09:48+08:00",
       "display": "cann/cann-learning-hub",
       "readme": "https://gitcode.com/cann/cann-learning-hub/blob/master/README.md"
     },
