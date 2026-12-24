@@ -11304,3 +11304,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户要求恢复原 GitHub Pages 地址 `https://schihhsin.github.io/AscendCANN/cann-usability-v2-lite.html`。从已发布的 `cann-usability-report-9843bcf8d586.html` 原样恢复同内容的 42 页独立文件，保留 UCD DEV LAB 署名和新版 LearningHub 文案。无需重定向，兼容原页码、查询参数与本地离线打开。日后更新正式精简版时注意保持两个 GitHub 入口一致。未改动本地其他文件的更名状态，未触发 Cloudflare 发布。
 - 核对 Git 对象与线上正式原稿一致，内嵌脚本通过 `node --check`，浏览器核对原 `?rev=c2cb038e#20`、第 24 页六张轮播卡与首页作者。按规则独立提交推送，发布后核对 GitHub Pages。页序及 API / Host / Application 边界不变。
+
+### 2026-12-24（Docs 搜索右栏 · HCCL 目录核对）
+
+- 用户询问截图中的「HCCL Kernel侧接口」是否属于连续阅读。线上 9fb385ef 搜 HCCL，筛选 API 共 55 条，该结果原文是目录，预览有 25 条外跳链接和简介，未加载子文档正文。按 ↓ 选中下一条「HCCL使用说明」后可在右栏连续滚动阅读单篇正文。当前连续阅读仅限单篇，不支持跨子文档接续。仅核对和说明，未改正式页面。
