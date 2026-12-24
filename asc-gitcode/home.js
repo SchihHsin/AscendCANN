@@ -217,18 +217,38 @@
   function loadPreviews() {
     if (!previewRequest) previewRequest = new Promise(resolve => {
       const script = document.createElement('script');
-      script.src = 'assets/search-previews.js?v=1';
+      script.src = 'assets/search-previews.js?v=2';
       script.onload = () => resolve(window.ASC_PREVIEWS);
       script.onerror = () => { previewRequest = null; resolve(null); };
       document.head.append(script);
     });
     return previewRequest;
   }
+  // Load neighboring documents together, only when a wide-screen result needs them.
+  const pageRequests = new Map();
+  window.ASC_ARTICLES = Object.create(null);
+  async function loadArticle(item) {
+    const previews = await loadPreviews();
+    const id = previews?.[item.path]?.[1];
+    if (!id) throw new Error('Missing preview');
+    if (!pageRequests.has(id)) {
+      pageRequests.set(id, new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'assets/search-pages/' + id + '.js';
+        script.onload = () => { script.remove(); resolve(window.ASC_ARTICLES[id]); };
+        script.onerror = () => {
+          script.remove();
+          pageRequests.delete(id);
+          reject(new Error('Missing article pack'));
+        };
+        document.head.append(script);
+      }));
+    }
+    const pages = await pageRequests.get(id);
+    return pages[item.path];
+  }
   function preview(item) {
-    const info = window.ASC_PREVIEWS?.[item.path];
-    if (!info) return item;
-    const [summary, chapters, signature] = info;
-    return {...item, summary, chapters, signature};
+    return {...item, summary: window.ASC_PREVIEWS?.[item.path]?.[0]};
   }
   const shortcuts = [documents[8], documents[0], documents[10], documents[6]];
   const guideSections = {
@@ -284,7 +304,9 @@
   const search = window.createCannSearch({
     site: 'asc', placeholder: '搜索 API、开发指南或 Agent 能力', preview: true,
     filters: {api: 'API', guide: '开发指南', agent: 'Agent 能力'},
-    loadPreviews, previewItem: preview, spellings: () => catalog.map(item => item.title),
+    loadPreviews, loadArticle, previewItem: preview,
+    childSummary: url => window.ASC_PREVIEWS?.[url.pathname]?.[0],
+    spellings: () => catalog.map(item => item.title),
     keywords: ['DataCopy', 'Add', 'Tiling', 'SIMT', '性能分析'],
     heading: '常用文档',
     shortcuts: () => shortcuts,

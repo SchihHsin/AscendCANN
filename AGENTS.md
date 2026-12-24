@@ -11292,3 +11292,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户反馈右栏正文过短、下方“跳转到章节”的排列和交互不自然。核对后确认，Docs 的 search-excerpts.py 只取首个有效段落的前 120 个字符，Ascend C 的 build-search-previews.py 通常取功能说明首行的前 130 个字符。右栏本身没有三行截断，当前章节链接会离开搜索面板。
 - 使用 Docs 实际索引和文档做了本地 docs-search-reader.html 对比页，保留现版供切换。A 从命中章节连续阅读，B 就地展开多节，目录项补充简介。Chrome 验证悬浮、方向键、切换时保留选中项、滚动定位原文、章节展开及 390 至 1920px 视口。方案待选，未修改正式站点。
+
+### 2026-12-24（搜索右栏选定 A · 连续阅读）
+
+- 用户选择 A。Docs 与 Ascend C 的宽屏搜索直接预览可上下滚动的正文，固定标题与路径，优先定位命中章节或功能说明。“打开原文”随阅读位置更新，在新标签页打开。去掉章节链接列表，目录页展示子文档及可用的简介。Learning Hub 和窄屏维持单列。
+- Docs `ascend-doc@b2669d28` 按需使用当前预构建 VitePress 模块渲染原文。升级构建时需核对 framework 文件名、createApp 与 pathToFile 的导出。Ascend C 用 `asc-gitcode/build-search-previews.py` 将公开 API 源文档和指南生成 3,509 条预览，`assets/search-pages/` 分成 121 个按需加载的文件。更新目录或上游资料时重新运行生成脚本。独立图片文件在预览中提供原文入口。
+- 本地 Chrome 核对 Add 的 Memory / Reg 切换、性能调优、DataCopy 目录、按章节打开原文、慢请求及重试、输入与返回、深色和窄屏。核对 2,701 条 Docs 索引路径、Ascend C 全部正文包、双仓同源搜索脚本和样式。
