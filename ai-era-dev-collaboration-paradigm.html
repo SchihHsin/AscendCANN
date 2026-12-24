@@ -253,6 +253,7 @@
 
   .mode-pill {
     cursor: pointer;
+    outline: none;
     transition: filter 0.16s ease, opacity 0.22s ease;
   }
 
@@ -542,9 +543,46 @@
     font-weight: 850;
     fill: var(--ink-node);
   }
-  .mode-active .modes-row > text:last-of-type { visibility: hidden; }
-  .mode-pill:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
-  .mode-pill.is-active-mode path:nth-of-type(2) { stroke: #38bdf8; stroke-width: 2.5; }
+  /* Traces enter each card at the human edge and leave at the Agent edge. */
+  .handoff, .mode-map { pointer-events: none; }
+  .handoff, .route {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-width: 2.1;
+  }
+  .handoff { stroke: #6366d9; }
+  .handoff .agent-edge { stroke: #8750d9; }
+  .mode-map {
+    fill: none;
+    stroke: url(#gGlyphLine);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mode-map .human-dot { fill: #67e8f9; }
+  .mode-map .agent-dot { fill: #ba9bff; }
+  .mode-map circle { stroke: #172136; stroke-width: 1.4; }
+  .mode-map .direction { stroke: #f8fafc; stroke-width: 2; }
+  .mode-copy { fill: #e2e8f0; font-size: 12.5px; font-weight: 500; }
+  .mode-caption { fill: #384860; font-size: 13.5px; font-weight: 750; }
+  .mode-key { fill: #485972; font-size: 12px; font-weight: 600; }
+  .mode-active .mode-caption, .mode-active .mode-key { visibility: hidden; }
+  .mode-pill.is-active-mode .overview-only, .mode-pill:not(.is-active-mode) .selected-only { display: none; }
+  .mode-pill.is-active-mode .mode-map { stroke-width: 3.25; }
+  .route {
+    stroke: #4f46e5;
+    stroke-width: 3.2;
+    marker-end: url(#handDown);
+  }
+  .route.exchange { marker-start: url(#handDown); }
+  .route.agent-edge { stroke: #7c3aed; marker-end: url(#handAgent); }
+  .route.agent-edge.exchange { marker-start: url(#handAgent); }
+  .route.direct { stroke: #0284c7; marker-start: url(#handTool); marker-end: url(#handTool); }
+  .route-note { font-size: 13px; font-weight: 750; fill: #4338ca; }
+  .route-note.agent-edge { fill: #6d28d9; }
+  .mode-pill.is-active-mode > path:nth-of-type(2) { stroke: #38bdf8; stroke-width: 2.5; }
+  .mode-pill:focus-visible > path:nth-of-type(2) { stroke: #0891b2; stroke-width: 3.5; }
   .view-pane { overflow-x: auto; overscroll-behavior-inline: contain; }
   .diagram-svg { min-width: 1090px; }
   @media (max-width: 1184px) {
@@ -708,9 +746,9 @@
               <stop offset="50%" stop-color="#059669"/>
               <stop offset="100%" stop-color="#4F46E5"/>
             </linearGradient>
-            <linearGradient id="gGlyphLine" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="62" y2="0">
-              <stop offset="0%" stop-color="#67E8F9"/>
-              <stop offset="100%" stop-color="#A78BFA"/>
+            <linearGradient id="gGlyphLine" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="69">
+              <stop stop-color="#67e8f9"/>
+              <stop offset="1" stop-color="#b597ff"/>
             </linearGradient>
 
             <!-- Soft 3D Shadows -->
@@ -724,6 +762,10 @@
               <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.09"/>
             </filter>
 
+            <!-- Short connectors use a fixed arrowhead on both card edges. -->
+            <marker id="handDown" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#5558ce"/></marker>
+            <marker id="handAgent" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#8045cd"/></marker>
+            <marker id="handTool" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#0284c7"/></marker>
             <!-- Matched Markers -->
             <marker id="m3Ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#4F46E5"/></marker>
             <marker id="m3Vio" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#7C3AED"/></marker>
@@ -732,7 +774,6 @@
             <marker id="m3Eco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#059669"/></marker>
             <marker id="m3EcoR" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M10,1 L1,5 L10,9 z" fill="#059669"/></marker>
             <marker id="m3Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0EA5E9"/></marker>
-            <marker id="m3Amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/></marker>
           </defs>
 
           <!-- Perspective Studio Stage & Floor Grid -->
@@ -841,72 +882,79 @@
           </g>
 
           <g class="modes-row" data-key="modes" data-group="modes intent feedback">
-            <!-- 4 Independent Floating Collaboration Mode Cards (NOT a spanning layer!) -->
-            <circle cx="226" cy="211" r="4" fill="#67E8F9"/><text x="235" y="215" fill="#334155" font-size="10.5" font-weight="700">人</text>
-            <circle cx="264" cy="211" r="4" fill="#A78BFA"/><text x="273" y="215" fill="#334155" font-size="10.5" font-weight="700">AI / Agent</text>
-            <text x="596" y="215" text-anchor="middle" fill="#475569" font-size="13.5" font-weight="700">四种动态协作方式</text>
+            <text class="mode-caption" x="1062" y="249" text-anchor="middle">四种动态协作方式</text>
+            <g class="mode-key">
+              <circle cx="1018" cy="269" r="4" fill="#67e8f9" stroke="#0891b2"/>
+              <text x="1028" y="273">人</text>
+              <circle cx="1056" cy="269" r="4" fill="#a78bfa" stroke="#7c3aed"/>
+              <text x="1066" y="273">Agent</text>
+            </g>
 
             <!-- Card 1: 委托执行型 -->
-            <g class="mode-pill" data-key="mode-delegate" transform="translate(210, 228)" filter="url(#s3ShadowDark)">
+            <g class="mode-pill" data-key="mode-delegate" transform="translate(210, 218)" filter="url(#s3ShadowDark)">
               <path d="M-4.1,19.3 Q0.0,7.0 13.0,7.0 L169.0,7.0 Q182.0,7.0 179.7,19.8 L170.1,74.2 Q167.8,87.0 154.8,87.0 L-13.9,87.0 Q-26.9,87.0 -22.8,74.7 Z" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/>
               <path d="M-4.1,12.3 Q0.0,0.0 13.0,0.0 L169.0,0.0 Q182.0,0.0 179.7,12.8 L170.1,67.2 Q167.8,80.0 154.8,80.0 L-13.9,80.0 Q-26.9,80.0 -22.8,67.7 Z" fill="url(#s3DarkCard)" stroke="#475569" stroke-width="1.1"/>
-              <!-- Geometric Glyph: U-loop delegation -->
-              <path d="M22,24 L62,24 L62,44 L22,44" fill="none" stroke="url(#gGlyphLine)" stroke-width="2.2" stroke-linejoin="round"/>
-              <circle cx="22" cy="24" r="3.6" fill="#67E8F9"/>
-              <circle cx="62" cy="24" r="3.6" fill="#A78BFA"/>
-              <circle cx="62" cy="44" r="3.6" fill="#A78BFA"/>
-              <circle cx="22" cy="44" r="3.6" fill="#67E8F9"/>
-              <text x="80" y="34" fill="#FFFFFF" font-size="14" font-weight="800">委托执行型</text>
-              <text x="80" y="49" fill="#94A3B8" font-size="9.5" font-weight="600">DELEGATE</text>
-              <text x="93" y="69" text-anchor="middle" fill="#CBD5E1" font-size="10.8" font-weight="500">人定标准，AI 执行，人验收</text>
+              <g class="mode-map" aria-hidden="true">
+                <path d="M42 0V23H18V56H42V87"/>
+                <circle class="human-dot" cx="42" cy="23" r="4.5"/>
+                <circle class="agent-dot" cx="18" cy="56" r="4.5"/>
+                <path class="direction" d="m13 37 5 5 5-5"/>
+              </g>
+              <text x="64" y="35" fill="#fff" font-size="16" font-weight="800">委托执行型</text>
+              <text x="64" y="15" fill="#aab9ce" font-size="9" letter-spacing=".5" font-weight="650">DELEGATE</text>
+              <text class="mode-copy" x="64" y="55">人定目标和标准</text>
+              <text class="mode-copy" x="64" y="71">AI 执行，人验收</text>
             </g>
 
             <!-- Card 2: 协同共创型 -->
-            <g class="mode-pill" data-key="mode-cocreate" transform="translate(404, 228)" filter="url(#s3ShadowDark)">
+            <g class="mode-pill" data-key="mode-cocreate" transform="translate(404, 218)" filter="url(#s3ShadowDark)">
               <path d="M-2.1,19.8 Q0.0,7.0 13.0,7.0 L169.0,7.0 Q182.0,7.0 181.9,20.0 L181.4,74.0 Q181.3,87.0 168.3,87.0 L-0.4,87.0 Q-13.4,87.0 -11.2,74.2 Z" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/>
               <path d="M-2.1,12.8 Q0.0,0.0 13.0,0.0 L169.0,0.0 Q182.0,0.0 181.9,13.0 L181.4,67.0 Q181.3,80.0 168.3,80.0 L-0.4,80.0 Q-13.4,80.0 -11.2,67.2 Z" fill="url(#s3DarkCard)" stroke="#475569" stroke-width="1.1"/>
-              <!-- Geometric Glyph: 3 parallel ping-pong lines -->
-              <line x1="22" y1="22" x2="62" y2="22" stroke="url(#gGlyphLine)" stroke-width="2"/>
-              <line x1="22" y1="34" x2="62" y2="34" stroke="url(#gGlyphLine)" stroke-width="2"/>
-              <line x1="22" y1="46" x2="62" y2="46" stroke="url(#gGlyphLine)" stroke-width="2"/>
-              <circle cx="22" cy="22" r="3.4" fill="#67E8F9"/><circle cx="62" cy="22" r="3.4" fill="#A78BFA"/>
-              <circle cx="22" cy="34" r="3.4" fill="#67E8F9"/><circle cx="62" cy="34" r="3.4" fill="#A78BFA"/>
-              <circle cx="22" cy="46" r="3.4" fill="#67E8F9"/><circle cx="62" cy="46" r="3.4" fill="#A78BFA"/>
-              <text x="80" y="34" fill="#FFFFFF" font-size="14" font-weight="800">协同共创型</text>
-              <text x="80" y="49" fill="#94A3B8" font-size="9.5" font-weight="600">CO-CREATE</text>
-              <text x="93" y="69" text-anchor="middle" fill="#CBD5E1" font-size="10.8" font-weight="500">一起改方案，逐步实现</text>
+              <g class="mode-map" aria-hidden="true">
+                <path d="M42 0V19M42 19C15 19 15 60 42 60S69 19 42 19M42 60V87"/>
+                <circle class="human-dot" cx="42" cy="19" r="4.5"/>
+                <circle class="agent-dot" cx="42" cy="60" r="4.5"/>
+                <path class="direction" d="M17 37l5 5 5-5M57 42l5-5 5 5"/>
+              </g>
+              <text x="78" y="35" fill="#fff" font-size="16" font-weight="800">协同共创型</text>
+              <text x="78" y="15" fill="#aab9ce" font-size="9" letter-spacing=".5" font-weight="650">CO-CREATE</text>
+              <text class="mode-copy" x="78" y="55">一起修改方案</text>
+              <text class="mode-copy" x="78" y="71">逐步试跑验证</text>
             </g>
 
             <!-- Card 3: 引导学习型 -->
-            <g class="mode-pill" data-key="mode-learn" transform="translate(598, 228)" filter="url(#s3ShadowDark)">
+            <g class="mode-pill" data-key="mode-learn" transform="translate(598, 218)" filter="url(#s3ShadowDark)">
               <path d="M0.0,20.0 Q0.0,7.0 13.0,7.0 L169.0,7.0 Q182.0,7.0 184.1,19.8 L192.8,74.2 Q194.8,87.0 181.8,87.0 L13.1,87.0 Q0.1,87.0 0.1,74.0 Z" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/>
               <path d="M0.0,13.0 Q0.0,0.0 13.0,0.0 L169.0,0.0 Q182.0,0.0 184.1,12.8 L192.8,67.2 Q194.8,80.0 181.8,80.0 L13.1,80.0 Q0.1,80.0 0.1,67.0 Z" fill="url(#s3DarkCard)" stroke="#475569" stroke-width="1.1"/>
-              <!-- Geometric Glyph: AI guides, human practices forward -->
-              <path d="M22,22 L62,22 L62,33 L22,33 L22,46 L48,46" fill="none" stroke="url(#gGlyphLine)" stroke-width="2.1" stroke-linejoin="round"/>
-              <polyline points="43,42 49,46 43,50" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="22" cy="22" r="3.4" fill="#67E8F9"/>
-              <circle cx="62" cy="22" r="3.4" fill="#A78BFA"/>
-              <circle cx="62" cy="33" r="3.4" fill="#A78BFA"/>
-              <circle cx="22" cy="33" r="3.4" fill="#67E8F9"/>
-              <circle cx="22" cy="46" r="3.4" fill="#67E8F9"/>
-              <text x="80" y="34" fill="#FFFFFF" font-size="14" font-weight="800">引导学习型</text>
-              <text x="80" y="49" fill="#94A3B8" font-size="9.5" font-weight="600">GUIDED LEARN</text>
-              <text x="93" y="69" text-anchor="middle" fill="#CBD5E1" font-size="10.8" font-weight="500">AI 给提示，人亲手实践</text>
+              <g class="mode-map" aria-hidden="true">
+                <path d="M42 87V57H23V39H59V21V0"/>
+                <circle class="agent-dot" cx="42" cy="57" r="4.5"/>
+                <circle class="human-dot" cx="59" cy="21" r="4.5"/>
+                <path class="direction" d="m37 34 5 5-5 5"/>
+              </g>
+              <text x="76" y="35" fill="#fff" font-size="16" font-weight="800">引导学习型</text>
+              <text x="76" y="15" fill="#aab9ce" font-size="9" letter-spacing=".5" font-weight="650">GUIDED LEARN</text>
+              <text class="mode-copy" x="76" y="55">AI 给提示</text>
+              <text class="mode-copy" x="76" y="71">人亲手实践</text>
             </g>
 
             <!-- Card 4: 并行验证型 -->
-            <g class="mode-pill" data-key="mode-verify" transform="translate(792, 228)" filter="url(#s3ShadowDark)">
+            <g class="mode-pill" data-key="mode-verify" transform="translate(792, 218)" filter="url(#s3ShadowDark)">
               <path d="M2.2,19.8 Q0.0,7.0 13.0,7.0 L169.0,7.0 Q182.0,7.0 186.1,19.3 L204.3,74.7 Q208.3,87.0 195.3,87.0 L26.7,87.0 Q13.7,87.0 11.5,74.2 Z" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/>
               <path d="M2.2,12.8 Q0.0,0.0 13.0,0.0 L169.0,0.0 Q182.0,0.0 186.1,12.3 L204.3,67.7 Q208.3,80.0 195.3,80.0 L26.7,80.0 Q13.7,80.0 11.5,67.2 Z" fill="url(#s3DarkCard)" stroke="#475569" stroke-width="1.1"/>
-              <!-- Geometric Glyph: Dual tracks converging to white verification node -->
-              <path d="M22,22 C22,42 42,36 42,46" fill="none" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M62,22 C62,42 42,36 42,46" fill="none" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="22" cy="22" r="3.8" fill="#67E8F9"/>
-              <circle cx="62" cy="22" r="3.8" fill="#A78BFA"/>
-              <circle cx="42" cy="46" r="4" fill="#FFFFFF"/>
-              <text x="80" y="34" fill="#FFFFFF" font-size="14" font-weight="800">并行验证型</text>
-              <text x="80" y="49" fill="#94A3B8" font-size="9.5" font-weight="600">CROSS-VERIFY</text>
-              <text x="93" y="69" text-anchor="middle" fill="#CBD5E1" font-size="10.8" font-weight="500">人机分头查，证据交叉验</text>
+              <g class="mode-map" aria-hidden="true">
+                <path d="M42 0V18M42 18C42 29 23 29 23 40M42 18C42 29 61 29 61 40"/>
+                <path class="overview-only" d="M23 40C23 51 42 51 42 62V87M61 40C61 51 42 51 42 62"/>
+                <path class="selected-only" d="M23 40V87" stroke="#67e8f9"/>
+                <path class="selected-only" d="M61 40V87" stroke="#b597ff"/>
+                <circle class="human-dot" cx="23" cy="40" r="4.5"/>
+                <circle class="agent-dot" cx="61" cy="40" r="4.5"/>
+                <circle cx="42" cy="18" r="4" fill="white"/>
+              </g>
+              <text x="78" y="35" fill="#fff" font-size="16" font-weight="800">并行验证型</text>
+              <text x="78" y="15" fill="#aab9ce" font-size="9" letter-spacing=".5" font-weight="650">CROSS-VERIFY</text>
+              <text class="mode-copy" x="78" y="55">人和 AI 分头查</text>
+              <text class="mode-copy" x="78" y="71">交叉验证结果</text>
             </g>
           </g>
 
@@ -1105,13 +1153,25 @@
             <rect x="816" y="502" width="102" height="24" rx="12" fill="#F0F9FF" stroke="#BAE6FD" filter="url(#s3ShadowSm)"/>
             <text x="867" y="518" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">回传证据</text>
           </g>
-          <g class="flow-group default-inter-arrows" data-group="intent">
-            <path d="M300,185 L300,196" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
-            <path d="M300,317 L300,332" fill="none" stroke="#7C3AED" stroke-width="2" class="flow-soft" marker-end="url(#m3Vio)"/>
-          </g>
-          <g class="flow-group default-inter-arrows" data-group="feedback">
-            <path d="M884,334 L884,319" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
-            <path d="M884,198 L884,187" fill="none" stroke="#4F46E5" stroke-width="2" class="flow-soft" marker-end="url(#m3Ind)"/>
+          <!-- The human assignment forks into four alternatives, not four sequential steps. -->
+          <g class="flow-group default-inter-arrows handoff" data-group="intent feedback modes" aria-hidden="true">
+            <path d="M252 208Q252 199 261 199H825Q834 199 834 208"/>
+            <path d="M657 182V199"/>
+            <circle cx="657" cy="182" r="4" fill="#fff"/>
+            <circle cx="446" cy="199" r="2.5" fill="#6366d9"/>
+            <circle cx="657" cy="199" r="2.5" fill="#6366d9"/>
+            <g marker-end="url(#handDown)">
+              <path d="M252 208V216"/>
+              <path d="M446 199V216"/>
+              <path d="M657 199V216"/>
+              <path d="M834 208V216"/>
+            </g>
+            <g class="agent-edge" marker-end="url(#handAgent)">
+              <path d="M252 305V333"/>
+              <path d="M446 307V333" marker-start="url(#handAgent)"/>
+              <path d="M640 335V307"/>
+              <path d="M834 307V333" marker-start="url(#handAgent)"/>
+            </g>
           </g>
 
           <!-- EMBRACING 3D CURVED DUAL-LOOP RIBBONS (NO BULKY BOXES)   -->
@@ -1125,7 +1185,7 @@
           </g>
 
           <!-- Inner Left Dashed Bypass: Direct Human <-> Tools -->
-          <g class="flow-group" data-group="intent feedback" data-key="rel-human-tool">
+          <g class="flow-group default-inter-arrows" data-group="intent feedback" data-key="rel-human-tool">
             <path d="M224,132 C108,166 96,574 162,608" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-dasharray="6 4" marker-start="url(#m3BluR)" marker-end="url(#m3Blu)"/>
             <rect x="86" y="416" width="86" height="44" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.2" filter="url(#s3ShadowSm)"/>
             <text x="129" y="435" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">人 ⇄ 工具</text>
@@ -1218,35 +1278,33 @@
 
           <!-- Overlay 1: 委托执行型 (人 → Agent ⇄ 工具 → 人验收) -->
           <g class="mode-flow-overlay" data-flow-mode="mode-delegate">
-            <!-- Step 1: Human -> Agent (clean left corridor) -->
-            <path d="M226,146 C172,196 172,306 218,360" fill="none" stroke="#4F46E5" stroke-width="4" class="flow-anim" marker-end="url(#m3Ind)"/>
-            <rect x="44" y="236" width="124" height="26" rx="13" fill="#4F46E5" filter="url(#s3ShadowSm)"/>
-            <text x="106" y="253" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 下达目标与标准</text>
+            <!-- Assignment enters the delegate card and leaves for the Agent. -->
+            <path class="route" d="M657 183V187Q657 199 645 199H264Q252 199 252 211V216"/>
+            <text class="route-note" x="674" y="204">① 下达目标与标准</text>
+            <path class="route agent-edge" d="M252 305V311Q252 320 261 320H364Q373 320 373 329V334"/>
             <!-- Step 2: Agent <-> Tools closed loop -->
-            <path d="M440,470 L440,542" fill="none" stroke="#7C3AED" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Vio)"/>
-            <path d="M744,544 L744,472" fill="none" stroke="#0284C7" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Blu)"/>
+            <path d="M440,483 L440,541" fill="none" stroke="#7C3AED" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Vio)"/>
+            <path d="M744,543 L744,485" fill="none" stroke="#0284C7" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Blu)"/>
             <rect x="454" y="494" width="154" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
             <text x="531" y="511" text-anchor="middle" fill="#FFFFFF" font-size="10.8" font-weight="800">② Agent ⇄ 工具自主执行</text>
             <!-- Step 3: Result -> Human Verification (clean right corridor) -->
-            <path d="M994,362 C1032,306 1032,196 966,146" fill="none" stroke="#059669" stroke-width="4" class="flow-anim" marker-end="url(#m3Eco)"/>
-            <rect x="1008" y="236" width="108" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
-            <text x="1062" y="253" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">③ 人最终验收</text>
+            <path d="M978,362 C1030,306 1030,196 971,146" fill="none" stroke="#059669" stroke-width="4" class="flow-anim" marker-end="url(#m3Eco)"/>
+            <rect x="1021" y="236" width="101" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
+            <text x="1071.5" y="253" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">③ 人最终验收</text>
           </g>
 
           <!-- Overlay 2: 协同共创型 (人 ⇄⇄ Agent 高频往复 + 生态供给 + 工具试跑) -->
           <g class="mode-flow-overlay" data-flow-mode="mode-cocreate">
-            <!-- High-frequency bidirectional Human <-> Agent through clean card gaps (x=398, 592) -->
-            <path d="M398,176 L398,334" fill="none" stroke="#4F46E5" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Ind)"/>
-            <path d="M592,336 L592,178" fill="none" stroke="#7C3AED" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Vio)"/>
-            <path d="M786,176 L786,334" fill="none" stroke="#4F46E5" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Ind)"/>
-            <rect x="996" y="236" width="132" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
-            <text x="1062" y="253" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 人 ⇄ Agent 共创</text>
+            <!-- Both directions cross the co-creation card. -->
+            <path class="route exchange" d="M539 186V189Q539 200 528 200H457Q446 200 446 211V216"/>
+            <text class="route-note" x="562" y="204">① 人与 Agent 往返修改方案</text>
+            <path class="route agent-edge exchange" d="M446 307V310Q446 320 456 320H473Q483 320 483 330V334"/>
             <!-- Eco feeds both Human & Agent -->
             <path d="M1129,150 L980,150" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
             <path d="M1124,358 L991,358" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
             <!-- Agent <-> Tools iterative trial -->
-            <path d="M560,470 L560,542" fill="none" stroke="#7C3AED" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Vio)"/>
-            <path d="M630,544 L630,472" fill="none" stroke="#0284C7" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Blu)"/>
+            <path d="M560,483 L560,541" fill="none" stroke="#7C3AED" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Vio)"/>
+            <path d="M630,543 L630,485" fill="none" stroke="#0284C7" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Blu)"/>
             <rect x="646" y="494" width="128" height="26" rx="13" fill="#0284C7" filter="url(#s3ShadowSm)"/>
             <text x="710" y="511" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">② 逐步试跑与修正</text>
           </g>
@@ -1256,40 +1314,39 @@
             <!-- Step 1: Ecosystem -> Agent (knowledge retrieval & translation) -->
             <path d="M1124,358 L991,358" fill="none" stroke="#059669" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Eco)"/>
             <rect x="998" y="376" width="126" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
-            <text x="1061" y="393" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 生态 → Agent 读知识</text>
-            <!-- Step 2: Agent -> Human (clean right corridor, zero card overlap!) -->
-            <path d="M994,358 C1030,302 1030,198 966,146" fill="none" stroke="#7C3AED" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Vio)"/>
-            <rect x="994" y="236" width="136" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
-            <text x="1062" y="253" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">② Agent → 人解释指导</text>
+            <text x="1061" y="393" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① Agent 查阅生态资料</text>
+            <!-- Guidance goes up through the card. Practice stays on the human/tool path. -->
+            <path class="route agent-edge" d="M373 335V329Q373 320 382 320H631Q640 320 640 311V307"/>
+            <path class="route" d="M657 218V211Q657 200 646 200H432Q421 200 421 189V186"/>
+            <text class="route-note agent-edge" x="679" y="204">② Agent 向人解释步骤</text>
             <!-- Step 3: Human -> Tools directly (hands-on practice!) -->
             <path d="M224,132 C108,166 96,574 162,608" fill="none" stroke="#0EA5E9" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Cyan)"/>
-            <rect x="38" y="476" width="126" height="26" rx="13" fill="#0284C7" filter="url(#s3ShadowSm)"/>
-            <text x="101" y="493" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">③ 人直连工具亲手练</text>
+            <rect x="12" y="476" width="112" height="26" rx="13" fill="#0284C7" filter="url(#s3ShadowSm)"/>
+            <text x="68" y="493" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">③ 人亲手操作工具</text>
             <!-- Step 4: Practice feedback returns to Human to build capability -->
-            <path d="M174,592 C122,550 132,190 236,154" fill="none" stroke="#4F46E5" stroke-width="3.2" class="flow-anim" marker-end="url(#m3Ind)"/>
-            <rect x="40" y="220" width="124" height="26" rx="13" fill="#4F46E5" filter="url(#s3ShadowSm)"/>
-            <text x="102" y="237" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">④ 实战沉淀自身能力</text>
+            <path d="M175,583 C132,534 132,196 219,154" fill="none" stroke="#4F46E5" stroke-width="3.2" class="flow-anim" marker-end="url(#m3Ind)"/>
+            <rect x="13" y="220" width="115" height="26" rx="13" fill="#4F46E5" filter="url(#s3ShadowSm)"/>
+            <text x="70.5" y="237" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">④ 从实践积累经验</text>
           </g>
 
           <!-- Overlay 4: 并行验证型 (人直连工具 ∥ Agent 调工具 + 生态基准 → 汇合至人交叉验证) -->
           <g class="mode-flow-overlay" data-flow-mode="mode-verify">
             <!-- Track A: Human <-> Tools independent investigation -->
-            <path d="M224,132 C108,166 96,574 162,608" fill="none" stroke="#0EA5E9" stroke-width="4.2" class="flow-anim" marker-start="url(#m3BluR)" marker-end="url(#m3Cyan)"/>
-            <rect x="36" y="476" width="132" height="26" rx="13" fill="#0284C7" filter="url(#s3ShadowSm)"/>
-            <text x="102" y="493" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">①A 人独立直查与实测</text>
-            <!-- Track B: Agent <-> Tools independent exploration -->
-            <path d="M784,470 L784,542" fill="none" stroke="#7C3AED" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Vio)"/>
-            <path d="M844,544 L844,472" fill="none" stroke="#7C3AED" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Vio)"/>
-            <rect x="620" y="494" width="152" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
-            <text x="696" y="511" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">①B Agent 独立跑实验</text>
+            <path d="M815 307V310Q815 320 805 320H180Q135 320 135 366V536Q135 585 164 604" class="route direct"/>
+            <rect x="14" y="476" width="109" height="26" rx="13" fill="#0284C7" filter="url(#s3ShadowSm)"/>
+            <text x="68.5" y="493" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">①A 人独立实测</text>
+            <!-- The second track passes through the verification card in both directions. -->
+            <path class="route exchange" d="M775 186V189Q775 200 786 200H823Q834 200 834 211V216"/>
+            <text class="route-note" x="750" y="204" text-anchor="end">③ 人对照两份证据做判断</text>
+            <path class="route agent-edge exchange" d="M853 307V334"/>
+            <path d="M803,483 L803,541" fill="none" stroke="#7C3AED" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Vio)"/>
+            <path d="M882,543 L882,485" fill="none" stroke="#0284C7" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Blu)"/>
+            <rect x="637" y="494" width="152" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
+            <text x="713" y="511" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">①B Agent 独立跑实验</text>
             <!-- Eco supplies ground-truth benchmark to Tools -->
             <path d="M1118,566 L1026,566" fill="none" stroke="#059669" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Eco)"/>
             <rect x="1033" y="584" width="90" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
             <text x="1078" y="601" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">② 生态提供基准</text>
-            <!-- Converge to Human for Cross-Verification (clean right corridor) -->
-            <path d="M994,358 C1030,302 1030,198 966,146" fill="none" stroke="#F59E0B" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Amber)"/>
-            <rect x="996" y="236" width="132" height="26" rx="13" fill="#D97706" filter="url(#s3ShadowSm)"/>
-            <text x="1062" y="253" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">③ 双轨证据交叉验证</text>
           </g>
         </svg>
       </div>
@@ -1392,7 +1449,7 @@
         ]
       },
       modes: {
-        badge: "六 · 动态人机协作方式",
+        badge: "四种动态协作方式",
         color: "#D97706",
         bg: "#FFFBEB",
         title: "四种典型协作方式对应不同的流向路径，可随任务阶段动态切换与组合",
