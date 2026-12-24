@@ -269,12 +269,22 @@
     transition: opacity 0.24s ease, filter 0.24s ease;
   }
 
-  svg.mode-active .sub-node {
-    opacity: 0.24;
+  /* Remove competing hues in both previews without shrinking hit targets. */
+  svg.mode-active .sub-node:not(.is-node-on),
+  svg.example-active .atom:not(.is-node-on),
+  svg.example-active .mode-pill:not(.is-active-mode),
+  svg.example-active [data-key="eco"],
+  .mode-pill.is-dim-mode {
+    opacity: .24;
+    filter: grayscale(1);
   }
 
-  svg.mode-active .sub-node.is-node-on {
-    opacity: 1;
+  svg.example-active .flow-group {
+    opacity: .42;
+    filter: grayscale(.85);
+  }
+
+  svg.mode-active [data-key="eco"] .is-node-on {
     filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.28));
   }
 
@@ -470,7 +480,7 @@
     stroke: none;
   }
   .atom-name {
-    font-size: 16.5px;
+    font-size: 15.5px;
     font-weight: 700;
     fill: var(--ink-node);
     text-anchor: middle;
@@ -503,24 +513,21 @@
   .mini .bright { stroke: var(--accent); stroke-width: 2.95; }
   .mini .reverse { stroke: white; stroke-width: 2.9; }
   .slab-3d:has(.atom):hover { transform: none; filter: url(#s3Shadow); }
-  svg.mode-active .atom { opacity: .32; }
-  svg.mode-active .atom.is-node-on { filter: none; }
-  .atom.is-node-on .atom-name { fill: var(--tone); font-weight: 750; }
-  .example-active .atom:not(.is-node-on) { opacity: .38; }
+  .atom.is-node-on { filter: saturate(1.35) contrast(1.1); }
+  .atom.is-node-on .mini { stroke-width: 2.8; }
+  .atom.is-node-on .atom-name { fill: var(--tone); font-weight: 800; }
   .atom:is(.is-origin, :focus-visible) .mini {
     translate: 0 -2px;
     stroke-width: 3;
   }
   .atom:is(.is-origin, :focus-visible) .atom-name {
-    font-size: 17.5px;
+    font-size: 16.5px;
     font-weight: 850;
     fill: var(--ink-node);
   }
   .mode-active .modes-row > text:last-of-type { visibility: hidden; }
   .mode-pill:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
   .mode-pill.is-active-mode path:nth-of-type(2) { stroke: #38bdf8; stroke-width: 2.5; }
-  .mode-pill.is-dim-mode { opacity: .45; }
-  .mode-pill.is-dim-mode:hover { opacity: .8; }
   .view-pane { overflow-x: auto; overscroll-behavior-inline: contain; }
   .diagram-svg { min-width: 1090px; }
   @media (max-width: 1184px) {
@@ -731,7 +738,7 @@
             <g class="atomic-row">
               <g class="sub-node atom" data-node="h-goal" transform="translate(303 82)">
                 <rect class="hit" x="-49.5" y="-5" width="99" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <circle cx="34" cy="21" r="20" class="solid"/>
                   <circle cx="30" cy="24" r="18" class="frost"/>
                   <circle cx="30" cy="24" r="11.5" class="wash"/>
@@ -743,7 +750,7 @@
               </g>
               <g class="sub-node atom" data-node="h-understand" transform="translate(421 82)">
                 <rect class="hit" x="-52" y="-5" width="104" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <rect x="9" y="4" width="42" height="30" rx="6" class="back"/>
                   <rect x="5" y="8" width="43" height="30" rx="6" class="frost"/>
                   <path d="M13 15h11m-11 7h7m-7 7h11" class="quiet"/>
@@ -756,7 +763,7 @@
               </g>
               <g class="sub-node atom" data-node="h-strategy" transform="translate(539 82)">
                 <rect class="hit" x="-52" y="-5" width="104" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M16 22h8c10 0 8 13 19 13h9" class="quiet" stroke-dasharray="3 5"/>
                   <rect x="52" y="29" width="12" height="12" rx="3" class="wash"/>
                   <path d="M15 22h8c10 0 9-11 19-11h7" class="bold"/>
@@ -770,7 +777,7 @@
               </g>
               <g class="sub-node atom" data-node="h-assign" transform="translate(657 82)">
                 <rect class="hit" x="-52" y="-5" width="104" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M36 13v5m-20 6v-3q0-3 4-3h32q4 0 4 3v3"/>
                   <rect x="23" y="1" width="26" height="12" rx="4" class="solid"/>
                   <path d="M30 7h12" class="reverse"/>
@@ -784,7 +791,7 @@
               </g>
               <g class="sub-node atom" data-node="h-judge" transform="translate(775 82)">
                 <rect class="hit" x="-52" y="-5" width="104" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <rect x="14" y="3" width="40" height="34" rx="6" class="back"/>
                   <rect x="9" y="7" width="41" height="34" rx="6" class="frost"/>
                   <rect x="21" y="1" width="19" height="9" rx="3" class="solid"/>
@@ -798,7 +805,7 @@
               </g>
               <g class="sub-node atom" data-node="h-exp" transform="translate(893 82)">
                 <rect class="hit" x="-49.5" y="-5" width="99" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M6 10q14-4 30 3 16-7 30-3v30q-16-4-30 2-14-6-30-2Z" class="solid"/>
                   <path d="M36 10Q24 2 10 5v29q14-2 26 5 12-7 26-5V5Q48 2 36 10Z" class="frost"/>
                   <path d="M36 10v28m-20-24 12 3m-12 5 9 2" class="quiet"/>
@@ -892,7 +899,7 @@
             <g class="atomic-row">
               <g class="sub-node atom" data-node="a-ctx" transform="translate(263 382)">
                 <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M28 7c14 0 8 15 22 15M27 37c14 0 8-15 23-15" class="quiet"/>
                   <path d="M28 22h22"/>
                   <rect x="6" y="1" width="23" height="11" rx="3.5" class="solid"/>
@@ -905,7 +912,7 @@
               </g>
               <g class="sub-node atom" data-node="a-plan" transform="translate(373 382)">
                 <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M11 35h29a7 7 0 0 0 0-14H25a7 7 0 0 1 0-14h8"/>
                   <path d="M34 7h16" class="quiet" stroke-dasharray="2 5"/>
                   <circle cx="11" cy="35" r="6" class="solid"/>
@@ -918,7 +925,7 @@
               </g>
               <g class="sub-node atom" data-node="a-split" transform="translate(483 382)">
                 <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M36 14v15m-25 0v-5q0-3 4-3h42q4 0 4 3v5"/>
                   <rect x="26" y="0" width="26" height="13" rx="4" class="back"/>
                   <rect x="21" y="3" width="26" height="13" rx="4" class="frost"/>
@@ -930,7 +937,7 @@
               </g>
               <g class="sub-node atom" data-node="a-tool" transform="translate(593 382)">
                 <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <rect x="11" y="1" width="50" height="35" rx="7" class="wash"/>
                   <rect x="5" y="6" width="50" height="35" rx="7" class="solid" fill-opacity=".9"/>
                   <path d="M8 15v-2q0-4 5-4h33" class="shine"/>
@@ -943,7 +950,7 @@
               </g>
               <g class="sub-node atom" data-node="a-multi" transform="translate(710 382)">
                 <rect class="hit" x="-59" y="-5" width="118" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M8 22c10 0 7-13 17-13h22c10 0 7 13 17 13M8 22c10 0 7 13 17 13h22c10 0 7-13 17-13"/>
                   <circle cx="6" cy="22" r="4" class="solid"/>
                   <circle cx="66" cy="22" r="4" class="signal"/>
@@ -957,7 +964,7 @@
               </g>
               <g class="sub-node atom" data-node="a-proc" transform="translate(827 382)">
                 <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M12 23h45" class="quiet"/>
                   <path d="M60 15Q55 3 36 3 22 3 18 10m0-8v9h9"/>
                   <circle cx="11" cy="23" r="6" class="solid"/>
@@ -972,7 +979,7 @@
               </g>
               <g class="sub-node atom" data-node="a-mem" transform="translate(937 382)">
                 <rect class="hit" x="-49" y="-5" width="98" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <rect x="4" y="8" width="25" height="32" rx="5" class="solid"/>
                   <rect x="10" y="2" width="25" height="31" rx="4" class="frost"/>
                   <path d="M16 10h12m-12 7h7m-7 7h5" class="quiet"/>
@@ -999,7 +1006,7 @@
             <g class="atomic-row">
               <g class="sub-node atom" data-node="t-repo" transform="translate(259 592)">
                 <rect class="hit" x="-71" y="-5" width="142" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M5 40V7q0-4 5-4h14l6 6h23q5 0 5 5v26Z" class="solid"/>
                   <path d="M5 40l7-23q1-3 5-3h46q5 0 4 4l-6 19q-1 3-5 3Z" class="frost"/>
                   <path d="M27 21v13m0-1c0-8 18 0 18-12"/>
@@ -1011,7 +1018,7 @@
               </g>
               <g class="sub-node atom" data-node="t-build" transform="translate(425 592)">
                 <rect class="hit" x="-72" y="-5" width="144" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <rect x="5" y="3" width="27" height="32" rx="5" class="back"/>
                   <rect x="1" y="7" width="27" height="32" rx="5" class="frost"/>
                   <path d="m10 17-5 5 5 5m9-10 5 5-5 5m-3-13-3 16"/>
@@ -1024,7 +1031,7 @@
               </g>
               <g class="sub-node atom" data-node="t-debug" transform="translate(596 592)">
                 <rect class="hit" x="-76" y="-5" width="152" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M2 5h68M6 4v4m12-4v3m12-3v4m12-4v3m12-3v4m12-4v3"/>
                   <rect x="5" y="13" width="24" height="6" rx="2" class="solid"/>
                   <rect x="25" y="22" width="38" height="8" rx="3" class="back"/>
@@ -1037,7 +1044,7 @@
               </g>
               <g class="sub-node atom" data-node="t-env" transform="translate(769 592)">
                 <rect class="hit" x="-75.5" y="-5" width="151" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <path d="M23 1v5m9-5v5m9-5v5m9-5v5M23 38v5m9-5v5m9-5v5m9-5v5M8 13h6m-6 9h6m-6 9h6m44-18h6m-6 9h6m-6 9h6"/>
                   <rect x="16" y="4" width="44" height="32" rx="6" class="back"/>
                   <rect x="12" y="7" width="45" height="32" rx="6" class="frost"/>
@@ -1048,7 +1055,7 @@
               </g>
               <g class="sub-node atom" data-node="t-eval" transform="translate(937 592)">
                 <rect class="hit" x="-72.5" y="-5" width="145" height="78" rx="12"/>
-                <g class="mini" transform="translate(-27 8) scale(.75)">
+                <g class="mini" transform="translate(-24.3 10) scale(.675)">
                   <rect x="11" y="1" width="48" height="35" rx="6" class="back"/>
                   <rect x="6" y="5" width="48" height="36" rx="6" class="frost"/>
                   <rect x="14" y="21" width="6" height="12" rx="1" class="wash"/>
