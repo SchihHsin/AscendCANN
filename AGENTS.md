@@ -11308,3 +11308,4 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-24（Docs 搜索右栏 · HCCL 目录核对）
 
 - 用户询问截图中的「HCCL Kernel侧接口」是否属于连续阅读。线上 9fb385ef 搜 HCCL，筛选 API 共 55 条，该结果原文是目录，预览有 25 条外跳链接和简介，未加载子文档正文。按 ↓ 选中下一条「HCCL使用说明」后可在右栏连续滚动阅读单篇正文。当前连续阅读仅限单篇，不支持跨子文档接续。仅核对和说明，未改正式页面。
+- 追问目录只显示摘要的原因。核对 `ascend-doc/.vitepress/dist-static/navigation/search.js` 的 showArticle，移除标题后若内容全是列表且含链接，组件生成目录并直接返回。简介由 `search-excerpts.py` 从子页面提取首个符合条件的段落，最多 120 字。此行为来自自定义预览逻辑，非正文三行截断。仅解释原因，未调整交互。
