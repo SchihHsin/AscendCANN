@@ -284,10 +284,6 @@
     filter: grayscale(.85);
   }
 
-  svg.mode-active [data-key="eco"] .is-node-on {
-    filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.28));
-  }
-
   /* Default inter-layer connectors: subtle in panoramic view, fade out when a specific mode takes over */
   .default-inter-arrows {
     transition: opacity 0.22s ease;
@@ -464,6 +460,25 @@
   [data-key="tools"] {
     --tone: #087aba; --ink-node: #0c3858; --pigment: url(#miniBlue); --accent: #534fd8;
   }
+  [data-key="eco"] {
+    --tone: #04826e; --ink-node: #103d3a; --pigment: url(#miniMint); --accent: #058cbd;
+  }
+  [data-key="eco"] .layer-heading { font-size: 18px; }
+  .eco-bridges line {
+    stroke: var(--eco);
+    stroke-width: 2;
+    marker-start: url(#m3EcoR);
+    marker-end: url(#m3Eco);
+  }
+  .eco-bridges text, .eco-link {
+    fill: #077361;
+    font-size: 13px;
+    font-weight: 650;
+    text-anchor: middle;
+  }
+  .eco-use { fill: #405c60; font-size: 14px; font-weight: 500; text-anchor: middle; }
+  .eco-link:is(:hover, :focus-visible) { fill: #004e43; text-decoration: underline; }
+  .eco-link:focus-visible { outline: 2px solid var(--tone); outline-offset: 1px; }
   .layer-heading { fill: var(--ink-node); font-weight: 800; font-size: 19px; }
   .layer-note { fill: var(--tone); font-weight: 650; font-size: 14px; }
   .layer-example { display: none; fill: var(--ink-node); font-weight: 650; font-size: 17px; }
@@ -512,10 +527,10 @@
   .mini .bold { stroke-width: 3.25; }
   .mini .bright { stroke: var(--accent); stroke-width: 2.95; }
   .mini .reverse { stroke: white; stroke-width: 2.9; }
-  .slab-3d:has(.atom):hover { transform: none; filter: url(#s3Shadow); }
-  .atom.is-node-on { filter: saturate(1.35) contrast(1.1); }
-  .atom.is-node-on .mini { stroke-width: 2.8; }
-  .atom.is-node-on .atom-name { fill: var(--tone); font-weight: 800; }
+  .slab-3d:has(.atom):hover, .slab-3d[data-key="eco"]:hover { transform: none; filter: url(#s3Shadow); }
+  .sub-node.is-node-on { filter: saturate(1.35) contrast(1.1); }
+  .sub-node.is-node-on .mini { stroke-width: 2.8; }
+  .sub-node.is-node-on .atom-name { fill: var(--tone); font-weight: 800; }
   .atom:is(.is-origin, :focus-visible) .mini {
     translate: 0 -2px;
     stroke-width: 3;
@@ -655,14 +670,21 @@
               <stop offset="100%" stop-color="#11151E"/>
             </linearGradient>
 
-            <!-- Ecosystem 3D Emerald Monolith -->
-            <linearGradient id="s3EcoFace" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ECFDF5"/>
-              <stop offset="100%" stop-color="#D1FAE5"/>
+            <!-- Mint glass, lit from the same corner as the other layers. -->
+            <linearGradient id="s3EcoFace" x1="0" y1="0" x2=".8" y2="1">
+              <stop stop-color="#fcfffe"/>
+              <stop offset=".48" stop-color="#effdf9" stop-opacity=".96"/>
+              <stop offset="1" stop-color="#d9f7ef" stop-opacity=".93"/>
             </linearGradient>
-            <linearGradient id="s3EcoSide" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#059669"/>
-              <stop offset="100%" stop-color="#065F46"/>
+            <linearGradient id="s3EcoSide" x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="#52b7a3"/>
+              <stop offset=".45" stop-color="#a5e7d8"/>
+              <stop offset="1" stop-color="#47ac9c"/>
+            </linearGradient>
+            <linearGradient id="miniMint" x1="0" y1="0" x2=".62" y2="1">
+              <stop stop-color="#82f4dc"/>
+              <stop offset=".48" stop-color="#22c3aa"/>
+              <stop offset="1" stop-color="#047666"/>
             </linearGradient>
 
             <!-- Vertical Light Beams & Ribbons -->
@@ -1108,74 +1130,78 @@
             <text x="129" y="451" text-anchor="middle" fill="#0C4A6E" font-size="9.5" font-weight="600">直操 · 独立验</text>
           </g>
 
-          <!-- ======================================================== -->
-          <!-- 3 CLEAN HORIZONTAL BRIDGES TO ECOSYSTEM MONOLITH         -->
-          <!-- ======================================================== -->
-          <g class="flow-group" data-group="eco intent feedback">
-            <line x1="972" y1="112" x2="1122" y2="112" stroke="#059669" stroke-width="2.4" marker-start="url(#m3EcoR)" marker-end="url(#m3Eco)"/>
-            <rect x="1000" y="84" width="96" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
-            <text x="1048" y="99" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="800">知识 · 判断</text>
-
-            <line x1="1002" y1="406" x2="1122" y2="406" stroke="#059669" stroke-width="2.4" marker-start="url(#m3EcoR)" marker-end="url(#m3Eco)"/>
-            <rect x="1014" y="378" width="96" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
-            <text x="1062" y="393" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="800">约束 · 能力</text>
-
-            <line x1="1032" y1="616" x2="1122" y2="616" stroke="#059669" stroke-width="2.4" marker-start="url(#m3EcoR)" marker-end="url(#m3Eco)"/>
-            <rect x="1034" y="588" width="84" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
-            <text x="1076" y="603" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="800">标准 · 证据</text>
+          <!-- The three bridges meet the corresponding supply headings. -->
+          <g class="flow-group eco-bridges default-inter-arrows" data-group="eco intent feedback">
+            <line x1="980" y1="150" x2="1129" y2="150"/>
+            <text x="1054.5" y="137">知识 · 判断</text>
+            <line x1="991" y1="368" x2="1124" y2="368"/>
+            <text x="1057.5" y="355">约束 · 能力</text>
+            <line x1="1026" y1="586" x2="1118" y2="586"/>
+            <text x="1072" y="573">标准 · 证据</text>
           </g>
 
-          <!-- ======================================================== -->
-          <!-- RIGHT 3D VERTICAL MONOLITH: 昇腾计算 / CANN 生态支撑体系 -->
-          <!-- ======================================================== -->
+          <!-- One continuous surface for ecosystem resources. -->
           <g class="slab-3d" data-key="eco" data-group="eco intent feedback" filter="url(#s3Shadow)">
-            <path d="M1141.6,70.0 Q1142.0,54.0 1158.0,54.0 L1350.0,54.0 Q1366.0,54.0 1366.5,70.0 L1387.5,678.0 Q1388.0,694.0 1372.0,694.0 L1142.0,694.0 Q1126.0,694.0 1126.4,678.0 Z" fill="url(#s3EcoSide)"/>
-            <path d="M1141.6,52.0 Q1142.0,36.0 1158.0,36.0 L1350.0,36.0 Q1366.0,36.0 1366.5,52.0 L1387.5,660.0 Q1388.0,676.0 1372.0,676.0 L1142.0,676.0 Q1126.0,676.0 1126.4,660.0 Z" fill="url(#s3EcoFace)" stroke="#059669" stroke-width="1.8"/>
-            <path d="M1141.5,50.0 Q1142.0,36.0 1156.0,36.0 L1352.0,36.0 Q1366.0,36.0 1366.5,50.0 L1367.5,82.0 Q1368.0,96.0 1354.0,96.0 L1154.0,96.0 Q1140.0,96.0 1140.5,82.0 Z" fill="#059669"/>
+            <path d="M1126.4 660Q1126 676 1142 676H1372Q1388 676 1387.5 660V678Q1388 694 1372 694H1142Q1126 694 1126.4 678Z" fill="url(#s3EcoSide)"/>
+            <path d="M1141.6 52Q1142 36 1158 36H1350Q1366 36 1366.5 52L1387.5 660Q1388 676 1372 676H1142Q1126 676 1126.4 660Z" fill="url(#s3EcoFace)" stroke="#65bfaf" stroke-width="1.5"/>
+            <path d="M1129 659L1144 52Q1144 38.5 1158 38.5H1350Q1364 38.5 1364 52" fill="none" stroke="white" stroke-width="2" stroke-opacity=".9"/>
+            <rect x="1159" y="49" width="24" height="24" rx="7" fill="var(--tone)"/>
+            <text x="1171" y="66" text-anchor="middle" fill="white" font-size="13" font-weight="800">四</text>
+            <text x="1193" y="67.5" class="layer-heading">昇腾 / CANN 生态</text>
+            <path class="divider" d="M1177 250h158 M1177 468h158"/>
 
-            <rect x="1156" y="52" width="24" height="24" rx="7" fill="#FFFFFF"/>
-            <text x="1168" y="68.5" text-anchor="middle" fill="#059669" font-size="12" font-weight="800">四</text>
-            <text x="1190" y="66" fill="#FFFFFF" font-size="14.5" font-weight="800">昇腾 / CANN 生态</text>
-            <text x="1190" y="84" fill="#D1FAE5" font-size="10.5" font-weight="600">供知识 · 供能力 · 供标尺</text>
-
-            <!-- Module 1: Facing Human -->
-            <g class="sub-node" data-node="e-human">
-            <rect x="1154" y="112" width="204" height="148" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.3"/>
-            <rect x="1174" y="128" width="76" height="22" rx="11" fill="#EEF2FF"/>
-            <text x="1212" y="143" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="800">面向开发者</text>
-            <text x="1174" y="176" fill="#0F172A" font-size="13.5" font-weight="800">领域知识 · 范例 · 社区</text>
-            <text x="1174" y="202" fill="#047857" font-size="11" font-weight="600">帮人发现未知技术选项</text>
-            <text x="1174" y="222" fill="#047857" font-size="11" font-weight="600">建立独立专业判断</text>
-
+            <g class="sub-node" data-node="e-human" transform="translate(1256 150)">
+              <g class="mini" transform="translate(-24.3 -56) scale(.675)" aria-hidden="true">
+                <path class="solid" d="M5 8Q21 3 36 11Q51 3 67 8V42Q50 38 36 45Q22 38 5 42Z"/>
+                <path class="paper" d="M9 3Q24 0 36 8V40Q23 32 9 36Z"/>
+                <path class="frost" d="M36 8Q48 0 63 3V36Q49 32 36 40Z"/>
+                <path d="M36 9V39M15 12Q22 11 29 15M15 19Q22 18 29 22M15 26Q21 25 24 27" class="quiet"/>
+                <path d="M42 15l5-2m-5 9q6-3 14-2m-14 9q5-3 10-2" class="quiet"/>
+                <path d="M50 3L57 2V15L53.5 12L50 16Z" class="signal"/>
+              </g>
+              <text class="atom-name" y="5.5">领域知识与社区案例</text>
+              <text class="eco-use" y="31">开发者对照范例，选择方案</text>
             </g>
-            <!-- Module 2: Facing Agent -->
-            <g class="sub-node" data-node="e-agent">
-            <rect x="1150" y="280" width="212" height="156" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.3"/>
-            <rect x="1174" y="298" width="76" height="22" rx="11" fill="#F5F3FF"/>
-            <text x="1212" y="313" text-anchor="middle" fill="#6D28D9" font-size="11" font-weight="800">面向 Agent</text>
-            <text x="1174" y="346" fill="#0F172A" font-size="13.5" font-weight="800">可检知识 · API 约束</text>
-            <text x="1174" y="372" fill="#047857" font-size="11" font-weight="600">弥合知识点到任务距离</text>
-            <text x="1174" y="392" fill="#047857" font-size="11" font-weight="600">支撑经验与工具复用</text>
 
+            <g class="sub-node" data-node="e-agent" transform="translate(1256 368)">
+              <g class="mini" transform="translate(-24.3 -56) scale(.675)" aria-hidden="true">
+                <rect x="13" y="1" width="45" height="34" rx="6" class="back"/>
+                <rect x="6" y="7" width="46" height="34" rx="6" class="frost"/>
+                <path d="M8 16H50M13 12h1m5 0h1" class="quiet"/>
+                <path d="m19 23-6 5 6 5m13-10 6 5-6 5m-4-12-5 14" class="bold"/>
+                <path d="m58 32 8 9" stroke-width="5.5"/>
+                <circle cx="51" cy="24" r="12" class="paper"/>
+                <path d="M44 21q2-6 9-5" class="shine"/>
+                <path d="m46 24 4 4 6-8" class="bright"/>
+              </g>
+              <text class="atom-name" y="5.5">可检索的 API 规范</text>
+              <text class="eco-use" y="31">Agent 核对版本和参数限制</text>
             </g>
-            <!-- Module 3: Facing Tools -->
-            <g class="sub-node" data-node="e-tool">
-            <rect x="1146" y="456" width="220" height="152" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.3"/>
-            <rect x="1174" y="476" width="102" height="22" rx="11" fill="#F0F9FF"/>
-            <text x="1225" y="491" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">面向工具与环境</text>
-            <text x="1174" y="524" fill="#0F172A" font-size="13.5" font-weight="800">软硬件 · 兼容 · 评测</text>
-            <text x="1174" y="550" fill="#047857" font-size="11" font-weight="600">提供可复现验证与标尺</text>
-            <text x="1174" y="570" fill="#047857" font-size="11" font-weight="600">沉淀运行证据反哺社区</text>
 
+            <g class="sub-node" data-node="e-tool" transform="translate(1256 586)">
+              <g class="mini" transform="translate(-24.3 -56) scale(.675)" aria-hidden="true">
+                <path d="M11 35a28 28 0 1 1 55 0L62 39H14Z" class="solid"/>
+                <path d="M6 40a29 29 0 1 1 56 0Q61 43 57 43H11Q7 43 6 40Z" class="frost"/>
+                <path d="M12 33a22 22 0 0 1 25-22" stroke-width="4.5"/>
+                <path d="M44 13a22 22 0 0 1 12 20" stroke="var(--accent)" stroke-width="4.5"/>
+                <path d="M18 33h2m-1-11 3 2m12-7v2m14 14h2" class="quiet"/>
+                <path d="M32 31L51 15 37 35Z" class="solid"/>
+                <circle cx="34" cy="33" r="4" class="signal"/>
+              </g>
+              <text class="atom-name" y="5.5">兼容矩阵与评测基准</text>
+              <text class="eco-use" y="31">工具复现实验，回传运行证据</text>
             </g>
-            <!-- Compact Footer Cue -->
-            <rect x="1142" y="622" width="228" height="46" rx="10" fill="#065F46"/>
-            <text x="1262" y="659" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="700">点击查看生态研究发现 →</text>
+
+            <a class="eco-link" href="#insightPanel" aria-label="查看生态研究发现">
+              <rect x="1176" y="631" width="160" height="42" fill="transparent"/>
+              <text x="1245" y="657">查看生态研究发现</text>
+              <path d="M1313 647v11m-5-5 5 5 5-5" fill="none" stroke="currentColor" color="#077361" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </a>
           </g>
 
           <!-- Right Embracing Arc: Process 2 (Evidence -> Cognition) -->
           <g class="flow-group" data-group="feedback">
-            <path d="M1384,642 C1456,608 1456,120 1384,84" fill="none" stroke="url(#s3RibbonUp)" stroke-width="5" stroke-linecap="round" marker-end="url(#m3Ind)"/>
+            <path d="M1393,642 C1456,608 1456,120 1384,84" fill="none" stroke="url(#s3RibbonUp)" stroke-width="5" stroke-linecap="round" marker-end="url(#m3Ind)"/>
             <rect x="1384" y="328" width="84" height="54" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.3" filter="url(#s3ShadowSm)"/>
             <text x="1426" y="350" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="800">过程 ②</text>
             <text x="1426" y="369" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="800">证据 → 认知</text>
@@ -1211,8 +1237,8 @@
             <rect x="996" y="236" width="132" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
             <text x="1062" y="253" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 人 ⇄ Agent 共创</text>
             <!-- Eco feeds both Human & Agent -->
-            <path d="M1132,112 L968,112" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
-            <path d="M1132,406 L998,406" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
+            <path d="M1129,150 L980,150" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
+            <path d="M1124,368 L991,368" fill="none" stroke="#059669" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Eco)"/>
             <!-- Agent <-> Tools iterative trial -->
             <path d="M560,470 L560,542" fill="none" stroke="#7C3AED" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Vio)"/>
             <path d="M630,544 L630,472" fill="none" stroke="#0284C7" stroke-width="3.6" class="flow-anim" marker-end="url(#m3Blu)"/>
@@ -1223,9 +1249,9 @@
           <!-- Overlay 3: 引导学习型 (生态 → Agent → 人 → 人直连工具实践 → 回到人沉淀能力) -->
           <g class="mode-flow-overlay" data-flow-mode="mode-learn">
             <!-- Step 1: Ecosystem -> Agent (knowledge retrieval & translation) -->
-            <path d="M1132,392 L1000,392" fill="none" stroke="#059669" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Eco)"/>
-            <rect x="1000" y="344" width="128" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
-            <text x="1064" y="361" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 生态 → Agent 读知识</text>
+            <path d="M1124,368 L991,368" fill="none" stroke="#059669" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Eco)"/>
+            <rect x="998" y="386" width="126" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
+            <text x="1061" y="403" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">① 生态 → Agent 读知识</text>
             <!-- Step 2: Agent -> Human (clean right corridor, zero card overlap!) -->
             <path d="M994,358 C1030,302 1030,198 966,146" fill="none" stroke="#7C3AED" stroke-width="4.4" class="flow-anim" marker-end="url(#m3Vio)"/>
             <rect x="994" y="236" width="136" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
@@ -1252,9 +1278,9 @@
             <rect x="620" y="494" width="152" height="26" rx="13" fill="#7C3AED" filter="url(#s3ShadowSm)"/>
             <text x="696" y="511" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">①B Agent 独立跑实验</text>
             <!-- Eco supplies ground-truth benchmark to Tools -->
-            <path d="M1132,616 L1036,616" fill="none" stroke="#059669" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Eco)"/>
-            <rect x="1021" y="632" width="102" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
-            <text x="1072" y="649" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">② 生态提供基准</text>
+            <path d="M1118,586 L1026,586" fill="none" stroke="#059669" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Eco)"/>
+            <rect x="1033" y="604" width="90" height="26" rx="13" fill="#059669" filter="url(#s3ShadowSm)"/>
+            <text x="1078" y="621" text-anchor="middle" fill="#FFFFFF" font-size="10.2" font-weight="800">② 生态提供基准</text>
             <!-- Converge to Human for Cross-Verification (clean right corridor) -->
             <path d="M994,358 C1030,302 1030,198 966,146" fill="none" stroke="#F59E0B" stroke-width="4.2" class="flow-anim" marker-end="url(#m3Amber)"/>
             <rect x="996" y="236" width="132" height="26" rx="13" fill="#D97706" filter="url(#s3ShadowSm)"/>
@@ -1266,7 +1292,7 @@
     </section>
 
     <section class="bottom-grid">
-      <div class="insight-panel" id="insightPanel">
+      <div class="insight-panel" id="insightPanel" tabindex="-1" aria-labelledby="insightTitle">
         <div class="insight-head">
           <span class="insight-badge" id="insightBadge">全景核心观点</span>
           <span class="insight-hint">点击层标题或协作方式，查看研究发现</span>
@@ -1697,6 +1723,15 @@
     }
 
     svg.addEventListener("click", event => {
+      if (event.target.closest(".eco-link")) {
+        event.preventDefault();
+        pinnedNode = null;
+        view = "eco";
+        showPreview(null);
+        panelEl.focus({ preventScroll: true });
+        panelEl.scrollIntoView({ block: "nearest" });
+        return;
+      }
       const target = event.target.closest(".atom, [data-key]");
       if (target) select(target);
       else {
