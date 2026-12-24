@@ -476,7 +476,9 @@
     font-weight: 650;
     text-anchor: middle;
   }
-  .eco-use { fill: #405c60; font-size: 14px; font-weight: 500; text-anchor: middle; }
+  .eco-title { fill: #11283a; font-size: 17px; font-weight: 800; text-anchor: middle; }
+  .eco-use { fill: #53616c; font-size: 14px; font-weight: 450; text-anchor: middle; }
+  .eco-use tspan { fill: #00745f; font-weight: 800; }
   .eco-link:is(:hover, :focus-visible) { fill: #004e43; text-decoration: underline; }
   .eco-link:focus-visible { outline: 2px solid var(--tone); outline-offset: 1px; }
   .layer-heading { fill: var(--ink-node); font-weight: 800; font-size: 19px; }
@@ -1159,9 +1161,9 @@
                 <path d="M42 15l5-2m-5 9q6-3 14-2m-14 9q5-3 10-2" class="quiet"/>
                 <path d="M50 3L57 2V15L53.5 12L50 16Z" class="signal"/>
               </g>
-              <text class="atom-name" y="5.5">领域知识、范例与社区经验</text>
-              <text class="eco-use" y="31">开发者从案例中发现新方案</text>
-              <text class="eco-use" y="52">结合任务需求，独立判断取舍</text>
+              <text class="eco-title" y="6">领域知识、范例与社区经验</text>
+              <text class="eco-use" y="35">开发者从案例中<tspan>发现新方案</tspan></text>
+              <text class="eco-use" y="57">结合任务需求，<tspan>独立判断</tspan>取舍</text>
             </g>
 
             <g class="sub-node" data-node="e-agent" transform="translate(1256 358)">
@@ -1175,9 +1177,9 @@
                 <path d="M44 21q2-6 9-5" class="shine"/>
                 <path d="m46 24 4 4 6-8" class="bright"/>
               </g>
-              <text class="atom-name" y="5.5">可检索的知识与 API 约束</text>
-              <text class="eco-use" y="31">Agent 把知识转化为操作步骤</text>
-              <text class="eco-use" y="52">在新任务中复用经验和工具</text>
+              <text class="eco-title" y="6">可检索的知识与 API 约束</text>
+              <text class="eco-use" y="35">Agent 把知识<tspan>转化为操作步骤</tspan></text>
+              <text class="eco-use" y="57">在新任务中<tspan>复用经验和工具</tspan></text>
             </g>
 
             <g class="sub-node" data-node="e-tool" transform="translate(1256 566)">
@@ -1190,9 +1192,9 @@
                 <path d="M32 31L51 15 37 35Z" class="solid"/>
                 <circle cx="34" cy="33" r="4" class="signal"/>
               </g>
-              <text class="atom-name" y="5.5">软硬件、兼容矩阵与评测基准</text>
-              <text class="eco-use" y="31">工具复现实验，对照基准评测</text>
-              <text class="eco-use" y="52">将结果和日志回传社区，供人复核</text>
+              <text class="eco-title" y="6">软硬件、兼容矩阵与评测基准</text>
+              <text class="eco-use" y="35">工具<tspan>复现实验</tspan>，对照基准评测</text>
+              <text class="eco-use" y="57">将结果和日志<tspan>回传社区</tspan>，供人复核</text>
             </g>
 
             <a class="eco-link" href="#insightPanel" aria-label="查看生态研究发现">
