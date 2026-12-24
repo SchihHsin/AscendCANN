@@ -463,20 +463,18 @@
   .divider { stroke: var(--tone); opacity: .16; pointer-events: none; }
   .atom { outline: none; }
   .atom > * { pointer-events: none; }
+  /* Keep the full target clickable, including the space between drawing and label. */
   .atom .hit {
     pointer-events: all;
-    fill: white;
-    fill-opacity: 0;
-    stroke: var(--tone);
-    stroke-opacity: 0;
-    stroke-width: 1.7;
-    transition: fill-opacity .16s, stroke-opacity .16s;
+    fill: none;
+    stroke: none;
   }
   .atom-name {
     font-size: 16.5px;
     font-weight: 700;
     fill: var(--ink-node);
     text-anchor: middle;
+    transition: fill .16s ease;
   }
   .mini {
     fill: none;
@@ -484,7 +482,7 @@
     stroke-width: 2.45;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: translate .18s ease;
+    transition: translate .18s ease, stroke-width .18s ease;
   }
   .mini .paper { fill: white; }
   .mini .wash { fill: var(--tint); }
@@ -497,19 +495,18 @@
   .slab-3d:has(.atom):hover { transform: none; filter: url(#s3Shadow); }
   svg.mode-active .atom { opacity: .32; }
   svg.mode-active .atom.is-node-on { filter: none; }
-  .atom.is-node-on .hit { fill-opacity: .8; stroke-opacity: .28; }
-  .atom.is-node-on .atom-name { fill: var(--tone); }
-  .example-active .atom:not(.is-node-on) { opacity: .43; }
-  .example-active .atom.is-node-on .hit { fill-opacity: .98; stroke-opacity: .54; }
-  .example-active .atom.is-origin .hit {
-    stroke-width: 2.6;
-    stroke-opacity: 1;
-    fill-opacity: 1;
-    filter: drop-shadow(0 3px 3px rgb(31 30 101 / 14%));
+  .atom.is-node-on .atom-name { fill: var(--tone); font-weight: 750; }
+  .example-active .atom:not(.is-node-on) { opacity: .38; }
+  .atom:is(.is-origin, :focus-visible) .mini {
+    translate: 0 -2px;
+    stroke-width: 3;
   }
-  .atom.is-origin .mini { translate: 0 -2px; }
+  .atom:is(.is-origin, :focus-visible) .atom-name {
+    font-size: 17.5px;
+    font-weight: 850;
+    fill: var(--ink-node);
+  }
   .mode-active .modes-row > text:last-of-type { visibility: hidden; }
-  .atom:focus-visible:not(.is-origin) .hit { stroke-opacity: 1; stroke-dasharray: 4 3; }
   .mode-pill:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
   .mode-pill.is-active-mode path:nth-of-type(2) { stroke: #38bdf8; stroke-width: 2.5; }
   .mode-pill.is-dim-mode { opacity: .45; }
