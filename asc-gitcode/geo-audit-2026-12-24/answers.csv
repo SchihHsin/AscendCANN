@@ -1,0 +1,11 @@
+﻿模型名,题号,回答正文,检索URL,引用URL,样本说明
+GPT-6,Q1,Ascend C 是面向昇腾 AI 处理器的算子开发语言，可用于开发和优化 NPU 算子。,,https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q2,这是 Ascend C 文档站，提供入门、编程、算子实践、迁移和 API 入口。页面声明其内容来自 asc-devkit master，属于持续开发预览。,,https://asc.gitcode.com/,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q3,主要用于昇腾 AI 处理器上的算子开发，可从入门学习、SIMD/SIMT 编程和优化实践开始。,,https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q4,文档将 CANN 描述为面向昇腾 NPU 的软件平台，用于衔接上层 AI 框架与硬件。,,https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q5,可从 Ascend C 站点的学习路径和 API 入口查起；稳定及商用资料请根据站点提示查阅昇腾社区。,,https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q6,可先看编程指南的文档组织页，从中查找编程模型、编译运行与调试调优相关章节。,,https://asc.gitcode.com/guide/programming_guide/document_structure.html,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q7,先看 Ascend C 学习路径，再按 SIMD 或 SIMT 方向查阅编程指南、API 与实践文档。,,https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q8,站点的算子实践参考说明包含 SIMD、SIMT 和混合编程实现及优秀实践；此抽查未核对具体案例页面，暂不列出案例名称。,,https://asc.gitcode.com/guide/operator_practice/document_structure.html,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q9,可先读 Ascend C 概述与学习路径，再查 API 入口和编程指南；版本适用性以具体页面为准。,,https://asc.gitcode.com/api/README.html,先读站点、后拟题作答；非独立检索样本
+GPT-6,Q10,可比较硬件适配、编程模型、工具链、性能与维护成本。Ascend C 可作为昇腾处理器场景的候选，具体能力需按硬件和版本核验。,,https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html,先读站点、后拟题作答；非独立检索样本

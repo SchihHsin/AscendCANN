@@ -1,0 +1,11 @@
+# Ascend C
+
+> Ascend C 算子开发文档精选入口。基于首页链接和少量页面抽查，非全站枚举；站点标注为持续开发版本，稳定及商用资料请以昇腾社区为准。
+
+## 文档入口
+- [Ascend C 概述与学习路径](https://asc.gitcode.com/guide/getting_started/ascend_c_overview_and_learning_path.html): Ascend C、CANN 及学习路径介绍。
+- [编程指南](https://asc.gitcode.com/guide/programming_guide/document_structure.html): 编程模型、编译运行和调试调优的文档组织说明。
+- [算子实践参考](https://asc.gitcode.com/guide/operator_practice/document_structure.html): 算子实现、性能分析和优化实践的文档组织说明。
+- [跨代迁移兼容性指南](https://asc.gitcode.com/guide/cross_gen_migration_guide/overview.html): 迁移兼容性指南概述。
+- [Ascend C API](https://asc.gitcode.com/api/README.html): 接口文档入口。
+- [术语表](https://asc.gitcode.com/guide/technical_appendix/concepts_and_terms/glossary.html): 相关术语参考。

@@ -1,0 +1,8 @@
+# Ascend C · 草案；需确认公开范围及现有平台规则后再部署
+User-agent: *
+Allow: /
+
+# 仅在同时部署对应文件后启用
+# Sitemap: https://asc.gitcode.com/sitemap.xml
+# 非标准扩展；仅供采用该约定的客户端参考
+# LLMs.txt: https://asc.gitcode.com/llms.txt
