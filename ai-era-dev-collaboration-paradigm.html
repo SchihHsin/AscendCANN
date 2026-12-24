@@ -543,17 +543,9 @@
     font-weight: 850;
     fill: var(--ink-node);
   }
-  /* Traces enter each card at the human edge and leave at the Agent edge. */
-  .handoff, .mode-map { pointer-events: none; }
-  .handoff, .route {
-    fill: none;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    stroke-width: 2.1;
-  }
-  .handoff { stroke: #6366d9; }
-  .handoff .agent-edge { stroke: #8750d9; }
+  /* Only the active card extends its miniature to the incoming and outgoing paths. */
   .mode-map {
+    pointer-events: none;
     fill: none;
     stroke: url(#gGlyphLine);
     stroke-width: 2.4;
@@ -571,6 +563,9 @@
   .mode-pill.is-active-mode .overview-only, .mode-pill:not(.is-active-mode) .selected-only { display: none; }
   .mode-pill.is-active-mode .mode-map { stroke-width: 3.25; }
   .route {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
     stroke: #4f46e5;
     stroke-width: 3.2;
     marker-end: url(#handDown);
@@ -895,7 +890,9 @@
               <path d="M-4.1,19.3 Q0.0,7.0 13.0,7.0 L169.0,7.0 Q182.0,7.0 179.7,19.8 L170.1,74.2 Q167.8,87.0 154.8,87.0 L-13.9,87.0 Q-26.9,87.0 -22.8,74.7 Z" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/>
               <path d="M-4.1,12.3 Q0.0,0.0 13.0,0.0 L169.0,0.0 Q182.0,0.0 179.7,12.8 L170.1,67.2 Q167.8,80.0 154.8,80.0 L-13.9,80.0 Q-26.9,80.0 -22.8,67.7 Z" fill="url(#s3DarkCard)" stroke="#475569" stroke-width="1.1"/>
               <g class="mode-map" aria-hidden="true">
-                <path d="M42 0V23H18V56H42V87"/>
+                <path class="selected-only" d="M42 0V23M42 56V87"/>
+                <path d="M42 23H18V56H42"/>
+                <circle class="human-dot overview-only" cx="42" cy="56" r="4.5"/>
                 <circle class="human-dot" cx="42" cy="23" r="4.5"/>
                 <circle class="agent-dot" cx="18" cy="56" r="4.5"/>
                 <path class="direction" d="m13 37 5 5 5-5"/>
@@ -911,7 +908,8 @@
               <path d="M-2.1,19.8 Q0.0,7.0 13.0,7.0 L169.0,7.0 Q182.0,7.0 181.9,20.0 L181.4,74.0 Q181.3,87.0 168.3,87.0 L-0.4,87.0 Q-13.4,87.0 -11.2,74.2 Z" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/>
               <path d="M-2.1,12.8 Q0.0,0.0 13.0,0.0 L169.0,0.0 Q182.0,0.0 181.9,13.0 L181.4,67.0 Q181.3,80.0 168.3,80.0 L-0.4,80.0 Q-13.4,80.0 -11.2,67.2 Z" fill="url(#s3DarkCard)" stroke="#475569" stroke-width="1.1"/>
               <g class="mode-map" aria-hidden="true">
-                <path d="M42 0V19M42 19C15 19 15 60 42 60S69 19 42 19M42 60V87"/>
+                <path class="selected-only" d="M42 0V19M42 60V87"/>
+                <path d="M42 19C15 19 15 60 42 60S69 19 42 19"/>
                 <circle class="human-dot" cx="42" cy="19" r="4.5"/>
                 <circle class="agent-dot" cx="42" cy="60" r="4.5"/>
                 <path class="direction" d="M17 37l5 5 5-5M57 42l5-5 5 5"/>
@@ -927,7 +925,8 @@
               <path d="M0.0,20.0 Q0.0,7.0 13.0,7.0 L169.0,7.0 Q182.0,7.0 184.1,19.8 L192.8,74.2 Q194.8,87.0 181.8,87.0 L13.1,87.0 Q0.1,87.0 0.1,74.0 Z" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/>
               <path d="M0.0,13.0 Q0.0,0.0 13.0,0.0 L169.0,0.0 Q182.0,0.0 184.1,12.8 L192.8,67.2 Q194.8,80.0 181.8,80.0 L13.1,80.0 Q0.1,80.0 0.1,67.0 Z" fill="url(#s3DarkCard)" stroke="#475569" stroke-width="1.1"/>
               <g class="mode-map" aria-hidden="true">
-                <path d="M42 87V57H23V39H59V21V0"/>
+                <path class="selected-only" d="M42 87V57M59 21V0"/>
+                <path d="M42 57H23V39H59V21"/>
                 <circle class="agent-dot" cx="42" cy="57" r="4.5"/>
                 <circle class="human-dot" cx="59" cy="21" r="4.5"/>
                 <path class="direction" d="m37 34 5 5-5 5"/>
@@ -943,8 +942,9 @@
               <path d="M2.2,19.8 Q0.0,7.0 13.0,7.0 L169.0,7.0 Q182.0,7.0 186.1,19.3 L204.3,74.7 Q208.3,87.0 195.3,87.0 L26.7,87.0 Q13.7,87.0 11.5,74.2 Z" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/>
               <path d="M2.2,12.8 Q0.0,0.0 13.0,0.0 L169.0,0.0 Q182.0,0.0 186.1,12.3 L204.3,67.7 Q208.3,80.0 195.3,80.0 L26.7,80.0 Q13.7,80.0 11.5,67.2 Z" fill="url(#s3DarkCard)" stroke="#475569" stroke-width="1.1"/>
               <g class="mode-map" aria-hidden="true">
-                <path d="M42 0V18M42 18C42 29 23 29 23 40M42 18C42 29 61 29 61 40"/>
-                <path class="overview-only" d="M23 40C23 51 42 51 42 62V87M61 40C61 51 42 51 42 62"/>
+                <path class="selected-only" d="M42 0V18"/>
+                <path d="M42 18C42 29 23 29 23 40M42 18C42 29 61 29 61 40"/>
+                <path class="overview-only" d="M23 40C23 51 42 51 42 62M61 40C61 51 42 51 42 62"/>
                 <path class="selected-only" d="M23 40V87" stroke="#67e8f9"/>
                 <path class="selected-only" d="M61 40V87" stroke="#b597ff"/>
                 <circle class="human-dot" cx="23" cy="40" r="4.5"/>
@@ -1153,27 +1153,6 @@
             <rect x="816" y="502" width="102" height="24" rx="12" fill="#F0F9FF" stroke="#BAE6FD" filter="url(#s3ShadowSm)"/>
             <text x="867" y="518" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">回传证据</text>
           </g>
-          <!-- The human assignment forks into four alternatives, not four sequential steps. -->
-          <g class="flow-group default-inter-arrows handoff" data-group="intent feedback modes" aria-hidden="true">
-            <path d="M252 208Q252 199 261 199H825Q834 199 834 208"/>
-            <path d="M657 182V199"/>
-            <circle cx="657" cy="182" r="4" fill="#fff"/>
-            <circle cx="446" cy="199" r="2.5" fill="#6366d9"/>
-            <circle cx="657" cy="199" r="2.5" fill="#6366d9"/>
-            <g marker-end="url(#handDown)">
-              <path d="M252 208V216"/>
-              <path d="M446 199V216"/>
-              <path d="M657 199V216"/>
-              <path d="M834 208V216"/>
-            </g>
-            <g class="agent-edge" marker-end="url(#handAgent)">
-              <path d="M252 305V333"/>
-              <path d="M446 307V333" marker-start="url(#handAgent)"/>
-              <path d="M640 335V307"/>
-              <path d="M834 307V333" marker-start="url(#handAgent)"/>
-            </g>
-          </g>
-
           <!-- EMBRACING 3D CURVED DUAL-LOOP RIBBONS (NO BULKY BOXES)   -->
           <!-- ======================================================== -->
           <!-- Left Embracing Arc: Process 1 (Intent -> Execution) -->
@@ -1709,7 +1688,7 @@
         element.classList.toggle("is-origin", element.dataset.node === node);
       }
       for (const pill of pills) {
-        const active = key === pill.dataset.key;
+        const active = !!mode && key === pill.dataset.key;
         pill.classList.toggle("is-active-mode", active);
         pill.classList.toggle("is-dim-mode", !!mode && !active);
         pill.setAttribute("aria-pressed", String(view === pill.dataset.key));
@@ -1769,7 +1748,9 @@
       });
       element.addEventListener("pointerleave", () => {
         clearTimeout(timer);
-        if (preview === element) timer = setTimeout(() => showPreview(null), 80);
+        // Close a card immediately, even when the next target is crossed before its preview opens.
+        if (preview?.classList.contains("mode-pill")) showPreview(null);
+        else if (preview) timer = setTimeout(() => showPreview(null), 80);
       });
       element.addEventListener("focus", () => {
         if (element.matches(":focus-visible")) showPreview(element);
