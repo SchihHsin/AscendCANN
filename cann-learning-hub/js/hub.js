@@ -1044,6 +1044,10 @@
   /* Search                                                              */
   /* ------------------------------------------------------------------ */
 
+  function normalizeSearch(value) {
+    return value.normalize("NFKC").toLowerCase().replace(/ascend\s*c\b/g, "ascendc");
+  }
+
   function searchIndex() {
     const items = [];
     const first = D.firstCourse || {};
@@ -1108,13 +1112,14 @@
       const category = categories[item.type] || (tab && tab[1]) || "";
       const alias = category.includes("启航营") ? category.replace("启航营", "起航营") : "";
       item.external = item.kind === "external";
-      item.hay = [item.hay, item.title, item.type, category, alias].join(" ").toLowerCase();
+      item.filter = item.type === "课程" ? "course" : item.kind === "teach" ? "teach" : item.external ? "material" : "route";
+      item.hay = normalizeSearch([item.hay, item.title, item.type, category, alias].join(" "));
     });
     return items;
   }
 
   function computeSearch(query) {
-    const q = String(query || "").trim().toLowerCase();
+    const q = normalizeSearch(String(query || "").trim());
     if (!q) return [];
     const terms = q.split(/\s+/).filter(Boolean);
     return searchItems
@@ -1123,7 +1128,7 @@
       })
       .map(function (item) {
         let score = 0;
-        const title = item.title.toLowerCase();
+        const title = normalizeSearch(item.title);
         if (title === q) score += 100;
         if (title.startsWith(q)) score += 40;
         if (title.indexOf(q) >= 0) score += 25;
@@ -1143,12 +1148,14 @@
 
   const {open: openSearch, close: closeSearch} = window.createCannSearch({
     site: "learning-hub", placeholder: "搜索课程、路线或资料",
+    filters: {course: "课程", route: "路线", teach: "教学", material: "资料"},
     keywords: ["CANN 入门", "Ascend C", "LoRA", "启航营", "科研案例", "技术博客"],
     heading: "学习路线",
     shortcuts: () => searchItems.filter(item => item.kind === "track").map(item => ({
       ...item, desc: "", type: [item.stages && item.stages + " 个阶段", item.duration].filter(Boolean).join(" · "),
     })),
     search: computeSearch,
+    spellings: () => searchItems.flatMap(item => item.title.match(/[A-Za-z][A-Za-z0-9_]{3,}/g) || []),
     icon: item => icon(item.kind === "track" ? trackIcons[item.trackId] || "route" : resultIcons[item.type] || "file", 18),
     activate: activateSearchResult,
     beforeOpen() {

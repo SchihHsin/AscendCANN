@@ -212,13 +212,30 @@
     });
   });
 
-  // Index only titles from the public navigation tree. Give curated entry points priority.
+  // Load excerpts on demand. The title index works even if previews are unavailable.
+  let previewRequest;
+  function loadPreviews() {
+    if (!previewRequest) previewRequest = new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = 'assets/search-previews.js?v=1';
+      script.onload = () => resolve(window.ASC_PREVIEWS);
+      script.onerror = () => { previewRequest = null; resolve(null); };
+      document.head.append(script);
+    });
+    return previewRequest;
+  }
+  function preview(item) {
+    const info = window.ASC_PREVIEWS?.[item.path];
+    if (!info) return item;
+    const [summary, chapters, signature] = info;
+    return {...item, summary, chapters, signature};
+  }
   const shortcuts = [documents[8], documents[0], documents[10], documents[6]];
   const guideSections = {
     getting_started:'入门教程', programming_guide:'编程指南', operator_practice:'算子实践参考',
     cross_gen_migration_guide:'跨代迁移兼容性指南', technical_appendix:'技术附录'
   };
-  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/ascend\s*c\b/g, 'ascendc').replace(/\s+/g, ' ').trim();
   const catalog = [...documents, ...capabilities.map((item, index) => ({...item, index}))];
   const knownPaths = new Set(documents.map(item => item.path));
   const directoryNames = new Map();
@@ -241,7 +258,8 @@
     const guide = area === 'guide';
     const breadcrumb = guide ? guideSections[section] || '开发指南' :
       [section, part, kind].filter(word => word && !word.endsWith('.html')).map(topic).join(' · ') || 'Ascend C API';
-    catalog.push({title, path, desc:breadcrumb, icon:guide ? 'file' : 'code'});
+    const context = breadcrumb.split(' · ').at(-1).replace(/^(Memory|Reg)(?=[一-龥])/, '$1 ');
+    catalog.push({title, path, desc:breadcrumb, breadcrumb, context, icon:guide ? 'file' : 'code'});
   }
   for (const item of catalog) {
     if (item.path) {
@@ -249,21 +267,24 @@
       item.external = true;
       item.type = item.path.startsWith('/api/') ? 'API' : '开发指南';
     } else item.type = 'Agent 能力';
+    item.filter = !item.path ? 'agent' : item.type === 'API' ? 'api' : 'guide';
     item.key = normalize(item.title);
-    item.context = normalize(`${item.title} ${item.desc}`);
+    item.searchText = normalize(`${item.title} ${item.desc}`);
   }
   function matches(query) {
     const words = query.split(' ');
     const buckets = [[], [], [], []];
     for (const item of catalog) {
-      if (!words.every(word => item.context.includes(word))) continue;
+      if (!words.every(word => item.searchText.includes(word))) continue;
       const rank = item.key === query ? 0 : item.key.startsWith(query) ? 1 : item.key.includes(query) ? 2 : 3;
       buckets[rank].push(item);
     }
     return buckets.flat();
   }
   const search = window.createCannSearch({
-    site: 'asc', placeholder: '搜索 API、开发指南或 Agent 能力',
+    site: 'asc', placeholder: '搜索 API、开发指南或 Agent 能力', preview: true,
+    filters: {api: 'API', guide: '开发指南', agent: 'Agent 能力'},
+    loadPreviews, previewItem: preview, spellings: () => catalog.map(item => item.title),
     keywords: ['DataCopy', 'Add', 'Tiling', 'SIMT', '性能分析'],
     heading: '常用文档',
     shortcuts: () => shortcuts,

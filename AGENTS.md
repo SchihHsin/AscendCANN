@@ -11238,3 +11238,10 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户要用不同模型尝试架构图。提示词只描述协作逻辑、研究发现与概念边界，不指定生态的位置、构图、图形或风格。生态同时支持开发者、Agent 和工具环境，四种协作方式是同一模型下的分工变化。
 - 该要求用于本次绘图提示词，不取消前一轮对讨论稿的选择。正式提纲、样张及线上报告未改。
+
+### 2026-12-24（三站搜索布局与图标 A）
+
+- 用户认可上一轮搜索分工，并单独选择图标 A。三站的搜索列表采用灰色线性图标、当前行蓝色、无彩底，通信类和性能调优使用连接节点与仪表盘。Docs、Ascend C 在视口宽 960px 且高 560px 起显示搜索结果与正文预览，Learning Hub 和窄屏采用单列。初始页保留各站各自的常用入口。未调整主导航图标。
+- 共用 `cann-learning-hub/assets/navigation/search.js`、`search.css`，独立 Docs 仓 `63af53a0` 同步组件。输入时稳定结果区，分类筛选、分组、拼写建议、最近与常用词去重，重开时恢复查询、筛选、已加载行数与滚动位置。Docs 预览由 `search-excerpts.py` 从现有页面提取，目录可跳子页面，修复快速返回时已卸载的右侧目录访问空元素。
+- Ascend C 用 `asc-gitcode/build-search-previews.py` 读取 asc.gitcode.com 的公开 API 源文档与搜索索引，生成按路径匹配的 `assets/search-previews.js`，3478 条有预览信息，其中 2748 条有原型节选。宽屏首次打开搜索按需载入，缺失时使用现有目录。Learning Hub 支持 AscendC 和 Ascend C 等价检索。两仓的搜索组件保持一致。
+- 本地 Chrome 覆盖 320、390、1360、1920px，验证图标状态、同名 Add、分类、分页恢复、键盘、拼写建议、课程及章节跳转、返回、深色和窄屏。两仓搜索文件 cmp、脚本语法、git diff --check 已通过。线上核验见本轮回执。
