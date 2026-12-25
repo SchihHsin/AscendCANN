@@ -11670,3 +11670,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-25（开发者体验研究 · 封面署名 DEV LAB）
 
 - 按用户要求，在 reports/ai-development-paradigms.html 封面左下角加上 DEV LAB 署名，与标题左对齐。「研究概况」入口移到右下角，保留左上角 Ascend 标志、时序动画及正文。同步本地报告和方案 B 资料包，核对九种窗口尺寸下的署名和导航可点击性。
+
+### 2026-12-25（开发者体验研究 · 用户画像关键词加粗）
+
+- reports/ai-development-paradigms.html 第 2–5 页四张用户画像的「遇到的困难」「体验诉求」共 12 组对照，每个单元格加粗一处关键短语。仅改变字重，保留原文、字号、颜色和排版。核对七种窗口尺寸下的显示，同步本地报告和方案 B 资料包。
