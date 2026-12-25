@@ -1649,6 +1649,7 @@ body:not(.on-dark) .dx-signal :is(.dx-beam,.dx-receive),.dx-signal[aria-pressed=
   text-wrap:balance;line-break:strict;box-shadow:0 5px 15px -7px #265da533;
 }
 .seq-aside span{display:block}
+.seq-aside strong{font-weight:700}
 .seq-aside::before{
   content:"";position:absolute;width:.7em;height:.7em;background:inherit;
   left:var(--tip-x);top:var(--tip-y);border:inherit;border-right:0;border-bottom:0;
@@ -6921,22 +6922,22 @@ document.addEventListener('click',e=>{const panel=document.getElementById('panel
 const sequenceViews=new WeakMap();
 // 回看与连续放映使用同一路径。事件名选整条交接，.from 和 .to 选具体动作。
 const guidePaths={
-  9: {"steps": [0, 1, 2], "note": "Agent 写的算子通过了精度测试，但运行速度还没达到交付要求。", "wrap": 18, "anchor": "report.from", "side": "right", "path": ["brief", "lookup.from", "build.from", "compare", "perf", "report"], "primary": ["brief", "report"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"], ["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"]]},
-  10: {"steps": [1], "note": "有些任务中断后必须由人手动恢复，所以开发者仍要定期查看进度。", "wrap": 16, "anchor": "build.to", "side": "right", "path": ["lookup", "build"], "primary": ["build.from"], "ties": [["lookup.from", "build.from"]]},
-  11: {"steps": [1, 2, 3], "note": "有选手让主 Agent 分配任务、跟进进度，自己决定哪些方案值得继续。", "wrap": 22, "anchor": "cost.from", "side": "right", "path": ["build", "compare.from", "perf.from", "report", "audit", "cost"], "primary": ["audit.from", "cost.from"], "ties": [["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"], ["report.to", "audit.from"], ["audit.from", "cost.from"]]},
-  12: {"steps": [0, 1], "note": "有选手用自己认为最强的模型确定优化方向，再让成本更低的模型写代码。", "wrap": 20, "anchor": "brief.to", "side": "right", "path": ["brief", "lookup.from", "build"], "primary": ["brief.to", "build.from"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"]]},
-  13: {"steps": [0, 1, 2], "note": "开发者希望 Agent 能直接查阅昇腾的接口文档，调用评测工具验证优化效果。", "wrap": 25, "anchor": "lookup.to", "side": "right", "path": ["brief", "lookup", "build.from", "compare.from", "perf"], "primary": ["lookup", "perf"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"], ["build.from", "compare.from"], ["compare.from", "perf.from"]]},
-  14: {"steps": [1, 2], "note": "多种方案同时试跑时，选手让主 Agent 对比各版本的代码改动和评测结果。", "wrap": 21, "anchor": "report.from", "side": "right", "path": ["build", "compare", "perf", "report"], "primary": ["report.from", "report.to"], "ties": [["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"]]},
-  15: {"steps": [3, 4], "note": "选手回查记录后发现，Agent 因为一处代码错误就放弃了整条优化路线。", "wrap": 10, "anchor": "record", "side": "above", "path": ["cost", "revise", "record"], "primary": ["record", "record.to"], "ties": [["cost.from", "revise.from"], ["revise.to", "record.from"]]},
-  17: {"steps": [2], "note": "Agent 画出架构图后，开发者能直接指出哪些模块之间的依赖关系画错了。", "wrap": 21, "anchor": "loop", "side": "right", "path": ["diagram", "agree", "loop"], "primary": ["agree.from", "loop"], "ties": [["diagram.to", "agree.from"]]},
-  18: {"steps": [2, 3], "note": "开发者希望 Agent 记住常用流程，也希望自己能按任务需要增减步骤。", "wrap": 19, "anchor": "pref", "side": "above", "path": ["pref", "diagram", "agree", "advance", "plan"], "primary": ["pref", "pref.to"], "ties": [["pref.to", "diagram.from"], ["diagram.to", "agree.from"]]},
-  19: {"steps": [4, 5], "note": "有些开发者能指出代码中的问题，却仍需要 Agent 帮忙修复。", "wrap": 15, "anchor": "module.from", "side": "right", "path": ["module", "inspect"], "primary": ["module", "inspect.from"], "ties": [["module.to", "inspect.from"]]},
-  21: {"steps": [2, 3], "note": "学新框架时，这位学生让 Agent 讲解原理，自己写代码检验是否真的听懂了。", "wrap": 23, "anchor": "write", "side": "above", "path": ["explain", "write", "gap"], "primary": ["write.from"], "ties": [["explain.to", "write.from"], ["write.from", "gap.from"]]},
-  22: {"steps": [4], "note": "功能测试通过后，学生还要看自己能否独立写出同样的功能。", "wrap": 8, "anchor": "result", "side": "above", "path": ["tests", "result"], "primary": ["result", "result.to"], "ties": [["tests.from", "result.to"]]},
-  24: {"steps": [2, 3, 4], "note": "工程师和 Agent 发现了同一处差异，还得通过替换张量来验证它是否影响精度。", "wrap": 20, "anchor": "match.from", "side": "right", "path": ["match", "handover", "tensor", "pending"], "primary": ["match.from", "handover"], "ties": [["match.from", "handover.from"], ["handover.to", "tensor.from"], ["handover.from", "pending.from"]]},
-  25: {"steps": [2], "note": "过于频繁地采集数据，本身就可能拖慢训练。", "wrap": 10, "anchor": "locate.to", "side": "right", "path": ["report", "locate", "match"], "primary": ["locate"], "ties": [["report.to", "locate.from"], ["locate.from", "match.from"]]},
-  26: {"steps": [0], "note": "开发者要先弄清 AI 写的程序测了哪些操作，才能判断耗时数据是否可信。", "wrap": 22, "anchor": "collect", "side": "below", "path": ["collect", "batch"], "primary": ["collect", "collect.to"], "ties": [["collect.from", "batch.from"]]},
-  27: {"steps": [1, 2], "note": "保留原始记录，开发者下次排查时就能重新核对 Agent 的判断。", "wrap": 15, "anchor": "locate.to", "side": "right", "path": ["display", "parallel", "report", "locate"], "primary": ["display.from", "locate"], "ties": [["display.from", "parallel.from"], ["parallel.to", "report.from"], ["report.to", "locate.from"]]}
+  9: {"steps": [0, 1, 2], "note": "Agent 写的算子通过了精度测试，但运行速度还没达到交付要求。", "wrap": 18, "anchor": "report.from", "side": "right", "path": ["brief", "lookup.from", "build.from", "compare", "perf", "report"], "primary": ["brief", "report"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"], ["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"]], "emphasis": ["精度测试", "运行速度"]},
+  10: {"steps": [1], "note": "有些任务中断后必须由人手动恢复，所以开发者仍要定期查看进度。", "wrap": 16, "anchor": "build.to", "side": "right", "path": ["lookup", "build"], "primary": ["build.from"], "ties": [["lookup.from", "build.from"]], "emphasis": ["手动恢复", "定期查看进度"]},
+  11: {"steps": [1, 2, 3], "note": "有选手让主 Agent 分配任务、跟进进度，自己决定哪些方案值得继续。", "wrap": 22, "anchor": "cost.from", "side": "right", "path": ["build", "compare.from", "perf.from", "report", "audit", "cost"], "primary": ["audit.from", "cost.from"], "ties": [["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"], ["report.to", "audit.from"], ["audit.from", "cost.from"]], "emphasis": ["分配任务、跟进进度"]},
+  12: {"steps": [0, 1], "note": "有选手用自己认为最强的模型确定优化方向，再让成本更低的模型写代码。", "wrap": 20, "anchor": "brief.to", "side": "right", "path": ["brief", "lookup.from", "build"], "primary": ["brief.to", "build.from"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"]], "emphasis": ["最强的模型", "成本更低的模型"]},
+  13: {"steps": [0, 1, 2], "note": "开发者希望 Agent 能直接查阅昇腾的接口文档，调用评测工具验证优化效果。", "wrap": 25, "anchor": "lookup.to", "side": "right", "path": ["brief", "lookup", "build.from", "compare.from", "perf"], "primary": ["lookup", "perf"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"], ["build.from", "compare.from"], ["compare.from", "perf.from"]], "emphasis": ["昇腾的接口文档", "评测工具"]},
+  14: {"steps": [1, 2], "note": "多种方案同时试跑时，选手让主 Agent 对比各版本的代码改动和评测结果。", "wrap": 21, "anchor": "report.from", "side": "right", "path": ["build", "compare", "perf", "report"], "primary": ["report.from", "report.to"], "ties": [["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"]], "emphasis": ["代码改动和评测结果"]},
+  15: {"steps": [3, 4], "note": "选手回查记录后发现，Agent 因为一处代码错误就放弃了整条优化路线。", "wrap": 10, "anchor": "record", "side": "above", "path": ["cost", "revise", "record"], "primary": ["record", "record.to"], "ties": [["cost.from", "revise.from"], ["revise.to", "record.from"]], "emphasis": ["回查记录", "一处代码错误"]},
+  17: {"steps": [2], "note": "Agent 画出架构图后，开发者能直接指出哪些模块之间的依赖关系画错了。", "wrap": 21, "anchor": "loop", "side": "right", "path": ["diagram", "agree", "loop"], "primary": ["agree.from", "loop"], "ties": [["diagram.to", "agree.from"]], "emphasis": ["架构图", "依赖关系"]},
+  18: {"steps": [2, 3], "note": "开发者希望 Agent 记住常用流程，也希望自己能按任务需要增减步骤。", "wrap": 19, "anchor": "pref", "side": "above", "path": ["pref", "diagram", "agree", "advance", "plan"], "primary": ["pref", "pref.to"], "ties": [["pref.to", "diagram.from"], ["diagram.to", "agree.from"]], "emphasis": ["记住常用流程", "增减步骤"]},
+  19: {"steps": [4, 5], "note": "有些开发者能指出代码中的问题，却仍需要 Agent 帮忙修复。", "wrap": 15, "anchor": "module.from", "side": "right", "path": ["module", "inspect"], "primary": ["module", "inspect.from"], "ties": [["module.to", "inspect.from"]], "emphasis": ["指出代码中的问题", "帮忙修复"]},
+  21: {"steps": [2, 3], "note": "学新框架时，这位学生让 Agent 讲解原理，自己写代码检验是否真的听懂了。", "wrap": 23, "anchor": "write", "side": "above", "path": ["explain", "write", "gap"], "primary": ["write.from"], "ties": [["explain.to", "write.from"], ["write.from", "gap.from"]], "emphasis": ["讲解原理", "自己写代码"]},
+  22: {"steps": [4], "note": "功能测试通过后，学生还要看自己能否独立写出同样的功能。", "wrap": 8, "anchor": "result", "side": "above", "path": ["tests", "result"], "primary": ["result", "result.to"], "ties": [["tests.from", "result.to"]], "emphasis": ["独立写出同样的功能"]},
+  24: {"steps": [2, 3, 4], "note": "工程师和 Agent 发现了同一处差异，还得通过替换张量来验证它是否影响精度。", "wrap": 20, "anchor": "match.from", "side": "right", "path": ["match", "handover", "tensor", "pending"], "primary": ["match.from", "handover"], "ties": [["match.from", "handover.from"], ["handover.to", "tensor.from"], ["handover.from", "pending.from"]], "emphasis": ["同一处差异", "替换张量"]},
+  25: {"steps": [2], "note": "过于频繁地采集数据，本身就可能拖慢训练。", "wrap": 10, "anchor": "locate.to", "side": "right", "path": ["report", "locate", "match"], "primary": ["locate"], "ties": [["report.to", "locate.from"], ["locate.from", "match.from"]], "emphasis": ["过于频繁", "拖慢训练"]},
+  26: {"steps": [0], "note": "开发者要先弄清 AI 写的程序测了哪些操作，才能判断耗时数据是否可信。", "wrap": 22, "anchor": "collect", "side": "below", "path": ["collect", "batch"], "primary": ["collect", "collect.to"], "ties": [["collect.from", "batch.from"]], "emphasis": ["测了哪些操作"]},
+  27: {"steps": [1, 2], "note": "保留原始记录，开发者下次排查时就能重新核对 Agent 的判断。", "wrap": 15, "anchor": "locate.to", "side": "right", "path": ["display", "parallel", "report", "locate"], "primary": ["display.from", "locate"], "ties": [["display.from", "parallel.from"], ["parallel.to", "report.from"], ["report.to", "locate.from"]], "emphasis": ["保留原始记录", "重新核对"]}
 };
 const cues=new Map();
 const playOrder=slides.flatMap((slide,page)=>{
@@ -8030,7 +8031,16 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
         aside.replaceChildren();
         if(cue)for(const part of [copy.slice(0,cue.wrap),copy.slice(cue.wrap)]){
           const line=document.createElement('span');
-          line.textContent=part;
+          let start=0;
+          for(const word of cue.emphasis){
+            const at=part.indexOf(word,start);
+            if(at<0)continue;
+            const strong=document.createElement('strong');
+            strong.textContent=word;
+            line.append(part.slice(start,at),strong);
+            start=at+word.length;
+          }
+          line.append(part.slice(start));
           aside.append(line);
         }
       }
