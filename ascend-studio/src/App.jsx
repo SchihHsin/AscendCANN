@@ -221,12 +221,9 @@ function App() {
     const launchHome = launchParams.get("home");
     if (["learning", "automations", "capabilities", "knowledge-pocket", "knowledge-graph"].includes(launchView)) return launchView;
     if (launchTask) return "task";
-    if (launchParams.has("showcaseRev") && ["classic", "explore", "combine"].includes(launchHome)) return "home";
+    if (["classic", "explore", "combine"].includes(launchHome)) return "home";
     const savedView = readSession("main-view", null);
     if (["home", "learning", "automations", "capabilities", "knowledge-pocket", "knowledge-graph", "task"].includes(savedView)) return savedView;
-    // A home-variant query may remain in the URL after navigating into a task.
-    // Use it only for a fresh session so it cannot override the saved task view on refresh.
-    if (["classic", "explore", "combine"].includes(new URLSearchParams(window.location.search).get("home"))) return "home";
     // Reopening the co-creation scenario should show its reset starter state,
     // while a fresh visit to the app still opens the new-task home.
     return readSession("workbench", null)?.selectedTask === LEARNING_PATH_GENERATION_TASK ? "task" : "home";
@@ -403,7 +400,8 @@ function App() {
     const addressTask = resolveTaskUrlValue(rawTask, taskNames);
     const targetTask = mainView === "task" ? selectedTask : null;
     const targetView = mainView === "knowledge-graph" ? "knowledge-graph" : null;
-    const urlAlreadyMatches = (targetTask
+    const homeMatches = mainView === "home" || !address.searchParams.has("home");
+    const urlAlreadyMatches = homeMatches && (targetTask
       ? addressTask === targetTask && rawTask === taskUrlIdentifier(targetTask)
       : !rawTask) && (targetView ? rawView === targetView : !rawView);
     const routeState = { view: mainView, task: targetTask };
@@ -418,6 +416,7 @@ function App() {
       return;
     }
 
+    if (mainView !== "home") address.searchParams.delete("home");
     if (targetTask) address.searchParams.set("task", taskUrlIdentifier(targetTask));
     else address.searchParams.delete("task");
     if (targetView) address.searchParams.set("view", targetView);
@@ -1748,7 +1747,7 @@ function App() {
                     </button>
                     {rationaleOpen && <div className="rationale-detail"><p>[16,32] 与 [17,33] 的差异让末尾元素处理值得检查，仍需对照实际循环与误差证据，不能单独证明越界。</p><button type="button" className="task-plain-button" onClick={() => openContent("evidence")}>打开现场与判断<IconArrowRight size={ICON_SIZE.inline} /></button></div>}
                   </>}
-                  <ProactiveCue {...diagnosisCue} variant="knowledge" emphasisRef={diagnosisTargetRef}
+                  <ProactiveCue {...diagnosisCue} variant="knowledge" diagram="tail" emphasisRef={diagnosisTargetRef}
                     title="为什么 [17,33] 值得检查尾块？"
                     description="元素总数不是 tileSize 的整数倍时，尾块只有部分元素有效；访问时需按剩余数量做边界保护。"
                     onDismiss={() => { diagnosisCue.onDismiss(); setRationaleOpen(false); }}

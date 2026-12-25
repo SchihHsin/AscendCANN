@@ -1,0 +1,407 @@
+.folder-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.folder-back {
+  position: absolute;
+  inset: 13px 5px 0;
+  transform: rotate(-1.7deg) translateY(-4px);
+  border-radius: 15px;
+  background: linear-gradient(107deg, rgba(var(--accent), 0.88), rgba(var(--hi), 0.53));
+  box-shadow:
+    0 0 0 1px #2729440d,
+    inset 0 2px 3px #fff6,
+    0 12px 24px -12px rgba(var(--tone), 0.25);
+}
+.folder-glass {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 97% at 28% 0, rgba(var(--hi), 0.81), transparent),
+    linear-gradient(162deg, #ffffff69, #ffffffec 70%, #ffffffe0),
+    linear-gradient(95deg, rgba(var(--hi), 0.31), transparent);
+  -webkit-backdrop-filter: blur(11px) saturate(1.16);
+  backdrop-filter: blur(11px) saturate(1.16);
+  box-shadow: inset 0 -2px 5px rgba(var(--tone), 0.06);
+}
+.folder-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+.folder-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px #25234e1a);
+}
+.folder-insert {
+  position: absolute;
+  width: 280px;
+  height: 260px;
+  right: 0;
+  top: -44px;
+  transform: scale(0.48);
+  transform-origin: top right;
+}
+.folder-insert :is(i, em) {
+  display: block;
+  position: absolute;
+  font-style: normal;
+}
+.folder-insert svg {
+  display: block;
+  overflow: visible;
+}
+.folder-insert .stuff {
+  position: absolute;
+  transition: transform 0.5s cubic-bezier(0.17, 0.9, 0.22, 1.08);
+}
+.folder-insert .stuff {
+  inset: 0;
+}
+.folder-insert .layer {
+  transition: transform 0.55s cubic-bezier(0.17, 0.9, 0.22, 1.08);
+  transform: translateY(0) rotate(var(--turn));
+  transform-origin: 50% 78%;
+}
+.folder-insert .paper {
+  width: 127px;
+  height: 148px;
+  left: 44px;
+  top: 45px;
+  --turn: -12deg;
+  border-radius: 11px;
+  background: linear-gradient(136deg, #fff 15%, #f6f6fd 54%, #ccccda);
+  box-shadow:
+    inset 0 2px 1px #fffe,
+    inset 0 -2px 3px #37394b12,
+    0 1px 1px #3031502b,
+    0 5px 14px -3px #1a19314f,
+    0 0 0 1px #44475f14;
+}
+.folder-insert .paper.letter {
+  left: 50px;
+  top: 46px;
+  width: 130px;
+  height: 150px;
+  --turn: -13deg;
+}
+.folder-insert .paper .traffic {
+  left: 13px;
+  top: 11px;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #f87d7e;
+  box-shadow:
+    11px 0 #ffc864,
+    22px 0 #6fd4ac,
+    inset 0 1px 2px #0002;
+}
+.folder-insert .code {
+  left: 13px;
+  top: 28px;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px 4px;
+  width: 108px;
+}
+.folder-insert .code b {
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  opacity: 0.92;
+}
+.folder-insert .editor {
+  left: 105px;
+  top: 33px;
+  width: 127px;
+  height: 154px;
+  --turn: 10deg;
+  background: linear-gradient(123deg, #41445e, #242538 68%, #141625);
+  box-shadow:
+    0 1px 0 2px #ececf4,
+    inset 0 1px 1px #fff4,
+    0 5px 10px -1px #2f2d4c54,
+    0 15px 25px -7px #25224354;
+  border-radius: 11px;
+}
+.folder-insert .editor .code {
+  top: 17px;
+  gap: 7px 5px;
+}
+.folder-insert .editor .code b {
+  height: 5px;
+}
+.folder-insert .bubble {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 3px 3px #fff9,
+    inset 0 -4px 5px #0001,
+    0 3px 5px #5237130f,
+    0 6px 16px -3px #32232328;
+}
+.folder-insert .bubble:after {
+  position: absolute;
+  display: block;
+  content: "";
+  width: 23px;
+  height: 21px;
+  bottom: -5px;
+  left: 20px;
+  border-radius: 0 0 22px 3px;
+  transform: rotate(6deg);
+  background: inherit;
+  z-index: -1;
+}
+.folder-insert .bubble.l {
+  --turn: -14deg;
+  left: 33px;
+  top: 65px;
+  width: 98px;
+  height: 73px;
+  background: linear-gradient(165deg, #9fbbff, #728ffd 64%, #5a68ed);
+}
+.folder-insert .bubble.l i {
+  top: 26px;
+  left: 19px;
+  width: 10px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    18px 0 white,
+    36px 0 white,
+    inset 0 1px 1px #45528e88;
+}
+.folder-insert .bubble.r {
+  --turn: 15deg;
+  right: 30px;
+  top: 60px;
+  width: 84px;
+  height: 68px;
+  background: linear-gradient(160deg, #ffbcbb, #fc7592 60%, #ef627e);
+}
+.folder-insert .bubble.r:after {
+  left: auto;
+  right: 10px;
+  transform: scaleX(-1);
+}
+.folder-insert .face {
+  top: 19px;
+  right: 15px;
+  width: 39px;
+  height: 22px;
+}
+.folder-insert .face:before,
+.folder-insert .face:after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 10px;
+  border-radius: 50%;
+  background: #65364a;
+  box-shadow:
+    inset 0 2px 2px #3d2036,
+    0 1px 1px #fffc;
+}
+.folder-insert .face:before {
+  left: 4px;
+  transform: rotate(-7deg);
+}
+.folder-insert .face:after {
+  right: 4px;
+  transform: rotate(7deg);
+}
+.folder-insert .face i {
+  top: 12px;
+  left: 15px;
+  width: 9px;
+  height: 6px;
+  border: 2.5px solid #65364a;
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+}
+.folder-insert .bubble.m {
+  --turn: -5deg;
+  top: 26px;
+  left: 90px;
+  width: 94px;
+  height: 79px;
+  border-radius: 26px;
+  background: linear-gradient(158deg, #fff 18%, #f9f9ff 56%, #ebebfb);
+  box-shadow:
+    inset 0 3px 3px #fff9,
+    inset 0 -3px 4px #6b6da617,
+    0 0 1px #43414f59,
+    0 4px 7px #29244f12,
+    0 8px 15px -1px #35254425;
+}
+.folder-insert .bubble.m:after {
+  left: 47px;
+  width: 28px;
+  transform: scaleX(-1);
+  background: #efeffb;
+}
+.folder-insert .query {
+  font:
+    bold 49px/75px -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  letter-spacing: -2px;
+  text-align: center;
+  color: #5a5c7b;
+  width: 100%;
+  text-shadow:
+    0 2px 0 #fff,
+    0 -1px 0 #373952;
+}
+.folder-insert .route {
+  left: 92px;
+  top: 38px;
+  width: 137px;
+  height: 150px;
+  --turn: 11deg;
+  border-radius: 10px 16px 10px 10px;
+}
+.folder-insert .route svg {
+  position: absolute;
+  width: 116px;
+  top: 14px;
+  left: 9px;
+}
+.folder-insert .photo {
+  left: 51px;
+  top: 45px;
+  --turn: -13deg;
+  width: 111px;
+  height: 121px;
+  background: #fff;
+  padding: 6px;
+  box-shadow:
+    0 1px 2px #0002,
+    0 7px 8px #28377524,
+    0 12px 25px -12px #44619d75;
+  border-radius: 9px;
+}
+.folder-insert .photo svg {
+  border-radius: 5px;
+  overflow: hidden;
+}
+.folder-insert .clip {
+  right: 18px;
+  top: 84px;
+  transform: rotate(13deg);
+  filter: drop-shadow(1px 2px 1.5px #17234c60);
+}
+.folder-insert .type-tab {
+  right: 39px;
+  top: 97px;
+  filter: drop-shadow(1px 4px 4px #5239154a);
+}
+.folder-insert .type-tab svg {
+  width: 37px;
+  height: 68px;
+}
+.new-task-home__card.is-expanded .folder-insert .stuff {
+  transform: translateY(-9px);
+}
+.new-task-home__card.is-expanded .folder-insert .layer {
+  transform: translateY(-10px) rotate(calc(var(--turn) * 1.25));
+}
+.new-task-home__card.is-expanded .folder-insert .layer:last-child {
+  transform: translateY(-19px) rotate(calc(var(--turn) * 0.65));
+}
+.folder-insert .code b:nth-child(4n) {
+  opacity: 0.55;
+}
+.folder-insert .code b:nth-child(6n) {
+  background: #f9d591 !important;
+}
+.folder-insert .editor .code b:nth-child(5n) {
+  background: #b6a9ff !important;
+}
+.folder-insert .stuff .clip {
+  right: 64px;
+  top: 29px;
+  transform: rotate(11deg) scale(0.87);
+  transform-origin: center top;
+  transition: transform 0.55s cubic-bezier(0.17, 0.9, 0.22, 1.08);
+}
+.folder-insert .stuff .type-tab {
+  right: 63px;
+  top: 46px;
+  transform: rotate(11deg) scale(0.65);
+  transform-origin: center top;
+  transition: transform 0.55s cubic-bezier(0.17, 0.9, 0.22, 1.08);
+}
+.new-task-home__card.is-expanded .folder-insert .stuff .clip {
+  transform: translate(-3px, -19px) rotate(7deg) scale(0.87);
+}
+.new-task-home__card.is-expanded .folder-insert .stuff .type-tab {
+  transform: translate(4px, -9px) rotate(13.75deg) scale(0.65);
+}
+.folder-insert .stuff .route svg {
+  width: 103px;
+  left: -4px;
+}
+.folder-insert .stuff .editor .code {
+  width: 78px;
+}
+.folder-insert .stuff .editor .code b {
+  height: 4.5px;
+}
+.folder-insert .checkpage {
+  left: 112px;
+  top: 28px;
+  --turn: 12deg;
+}
+.folder-insert .glyph {
+  left: 40px;
+  top: 51px;
+  --turn: -13deg;
+  width: 63px;
+  height: 62px;
+  border-radius: 18px;
+  text-align: center;
+  font:
+    bold 44px/60px -apple-system,
+    sans-serif;
+  color: white;
+  background: linear-gradient(150deg, #9abaff, #5f6ee4);
+  box-shadow:
+    0 3px 8px #2d2c4c24,
+    inset 0 1px 3px #ffffffe6,
+    0 0 0 3px white;
+}
+.folder-insert .done {
+  background: linear-gradient(155deg, #94e2da, #38ad96);
+  border-radius: 50%;
+  font-size: 36px;
+}
+.folder-insert .taskmark {
+  left: 170px;
+  top: 19px;
+  --turn: 12deg;
+  width: 38px;
+  height: 65px;
+  background: linear-gradient(100deg, #ff706e, #ff9e8c);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-insert * {
+    transition: none !important;
+  }
+}

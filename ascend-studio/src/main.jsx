@@ -8,6 +8,7 @@ import "./canvas-reference-style.css";
 import "./shared/canvas/canvas.css";
 import "./scrollbar-autohide.js";
 import "./icon-system.css";
+import "./workspace-materials.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

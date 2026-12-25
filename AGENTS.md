@@ -11844,3 +11844,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-26（学习延续 · 研究与设计边界说明）
 
 - 用户询问为什么学习延续提前出现后面的设计点。此前把总览中的跨端延续直接展开成二级 Tab，加入小程序画面和演示入口。访谈支持利用空档、翻对话和另存笔记，不能据此认定微信通知、手机短读或每周速览为已验证需求。#11 学习时间下方的 After 也属于设计构想。本轮只解释原因，未调整正式版或演示。
+
+### 2026-12-26 · Ascend Work 正式 Demo 采用柔彩信息卡与浅色星图
+
+- 用户确认保留信息卡的柔彩配色，加入轻微文件夹外形。学习、开发卡片上沿用左侧浅凸起，磨砂前片不放图标，右上从背后露出代码纸、对话便签、照片等。保留摘要、进度与详情操作。工作台、项目栏、输入框、对话、尾块提示及学习画布沿用已认可的浅色材质。
+- 取消主动建议和关联探索的并列 Tab。新建任务的输入框下方保留小字「进入探索」，进入独立的浅色星图。悬停只预览，点击、跨星拖动或 Alt+Enter 连线，可回看路径、撤销、重做及编辑学习目标，显式发送才创建任务。返回首页保留原始输入，同一首页中再次打开保留探索草稿。
+- 正式入口为 `ascstudio/?home=classic` 和 `ascstudio/?home=combine`。源码在 `ascend-studio/src/`，重点看 NewTaskHome、FolderCardSurface、CombinationTaskHome、exploration-sky.js 和 workspace-materials.css。用 build:pages 同步 `ascstudio-pc/studio/`，章节演示文案未改。Chrome 检查学习和开发卡、项目规则、对话与画布、65 个节点和不同屏宽、键盘与拖动、发送后刷新。构建及 4 项 Sites 测试通过。

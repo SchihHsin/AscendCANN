@@ -40,7 +40,7 @@ export const CanvasSurface = forwardRef(function CanvasSurface({ as: Element = "
   };
   const beginBackgroundPan = event => {
     if (event.button !== 0) return;
-    const target = event.target instanceof Element ? event.target : null;
+    const target = event.target instanceof window.Element ? event.target : null;
     if (!target || target.closest(CANVAS_TEXT_SELECTION_ALLOWED) || target.closest(CANVAS_NATIVE_INTERACTION)) return;
     // Apply the guard synchronously before the browser's default text-selection behavior runs.
     const current = selectionGuard.current;

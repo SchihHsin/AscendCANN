@@ -3,19 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { CombinationTaskHome } from "./CombinationTaskHome";
 import {
   IconArrowRight,
-  IconCards,
   IconBook,
-  IconBulb,
   IconCode,
   IconFileText,
   IconPaperclip,
   IconPhoto,
   IconPlus,
   IconSparkles,
-  IconBrain,
-  IconAffiliate,
-  IconMessageCircle,
-  IconRoute,
   IconX,
   IconFolder,
   IconChevronDown,
@@ -78,7 +72,7 @@ function highlightHomeCode(line) {
   return fragments.length ? fragments : line;
 }
 
-function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks = [], onRecommendationAction, onRecommendationChat, onOpenCapabilities }) {
+function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任务", tasks = [], onRecommendationAction, onRecommendationChat, onOpenCapabilities }) {
   const [mode, setMode] = useState("learning");
   const [goal, setGoal] = useState("");
   const [error, setError] = useState("");
@@ -91,7 +85,9 @@ function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks
   const [expandedCardId, setExpandedCardId] = useState(null);
   const fileInputRef = useRef(null);
   const goalRef = useRef(null);
-  const lastCardPointerTypeRef = useRef("mouse");
+  const touchPreviewRef = useRef(null);
+  const cardHoverTimer = useRef(null);
+  useEffect(() => () => clearTimeout(cardHoverTimer.current), []);
   const activeMode = modes.find((item) => item.id === mode) || modes[0];
   const candidates = buildHomeSuggestions({ tasks, currentTaskName, mode }).map((item, index) => ({
     ...item,
@@ -125,7 +121,10 @@ function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks
     void addFiles(files, forcedType);
   };
 
-  const setCardExpanded = (id) => setExpandedCardId(id);
+  const setCardExpanded = (id) => {
+    clearTimeout(cardHoverTimer.current);
+    setExpandedCardId(id);
+  };
 
   const submit = (event) => {
     event.preventDefault();
@@ -212,31 +211,35 @@ function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks
 
       <div className={`new-task-home__suggestions${suggestions.length === 0 ? " is-empty" : ` is-count-${suggestions.length}`}`} aria-label="任务起点">
         {suggestions.length === 0 && <p className="new-task-home__empty" role="status">目前没有需要优先处理的建议。你可以直接描述新的学习或开发目标。</p>}
-        {suggestions.map((item) => {
-          const index = suggestions.indexOf(item);
-          const cardTone = ["rose", "sand", "blue", "sand"][index] || "rose";
+        {suggestions.map((item, index) => {
           const errorLearning = item.type.startsWith("error-learning-");
           const questionTrail = item.type === "question-trail";
           const learningProgress = item.type === "continue-official-learning";
           const externalQuestion = questionTrail ? item.questionTrail.find(question => question.context === "平台外开发") : null;
-          const relatedTaskQuestionCount = questionTrail ? item.questionTrail.filter(question => question.context !== "平台外开发").length : 0;
-          const errorIcons = [IconBook, IconFileText, IconBrain];
-          const Icon = errorLearning ? errorIcons[index % errorIcons.length] : questionTrail ? IconBook : learningProgress ? IconRoute : mode === "learning" ? IconBook : item.tone === "blue" ? IconBrain : IconFileText;
-          const Motif = errorLearning ? errorIcons[index % errorIcons.length] : questionTrail ? IconMessageCircle : learningProgress ? IconRoute : mode === "learning" ? IconBook : item.tone === "blue" ? IconBrain : IconBulb;
+          const artwork = errorLearning ? "code" : questionTrail ? "questions" : learningProgress ? "path"
+            : item.type.endsWith("-new-task") ? "draft" : item.type.endsWith("-context") ? "flow"
+            : item.type.endsWith("-preflight") ? "checks" : ["code", "draft", "flow", "checks"][index] || "draft";
+          const cardTone = { code:"lavender", questions:"sand", path:"blue", draft:"sand", flow:"blue", checks:"mint" }[artwork];
+          const showStep = item.type.startsWith("demo-development-") && item.steps.length > 0;
           const expanded = expandedCardId === item.id;
           const detailsId = `home-suggestion-details-${String(item.id).replace(/[^a-zA-Z0-9_-]/g, "-")}`;
           return (
             <article
               key={item.id}
               className={`new-task-home__card new-task-home__card--${cardTone}${errorLearning ? " is-error-learning" : ""}${questionTrail ? " is-question-trail" : ""}${learningProgress ? " is-learning-progress" : ""}${expanded ? " is-expanded" : ""}`}
-              onPointerEnter={(event) => { if (event.pointerType !== "touch") setCardExpanded(item.id); }}
-              onPointerDownCapture={(event) => { lastCardPointerTypeRef.current = event.pointerType; }}
-              onPointerLeave={(event) => { if (event.pointerType !== "touch" && !event.currentTarget.contains(document.activeElement)) setCardExpanded(null); }}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "touch") return;
+                clearTimeout(cardHoverTimer.current);
+                cardHoverTimer.current = setTimeout(() => setCardExpanded(item.id), 235);
+              }}
+              onPointerLeave={(event) => {
+                clearTimeout(cardHoverTimer.current);
+                if (event.pointerType !== "touch" && !event.currentTarget.contains(document.activeElement)) setCardExpanded(null);
+              }}
               onFocusCapture={() => setCardExpanded(item.id)}
               onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setCardExpanded(null); }}
               onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); event.currentTarget.querySelector(".new-task-home__card-summary")?.blur(); setCardExpanded(null); } }}
             >
-              <FolderCardSurface />
               <button
                 className={`new-task-home__card-summary${errorLearning ? " is-error-learning" : ""}${questionTrail ? " is-question-trail" : ""}${learningProgress ? " is-learning-progress" : ""}`}
                 type="button"
@@ -249,49 +252,36 @@ function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks
                       : `${item.taskName}：${item.title}，前往任务`}
                 aria-controls={detailsId}
                 aria-expanded={expanded}
-                onClick={() => {
+                onPointerDown={(event) => { touchPreviewRef.current = event.pointerType === "touch" && !expanded ? item.id : null; }}
+                onClick={(event) => {
+                  if (event.detail && touchPreviewRef.current === item.id) {
+                    touchPreviewRef.current = null;
+                    setCardExpanded(item.id);
+                    return;
+                  }
                   if (questionTrail) {
-                    const pointerType = lastCardPointerTypeRef.current;
-                    lastCardPointerTypeRef.current = "mouse";
-                    if (pointerType === "touch" && !expanded) {
-                      setCardExpanded(item.id);
-                      return;
-                    }
                     startLearningFromQuestionTrail(item);
                     return;
                   }
                   openRecommendation(item);
                 }}
               >
+                <FolderCardSurface artwork={artwork} />
                 {errorLearning ? <>
-                  <span className="new-task-home__card-heading">
-                    <Icon size={ICON_SIZE.navigation} aria-hidden="true" />
-                    <strong title={item.title}>{item.title}</strong>
-                    <span className="new-task-home__card-action" aria-hidden="true"><IconArrowRight size={ICON_SIZE.inline} /></span>
-                  </span>
+                  <span className="new-task-home__card-heading"><strong title={item.title}>{item.title}</strong></span>
                   <span className="new-task-home__card-meta is-error"><span>{item.errorPeriod}出错</span><strong>{item.errorCount} 次</strong></span>
-                  {!expanded && <span className="new-task-home__card-body"><ul className="new-task-home__card-error-examples" aria-label="近期错误记录">
+                  <span className="new-task-home__card-body"><ul className="new-task-home__card-error-examples" aria-label="近期错误记录">
                     {item.errorExamples.slice(0, 2).map((example) => <li key={`${example.date}-${example.summary}`} title={`${example.date} · ${example.summary}`}><time>{example.date}</time><span aria-hidden="true">·</span><span className="new-task-home__card-error-summary">{example.summary}</span></li>)}
-                  </ul></span>}
+                  </ul></span>
                 </> : questionTrail ? <>
-                  <span className="new-task-home__card-heading">
-                    <Icon size={ICON_SIZE.navigation} aria-hidden="true" />
-                    <strong title={item.title}>{item.title}</strong>
-                    <span className="new-task-home__card-action" aria-hidden="true"><IconArrowRight size={ICON_SIZE.inline} /></span>
-                  </span>
-                  <span className="new-task-home__card-meta is-topic"><IconMessageCircle size={ICON_SIZE.inline} aria-hidden="true" /><strong>{item.activity}</strong></span>
+                  <span className="new-task-home__card-heading"><strong title={item.title}>{item.title}</strong></span>
+                  <span className="new-task-home__card-meta is-topic"><strong>{item.activity}</strong></span>
                   <span className="new-task-home__card-body">
-                    <span className="new-task-home__external-context"><strong>{externalQuestion?.source || "自由提问"}</strong><time>{externalQuestion?.date}</time></span>
                     <span className="new-task-home__external-question">{externalQuestion?.question}</span>
-                    <span className="new-task-home__external-related">另有 {relatedTaskQuestionCount} 条相关提问</span>
                   </span>
                 </> : learningProgress ? <>
-                  <span className="new-task-home__card-heading">
-                    <Icon size={ICON_SIZE.navigation} aria-hidden="true" />
-                    <strong title={item.title}>{item.title}</strong>
-                    <span className="new-task-home__card-action" aria-hidden="true"><IconArrowRight size={ICON_SIZE.inline} /></span>
-                  </span>
-                  <span className="new-task-home__card-meta is-progress"><span>当前阶段</span><strong>{item.learningProgress.currentStage}</strong><small>{item.learningProgress.completed}/{item.learningProgress.total}</small></span>
+                  <span className="new-task-home__card-heading"><strong title={item.title}>{item.title}</strong></span>
+                  <span className="new-task-home__card-meta is-progress"><strong>{item.learningProgress.currentStage}</strong><small>{item.learningProgress.completed}/{item.learningProgress.total}</small></span>
                   <span className="new-task-home__card-body is-learning-progress">
                     <span className="new-task-home__learning-route" aria-label="学习路径阶段">
                       {item.learningPath.map((stage, stageIndex) => <span className={`new-task-home__learning-stop is-${stage.state}`} key={stage.id} title={stage.title}>
@@ -301,10 +291,9 @@ function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks
                     <span className="new-task-home__learning-labels" aria-hidden="true"><span>认识</span><span>环境</span><span>输入</span><span>执行</span><span>复盘</span></span>
                   </span>
                 </> : <>
-                  <span className="new-task-home__card-context"><Icon size={ICON_SIZE.feature} aria-hidden="true" /><span className="new-task-home__card-source" title={item.taskName}>{item.taskName}<small>{item.project ? ` · ${item.project}` : ""}</small></span></span>
-                  <span className="new-task-home__card-activity" title={item.activity}>{["frequent-questions", "external-project-rules"].includes(item.type) ? "示例 · " : ""}{item.activity}</span>
-                  <span className="new-task-home__card-title"><strong title={item.title}>建议：{item.title}</strong><span className="new-task-home__card-action" aria-hidden="true"><IconArrowRight size={ICON_SIZE.inline} /></span></span>
-                  <span className="new-task-home__card-reason">{item.reason}</span>
+                  <span className="new-task-home__card-context"><span className="new-task-home__card-source" title={[item.taskName, item.project].filter(Boolean).join(" · ")}>{item.taskName}</span></span>
+                  <span className="new-task-home__card-activity" title={item.activity}>{["frequent-questions", "external-project-rules"].includes(item.type) ? "示例 · " : ""}{showStep ? item.steps[0] : item.activity}</span>
+                  <span className="new-task-home__card-title"><strong title={item.title}>{item.title}</strong></span>
                 </>}
               </button>
               <div className="new-task-home__card-details" id={detailsId} hidden={!expanded}>
@@ -345,6 +334,8 @@ function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks
                   </div>
                   <p className="new-task-home__learning-next">当前阶段：{item.learningProgress.currentStage}。沿路径继续查看图解、课程和练习。</p>
                 </> : <>
+                  {showStep && <p className="new-task-home__card-reason">{item.activity}</p>}
+                  <p className="new-task-home__card-reason">{item.reason}</p>
                   {item.evidence?.length > 0 && <ul className="new-task-home__card-evidence" aria-label="推荐依据">{item.evidence.slice(0, 3).map((evidence) => <li key={evidence.id}><strong>{evidence.title}</strong>{evidence.summary && <span>{evidence.summary}</span>}{evidence.time && <time>{evidence.time}</time>}</li>)}</ul>}
                   {item.condition && <p className="new-task-home__card-condition">适用条件：{item.condition}</p>}
                   {item.steps?.length > 0 && <ul className="new-task-home__card-steps" aria-label="建议步骤">{item.steps.slice(0, 3).map((step, stepIndex) => <li key={`${stepIndex}-${step}`}>{step}</li>)}</ul>}
@@ -355,7 +346,6 @@ function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks
                   <button className="new-task-home__card-snooze" type="button" onClick={() => { snooze(item); setCardExpanded(null); }}>暂不处理</button>
                 </div>}
               </div>
-              <Motif className="new-task-home__card-motif" size={76} stroke={1.2} aria-hidden="true" />
             </article>
           );
         })}
@@ -416,6 +406,14 @@ function ClassicTaskHome({ onCreateTask, currentTaskName = "当前任务", tasks
         {error && <p className="new-task-home__error" role="alert">{error}</p>}
         <input ref={fileInputRef} className="new-task-home__file-input" type="file" multiple onChange={(event) => handleInputFiles(event)} aria-label="选择文件" />
       </form>
+      <button className="aw-star-door" type="button" onClick={()=>goExplore(goal)} aria-haspopup="dialog">
+       <svg width="27" height="22" viewBox="0 0 30 24" fill="none" aria-hidden="true">
+        <defs><linearGradient id="skydoor" x2=".95" y2=".15"><stop stopColor="#3177b9"/><stop offset=".56" stopColor="#756fe1"/><stop offset="1" stopColor="#bb86d9"/></linearGradient></defs>
+        <g stroke="url(#skydoor)" strokeWidth="1.2"><path d="M4 16 11 7l8 9 7-13" opacity=".68"/><circle cx="4" cy="16" r="1.6" fill="#d2e9ff"/><circle cx="19" cy="16" r="2.2" fill="#dde5ff"/></g>
+        <path fill="url(#skydoor)" d="M11 1Q11.7 6.6 17.6 7Q11.6 7.4 11 13Q10.3 7.5 4.8 7Q10.4 6.3 11 1Z"/><path fill="#e39d47" d="M26 0q.3 3.1 3.5 3.5Q26.3 4 26 7q-.5-3-3.4-3.5Q25.4 3.1 26 0"/>
+       </svg>
+       <span>进入探索</span><IconArrowRight size={15} stroke={1.6}/>
+      </button>
       {projectRulesPickerOpen && <div className="new-task-home__picker-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setProjectRulesPickerOpen(false); }}>
         <section className="new-task-home__picker" role="dialog" aria-modal="true" aria-labelledby="new-task-home-picker-title">
           <header className="new-task-home__picker-heading"><div><span className="new-task-home__picker-icon"><IconFolder size={ICON_SIZE.feature} /></span><div><h2 id="new-task-home-picker-title">选择项目规则</h2><p>选择一个文件，看看它会怎样影响学习内容</p></div></div><button type="button" onClick={() => setProjectRulesPickerOpen(false)} aria-label="关闭"><IconX size={ICON_SIZE.feature} /></button></header>
@@ -453,24 +451,17 @@ export function NewTaskHome(props) {
     url.searchParams.delete("task");
     window.history.replaceState(window.history.state, "", url);
   };
-  const handleTabKey = (event) => {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const currentIndex = homeViews.indexOf(view);
-    const nextIndex = event.key === "Home"
-      ? 0
-      : event.key === "End"
-        ? homeViews.length - 1
-        : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + homeViews.length) % homeViews.length;
-    const next = homeViews[nextIndex];
-    switchView(next);
-    event.currentTarget.querySelector(`#home-tab-${next}`)?.focus();
+  const [homeText, setHomeText] = useState("");
+  const enter = (text) => {
+    setHomeText(text);
+    switchView("combine");
+  };
+  const close = () => {
+    switchView("classic");
+    requestAnimationFrame(() => document.querySelector(".aw-star-door")?.focus({ preventScroll: true }));
   };
   return <section className="home-variants" aria-label="新建任务首页">
-    <div className="home-variants__tabs" role="tablist" aria-label="首页交互方式" onKeyDown={handleTabKey}>
-      {[{ id: "classic", label: "主动建议", Icon: IconCards }, { id: "combine", label: "关联探索", Icon: IconAffiliate }].map(({ id, label, Icon }) => <button key={id} id={`home-tab-${id}`} type="button" role="tab" aria-selected={view === id} aria-controls={`home-panel-${id}`} tabIndex={view === id ? 0 : -1} onClick={() => switchView(id)}><Icon size={ICON_SIZE.inline} />{label}</button>)}
-    </div>
-    <div className="home-variants__panel" role="tabpanel" id="home-panel-classic" aria-labelledby="home-tab-classic" hidden={view !== "classic"}><ClassicTaskHome {...props} /></div>
-    <div className="home-variants__panel" role="tabpanel" id="home-panel-combine" aria-labelledby="home-tab-combine" hidden={view !== "combine"}><CombinationTaskHome onCreateTask={props.onCreateTask} /></div>
+    <div className="home-variants__panel" id="home-panel-classic"><ClassicTaskHome {...props} goExplore={enter} /></div>
+    <CombinationTaskHome onCreateTask={props.onCreateTask} visible={view === "combine"} homeText={homeText} onClose={close} />
   </section>;
 }

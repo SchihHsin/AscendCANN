@@ -1,750 +1,675 @@
-import { ICON_SIZE } from "./icon-system.js";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { IconArrowBackUp, IconArrowForwardUp, IconSparkles, IconSend, IconX } from "@tabler/icons-react";
+import { useRef, useEffect, useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
-  buildCompositionPrompt,
-  compositionFields,
-  connectedCompositionIds,
-  initialCompositionIds,
-  orderedCompositionPath,
-} from "./home-composition";
+  IconArrowLeft,
+  IconArrowUp,
+  IconArrowBackUp,
+  IconArrowForwardUp,
+  IconChevronRight,
+  IconCheck,
+} from "@tabler/icons-react";
+import { compositionFields, initialCompositionIds, buildCompositionPrompt } from "./home-composition.js";
 import { buildCompositionLearningPlan } from "./composition-learning-path.js";
+import { drawSky, seedStream } from "./exploration-sky.js";
 import "./combination-task-home.css";
-
-const nodeMap = new Map(compositionFields.map((field) => [field.id, field]));
-const pairKey = (from, to) => [from, to].sort().join("::");
-const SOURCE_HOVER_DELAY = 280;
-const TARGET_CONFIRM_DWELL = 680;
-const REQUIRED_POINTER_MOVEMENT = 14;
-
-function satellitePosition(index, count) {
-  const positions = {
-    1: [[81, 50]],
-    2: [[82, 32], [82, 68]],
-    3: [[80, 22], [89, 50], [80, 78]],
-    4: [[80, 14], [89, 38], [89, 62], [80, 86]],
-    5: [[80, 9], [88, 29], [92, 50], [88, 71], [80, 91]],
+const fieldById = new Map(compositionFields.map((x) => [x.id, x]));
+const start = initialCompositionIds[0];
+const initialPositions = [
+  [50, 45],
+  [33, 19],
+  [50, 12],
+  [67, 19],
+  [25, 40],
+  [32, 64],
+  [49, 72],
+  [67, 64],
+  [10, 28],
+  [89, 29],
+  [85, 55],
+];
+const branchPositions = {
+  3: [
+    [32, 24],
+    [69, 25],
+    [58, 70],
+  ],
+  4: [
+    [31, 24],
+    [68, 23],
+    [70, 61],
+    [34, 66],
+  ],
+  7: [
+    [32, 20],
+    [50, 13],
+    [68, 22],
+    [24, 43],
+    [32, 65],
+    [50, 72],
+    [68, 65],
+  ],
+};
+const blank = { trail: [], chosen: [], text: "", generated: "", editedIds: null };
+function positionSet(state, viewWidth) {
+  const { trail, chosen } = state,
+    root = trail.at(-1) || start,
+    active = fieldById.get(root),
+    nodes = [];
+  const add = (id, pos, role, source) => {
+    if (!nodes.some((p) => p.id === id))
+      nodes.push({ ...fieldById.get(id), id, x: pos[0], y: pos[1], kind: role, source });
   };
-  if (positions[count]) return positions[count][index] || [82, 50];
-  const angle = -Math.PI / 2 + (Math.PI * 2 * index) / Math.max(count, 1);
-  return [50 + Math.cos(angle) * 39, 50 + Math.sin(angle) * 36];
-}
-
-function pathRailPosition(index, count) {
-  if (count <= 1) return { x: 16, y: 50 };
-  const spread = Math.min(2, 0.7 + (count - 2) * 0.22);
-  const position = -spread / 2 + index * (spread / (count - 1));
-  return { x: 16 + 18 * position ** 2, y: 50 + 38 * position };
-}
-
-function pointAtEdge(rect, dx, dy, canvasRect) {
-  const scale = Math.min(
-    Math.abs(dx) > 0.001 ? rect.width / 2 / Math.abs(dx) : Infinity,
-    Math.abs(dy) > 0.001 ? rect.height / 2 / Math.abs(dy) : Infinity,
-  );
-  return {
-    x: rect.left + rect.width / 2 + dx * scale - canvasRect.left,
-    y: rect.top + rect.height / 2 + dy * scale - canvasRect.top,
-  };
-}
-
-function connectionPath(start, end) {
-  const dx = end.x - start.x;
-  const dy = end.y - start.y;
-  const bend = Math.max(28, Math.min(150, Math.abs(dx) * 0.38 + Math.abs(dy) * 0.12));
-  const direction = Math.sign(dx) || 1;
-  return `M ${start.x} ${start.y} C ${start.x + bend * direction} ${start.y}, ${end.x - bend * direction} ${end.y}, ${end.x} ${end.y}`;
-}
-
-function fieldTone(field) {
-  return `var(--composition-${field?.tone || "blue"})`;
-}
-
-function previewPoints(node, canvas, clientX, clientY) {
-  const centerX = node.left + node.width / 2;
-  const centerY = node.top + node.height / 2;
-  const dx = clientX - centerX || 1;
-  const dy = clientY - centerY || 1;
-  return {
-    start: pointAtEdge(node, dx, dy, canvas),
-    end: { x: clientX - canvas.left, y: clientY - canvas.top },
-  };
-}
-
-function previewBetweenNodes(source, target, canvas, clientX, clientY) {
-  if (!target) return previewPoints(source, canvas, clientX, clientY);
-  const dx = target.left + target.width / 2 - source.left - source.width / 2;
-  const dy = target.top + target.height / 2 - source.top - source.height / 2;
-  return {
-    start: pointAtEdge(source, dx, dy, canvas),
-    end: pointAtEdge(target, -dx, -dy, canvas),
-  };
-}
-
-export function CombinationTaskHome({ onCreateTask }) {
-  const [connections, setConnections] = useState([]);
-  const [manuallySelected, setManuallySelected] = useState([]);
-  const [historyAvailability, setHistoryAvailability] = useState({ canUndo: false, canRedo: false });
-  const [geometry, setGeometry] = useState({ width: 0, height: 0, edges: [] });
-  const [hoverSourceId, setHoverSourceId] = useState(null);
-  const [hoverSourceCandidateId, setHoverSourceCandidateId] = useState(null);
-  const [hoverTargetId, setHoverTargetId] = useState(null);
-  const [hoverPreview, setHoverPreview] = useState(null);
-  const [pendingKeyboardNode, setPendingKeyboardNode] = useState(null);
-  const [draft, setDraft] = useState("");
-  const [error, setError] = useState("");
-  const homeRef = useRef(null);
-  const canvasRef = useRef(null);
-  const ambientRef = useRef(null);
-  const ambientFrameRef = useRef(0);
-  const ambientTargetRef = useRef(null);
-  const ambientCurrentRef = useRef(null);
-  const nodeRefs = useRef(new Map());
-  const sourceHoverTimerRef = useRef(null);
-  const targetDwellTimerRef = useRef(null);
-  const sourceTimerGenerationRef = useRef(0);
-  const targetTimerGenerationRef = useRef(0);
-  const activeSourceRef = useRef(null);
-  const sourceCandidateRef = useRef(null);
-  const targetCandidateRef = useRef(null);
-  const hoveredFieldRef = useRef(null);
-  const pointerPositionRef = useRef(null);
-  const cancelHoverRef = useRef(null);
-  const focusRearmRef = useRef(null);
-  const compositionRef = useRef({ connections: [], manuallySelected: [] });
-  const compositionHistoryRef = useRef({ past: [], future: [] });
-  const focusFieldRef = useRef(null);
-  const undoCompositionRef = useRef(null);
-  const redoCompositionRef = useRef(null);
-
-  const setFocusedField = (fieldId) => {
-    focusFieldRef.current = fieldId;
-    setHoverSourceId(fieldId);
-  };
-
-  const selectedIds = connectedCompositionIds(connections, manuallySelected);
-  const selectedSet = new Set(selectedIds);
-  const pathIds = orderedCompositionPath(connections);
-  const focusedField = nodeMap.get(hoverSourceId);
-  const expandedIds = focusedField?.related || [];
-  const visibleIds = hoverSourceId
-    ? new Set([hoverSourceId, ...pathIds, ...expandedIds, ...manuallySelected])
-    : new Set([...initialCompositionIds, ...selectedIds]);
-  const visibleFields = compositionFields.filter((field) => visibleIds.has(field.id));
-  const focusPositions = new Map();
-  if (hoverSourceId) {
-    focusPositions.set(hoverSourceId, { x: 50, y: 50 });
-    const leftRailIds = [
-      ...pathIds.filter((id) => id !== hoverSourceId),
-      ...manuallySelected.filter((id) => id !== hoverSourceId && !pathIds.includes(id)),
-    ];
-    leftRailIds.forEach((id, index) => {
-      focusPositions.set(id, pathRailPosition(index, leftRailIds.length));
-    });
-    expandedIds.forEach((id, index) => {
-      if (!focusPositions.has(id)) {
-        const [x, y] = satellitePosition(index, expandedIds.length);
-        focusPositions.set(id, { x, y });
-      }
-    });
-  }
-
-  const updateGeometry = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const canvasRect = canvas.getBoundingClientRect();
-    const centers = new Map();
-    nodeRefs.current.forEach((node, id) => {
-      const rect = node.getBoundingClientRect();
-      centers.set(id, { left: rect.left, top: rect.top, width: rect.width, height: rect.height });
-    });
-    const edges = connections.flatMap((connection) => {
-      const source = centers.get(connection.from);
-      const target = centers.get(connection.to);
-      if (!source || !target) return [];
-      const dx = target.left + target.width / 2 - source.left - source.width / 2;
-      const dy = target.top + target.height / 2 - source.top - source.height / 2;
-      const start = pointAtEdge(source, dx, dy, canvasRect);
-      const end = pointAtEdge(target, -dx, -dy, canvasRect);
-      return [{
-        ...connection,
-        start,
-        end,
-        path: connectionPath(start, end),
-        color: fieldTone(nodeMap.get(connection.from)),
-      }];
-    });
-    setGeometry({ width: canvasRect.width, height: canvasRect.height, edges });
-  };
-
-  useLayoutEffect(() => {
-    updateGeometry();
-    const canvas = canvasRef.current;
-    if (!canvas) return undefined;
-    let animationFrame = 0;
-    const animationStart = performance.now();
-    const measureTransition = (now) => {
-      updateGeometry();
-      if (now - animationStart < 620) animationFrame = window.requestAnimationFrame(measureTransition);
-    };
-    animationFrame = window.requestAnimationFrame(measureTransition);
-    const observer = new ResizeObserver(updateGeometry);
-    observer.observe(canvas);
-    nodeRefs.current.forEach((node) => observer.observe(node));
-    window.addEventListener("resize", updateGeometry);
-    return () => {
-      window.cancelAnimationFrame(animationFrame);
-      observer.disconnect();
-      window.removeEventListener("resize", updateGeometry);
-    };
-  }, [connections, hoverSourceId]);
-
-  useEffect(() => {
-    setDraft(buildCompositionPrompt(selectedIds, pathIds));
-  }, [connections, manuallySelected]);
-
-  const captureComposition = () => ({
-    ...compositionRef.current,
-    focusId: focusFieldRef.current,
-  });
-
-  const updateHistoryAvailability = () => {
-    setHistoryAvailability({
-      canUndo: compositionHistoryRef.current.past.length > 0,
-      canRedo: compositionHistoryRef.current.future.length > 0,
-    });
-  };
-
-  const applyCompositionSnapshot = (snapshot) => {
-    compositionRef.current = {
-      connections: snapshot.connections,
-      manuallySelected: snapshot.manuallySelected,
-    };
-    setConnections(snapshot.connections);
-    setManuallySelected(snapshot.manuallySelected);
-    setFocusedField(snapshot.focusId || null);
-  };
-
-  const recordCompositionChange = (nextConnections, nextManuallySelected, focusId = focusFieldRef.current) => {
-    const current = captureComposition();
-    const sameConnections = current.connections.length === nextConnections.length
-      && current.connections.every((edge, index) => edge.from === nextConnections[index]?.from && edge.to === nextConnections[index]?.to);
-    const sameManualSelection = current.manuallySelected.length === nextManuallySelected.length
-      && current.manuallySelected.every((id, index) => id === nextManuallySelected[index]);
-    if (sameConnections && sameManualSelection) return false;
-
-    const past = [...compositionHistoryRef.current.past, current].slice(-50);
-    compositionHistoryRef.current = { past, future: [] };
-    compositionRef.current = { connections: nextConnections, manuallySelected: nextManuallySelected };
-    setConnections(nextConnections);
-    setManuallySelected(nextManuallySelected);
-    setFocusedField(focusId);
-    updateHistoryAvailability();
-    return true;
-  };
-
-  const removeConnection = (from, to) => {
-    const key = pairKey(from, to);
-    const current = compositionRef.current;
-    recordCompositionChange(
-      current.connections.filter((item) => pairKey(item.from, item.to) !== key),
-      current.manuallySelected,
+  const compact = viewWidth < 1000,
+    limited = viewWidth < 680;
+  if (!trail.length) {
+    let preset = initialPositions;
+    if (compact)
+      preset = [
+        [50, 45],
+        [20, 23],
+        [50, 12],
+        [80, 23],
+        [14, 44],
+        [22, 63],
+        [50, 72],
+        [78, 63],
+        [15, 10],
+        [85, 10],
+        [86, 44],
+      ];
+    if (limited)
+      preset = [
+        [50, 42],
+        [23, 24],
+        [50, 11],
+        [77, 24],
+        [18, 42],
+        [19, 59],
+        [50, 69],
+        [81, 59],
+        [13, 10],
+        [87, 10],
+        [83, 42],
+      ];
+    initialCompositionIds.forEach((id, i) =>
+      add(id, preset[i], i === 0 ? "core" : i < 8 ? "direction" : "edge", i > 0 && i < 8 ? start : null),
     );
-  };
-
-  const clearSourceHoverTimer = () => {
-    sourceTimerGenerationRef.current += 1;
-    window.clearTimeout(sourceHoverTimerRef.current);
-    sourceHoverTimerRef.current = null;
-  };
-
-  const clearTargetDwellTimer = () => {
-    targetTimerGenerationRef.current += 1;
-    window.clearTimeout(targetDwellTimerRef.current);
-    targetDwellTimerRef.current = null;
-  };
-
-  const clearPendingHover = () => {
-    clearSourceHoverTimer();
-    clearTargetDwellTimer();
-    activeSourceRef.current = null;
-    focusRearmRef.current = null;
-    sourceCandidateRef.current = null;
-    targetCandidateRef.current = null;
-    hoveredFieldRef.current = null;
-    setHoverSourceCandidateId(null);
-    setHoverTargetId(null);
-    setHoverPreview(null);
-    setPendingKeyboardNode(null);
-  };
-
-  const cancelHoverConnection = () => {
-    clearPendingHover();
-    setFocusedField(null);
-  };
-  cancelHoverRef.current = cancelHoverConnection;
-
-  const undoComposition = () => {
-    const { past, future } = compositionHistoryRef.current;
-    if (!past.length) return;
-    const previous = past[past.length - 1];
-    const current = captureComposition();
-    compositionHistoryRef.current = {
-      past: past.slice(0, -1),
-      future: [...future, current].slice(-50),
-    };
-    clearPendingHover();
-    applyCompositionSnapshot(previous);
-    updateHistoryAvailability();
-    setError("");
-  };
-
-  const redoComposition = () => {
-    const { past, future } = compositionHistoryRef.current;
-    if (!future.length) return;
-    const next = future[future.length - 1];
-    const current = captureComposition();
-    compositionHistoryRef.current = {
-      past: [...past, current].slice(-50),
-      future: future.slice(0, -1),
-    };
-    clearPendingHover();
-    applyCompositionSnapshot(next);
-    updateHistoryAvailability();
-    setError("");
-  };
-  undoCompositionRef.current = undoComposition;
-  redoCompositionRef.current = redoComposition;
-
-  const updateHoverPreview = (clientX, clientY, targetId = null) => {
-    const sourceId = activeSourceRef.current;
-    const sourceElement = sourceId ? nodeRefs.current.get(sourceId) : null;
-    const canvas = canvasRef.current;
-    if (!sourceElement || !canvas || !nodeMap.get(sourceId)?.related.length) {
-      setHoverPreview(null);
-      return;
+  } else {
+    add(root, [50, 45], "core");
+    trail
+      // Earlier ancestors remain reachable from the breadcrumb.
+      .slice(-3, -1)
+      .reverse()
+      .forEach((id, i) => {
+        const pos =
+          active.related.length === 7
+            ? [compact ? 12 : 10, 32 - i * 15]
+            : active.role === "topic"
+              ? [compact ? 13 : 12, 45 - i * 21]
+              : i === 0
+                ? [compact ? 14 : 13, 46]
+                : [compact ? 14 : 13, 65];
+        add(id, pos, "parent", trail[trail.length - i - 1]);
+      });
+    const positions =
+      active.related.length === 7 && compact
+        ? [
+            [22, 19],
+            [50, 12],
+            [78, 19],
+            [17, 43],
+            [22, 64],
+            [50, 72],
+            [78, 64],
+          ]
+        : limited && active.related.length === 4
+          ? [
+              [27, 24],
+              [73, 23],
+              [78, 65],
+              [32, 67],
+            ]
+          : branchPositions[active.related.length];
+    active.related.forEach((id, i) =>
+      add(id, positions?.[i] || [70, 65], chosen.includes(id) ? "selected" : "direction", root),
+    );
+    if (active.role === "topic" && active.related.length < 7) {
+      const others = initialCompositionIds.filter(
+        (id) => fieldById.get(id).role === "topic" && !trail.includes(id),
+      );
+      others.forEach((id, i) =>
+        add(
+          id,
+          (compact
+            ? [
+                [13, 47],
+                [85, 47],
+                [21, 71],
+              ]
+            : [
+                [12, 45],
+                [87, 45],
+                [23, 69],
+              ])[i + Math.min(1, trail.length - 1)],
+          "edge",
+        ),
+      );
     }
-    const canvasRect = canvas.getBoundingClientRect();
-    const sourceRect = sourceElement.getBoundingClientRect();
-    const targetElement = targetId && targetId !== sourceId ? nodeRefs.current.get(targetId) : null;
-    const targetRect = targetElement?.getBoundingClientRect();
-    const points = previewBetweenNodes(sourceRect, targetRect, canvasRect, clientX, clientY);
-    setHoverPreview({
-      sourceId,
-      path: connectionPath(points.start, points.end),
-      color: fieldTone(nodeMap.get(sourceId)),
-    });
-  };
-
-  const createConnection = (from, to) => {
-    if (!from || !to || from === to) return;
-    const current = compositionRef.current;
-    if (orderedCompositionPath(current.connections).includes(to)) return;
-    const key = pairKey(from, to);
-    if (current.connections.some((item) => pairKey(item.from, item.to) === key)) return;
-    recordCompositionChange([...current.connections, { from, to }], current.manuallySelected, to);
-    setError("");
-  };
-
-  const toggleConnection = (from, to) => {
-    if (!from || !to || from === to) return;
-    const current = compositionRef.current;
-    const key = pairKey(from, to);
-    const exists = current.connections.some((item) => pairKey(item.from, item.to) === key);
-    const nextConnections = exists
-      ? current.connections.filter((item) => pairKey(item.from, item.to) !== key)
-      : [...current.connections, { from, to }];
-    recordCompositionChange(nextConnections, current.manuallySelected, null);
-    setError("");
-  };
-
-  const toggleFieldSelection = (fieldId) => {
-    const current = compositionRef.current;
-    const isSelected = connectedCompositionIds(current.connections, current.manuallySelected).includes(fieldId);
-    let nextConnections = current.connections;
-    let nextManuallySelected;
-
-    if (!isSelected) {
-      nextManuallySelected = [...current.manuallySelected, fieldId];
-    } else {
-      nextManuallySelected = current.manuallySelected.filter((id) => id !== fieldId);
-      const path = orderedCompositionPath(current.connections);
-      const fieldIndex = path.indexOf(fieldId);
-      if (fieldIndex >= 0) {
-        const retainedPrefix = path.slice(0, fieldIndex);
-        const retainedPath = new Set(retainedPrefix);
-        nextConnections = current.connections.filter(({ from, to }) => retainedPath.has(from) && retainedPath.has(to));
-        nextManuallySelected = [...new Set([...nextManuallySelected, ...retainedPrefix])];
-      }
+  }
+  return nodes;
+}
+function Sky() {
+  const cv = useRef(null);
+  useLayoutEffect(() => {
+    const node = cv.current;
+    let tid = 0,
+      w = 0,
+      h = 0;
+    function resize() {
+      if (!node || (w === node.clientWidth && h === node.clientHeight)) return;
+      w = node.clientWidth;
+      h = node.clientHeight;
+      drawSky(node);
     }
-
-    recordCompositionChange(nextConnections, nextManuallySelected, null);
-    setError("");
-  };
-
-  const startTargetDwell = (sourceId, targetId, clientX, clientY) => {
-    if (!sourceId || !targetId || sourceId === targetId || !nodeMap.get(sourceId)?.related.length) {
-      clearTargetDwellTimer();
-      targetCandidateRef.current = null;
-      setHoverTargetId(null);
-      setHoverPreview(null);
-      return;
+    function notify() {
+      clearTimeout(tid);
+      tid = setTimeout(resize, 90);
     }
-    const alreadyConnected = connections.some((item) => pairKey(item.from, item.to) === pairKey(sourceId, targetId));
-    if (alreadyConnected || orderedCompositionPath(connections).includes(targetId)) {
-      clearTargetDwellTimer();
-      targetCandidateRef.current = null;
-      setHoverTargetId(null);
-      setHoverPreview(null);
-      return;
-    }
-
-    clearTargetDwellTimer();
-    targetCandidateRef.current = targetId;
-    setHoverTargetId(targetId);
-    updateHoverPreview(clientX, clientY, targetId);
-    const generation = ++targetTimerGenerationRef.current;
-    targetDwellTimerRef.current = window.setTimeout(() => {
-      const pointer = pointerPositionRef.current;
-      const hoveredField = pointer
-        ? document.elementFromPoint(pointer.clientX, pointer.clientY)?.closest?.("[data-composition-field]")
-        : null;
-      if (
-        targetTimerGenerationRef.current !== generation
-        || activeSourceRef.current !== sourceId
-        || targetCandidateRef.current !== targetId
-        || hoveredField?.dataset.compositionField !== targetId
-      ) return;
-      clearTargetDwellTimer();
-      createConnection(sourceId, targetId);
-      const canContinue = Boolean(nodeMap.get(targetId)?.related.length);
-      activeSourceRef.current = canContinue ? targetId : null;
-      focusRearmRef.current = canContinue ? (pointer ? { ...pointer } : { clientX, clientY }) : null;
-      targetCandidateRef.current = null;
-      setHoverSourceCandidateId(null);
-      setHoverTargetId(null);
-      setHoverPreview(null);
-      setPendingKeyboardNode(null);
-    }, TARGET_CONFIRM_DWELL);
-  };
-
-  const updateAmbientPointer = (event) => {
-    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const home = homeRef.current;
-    const glow = ambientRef.current;
-    if (!home || !glow) return;
-    const rect = home.getBoundingClientRect();
-    const next = { x: event.clientX - rect.left, y: event.clientY - rect.top };
-    ambientTargetRef.current = next;
-    if (!ambientCurrentRef.current) {
-      ambientCurrentRef.current = next;
-      glow.style.transform = `translate3d(${next.x - rect.width / 2}px, ${next.y - rect.height / 2}px, 0) translate(-50%, -50%)`;
-    }
-    glow.classList.add("is-active");
-    if (ambientFrameRef.current) return;
-
-    const follow = () => {
-      const current = ambientCurrentRef.current;
-      const target = ambientTargetRef.current;
-      const bounds = homeRef.current?.getBoundingClientRect();
-      const activeGlow = ambientRef.current;
-      if (!current || !target || !bounds || !activeGlow) {
-        ambientFrameRef.current = 0;
-        return;
-      }
-      current.x += (target.x - current.x) * 0.16;
-      current.y += (target.y - current.y) * 0.16;
-      activeGlow.style.transform = `translate3d(${current.x - bounds.width / 2}px, ${current.y - bounds.height / 2}px, 0) translate(-50%, -50%)`;
-      if (Math.hypot(target.x - current.x, target.y - current.y) > 0.35) {
-        ambientFrameRef.current = window.requestAnimationFrame(follow);
-      } else {
-        current.x = target.x;
-        current.y = target.y;
-        ambientFrameRef.current = 0;
-      }
-    };
-    ambientFrameRef.current = window.requestAnimationFrame(follow);
-  };
-
-  const handleHomePointerMove = (event) => updateAmbientPointer(event);
-
-  const handleHomePointerLeave = (event) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) ambientRef.current?.classList.remove("is-active");
-  };
-
-  const handleCanvasPointerMove = (event) => {
-    pointerPositionRef.current = { clientX: event.clientX, clientY: event.clientY };
-    const sourceId = activeSourceRef.current;
-    if (!sourceId) return;
-    if (!nodeMap.get(sourceId)?.related.length) {
-      setHoverPreview(null);
-      return;
-    }
-    const target = event.target.closest?.("[data-composition-field]");
-    const targetId = target?.dataset.compositionField || null;
-    const rearmPoint = focusRearmRef.current;
-    if (rearmPoint) {
-      const movement = Math.hypot(event.clientX - rearmPoint.clientX, event.clientY - rearmPoint.clientY);
-      if (movement < REQUIRED_POINTER_MOVEMENT) return;
-      focusRearmRef.current = null;
-      if (targetId && targetId !== sourceId) {
-        startTargetDwell(sourceId, targetId, event.clientX, event.clientY);
-      }
-      return;
-    }
-    if (targetId === sourceId) {
-      setHoverPreview(null);
-      return;
-    }
-    const duplicate = targetId && connections.some((item) => pairKey(item.from, item.to) === pairKey(sourceId, targetId));
-    if (duplicate) {
-      setHoverPreview(null);
-      return;
-    }
-    updateHoverPreview(event.clientX, event.clientY, targetId);
-  };
-
-  const handleCanvasPointerDown = (event) => {
-    if (!event.target.closest?.("[data-composition-field]")) cancelHoverConnection();
-  };
-
-  const handleCanvasPointerLeave = (event) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) {
-      ambientRef.current?.classList.remove("is-active");
-      clearPendingHover();
-    }
-  };
-
-  const handleFieldPointerEnter = (event, field) => {
-    if (event.pointerType !== "mouse") return;
-    pointerPositionRef.current = { clientX: event.clientX, clientY: event.clientY };
-    hoveredFieldRef.current = field.id;
-    clearSourceHoverTimer();
-
-    const sourceId = activeSourceRef.current;
-    if (sourceId) {
-      if (sourceId === field.id) return;
-      const rearmPoint = focusRearmRef.current;
-      if (rearmPoint) {
-        const movement = Math.hypot(event.clientX - rearmPoint.clientX, event.clientY - rearmPoint.clientY);
-        if (movement < REQUIRED_POINTER_MOVEMENT) return;
-        focusRearmRef.current = null;
-      }
-      startTargetDwell(sourceId, field.id, event.clientX, event.clientY);
-      return;
-    }
-
-    sourceCandidateRef.current = field.id;
-    if (field.related.length) setHoverSourceCandidateId(field.id);
-    const generation = ++sourceTimerGenerationRef.current;
-    sourceHoverTimerRef.current = window.setTimeout(() => {
-      if (
-        sourceTimerGenerationRef.current !== generation
-        || sourceCandidateRef.current !== field.id
-        || hoveredFieldRef.current !== field.id
-        || activeSourceRef.current
-      ) return;
-      clearSourceHoverTimer();
-      sourceCandidateRef.current = null;
-      const pointer = pointerPositionRef.current;
-      const canContinue = field.related.length > 0;
-      focusRearmRef.current = canContinue && pointer ? { ...pointer } : null;
-      activeSourceRef.current = canContinue ? field.id : null;
-      setHoverSourceCandidateId(null);
-      setFocusedField(field.id);
-      setPendingKeyboardNode(null);
-      setHoverPreview(null);
-    }, SOURCE_HOVER_DELAY);
-  };
-
-  const handleFieldPointerLeave = (event, field) => {
-    if (event.pointerType !== "mouse") return;
-    if (hoveredFieldRef.current === field.id) hoveredFieldRef.current = null;
-    if (sourceCandidateRef.current === field.id) {
-      clearSourceHoverTimer();
-      sourceCandidateRef.current = null;
-      setHoverSourceCandidateId(null);
-    }
-    if (targetCandidateRef.current === field.id) {
-      clearTargetDwellTimer();
-      targetCandidateRef.current = null;
-      setHoverTargetId(null);
-    }
-  };
-
-  const handleFieldClick = (event, field) => {
-    if (event.detail === 0 && pendingKeyboardNode) {
-      clearPendingHover();
-      toggleConnection(pendingKeyboardNode, field.id);
-      setPendingKeyboardNode(null);
-      return;
-    }
-    clearPendingHover();
-    toggleFieldSelection(field.id);
-  };
-
-  const handleFieldKeyDown = (event, field) => {
-    if (event.altKey && event.key === "Enter") {
-      event.preventDefault();
-      cancelHoverConnection();
-      if (pendingKeyboardNode && pendingKeyboardNode !== field.id) {
-        toggleConnection(pendingKeyboardNode, field.id);
-        setPendingKeyboardNode(null);
-      } else {
-        setPendingKeyboardNode(field.id);
-      }
-    }
-    if (event.key === "Escape") {
-      cancelHoverConnection();
-      setPendingKeyboardNode(null);
-    }
-  };
-
-  useEffect(() => {
-    const handleWindowKeyDown = (event) => {
-      const key = event.key.toLowerCase();
-      const hasModifier = event.metaKey || event.ctrlKey;
-      if (hasModifier && (key === "z" || key === "y")) {
-        if (event.target?.closest?.("textarea, input, [contenteditable='true']")) return;
-        event.preventDefault();
-        const shouldRedo = key === "y" || (key === "z" && event.shiftKey);
-        (shouldRedo ? redoCompositionRef.current : undoCompositionRef.current)?.();
-        return;
-      }
-      if (event.key === "Escape") {
-        cancelHoverRef.current?.();
-        setPendingKeyboardNode(null);
-      }
-    };
-    window.addEventListener("keydown", handleWindowKeyDown);
+    resize();
+    const obs = new ResizeObserver(notify);
+    obs.observe(node);
     return () => {
-      window.removeEventListener("keydown", handleWindowKeyDown);
-      window.clearTimeout(sourceHoverTimerRef.current);
-      window.clearTimeout(targetDwellTimerRef.current);
-      window.cancelAnimationFrame(ambientFrameRef.current);
+      clearTimeout(tid);
+      obs.disconnect();
     };
   }, []);
-
-  const submit = (event) => {
-    event.preventDefault();
-    const goal = draft.trim();
-    if (!goal) {
-      setError("先选择一个学习主题，再连接相关的学习内容。");
+  return <canvas ref={cv} className="sky-dust" aria-hidden="true" />;
+}
+const sparkleRand = seedStream(97);
+const glimmers = Array.from({ length: 54 }, () => ({
+  left: sparkleRand() * 100 + "%",
+  top: sparkleRand() * 99 + "%",
+  width: 1 + sparkleRand() * 2 + "px",
+  animationDelay: -9 * sparkleRand() + "s",
+  animationDuration: 4 + 4 * sparkleRand() + "s",
+}));
+function Lines({ points, bright, drag }) {
+  const edges = points.filter((x) => x.source);
+  const ref = useRef(null);
+  const key = points.map((p) => p.id + "-" + p.x + "-" + p.y + "-" + p.source).join("/");
+  useLayoutEffect(() => {
+    const layer = ref.current,
+      board = layer?.parentElement;
+    if (!board || !layer) return;
+    let timer = 0;
+    const begin = performance.now();
+    function measure() {
+      const rect = board.getBoundingClientRect(),
+        coords = {};
+      board.querySelectorAll(".sky-node").forEach((n) => {
+        const loc = n.querySelector(".sky-sun").getBoundingClientRect(),
+          label = n.querySelector(".sky-name").getBoundingClientRect(),
+          hole = layer.querySelector('[data-hole="' + n.dataset.field + '"]');
+        coords[n.dataset.field] = [loc.x + loc.width / 2 - rect.x, loc.y + loc.height / 2 - rect.y];
+        if (hole) {
+          const dims = [label.x - rect.x - 8, label.y - rect.y - 5, label.width + 16, label.height + 12];
+          ["x", "y", "width", "height"].forEach((v, i) => hole.setAttribute(v, dims[i]));
+        }
+      });
+      edges.forEach((p, i) => {
+        const a = coords[p.source],
+          b = coords[p.id];
+        if (!a || !b) return;
+        const dy = b[1] - a[1],
+          dx = b[0] - a[0],
+          curve = p.kind === "parent" ? 0.12 : i % 2 ? 0.064 : -0.065;
+        const path =
+          "M" +
+          a.join(" ") +
+          " Q " +
+          ((a[0] + b[0]) / 2 - dy * curve) +
+          " " +
+          ((a[1] + b[1]) / 2 + dx * curve) +
+          " " +
+          b.join(" ");
+        layer.querySelectorAll('[data-to="' + p.id + '"] path').forEach((l) => l.setAttribute("d", path));
+      });
+    }
+    function animate() {
+      measure();
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && performance.now() - begin < 720)
+        timer = requestAnimationFrame(animate);
+    }
+    animate();
+    const obs = new ResizeObserver(measure);
+    obs.observe(board);
+    return () => {
+      cancelAnimationFrame(timer);
+      obs.disconnect();
+    };
+  }, [key]);
+  return (
+    <svg ref={ref} className="sky-lines" width="100%" height="100%" aria-hidden="true">
+      <defs>
+        <mask id="avoid-names" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+          <rect width="100%" height="100%" fill="white" />
+          {points.map((p) => (
+            <rect key={p.id} data-hole={p.id} fill="black" rx="10" />
+          ))}
+        </mask>
+      </defs>
+      <g mask="url(#avoid-names)">
+        {edges.map((p) => (
+          <g
+            key={p.id}
+            data-to={p.id}
+            className={
+              "sky-edge hue-" +
+              p.tone +
+              (p.kind === "parent" || p.kind === "selected" ? " made" : "") +
+              (bright === p.id ? " lit" : "")
+            }
+          >
+            <path className="ray" />
+            <path className="ray-trace" pathLength="100" />
+          </g>
+        ))}
+      </g>
+      {drag && <path className="sky-drag" d={"M" + drag.a.join(" ") + " L" + drag.b.join(" ")} />}
+    </svg>
+  );
+}
+export function CombinationTaskHome({ onCreateTask, visible, homeText, onClose }) {
+  const [keyboardSource, setKeyboardSource] = useState(null);
+  const [viewWidth, setViewWidth] = useState(innerWidth);
+  const [state, setState] = useState(blank),
+    [past, setPast] = useState([]),
+    [next, setNext] = useState([]);
+  const [hot, setHot] = useState(""),
+    [drag, setDrag] = useState(null),
+    [error, setError] = useState("");
+  const field = useRef(null),
+    box = useRef(null),
+    back = useRef(null),
+    area = useRef(null),
+    from = useRef(null),
+    skip = useRef(false),
+    previous = useRef(""),
+    timer = useRef(0),
+    firstOpen = useRef(true);
+  const { trail, chosen, text, generated } = state,
+    root = trail.at(-1) || start,
+    owner = fieldById.get(root),
+    points = positionSet(state, viewWidth);
+  const cancel = () => {
+    setKeyboardSource(null);
+    clearTimeout(timer.current);
+    setHot("");
+    from.current = null;
+    setDrag(null);
+  };
+  const leave = () => {
+    cancel();
+    box.current?.close();
+    onClose();
+  };
+  const init = () => {
+    const startText = homeText.trim();
+    if (firstOpen.current || startText !== previous.current) {
+      const rest =
+        previous.current && state.text.startsWith(previous.current)
+          ? state.text.slice(previous.current.length).trim()
+          : state.text.trim();
+      setState({ ...state, text: [startText, rest].filter(Boolean).join("\n") });
+      firstOpen.current = false;
+    }
+    previous.current = startText;
+  };
+  useLayoutEffect(() => {
+    if (!visible) return;
+    const el = box.current;
+    el.showModal();
+    back.current?.focus({ preventScroll: true });
+    init();
+    const resize = () => setViewWidth(innerWidth);
+    resize();
+    window.addEventListener("resize", resize);
+    return () => {
+      window.removeEventListener("resize", resize);
+      clearTimeout(timer.current);
+      if (el.open) el.close();
+    };
+  }, [visible]);
+  useEffect(() => {
+    if (!visible) return;
+    const f = (e) => {
+      if (!(e.metaKey || e.ctrlKey) || e.target.closest("textarea,input")) return;
+      if (e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        e.shiftKey ? redo() : undo();
+      }
+      if (e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        redo();
+      }
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, [visible, state, past, next]);
+  useLayoutEffect(() => {
+    if (!visible || !area.current) return;
+    const el = area.current;
+    el.style.height = "auto";
+    el.style.height = Math.min(innerHeight * 0.1, Math.max(24, el.scrollHeight)) + "px";
+  }, [state.text, visible, viewWidth]);
+  if (!visible) return null;
+  const focusButton = () =>
+    requestAnimationFrame(() => field.current?.querySelector(".sky-node.core")?.focus({ preventScroll: true }));
+  function apply(path, ids = [], keyboard = false) {
+    cancel();
+    setError("");
+    const selected = [...path, ...ids];
+    // Once the generated sentence is rewritten, the user's text owns those choices.
+    // Only suggest additions made after that edit, including on subsequent clicks.
+    let editedIds = state.editedIds;
+    if (generated && !text.includes(generated)) editedIds = text.trim() ? [...trail, ...chosen] : null;
+    if (!selected.length || !text.trim()) editedIds = null;
+    const added = editedIds ? selected.filter((id) => !editedIds.includes(id)) : [];
+    const nextPrompt = editedIds
+      ? added.length
+        ? "还想了解" + added.map((id) => fieldById.get(id).promptValue).join("、") + "。"
+        : ""
+      : buildCompositionPrompt(selected);
+    // Keep user edits in place. Replace only the part generated by the last selection.
+    const value =
+      generated && text.includes(generated)
+        ? text.replace(generated, nextPrompt).trim()
+        : [text.trim(), nextPrompt].filter(Boolean).join("\n");
+    setPast([...past, state].slice(-40));
+    setNext([]);
+    setState({ trail: path, chosen: ids, generated: nextPrompt, text: value, editedIds });
+    if (keyboard && path.at(-1) !== root) focusButton();
+  }
+  function undo() {
+    if (!past.length) return;
+    cancel();
+    setNext([state, ...next]);
+    setState(past.at(-1));
+    setPast(past.slice(0, -1));
+  }
+  function redo() {
+    if (!next.length) return;
+    cancel();
+    setPast([...past, state]);
+    setState(next[0]);
+    setNext(next.slice(1));
+  }
+  function visit(id, source = null, kbd = false) {
+    const node = fieldById.get(id);
+    if (!node) return;
+    if (node.role === "content") {
+      const ids = chosen.includes(id) ? chosen.filter((n) => n !== id) : [...chosen, id];
+      apply(trail, ids, kbd);
       return;
     }
-    const compositionPlan = buildCompositionLearningPlan({
-      fieldIds: selectedIds,
-      connectionPath: pathIds,
-      prompt: goal,
+    if (id === root && trail.length) {
+      apply(trail.slice(0, -1), [], kbd);
+      return;
+    }
+    if (trail.includes(id)) {
+      apply(trail.slice(0, trail.indexOf(id) + 1), [], kbd);
+      return;
+    }
+    if (node.role === "topic") {
+      apply([id], [], kbd);
+      return;
+    }
+    // Some directions lead into another topic. Follow the path actually taken.
+    if (trail.length && owner.related.includes(id) && (!source || source === root)) {
+      apply([...trail, id], [], kbd);
+      return;
+    }
+    const context = source && fieldById.get(source)?.role === "topic" ? source : node.topicId || root;
+    apply([context, id], [], kbd);
+  }
+  function onDown(e, p) {
+    if (e.button !== 0) return;
+    const b = e.currentTarget.querySelector(".sky-sun").getBoundingClientRect(),
+      a = field.current.getBoundingClientRect();
+    from.current = {
+      id: p.id,
+      x: e.clientX,
+      y: e.clientY,
+      a: [b.left + b.width / 2 - a.left, b.top + b.height / 2 - a.top],
+      rect: a,
+      active: false,
+    };
+    skip.current = false;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function move(e) {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && e.pointerType === "mouse") {
+      const layer = box.current?.querySelector(".sky-specks");
+      if (layer)
+        layer.style.transform =
+          "translate(" +
+          (e.clientX / innerWidth - 0.5) * -20 +
+          "px," +
+          (e.clientY / innerHeight - 0.5) * -14 +
+          "px)";
+    }
+    const f = from.current;
+    if (!f || (Math.hypot(f.x - e.clientX, f.y - e.clientY) < 7 && !f.active)) return;
+    clearTimeout(timer.current);
+    f.active = true;
+    const id = document.elementFromPoint(e.clientX, e.clientY)?.closest(".sky-node")?.dataset.field;
+    setHot(id || "");
+    setDrag({ a: f.a, b: [e.clientX - f.rect.x, e.clientY - f.rect.y] });
+  }
+  function release(e) {
+    const f = from.current;
+    if (!f) return;
+    from.current = null;
+    setDrag(null);
+    if (!f.active) return;
+    skip.current = true;
+    const id = document.elementFromPoint(e.clientX, e.clientY)?.closest(".sky-node")?.dataset.field;
+    if (id && id !== f.id) connect(f.id, id);
+    else setHot("");
+  }
+  function keyboardLink(event, id) {
+    if (!event.altKey || event.key !== "Enter") return;
+    event.preventDefault();
+    if (keyboardSource && keyboardSource !== id) {
+      connect(keyboardSource, id);
+      focusButton();
+    } else setKeyboardSource(keyboardSource === id ? null : id);
+  }
+  function connect(source, id) {
+    if (source === root && owner.related.includes(id)) visit(id, root);
+    else if (fieldById.get(id)?.role === "topic" && fieldById.get(source)?.role === "topic") apply([source, id]);
+    else if (fieldById.get(id)?.role === "goal" && fieldById.get(source)?.role === "goal") apply([source, id]);
+    else if (id === root && source !== root) visit(source, root);
+    else if (fieldById.get(id)?.role === "content" && fieldById.get(source)?.role === "content")
+      apply(trail, [...new Set([...chosen, source, id])]);
+    else visit(id, source);
+  }
+  function submit(e) {
+    e.preventDefault();
+    const goal = text.trim();
+    if (!goal) return;
+    const ids = [...trail, ...chosen],
+      plan = buildCompositionLearningPlan({ fieldIds: ids, connectionPath: ids, prompt: goal });
+    const action = onCreateTask?.({
+      goal,
+      kind: "learning",
+      attachments: [],
+      groupId: "other",
+      compositionPlan: plan,
     });
-    const created = onCreateTask?.({ goal, kind: "learning", attachments: [], groupId: "other", compositionPlan });
-    if (!created) setError("任务没有创建成功，请调整需求后重试。");
-  };
-
-  return <section
-    ref={homeRef}
-    className={`combination-home${hoverSourceId ? " has-focused-field" : ""}`}
-    aria-label="基于近期兴趣的关联探索"
-    onPointerMove={handleHomePointerMove}
-    onPointerLeave={handleHomePointerLeave}
-  >
-    <div
-      ref={ambientRef}
-      className="combination-home__cursor-glow"
-      aria-hidden="true"
-    />
-    <header className="combination-home__heading">
-      <span>CONTINUE FROM YOUR OPERATOR EXPLORATION</span>
-      <h1 className="combination-home__title">从算子开发继续探索</h1>
-    </header>
-    <div
-      className="combination-cloud"
-      ref={canvasRef}
-      onPointerMove={handleCanvasPointerMove}
-      onPointerDown={handleCanvasPointerDown}
-      onPointerLeave={handleCanvasPointerLeave}
+    if (!action) setError("请补充学习目标后重试。");
+    else box.current?.close();
+  }
+  return createPortal(
+    <dialog
+      aria-label="关联探索星图"
+      className="aw-universe"
+      ref={box}
+      onCancel={(e) => {
+        e.preventDefault();
+        if (keyboardSource) cancel();
+        else leave();
+      }}
     >
-      <svg className="combination-cloud__connections" width={geometry.width} height={geometry.height} viewBox={`0 0 ${geometry.width} ${geometry.height}`} aria-hidden="true">
-        {geometry.edges.map((edge) => <g key={pairKey(edge.from, edge.to)}>
-          <path d={edge.path} className="combination-cloud__line" style={{ stroke: edge.color }} />
-          <path d={edge.path} className="combination-cloud__line-hit" role="button" tabIndex="0" aria-label={`移除${nodeMap.get(edge.from)?.title}与${nodeMap.get(edge.to)?.title}的连线`} onClick={() => removeConnection(edge.from, edge.to)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === "Delete" || event.key === "Backspace") removeConnection(edge.from, edge.to); }} />
-          <circle cx={edge.start.x} cy={edge.start.y} r="3.2" className="combination-cloud__endpoint" style={{ fill: edge.color }} />
-          <circle cx={edge.end.x} cy={edge.end.y} r="3.2" className="combination-cloud__endpoint" style={{ fill: fieldTone(nodeMap.get(edge.to)) }} />
-        </g>)}
-        {hoverPreview && <path d={hoverPreview.path} className="combination-cloud__line-preview" style={{ stroke: hoverPreview.color }} />}
-      </svg>
-      {visibleFields.map((field) => {
-        const position = focusPositions.get(field.id) || { x: field.x, y: field.y };
-        const isFocused = hoverSourceId === field.id;
-        const isExpanded = expandedIds.includes(field.id) && !isFocused;
-        const isPath = pathIds.includes(field.id);
-        const revealHint = isFocused || hoverSourceCandidateId === field.id || hoverTargetId === field.id;
-        const showDwell = hoverSourceCandidateId === field.id || hoverTargetId === field.id;
-        const dwellDuration = hoverTargetId === field.id ? TARGET_CONFIRM_DWELL : SOURCE_HOVER_DELAY;
-        return <button
-          key={field.id}
-          ref={(node) => { if (node) nodeRefs.current.set(field.id, node); else nodeRefs.current.delete(field.id); }}
-          className={`combination-field combination-field--${field.size} combination-field--${field.tone}${field.prominence === "primary" ? " is-primary-interest" : " is-related-interest"}${selectedSet.has(field.id) ? " is-connected" : ""}${pendingKeyboardNode === field.id || isFocused ? " is-connection-source" : ""}${hoverSourceCandidateId === field.id ? " is-connection-candidate" : ""}${hoverTargetId === field.id ? " is-connection-target" : ""}${isFocused ? " is-focus-center" : ""}${isExpanded ? " is-expanded-neighbor" : ""}${isPath ? " is-composition-path" : ""}`}
-          type="button"
-          data-composition-field={field.id}
-          aria-pressed={selectedSet.has(field.id)}
-          aria-label={`${field.title}。${field.hint}。${selectedSet.has(field.id) ? (isPath ? "已选中；再次点击取消。若处于连续路径中，会同时移除它之后的路径。" : "已选中；再次点击取消此字段。") : "悬浮片刻作为连线起点，移到其他字段并停留确认；确认后从目标继续连线。点击加入。"}按 Alt 加 Enter 可用键盘连线。`}
-          title={selectedSet.has(field.id) ? (isPath ? "再次点击取消此字段及其后的路径" : "再次点击取消此字段") : "点击加入组合"}
-          style={{ "--field-x": `${position.x}%`, "--field-y": `${position.y}%`, "--field-color": `var(--composition-${field.tone})`, "--dwell-duration": `${dwellDuration}ms`, "--field-order": visibleFields.indexOf(field) }}
-          onPointerEnter={(event) => handleFieldPointerEnter(event, field)}
-          onPointerLeave={(event) => handleFieldPointerLeave(event, field)}
-          onClick={(event) => handleFieldClick(event, field)}
-          onKeyDown={(event) => handleFieldKeyDown(event, field)}
-          onContextMenu={(event) => event.preventDefault()}
-        >
-          <span className="combination-field__dot" aria-hidden="true" />
-          {showDwell && <svg className="combination-field__dwell" viewBox="0 0 22 22" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" pathLength="100" />
-          </svg>}
-          {selectedSet.has(field.id) && <span className="combination-field__remove" aria-hidden="true"><IconX size={12} stroke={1.8} /></span>}
-          <span className="combination-field__english">{field.english}</span>
-          <span className="combination-field__title">{field.title}</span>
-          {revealHint && <span className="combination-field__hint">{field.hint}</span>}
-        </button>;
-      })}
-    </div>
-
-    <form className="combination-composer" onSubmit={submit}>
-      <IconSparkles className="combination-composer__sparkle" size={ICON_SIZE.navigation} aria-hidden="true" />
-      <textarea
-        aria-label="根据连接字段生成的学习 Prompt"
-        value={draft}
-        onChange={(event) => { setDraft(event.target.value); setError(""); }}
-        onKeyDown={(event) => { if ((event.metaKey || event.ctrlKey) && event.key === "Enter") submit(event); }}
-        placeholder="连接你想深入的主题与学习内容…"
-        rows={2}
-      />
-      <div className="combination-composer__history" role="group" aria-label="组合操作历史">
-        <button
-          className="combination-composer__history-button"
-          type="button"
-          onClick={undoComposition}
-          disabled={!historyAvailability.canUndo}
-          aria-label="撤销上一步选择或连线"
-          title="撤销上一步（⌘Z / Ctrl+Z）"
-        >
-          <IconArrowBackUp size={16} stroke={1.8} aria-hidden="true" />
-          <span>撤销</span>
-        </button>
-        <button
-          className="combination-composer__history-button"
-          type="button"
-          onClick={redoComposition}
-          disabled={!historyAvailability.canRedo}
-          aria-label="重做上一步选择或连线"
-          title="重做上一步（⌘⇧Z / Ctrl+Y）"
-        >
-          <IconArrowForwardUp size={16} stroke={1.8} aria-hidden="true" />
-          <span>重做</span>
-        </button>
+      <Sky />
+      <div className="sky-specks" aria-hidden="true">
+        {glimmers.map((item, i) => (
+          <i key={i} style={item} />
+        ))}
       </div>
-      <button className="combination-composer__send" type="submit" aria-label="发送并开始" disabled={!draft.trim()}><IconSend size={ICON_SIZE.navigation} aria-hidden="true" /></button>
-    </form>
-    {error && <p className="combination-home__error" role="alert">{error}</p>}
-  </section>;
+      <header className="sky-nav">
+        <button type="button" className="sky-back" ref={back} onClick={leave}>
+          <IconArrowLeft size={18} />
+          返回新建任务
+        </button>
+        {trail.length > 0 && (
+          <nav aria-label="探索路径">
+            <button onClick={() => apply([])}>全部主题</button>
+            {trail.map((id, i) => (
+              <span key={id}>
+                <IconChevronRight size={13} />
+                <button
+                  onClick={() => {
+                    if (i !== trail.length - 1 || chosen.length) apply(trail.slice(0, i + 1));
+                  }}
+                  aria-current={i === trail.length - 1 ? "step" : undefined}
+                >
+                  {fieldById.get(id).title}
+                </button>
+              </span>
+            ))}
+          </nav>
+        )}
+      </header>
+      <section
+        ref={field}
+        className={"star-field " + (!trail.length ? "initial" : "focusing")}
+        aria-label="选择想探索的方向"
+        onPointerMove={move}
+        onPointerUp={release}
+        onPointerCancel={cancel}
+      >
+        <Lines points={points} bright={hot} drag={drag} />
+        {points.map((p, i) => {
+          const active = p.kind === "parent" || p.kind === "selected" || (p.kind === "core" && trail.length > 0);
+          return (
+            <button
+              key={p.id}
+              type="button"
+              data-field={p.id}
+              className={
+                "sky-node hue-" + p.tone + " " + p.kind + (hot === p.id || keyboardSource === p.id ? " hot" : "")
+              }
+              style={{ left: p.x + "%", top: p.y + "%", "--s": (i % 5) * 0.23 + "s" }}
+              onPointerEnter={(e) => {
+                if (!from.current && e.pointerType === "mouse") {
+                  clearTimeout(timer.current);
+                  timer.current = setTimeout(() => setHot(p.id), 125);
+                }
+              }}
+              onPointerLeave={() => {
+                if (!from.current) {
+                  clearTimeout(timer.current);
+                  setHot("");
+                }
+              }}
+              onPointerDown={(e) => onDown(e, p)}
+              onKeyDown={(e) => keyboardLink(e, p.id)}
+              aria-keyshortcuts="Alt+Enter"
+              onClick={(e) => {
+                if (skip.current && e.detail !== 0) {
+                  skip.current = false;
+                  return;
+                }
+                visit(p.id, null, e.detail === 0);
+              }}
+              onFocus={(e) => {
+                if (e.currentTarget.matches(":focus-visible")) setHot(p.id);
+              }}
+              onBlur={() => setHot("")}
+              aria-pressed={active}
+              aria-label={p.title + (p.kind === "core" && trail.length ? "，返回上一级" : "，" + p.hint)}
+            >
+              <span className="sky-sun" aria-hidden="true">
+                <i className="sky-light" />
+                <i className="sky-needle" />
+                <i className="sky-cross" />
+                <i className="sky-halo" />
+                {p.kind === "selected" && <IconCheck size={13} stroke={2.4} />}
+              </span>
+              <span className="sky-name">
+                <span className="sky-en">{p.english}</span>
+                <span className="sky-zh">{p.title}</span>
+              </span>
+            </button>
+          );
+        })}
+      </section>
+      <footer className="sky-footer">
+        <div aria-live="polite" className={"sky-hint" + (error || keyboardSource ? " is-important" : "")}>
+          {error ||
+            (keyboardSource &&
+              "从「" + fieldById.get(keyboardSource).title + "」连线，再按 Alt + Enter 选择终点") ||
+            (hot && fieldById.get(hot)?.hint) ||
+            (!trail.length
+              ? "点击星点，或在两颗星之间拖动连线"
+              : owner.role === "goal"
+                ? "点选感兴趣的内容，可多选"
+                : "选择一个方向继续探索")}
+        </div>
+        <form onSubmit={submit} className="sky-composer">
+          <svg className="trace-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 2C13 10 14 11 22 12C14 13 13 14 12 22C11 14 10 13 2 12C10 11 11 10 12 2Z"
+              fill="currentColor"
+            />
+            <path d="M19 1Q19.3 4.6 23 5Q19.3 5.4 19 9Q18.7 5.4 15 5Q18.7 4.6 19 1Z" fill="currentColor" />
+          </svg>
+          <textarea
+            aria-label="学习目标"
+            ref={area}
+            placeholder="连接你感兴趣的主题，生成学习目标…"
+            rows="1"
+            value={text}
+            onKeyDown={(e) => {
+              if ((e.metaKey || e.ctrlKey) && e.key === "Enter") submit(e);
+            }}
+            onChange={(e) => {
+              setError("");
+              setNext([]);
+              setState({ ...state, text: e.target.value });
+            }}
+          />
+          <div className="sky-actions">
+            <button title="撤销" aria-label="撤销" disabled={!past.length} type="button" onClick={undo}>
+              <IconArrowBackUp size={18} />
+            </button>
+            <button title="重做" aria-label="重做" disabled={!next.length} type="button" onClick={redo}>
+              <IconArrowForwardUp size={18} />
+            </button>
+            <button
+              className="sky-send"
+              title="发送并开始"
+              aria-label="发送并开始"
+              disabled={!text.trim()}
+              type="submit"
+            >
+              <IconArrowUp size={20} />
+            </button>
+          </div>
+        </form>
+      </footer>
+    </dialog>,
+    document.body,
+  );
 }

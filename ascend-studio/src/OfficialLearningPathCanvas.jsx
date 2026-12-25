@@ -211,14 +211,14 @@ export function OfficialLearningPathCanvas({ journey, view, canvasContent, visib
   const fitContext = () => {
     const p=position("diagram");
     if (horizontal) {
-      const narrow=size.width<960;
-      const materialCards=normalCards.filter(card=>["diagram","lesson","explanation"].includes(card.kind)&&!hidden(card.kind));
-      if(!narrow&&materialCards.length){
-        const left=Math.min(treePoint.x,selectedStepRect.x),top=Math.min(treePoint.y+step.rect.y-8,...materialCards.map(card=>card.point.y-8));
-        const right=Math.max(treePoint.x+tree.width,...materialCards.map(card=>card.point.x+card.width));
-        const bottom=Math.max(selectedStepRect.y+selectedStepRect.height,...materialCards.map(card=>card.point.y+card.height));
-        fitBounds({x:left-8,y:top,width:right-left+20,height:bottom-top+16},24,.34);
-      }else if(narrow){
+      // Frame the current stage and its diagram at reading size. Fit all remains on the toolbar.
+      if (size.width >= 960 && !hidden("diagram")) {
+        const left = Math.min(treePoint.x + stage.rect.x, selectedStepRect.x, p.x);
+        const top = Math.min(treePoint.y + stage.rect.y, selectedStepRect.y, p.y);
+        const right = Math.max(selectedStepRect.x + selectedStepRect.width, p.x + diagramWidth);
+        const bottom = Math.max(selectedStepRect.y + selectedStepRect.height, p.y + cardHeight("diagram"));
+        fitBounds({ x: left, y: top - 12, width: right - left, height: bottom - top + 24 }, 18, .4);
+      } else if (size.width < 960) {
         const left=Math.min(selectedStepRect.x,p.x-14),top=Math.min(selectedStepRect.y,p.y-8);
         const right=Math.max(selectedStepRect.x+selectedStepRect.width,p.x+diagramWidth);
         const bottom=Math.max(selectedStepRect.y+selectedStepRect.height,p.y+cardHeight("diagram"));

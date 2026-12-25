@@ -19,6 +19,7 @@ export default function ProactiveCue({
   description,
   evidence,
   variant = "default",
+  diagram,
   resolved = false,
   primaryLabel,
   onPrimary,
@@ -67,6 +68,7 @@ export default function ProactiveCue({
   return (
     <section
       ref={root}
+      data-diagram={diagram}
       className={`proactive-cue${variant === "knowledge" ? " is-knowledge" : ""}${isCollapsed ? " is-collapsed" : ""}${resolved ? " is-settled" : ""}${entering ? " is-entering" : ""}`}
       onAnimationEnd={event => {
         if (event.target !== event.currentTarget) return;

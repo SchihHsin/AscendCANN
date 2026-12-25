@@ -404,7 +404,7 @@ export function TaskCanvas({ visible = true, embedded = false, isAddCustom = fal
           const distance = Math.max(8, Math.abs(horizontal ? endX - startX : endY - startY) * 0.4);
           const path = horizontal ? `M ${startX} ${startY} C ${startX + direction * distance} ${startY}, ${endX - direction * distance} ${endY}, ${endX} ${endY}` : `M ${startX} ${startY} C ${startX} ${startY + direction * distance}, ${endX} ${endY - direction * distance}, ${endX} ${endY}`;
           const relationType = connection.relationType || "related-to";
-          return <g key={connection.id || index} className={`tc-connection is-${relationType.replace(/[^a-z0-9-]/g, "-")}`} data-relation-type={relationType} aria-label={connection.label || relationType}><path d={path} markerEnd="url(#task-canvas-arrow)" />{connection.label && <text x={(startX + endX) / 2} y={(startY + endY) / 2 - 8}>{connection.label}</text>}</g>;
+          return <g key={`${connection.from}:${connection.to}:${connection.id || index}`} className={`tc-connection is-${relationType.replace(/[^a-z0-9-]/g, "-")}`} data-relation-type={relationType} aria-label={connection.label || relationType}><path d={path} markerEnd="url(#task-canvas-arrow)" />{connection.label && <text x={(startX + endX) / 2} y={(startY + endY) / 2 - 8}>{connection.label}</text>}</g>;
         })}</svg>}
         <CanvasLegacyDrawings className="tc-drawings" drawings={worldDrawings} editable={positionEditing} selectedId={drawing.selectedLegacyDrawingId} onSelect={drawing.selectLegacyDrawing} onDelete={drawing.deleteLegacyDrawing} />
 
