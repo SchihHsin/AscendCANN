@@ -11783,3 +11783,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户指定，developer-learning.html#2 右侧换成与参考图一致的 Codex 工作台原图，复用 cann-dashboard/ploy-interaction-lab/learning-canvas-story/images/codex-workspace-user.png，同步标题、替代文字和页脚。左侧、两条示例提问、其他页、设计演示与机制边界不变。
 - 已比对原图与 Pages 文件，执行 node --check、四种视口 Chrome 检查及 git diff --cached --check。仅提交本页调整和本条记录，推送 main 并按版本核验线上 #2。
+
+### 2026-12-26（学习体验汇报 · 第 8 页图解讨论）
+
+- 用户反馈图解过简，以 developer-learning.html#8 为例。现版两排均为学生、AI、学生，未直观表现谁编写代码。对照 A04 访谈 02:21:22 与 02:26:59、02:29:11，制作本地讨论页 ~/.codex/visualizations/2026/12/25/01a2ad8c-b1c5-72a2-9876-d95cb99e6d7f/learning-08.html。A 对齐编写代码的分工轨迹，B 并排展示任务现场（情境示例），保留原版切换。检查五种视口，方案待选。
+- 正式页、设计演示、页序与机制边界不变。只检查并提交推送交接记录，未将讨论稿写入正式材料。
