@@ -7989,27 +7989,45 @@ function canPage(target,dx,dy){
   return !box||!((Math.abs(dx)>Math.abs(dy)&&box.scrollWidth>box.clientWidth)||
     (dy<0&&box.scrollTop>1)||(dy>0&&box.scrollTop+box.clientHeight<box.scrollHeight-1));
 }
-let wheelUntil=0,wheelLast=0,nativeWheel=0;
+// 触控板把一次轻滑拆成许多小位移。累计到阈值只走一个讲解停顿，
+// 滑动结束或再次明显发力时解除限制，不用固定的翻页冷却时间。
+const wheel={last:-Infinity,delta:0,spent:false,native:false,tail:false,turned:0};
 addEventListener('wheel',e=>{
-  const now=performance.now();
-  if(e.ctrlKey||e.defaultPrevented)return;
-  // 从相邻普通页滚入时，让同一手势的惯性结束，避免跳过整图。
-  if(!CTRL&&now>=wheelUntil&&(!guidedPages.has(idx)||(nativeWheel&&now-nativeWheel<120))){
-    nativeWheel=now;
+  if(e.ctrlKey||e.defaultPrevented||document.body.classList.contains('overview')||
+     document.querySelector('dialog[open]'))return;
+  const target=e.target instanceof Element?e.target:document.elementFromPoint(e.clientX,e.clientY);
+  if(!target||target.closest('.seq-panel'))return;
+  const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
+  const dy=e.deltaY*unit,speed=Math.abs(dy);
+  if(!speed||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const now=e.timeStamp,gap=now-wheel.last;
+  const reverse=dy*wheel.delta<0;
+  // 惯性减弱后紧接着的下一次轻扫，事件之间可能没有明显空档。
+  const again=wheel.tail&&now-wheel.turned>170&&speed>=9;
+  if(gap>=140||again||(reverse&&speed>=3)){
+    wheel.spent=wheel.native=wheel.tail=false;
+    wheel.delta=0;
+  }
+  wheel.last=now;
+  if((wheel.spent||wheel.native)&&speed<=3)wheel.tail=true;
+  const guided=CTRL||guidedPages.has(idx);
+  if(!guided&&!wheel.spent){
+    // 保留普通页原生滚动。同一手势进入整图时，不直接越过整图。
+    if(!wheel.native)wheel.turned=now;
+    wheel.delta=dy;
+    wheel.native=true;
     return;
   }
-  nativeWheel=0;
-  if(!canPage(e.target,e.deltaX,e.deltaY))return;
+  // 小屏先滚图，滚到边缘再接管。固定的节点说明本身不可滚动。
+  if(!wheel.spent&&!canPage(target.closest('.seq-callout')?.parentElement||target,e.deltaX,e.deltaY))return;
   e.preventDefault();
-  const moving=now-wheelLast<110;
-  wheelLast=now;
-  if(now<wheelUntil||moving&&wheelUntil&&now-wheelUntil<450){
-    if(moving)wheelUntil=Math.max(wheelUntil,now+115);
-    return;
-  }
-  if(Math.abs(e.deltaY)<(e.deltaMode?1:5)||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  wheelUntil=now+420;
-  advance(Math.sign(e.deltaY));
+  if(wheel.spent||wheel.native)return;
+  if(reverse)wheel.delta=0;
+  wheel.delta+=dy;
+  if(Math.abs(wheel.delta)<14)return;
+  wheel.spent=true;
+  wheel.turned=now;
+  advance(Math.sign(wheel.delta));
 },{passive:false});
 let swipe=null;
 addEventListener('touchstart',e=>{
