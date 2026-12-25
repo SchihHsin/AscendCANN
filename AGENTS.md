@@ -11742,3 +11742,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户指定附件中的 IDE / 社区与 AI 工作台对照图、觉之设计智能 UI 文章、线上 cann-usability-v2-lite.html 数字页码 #21（p06，竞赛选手干中学）与 #22（p20，何时看课和跳过），以 ascstudio-pc/ 为设计。用 curl 和 shasum 核对线上报告、设计入口和 app.js 与本地一致。访谈限于样本，文章仅作设计启发。
 - 建议用 Add 算子输入变化的疑问带出图解、副本试改、按需共创路径和手机回访，备选从官方学习资源定位切入。尾块是待核查线索，跨端短读和路径共创有各自的演示样例。方案待选，已有 ai-era-learning-experience.html 及所有正式页面、页序和机制边界不动。仅按协作约定以 git diff --cached --check 核对并单独提交推送本条记录。
+
+### 2026-12-25（学习新材料 · 确认 A，讨论理解鸿沟）
+
+- 用户确认 A「开发者学习范式正在变化，我们提出了新的学习体验」。用 curl 和 shasum 核对线上 reports/ai-development-paradigms.html 与本地一致。建议 #29 的理解鸿沟概念图接在看课与跳课时机后，保留非实测标识，#30 的设计方向收窄到帮助人看懂依据、亲手尝试与换条件复现，可引用同报告 #22 的 A01 学习标准。是否采纳待定。
+- 仅讨论，所有正式页面、页序和机制边界不动。按约定以 git diff --cached --check 检查并单独提交推送本条记录。
