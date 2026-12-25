@@ -11674,3 +11674,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-25（开发者体验研究 · 用户画像关键词加粗）
 
 - reports/ai-development-paradigms.html 第 2–5 页四张用户画像的「遇到的困难」「体验诉求」共 12 组对照，每个单元格加粗一处关键短语。仅改变字重，保留原文、字号、颜色和排版。核对七种窗口尺寸下的显示，同步本地报告和方案 B 资料包。
+
+### 2026-12-25（开发者体验研究 · 去掉封面英文小标题前的横线）
+
+- 仅移除 reports/ai-development-paradigms.html 封面 Developer Experience Research 前的渐变横线，英文小标题与主标题左对齐。保留 Ascend、DEV LAB 和其余内容，同步本地报告和方案 B 资料包。
