@@ -6648,7 +6648,7 @@ const sequenceViews=new WeakMap();
   const exp=(when,reported,level,title,detail,...refs)=>({...mood(level,title,detail,...refs),when,reported});
   const studyViews={
     delegate:{
-      mode:'委托执行型',page:'P08',who:'A06',source:'A06 · 企业算子开发工程师',roles:{user:'算子开发者',agent:'AI 助手',official:'官方 API 文档',work:'项目工作区',check:'精度脚本',env:'性能分析工具'},
+      mode:'委托执行型',page:'P08',who:'A06',source:'A06 · 企业算子开发工程师',roles:{user:'算子开发者',agent:'Agent',official:'官方 API 文档',work:'项目工作区',check:'精度脚本',env:'性能分析工具'},
       title:'委托执行型｜算子精度达标，为什么开发者还要接手？',
       story:'工程师把接口、精度和性能要求写进详设。AI 实现并调用工具验证。精度达标但性能不足时，工程师会接回审查。',
       boundary:'同一位工程师的常用做法。图中选取精度通过、性能未达标的一条路径，未推断最终性能。',
@@ -6678,7 +6678,7 @@ const sequenceViews=new WeakMap();
       related:{report:['compare','perf'],revise:['audit'],record:['brief']}
     },
     create:{
-      mode:'协同共创型',page:'P18',who:'A01',source:'A01 · 高校学生',roles:{user:'高校学生',agent:'AI 助手',repo:'开源仓库',memory:'个人记忆',work:'项目工作区'},
+      mode:'协同共创型',page:'P18',who:'A01',source:'A01 · 高校学生',roles:{user:'高校学生',agent:'Agent',repo:'开源仓库',memory:'个人记忆',work:'项目工作区'},
       title:'协同共创型｜复刻开源项目，学生和 AI 先改架构图，再逐个模块审查',
       story:'学生用自己看过的仓库纠正 AI 的估算。双方在架构图上对齐想法，再逐个模块交接。',
       boundary:'行数是受访者的回忆。个人记忆中的画图约定早于本次任务。计划与骨架的先后顺序没有确证。',
@@ -6712,7 +6712,7 @@ const sequenceViews=new WeakMap();
       related:{size:['prior'],inspect:['module']}
     },
     learn:{
-      mode:'引导学习型',page:'P23',who:'A04',source:'A04 · 高校科研学生',roles:{user:'科研学生',agent:'AI 助手',official:'框架文档',repo:'开源仓库',work:'练习项目',env:'功能测试'},
+      mode:'引导学习型',page:'P23',who:'A04',source:'A04 · 高校科研学生',roles:{user:'科研学生',agent:'Agent',official:'框架文档',repo:'开源仓库',work:'练习项目',env:'功能测试'},
       title:'引导学习型｜AI 拆练习、讲源码，学生把写代码留给自己',
       story:'学生想弄清推理框架怎么实现。AI 帮他列练习、解读源码和补测试。亲手实现时，他才发现哪些地方还不会写。',
       boundary:'按受访者讲的学习方法重建。阅读和练习可以反复，功能测试用于核对实现，不能单凭测试推定已经掌握。',
