@@ -11861,3 +11861,5 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户认为开发 Tab 中的建议用处不大，取消「学习 / 开发」两枚 Tab。新建任务标题下直接展示学习建议和目标输入框，提交生成学习路径。保留补充项目规则、输入框下方的「进入探索」、星图以及侧栏的已有开发任务。未删除开发任务的数据和推荐逻辑。
 - 修改 `ascend-studio/src/NewTaskHome.jsx`、`new-task-home.css`、`workspace-materials.css`，同步 `ascstudio/` 和 `ascstudio-pc/studio/`，移除 `ascstudio-pc/app.js` 中对旧模式控件的依赖。已检查 1440、1280、390、375 宽度的布局、创建学习任务、开发任务、星图草稿和项目规则。4 项 Sites 测试通过。首页推荐的 17 项测试中有 4 项失败，在改动前的 10b2012e 上复现相同结果，涉及排序、示例和候选补位，未更改原推荐规则。
+
+- 统一 runtime 发布后，线上顺序核验 17 个原型均就绪。随并行提交 fcd8ba84 取消首页学习 / 开发切换，同步 developer-learning.html #17 的入口说明与预览，保留原型原件。用新版原型检查首页卡片、无模式按钮及前往 #18。
