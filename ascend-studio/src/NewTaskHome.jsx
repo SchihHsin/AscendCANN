@@ -22,11 +22,6 @@ import { useHomeRecommendationState } from "./useHomeRecommendationState";
 import "./new-task-home.css";
 import "./home-variants.css";
 
-const modes = [
-  { id: "learning", label: "学习", placeholder: "描述你的学习目标、遇到的问题或想掌握的主题…", action: "生成学习路径" },
-  { id: "development", label: "开发", placeholder: "描述你要实现的功能、遇到的问题或希望修改的代码…", action: "开始开发任务" },
-];
-
 const codeFilePattern = /\.(c|cc|cpp|cxx|h|hpp|py|js|jsx|ts|tsx|txt|log|csv|json|md|yaml|yml)$/i;
 const createId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const HOME_CODE_HIGHLIGHT_PATTERN = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|auto|int|uint32_t|float|double|bool|void|Shape|PixelFormat)\b|\b(?:nullptr|true|false|RGB|NCHW|HWC)\b|\b\d+(?:\.\d+)?(?:[fFuUlL]*)\b|[A-Za-z_]\w*(?:(?:\.[A-Za-z_]\w*)|(?:::?[A-Za-z_]\w*))*?(?=\s*(?:\(|<<<))/g;
@@ -73,7 +68,6 @@ function highlightHomeCode(line) {
 }
 
 function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任务", tasks = [], onRecommendationAction, onRecommendationChat, onOpenCapabilities }) {
-  const [mode, setMode] = useState("learning");
   const [goal, setGoal] = useState("");
   const [error, setError] = useState("");
   const [attachments, setAttachments] = useState([]);
@@ -88,10 +82,9 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
   const touchPreviewRef = useRef(null);
   const cardHoverTimer = useRef(null);
   useEffect(() => () => clearTimeout(cardHoverTimer.current), []);
-  const activeMode = modes.find((item) => item.id === mode) || modes[0];
-  const candidates = buildHomeSuggestions({ tasks, currentTaskName, mode }).map((item, index) => ({
+  const candidates = buildHomeSuggestions({ tasks, currentTaskName, mode: "learning" }).map((item, index) => ({
     ...item,
-    id: item.id || `${mode}:${item.taskName || "task"}:${item.type || item.title || index}`,
+    id: item.id || `learning:${item.taskName || "task"}:${item.type || item.title || index}`,
     revision: item.revision ?? item.updatedAt ?? item.evidenceRevision ?? "1",
     evidence: item.evidence || [],
     action: item.action || {},
@@ -130,13 +123,13 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
     event.preventDefault();
     const cleanGoal = goal.trim() || (projectRulesIntent ? "请结合近期昇腾开发问题和上传的项目文件，整理学习路径。" : "");
     if (!cleanGoal) {
-      setError("先写下你想学习或开发的目标。");
+      setError("先写下你的学习目标。");
       goalRef.current?.focus();
       return;
     }
     const compositionPlan = projectRulesIntent ? buildProjectRulesPlan(attachments.filter(file => file.type === "file"), cleanGoal, projectRulesQuestion?.title || "") : null;
     if (projectRulesIntent && !compositionPlan) { setError("没有读取到文件中的文字，请选择可读取的文本或 Markdown 文件。"); return; }
-    const created = onCreateTask?.({ goal: cleanGoal, kind: mode, attachments, compositionPlan });
+    const created = onCreateTask?.({ goal: cleanGoal, kind: "learning", attachments, compositionPlan });
     if (!created) setError("任务没有创建成功，请调整目标后重试。");
   };
 
@@ -151,7 +144,6 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
   };
 
   const startLearningFromQuestionTrail = (item) => {
-    setMode("learning");
     setProjectRulesIntent(false);
     setGoal(item.prompt || `请围绕“${item.title}”整理学习路径。`);
     setError("");
@@ -169,7 +161,6 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
     const question = projectRulesQuestion;
     const learningGoal = question?.prompt || `请围绕“${question?.title || "昇腾开发"}”整理学习路径。`;
     const attachment = { id: `sample-rule-${sample.name}`, name: sample.name, type: "file", size: sample.size, content: sample.content, sampleRules: sample.rules, sampleFolder: sample.folder };
-    setMode("learning");
     setProjectRulesIntent(true);
     setProjectRulesDetailsOpen(false);
     setGoal(learningGoal);
@@ -193,24 +184,10 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
       <HomeComputeBackdrop />
       <div className="new-task-home__hero">
         <h1>开始一个新任务</h1>
-        <div className="new-task-home__mode" role="group" aria-label="任务类型">
-          {modes.map((item) => (
-            <button
-              key={item.id}
-              className={"new-task-home__mode-button" + (item.id === mode ? " is-active" : "")}
-              type="button"
-              aria-pressed={item.id === mode}
-              onClick={() => { setMode(item.id); setError(""); setCardExpanded(null); setProjectRulesIntent(false); }}
-            >
-              {item.id === "learning" ? <IconBook size={ICON_SIZE.feature} aria-hidden="true" /> : <IconCode size={ICON_SIZE.feature} aria-hidden="true" />}
-              {item.label}
-            </button>
-          ))}
-        </div>
       </div>
 
       <div className={`new-task-home__suggestions${suggestions.length === 0 ? " is-empty" : ` is-count-${suggestions.length}`}`} aria-label="任务起点">
-        {suggestions.length === 0 && <p className="new-task-home__empty" role="status">目前没有需要优先处理的建议。你可以直接描述新的学习或开发目标。</p>}
+        {suggestions.length === 0 && <p className="new-task-home__empty" role="status">目前没有需要优先处理的建议。你可以直接描述新的学习目标。</p>}
         {suggestions.map((item, index) => {
           const errorLearning = item.type.startsWith("error-learning-");
           const questionTrail = item.type === "question-trail";
@@ -220,7 +197,6 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
             : item.type.endsWith("-new-task") ? "draft" : item.type.endsWith("-context") ? "flow"
             : item.type.endsWith("-preflight") ? "checks" : ["code", "draft", "flow", "checks"][index] || "draft";
           const cardTone = { code:"lavender", questions:"sand", path:"blue", draft:"sand", flow:"blue", checks:"mint" }[artwork];
-          const showStep = item.type.startsWith("demo-development-") && item.steps.length > 0;
           const expanded = expandedCardId === item.id;
           const detailsId = `home-suggestion-details-${String(item.id).replace(/[^a-zA-Z0-9_-]/g, "-")}`;
           return (
@@ -292,7 +268,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
                   </span>
                 </> : <>
                   <span className="new-task-home__card-context"><span className="new-task-home__card-source" title={[item.taskName, item.project].filter(Boolean).join(" · ")}>{item.taskName}</span></span>
-                  <span className="new-task-home__card-activity" title={item.activity}>{["frequent-questions", "external-project-rules"].includes(item.type) ? "示例 · " : ""}{showStep ? item.steps[0] : item.activity}</span>
+                  <span className="new-task-home__card-activity" title={item.activity}>{["frequent-questions", "external-project-rules"].includes(item.type) ? "示例 · " : ""}{item.activity}</span>
                   <span className="new-task-home__card-title"><strong title={item.title}>{item.title}</strong></span>
                 </>}
               </button>
@@ -334,7 +310,6 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
                   </div>
                   <p className="new-task-home__learning-next">当前阶段：{item.learningProgress.currentStage}。沿路径继续查看图解、课程和练习。</p>
                 </> : <>
-                  {showStep && <p className="new-task-home__card-reason">{item.activity}</p>}
                   <p className="new-task-home__card-reason">{item.reason}</p>
                   {item.evidence?.length > 0 && <ul className="new-task-home__card-evidence" aria-label="推荐依据">{item.evidence.slice(0, 3).map((evidence) => <li key={evidence.id}><strong>{evidence.title}</strong>{evidence.summary && <span>{evidence.summary}</span>}{evidence.time && <time>{evidence.time}</time>}</li>)}</ul>}
                   {item.condition && <p className="new-task-home__card-condition">适用条件：{item.condition}</p>}
@@ -373,7 +348,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
           </header>
           {projectRulesDetailsOpen && <ul>{file.sampleRules.map((rule) => <li key={rule}>{rule}</li>)}</ul>}
         </section>)}
-        {!projectRulesIntent && attachments.some(file => /^(agents|claude)\.md$/i.test(file.name)) && <button className="new-task-home__rules-suggestion" type="button" onClick={() => { setMode("learning"); setProjectRulesIntent(true); if (!goal.trim()) setGoal("请根据上传的项目规则，整理需要学习的内容。"); }}>根据项目规则生成学习路径 <IconArrowRight size={ICON_SIZE.inline} /></button>}
+        {!projectRulesIntent && attachments.some(file => /^(agents|claude)\.md$/i.test(file.name)) && <button className="new-task-home__rules-suggestion" type="button" onClick={() => { setProjectRulesIntent(true); if (!goal.trim()) setGoal("请根据上传的项目规则，整理需要学习的内容。"); }}>根据项目规则生成学习路径 <IconArrowRight size={ICON_SIZE.inline} /></button>}
         {quickMenuOpen && (
           <div className="new-task-home__quick-menu" role="group" aria-label="添加上下文">
             <button type="button" onClick={() => { setQuickMenuOpen(false); fileInputRef.current?.click(); }}><IconPaperclip size={ICON_SIZE.control} />上传文件</button>
@@ -381,15 +356,15 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
           </div>
         )}
         <label className="new-task-home__field">
-          <span className="new-task-home__sr-only">{activeMode.label}目标</span>
+          <span className="new-task-home__sr-only">学习目标</span>
           <textarea
             ref={goalRef}
             value={goal}
             onChange={(event) => { setGoal(event.target.value); setError(""); }}
-            placeholder={activeMode.placeholder}
+            placeholder="描述你的学习目标、遇到的问题或想掌握的主题…"
             maxLength={2000}
             rows={2}
-            aria-label={`${activeMode.label}目标`}
+            aria-label="学习目标"
           />
           {goal.length > 0 && <span className="new-task-home__count">{goal.length} / 2000</span>}
         </label>
@@ -399,7 +374,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
           </div>
           <button className="new-task-home__submit" type="submit" disabled={!goal.trim() || (projectRulesIntent && !attachments.length)}>
             <IconSparkles size={ICON_SIZE.heading} aria-hidden="true" />
-            <span>{projectRulesIntent ? "按规则生成学习路径" : activeMode.action}</span>
+            <span>{projectRulesIntent ? "按规则生成学习路径" : "生成学习路径"}</span>
             <IconArrowRight size={ICON_SIZE.navigation} aria-hidden="true" />
           </button>
         </div>

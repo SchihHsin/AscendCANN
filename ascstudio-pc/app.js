@@ -11,7 +11,7 @@ const chapters = [
       { quote: "这也挺好。嗯，这个认可。", source: "王伟 · 昇腾计算基础软件开发部工程师 · 02:34" },
     ],
     points: [
-      { id: "recommend", title: "基于当前进度推荐下一步", note: "基于用户当前进度与开发问题，推荐下一步学习。", emphasis: "推荐下一步学习", description: "基于用户当前进度与开发问题，推荐下一步学习。", entry: "新建任务 · 学习模式下的主动建议卡", home: "classic", mode: "学习", startView: "new-task", stage: "recommend" },
+      { id: "recommend", title: "基于当前进度推荐下一步", note: "基于用户当前进度与开发问题，推荐下一步学习。", emphasis: "推荐下一步学习", description: "基于用户当前进度与开发问题，推荐下一步学习。", entry: "新建任务 · 主动建议卡", home: "classic", startView: "new-task", stage: "recommend" },
       { id: "related-exploration", title: "围绕关注主题，探索相关问题与路径", note: "从一个关注主题开始，沿着关联线索继续探索。", emphasis: "关注主题", description: "从一个关注主题开始，沿着关联线索继续探索。", entry: "新建任务 · 首页关联探索", home: "combine" },
       { id: "co-create", title: "和 AI 一起调整学习路径", note: "结合个人基础和目标，和 AI 一起调整路径。", emphasis: "和 AI 一起调整路径", description: "结合个人基础和目标，和 AI 一起调整路径。", entry: "路径共创任务 · 输入框预填，等待发送", task: "图像输入预处理路径共创", group: "模型推理", stage: "path-prompt", prefill: LEARNING_PATH_PROMPT },
       { id: "resnet-path", title: "共创路径连接理解与实践", note: "让共创路径贯通理解、练习与结果核验。", emphasis: "理解、练习与结果核验", description: "让共创路径贯通理解、练习与结果核验。", entry: "ResNet50 离线推理初体验 · 追踪样例预处理实践节点", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-practice" },
@@ -342,10 +342,6 @@ function applyPcStart(point, attempt = 0, revision = loadingRevision) {
   if (point.home) {
     const tab = doc.querySelector(`#home-tab-${point.home}`);
     if (tab && tab.getAttribute("aria-selected") !== "true") tab.click();
-  }
-  if (point.mode) {
-    const mode = [...doc.querySelectorAll(".new-task-home__mode-button")].find(button => button.textContent.trim() === point.mode);
-    if (mode && mode.getAttribute("aria-pressed") !== "true") mode.click();
   }
   if (point.task) {
     if (selectedTaskLabel(doc) !== point.task) {

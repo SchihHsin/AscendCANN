@@ -23,28 +23,6 @@
 
 .new-task-home__hero { position: relative; width: min(90%, 640px); text-align: center; }
 .new-task-home__hero h1 { margin: 0; }
-.new-task-home__mode { display: inline-flex; align-items: center; }
-.new-task-home__mode-button {
-  display: inline-flex;
-  min-width: 0;
-  height: 34px;
-  flex: 1 1 0;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 8px;
-  color: #646873;
-  background: transparent;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 550;
-  cursor: pointer;
-  transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-}
-.new-task-home__mode-button svg { width: 18px; height: 18px; }
-
 .new-task-home__suggestions {
   display: flex;
   align-items: flex-start;
@@ -55,7 +33,6 @@
   position: relative;
   z-index: 4;
 }
-.new-task-home__suggestions.is-count-4 { width: min(956px, 95%); gap: 16px; }
 .new-task-home__empty { max-width: 420px; margin: 0; padding: 12px 16px; border: 1px solid #e9e8e7; border-radius: 12px; color: #777b84; background: rgba(255,255,255,.8); font-size: 12px; line-height: 1.55; text-align: center; }
 
 .new-task-home__card {
@@ -340,7 +317,6 @@
 @container (max-width: 780px) {
   .new-task-home { gap:12px; padding-block:20px; }
   .app-frame .new-task-home__hero h1 { font-size:24px; }
-  .app-frame .new-task-home__mode { margin-top:12px; }
   .app-frame .new-task-home__composer { width:89%; padding:12px; min-height:123px; }
 }
 @container (max-width: 685px) {
@@ -351,11 +327,6 @@
   }
   .new-task-home__card { flex:0 0 min(250px,84cqw); scroll-snap-align:start; }
   .new-task-home__card-details:not([hidden]) { position:static; transform:none; width:100%; }
-}
-@container (min-width:686px) and (max-width:855px) {
-  .new-task-home__suggestions.is-count-4 { width:100%; margin:0; padding:50px 20px 18px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px; scrollbar-width:thin; }
-  .is-count-4 .new-task-home__card { flex:0 0 224px; scroll-snap-align:start; }
-  .is-count-4 .new-task-home__card-details:not([hidden]) { position:static; transform:none; width:100%; }
 }
 @container (max-width: 520px) {
   .new-task-home__field textarea { min-height: 50px; padding-inline: 2px; font-size: 12px; }
@@ -372,7 +343,6 @@
   .new-task-home__error { right: 12px; bottom: -20px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .new-task-home__mode-button,
   .new-task-home__card,
   .new-task-home__card-summary,
   .new-task-home__card-details,

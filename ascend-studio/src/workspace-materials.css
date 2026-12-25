@@ -201,7 +201,6 @@ body .app-frame {
   color: #515c8a;
   opacity: 0.14;
 }
-.app-frame .new-task-home__mode,
 .app-frame .conversation-layout-switch {
   background: linear-gradient(164deg, #ebeef492, #f5f6fa73);
   border: 1px solid #3232460c;
@@ -212,30 +211,6 @@ body .app-frame {
   border-radius: 13px;
   padding: 4px;
   gap: 3px;
-}
-.app-frame .new-task-home__mode-button {
-  color: #646878;
-  border-radius: 9px;
-  gap: 7px;
-  font-weight: 500;
-}
-.app-frame .new-task-home__mode-button.is-active {
-  color: #202129;
-  background: linear-gradient(#fff, #ffffffc9);
-  box-shadow:
-    0 0 0 1px #3338510a,
-    0 1px 4px #1820411a,
-    inset 0 1px 2px white;
-  font-weight: 580;
-}
-.app-frame .new-task-home__mode {
-  width: 214px;
-  height: 40px;
-  margin-top: 18px;
-}
-.app-frame .new-task-home__mode-button {
-  height: 30px;
-  font-size: 13px;
 }
 .app-frame .new-task-home__hero h1 {
   color: #23242c;
@@ -377,9 +352,6 @@ body .app-frame {
     width: 1.56em;
     height: 1.45em;
     margin-bottom: 0.28em;
-  }
-  .app-frame .new-task-home__mode {
-    margin-top: 12px;
   }
   .app-frame .new-task-home__composer {
     min-height: 116px;
