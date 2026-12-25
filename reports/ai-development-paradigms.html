@@ -914,8 +914,6 @@ body:has(.pd-dialog[open]){overflow:hidden;scroll-behavior:auto}
 @media(max-width:1180px){.slide[data-component=sequence] .section-tabs span:not(.active){display:none}}
 @media(max-width:760px){.slide[data-component=sequence] .brand .ttl{font-size:clamp(15px,2.5vw,18px)}}
 
-.seq-svg .seq-open{fill:white;stroke:var(--rim);stroke-width:2.6}
-.seq-svg .seq-outline{fill:none;stroke:var(--rim);stroke-width:1;opacity:.35}
 .seq-svg .seq-feeling{paint-order:stroke;stroke:white;stroke-width:3.5px}
 .seq-svg .seq-rail-label{font-weight:680}
 
@@ -3886,7 +3884,7 @@ html,body{font-family:&quot;HarmonyOS Sans SC&quot;,&quot;PingFang SC&quot;,sans
             <div class="seq-legend">
               <strong></strong><p></p>
               <small>悬浮角色名预览交接，移开恢复。点击固定角色或阶段，再点一次或按 Esc 退出。</small>
-              <small>实心表情取自受访者的评价，空心圆为行为推断。悬浮可查看依据。悬浮节点看动作，悬浮箭头看消息。点击固定详情。</small>
+              <small>表情表示各阶段的体验感受。悬停查看依据，区分受访者评价与行为推断。悬停节点看动作，悬停箭头看消息，点击固定详情。</small>
               <small data-seq-source></small>
             </div>
           </details>
@@ -4147,7 +4145,7 @@ html,body{font-family:&quot;HarmonyOS Sans SC&quot;,&quot;PingFang SC&quot;,sans
             <div class="seq-legend">
               <strong></strong><p></p>
               <small>悬浮角色名预览交接，移开恢复。点击固定角色或阶段，再点一次或按 Esc 退出。</small>
-              <small>实心表情取自受访者的评价，空心圆为行为推断。悬浮可查看依据。悬浮节点看动作，悬浮箭头看消息。点击固定详情。</small>
+              <small>表情表示各阶段的体验感受。悬停查看依据，区分受访者评价与行为推断。悬停节点看动作，悬停箭头看消息，点击固定详情。</small>
               <small data-seq-source></small>
             </div>
           </details>
@@ -4196,7 +4194,7 @@ html,body{font-family:&quot;HarmonyOS Sans SC&quot;,&quot;PingFang SC&quot;,sans
             <div class="seq-legend">
               <strong></strong><p></p>
               <small>悬浮角色名预览交接，移开恢复。点击固定角色或阶段，再点一次或按 Esc 退出。</small>
-              <small>实心表情取自受访者的评价，空心圆为行为推断。悬浮可查看依据。悬浮节点看动作，悬浮箭头看消息。点击固定详情。</small>
+              <small>表情表示各阶段的体验感受。悬停查看依据，区分受访者评价与行为推断。悬停节点看动作，悬停箭头看消息，点击固定详情。</small>
               <small data-seq-source></small>
             </div>
           </details>
@@ -4241,7 +4239,7 @@ html,body{font-family:&quot;HarmonyOS Sans SC&quot;,&quot;PingFang SC&quot;,sans
             <div class="seq-legend">
               <strong></strong><p></p>
               <small>悬浮角色名预览交接，移开恢复。点击固定角色或阶段，再点一次或按 Esc 退出。</small>
-              <small>实心表情取自受访者的评价，空心圆为行为推断。悬浮可查看依据。悬浮节点看动作，悬浮箭头看消息。点击固定详情。</small>
+              <small>表情表示各阶段的体验感受。悬停查看依据，区分受访者评价与行为推断。悬停节点看动作，悬停箭头看消息，点击固定详情。</small>
               <small data-seq-source></small>
             </div>
           </details>
@@ -7446,14 +7444,9 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
     const face=draw(g,'g',{transform:move(x,cy),'aria-hidden':'true'});
     draw(face,'circle',{r:15,class:'seq-halo'});
     g.setAttribute('data-basis',mood.reported?'reported':'inferred');
-    if(!mood.reported){
-      draw(face,'circle',{r:10.5,class:'seq-open'});
-      draw(face,'circle',{r:15,class:'seq-outline'});
-    }else{
-      draw(face,'circle',{r:12.4,class:'seq-face'});
+    draw(face,'circle',{r:12.4,class:'seq-face'});
     for(const cx of [-4.2,4.2])draw(face,'circle',{cx,cy:-2.5,r:1.45,fill:'currentColor'});
     draw(face,'path',{d:mouth,fill:'none',stroke:'currentColor','stroke-width':1.9,'stroke-linecap':'round'});
-    }
     text(g,250,cy+5,title,'seq-feeling');
     bind(g,(mood.reported?'受访者评价':'行为推断')+' · '+label,title,detail);
     return g;
