@@ -258,28 +258,21 @@
 .new-task-home__add-button svg { width: 19px; height: 19px; }
 .new-task-home__tool-button svg { width: 16px; height: 16px; }
 .new-task-home__submit {
-  display: inline-flex;
-  min-width: 160px;
-  height: 40px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 13px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 50%;
   color: #fff;
-  background: #17181d;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
+  background: #191a1b;
   cursor: pointer;
-  transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
-.new-task-home__submit svg { width: 16px; height: 16px; }
-.new-task-home__submit svg:last-child { margin-left: auto; }
-.new-task-home__submit:hover:not(:disabled) { background: #292b32; transform: translateY(-1px); }
-.new-task-home__submit:disabled { opacity: .45; cursor: not-allowed; }
+.new-task-home__submit:hover:not(:disabled) { background: #303132; }
+.new-task-home__submit:disabled { background: #eceef4; color: #838999; cursor: not-allowed; }
 .new-task-home__attachments { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 6px; padding: 0 3px 9px; }
 .new-task-home__attachment { display: inline-flex; max-width: 260px; min-width: 0; height: 26px; align-items: center; gap: 6px; padding: 0 7px; border: 1px solid #e8e8ea; border-radius: 6px; color: #5d6068; background: #fafafa; font-size: 11px; }
 .new-task-home__attachment > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -335,9 +328,6 @@
   .new-task-home__add-button { width: 34px; height: 34px; }
   .new-task-home__tool-button { height: 34px; gap: 5px; padding: 0 7px; font-size: 11px; }
   .new-task-home__tool-button svg { width: 15px; height: 15px; }
-  .new-task-home__submit { min-width: 0; height: 36px; gap: 5px; padding: 0 8px; border-radius: 8px; font-size: 11px; }
-  .new-task-home__submit svg:first-child { width: 14px; }
-  .new-task-home__submit svg:last-child { width: 15px; margin-left: 0; }
   .new-task-home__attachments { max-height: 54px; overflow: auto; }
   .new-task-home__attachment { max-width: 190px; }
   .new-task-home__error { right: 12px; bottom: -20px; font-size: 11px; }

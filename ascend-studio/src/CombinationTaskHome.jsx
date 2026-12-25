@@ -2,7 +2,7 @@ import { useRef, useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   IconArrowLeft,
-  IconArrowUp,
+  IconSend,
   IconArrowBackUp,
   IconArrowForwardUp,
   IconChevronRight,
@@ -664,7 +664,7 @@ export function CombinationTaskHome({ onCreateTask, visible, homeText, onClose }
               disabled={!text.trim()}
               type="submit"
             >
-              <IconArrowUp size={20} />
+              <IconSend size={20} aria-hidden="true" />
             </button>
           </div>
         </form>

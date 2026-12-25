@@ -107,60 +107,11 @@ body .app-frame {
   background: radial-gradient(circle at 27% 21%, #ece9ff, #746fc2);
   box-shadow: 0 0 0 3px #e9e8fa;
 }
-.app-frame .icon-rail {
-  background: linear-gradient(165deg, #ffffffbf, #ffffff5e 60%, #ffffffe0);
-  border-color: #ffffffaa;
-  box-shadow: 1px 0 0 #3131450c;
-  z-index: 3;
-  backdrop-filter: saturate(1.3) blur(26px);
-}
-.icon-rail .icon-rail-nav {
-  padding: 18px 0;
-  gap: 12px;
-}
-.icon-rail .icon-rail-button {
-  width: 37px;
-  height: 37px;
-  border-radius: 11px;
-  color: #54596a;
-}
-.icon-rail .icon-rail-button:not(.is-current):hover {
-  background: #fffd;
-  border-color: #fff;
-  box-shadow: var(--raised);
-  color: #262838;
-}
-.icon-rail .icon-rail-button.is-current,
 .app-frame .conversation-layout-switch button[aria-pressed="true"] {
   color: #fff;
   background: var(--smoky);
   border-color: transparent;
   box-shadow: var(--deep);
-}
-.app-frame .sidebar {
-  background: linear-gradient(174deg, #ffffffe3, #f8f9fee0 40%, #ffffffb5);
-  border-color: #27294311;
-  backdrop-filter: blur(30px);
-}
-.sidebar .new-task-button {
-  background: var(--bright);
-  box-shadow: var(--raised);
-  border-color: #fff;
-  border-radius: 11px;
-  font-size: 13px;
-}
-.sidebar .task-row,
-.sidebar .nav-row {
-  border-radius: 9px;
-}
-.sidebar .task-row.is-active,
-.sidebar .nav-row.is-current,
-.sidebar .task-row.is-selected {
-  box-shadow: var(--raised);
-  background: #ffffffeb;
-}
-.sidebar .project-row {
-  color: var(--mono);
 }
 .app-frame .workspace-grid .home-variants {
   background: transparent;
@@ -295,43 +246,6 @@ body .app-frame {
   height: 35px;
   border-radius: 12px;
 }
-.app-frame .new-task-home__submit {
-  font-size: 13px;
-  font-weight: 560;
-  gap: 10px;
-  border-radius: 12px;
-  min-width: 155px;
-  color: white;
-  background: var(--smoky);
-  box-shadow: var(--deep);
-  border: none;
-  transition:
-    box-shadow 0.2s,
-    filter 0.2s;
-}
-.app-frame .new-task-home__submit:not(:disabled):hover {
-  filter: brightness(1.18);
-}
-.app-frame .new-task-home__submit:disabled {
-  opacity: 1;
-  color: #696e80;
-  background: linear-gradient(116deg, #f5f6ff, #eaeaf3);
-  box-shadow:
-    inset 0 1px 1px #fff9,
-    0 0 0 1px #46476417,
-    0 2px 4px #46476408;
-}
-.app-frame .new-task-home__submit svg:first-child {
-  display: none;
-}
-.app-frame .new-task-home__submit:before {
-  content: "";
-  display: block;
-  width: 22px;
-  height: 22px;
-  background: var(--glint) center / contain no-repeat;
-  filter: saturate(1.1);
-}
 .app-frame .new-task-home__composer:focus-within {
   box-shadow:
     0 0 0 1px #7884cb44,
@@ -357,24 +271,6 @@ body .app-frame {
     min-height: 116px;
     padding: 13px 16px;
   }
-}
-/* Project navigation */
-.sidebar .task-row {
-  font-size: 13px;
-}
-.sidebar .project-section {
-  border-color: #33334310;
-  padding: 3px 0 9px;
-}
-.sidebar .task-row:not(.is-active):hover {
-  background: #ffffffb0;
-  box-shadow: 0 1px 5px #21233a09;
-}
-.sidebar .project-list-header h1 {
-  font-size: 16px;
-}
-.sidebar .task-row > svg {
-  color: #818594;
 }
 /* Conversation reading surface */
 .app-frame .conversation-panel {
@@ -854,33 +750,6 @@ body .app-frame {
   height: 101px;
   background: linear-gradient(to bottom, #f8f9fcfa 48%, #f8f9fc00);
   pointer-events: none;
-}
-.app-frame .sidebar .project-section .project-heading .project-folder {
-  width: 18px;
-  height: 18px;
-  stroke: #7b82a3;
-  fill: #c1cbff;
-  stroke-width: 1.35;
-}
-.app-frame .sidebar .project-section:nth-child(2) .project-heading .project-folder {
-  fill: #bce1e8;
-  stroke: #5a96a0;
-}
-.app-frame .sidebar .project-section:nth-child(3) .project-heading .project-folder {
-  fill: #f5e1c4;
-  stroke: #bd9066;
-}
-.app-frame .sidebar .project-heading .project-name {
-  font-size: 13px;
-}
-.app-frame .sidebar .search-box {
-  border: 1px solid #3131470c;
-  border-radius: 10px;
-  background: #7373990a;
-}
-.app-frame .sidebar .task-row.is-selected {
-  background: #fff;
-  box-shadow: var(--raised);
 }
 .app-frame .new-task-home__card-details:not([hidden]) {
   scrollbar-color: #c7cad5 transparent;

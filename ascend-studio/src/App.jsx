@@ -168,7 +168,7 @@ function ProjectSection({ group, opened, query, selectedTask, onToggle, onSelect
     : group.tasks.filter((task) => task.toLowerCase().includes(normalizedQuery) || displayTaskName(task).toLowerCase().includes(normalizedQuery));
   if (normalizedQuery && filteredTasks.length === 0) return null;
   return (
-    <section className="project-section">
+    <section className="project-section" data-project={group.id}>
       <button
         className="project-heading"
         type="button"
@@ -176,10 +176,10 @@ function ProjectSection({ group, opened, query, selectedTask, onToggle, onSelect
         aria-controls={"project-" + group.id}
         onClick={onToggle}
       >
-        {opened ? <IconChevronDown size={ICON_SIZE.control} /> : <IconChevronRight size={ICON_SIZE.control} />}
-        <IconFolder className="project-folder" size={ICON_SIZE.heading} />
+        <span className="project-folder" aria-hidden="true" />
         <span className="project-name">{group.name}</span>
         <span className="project-count">{group.tasks.length}</span>
+        {opened ? <IconChevronDown size={ICON_SIZE.control} /> : <IconChevronRight size={ICON_SIZE.control} />}
       </button>
       {opened && (
         <div className="project-tasks" id={"project-" + group.id}>
@@ -192,8 +192,7 @@ function ProjectSection({ group, opened, query, selectedTask, onToggle, onSelect
               key={task}
               onClick={() => onSelect(task)}
             >
-              <IconFileText className="task-file" size={ICON_SIZE.heading} />
-              <span className="task-row-label">{displayTaskName(task)}</span>
+              <span className="task-row-label" title={displayTaskName(task)}>{displayTaskName(task)}</span>
               {status && <small className={`task-status is-${status.tone}`}>{status.label}</small>}
             </button>;
           })}
@@ -1664,23 +1663,22 @@ function App() {
           </div>
         </aside>
         <aside id="project-sidebar" className="sidebar" aria-label="项目与任务" hidden={!projectPanelOpen}>
-          <div className="primary-nav">
-            <button className="new-task-button" type="button" onClick={() => { wb.setMenu(null); setMainView("home"); }}>
-              <IconPlus size={ICON_SIZE.heading} /><span>新建任务</span>
-            </button>
-          </div>
-
           <div className="project-list-header">
             <h1>项目</h1>
-            <button className="icon-button compact-icon" type="button" aria-label="项目筛选" data-menu-trigger aria-expanded={wb.menu?.name === "filter"} onClick={(event) => openMenu("filter", event)}>
+            <button className="new-task-button" type="button" onClick={() => { wb.setMenu(null); setMainView("home"); }}>
+              <IconPlus size={ICON_SIZE.control} /><span>新建任务</span>
+            </button>
+          </div>
+          <div className="project-search">
+            <label className="search-box">
+              <IconSearch size={ICON_SIZE.control} />
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索项目或任务" aria-label="搜索项目或任务" />
+              {query && <button type="button" className="clear-search" aria-label="清空搜索" onClick={() => setQuery("")}><IconX size={ICON_SIZE.inline} /></button>}
+            </label>
+            <button className="icon-button" type="button" aria-label="项目筛选" data-menu-trigger aria-expanded={wb.menu?.name === "filter"} onClick={(event) => openMenu("filter", event)}>
               <IconAdjustmentsHorizontal size={ICON_SIZE.heading} />
             </button>
           </div>
-          <label className="search-box">
-            <IconSearch size={ICON_SIZE.control} />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索项目或任务" aria-label="搜索项目或任务" />
-            {query && <button type="button" className="clear-search" aria-label="清空搜索" onClick={() => setQuery("")}><IconX size={ICON_SIZE.inline} /></button>}
-          </label>
           <div className="project-scroll">
             {visibleGroups.map((group) => (
               <ProjectSection
@@ -1701,7 +1699,7 @@ function App() {
               <div className="empty-search">没有匹配的项目或任务</div>
             )}
           </div>
-          <div className="sidebar-footer"><IconLock size={ICON_SIZE.inline} /><span>当前任务与项目上下文关联</span></div>
+          {showTaskWorkspace && <div className="sidebar-footer"><IconLock size={ICON_SIZE.inline} /><span>当前任务与项目上下文关联</span></div>}
         </aside>
         {projectPanelOpen && <div className="workspace-divider workspace-divider--projects" role="separator" tabIndex={0} aria-label="调整项目栏宽度" title="拖动调整项目栏宽度；双击恢复默认布局" {...layout.separatorProps("projects")} />}
 

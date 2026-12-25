@@ -9,7 +9,7 @@ import {
   IconPaperclip,
   IconPhoto,
   IconPlus,
-  IconSparkles,
+  IconSend,
   IconX,
   IconFolder,
   IconChevronDown,
@@ -175,6 +175,8 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
     setProjectRulesIntent(false);
     setProjectRulesDetailsOpen(false);
   };
+
+  const submitLabel = projectRulesIntent ? "按规则生成学习路径" : "生成学习路径";
 
   return (
     <section
@@ -372,10 +374,14 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
           <div className="new-task-home__tools">
             <button className="new-task-home__add-button" type="button" aria-label="添加上下文" title="添加上下文" aria-expanded={quickMenuOpen} onClick={() => setQuickMenuOpen((open) => !open)}><IconPlus size={ICON_SIZE.feature} /></button>
           </div>
-          <button className="new-task-home__submit" type="submit" disabled={!goal.trim() || (projectRulesIntent && !attachments.length)}>
-            <IconSparkles size={ICON_SIZE.heading} aria-hidden="true" />
-            <span>{projectRulesIntent ? "按规则生成学习路径" : "生成学习路径"}</span>
-            <IconArrowRight size={ICON_SIZE.navigation} aria-hidden="true" />
+          <button
+            className="new-task-home__submit"
+            type="submit"
+            title={submitLabel}
+            aria-label={submitLabel}
+            disabled={!goal.trim() || (projectRulesIntent && !attachments.length)}
+          >
+            <IconSend size={ICON_SIZE.navigation} aria-hidden="true" />
           </button>
         </div>
         {error && <p className="new-task-home__error" role="alert">{error}</p>}
