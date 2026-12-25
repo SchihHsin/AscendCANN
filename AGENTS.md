@@ -11894,3 +11894,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 主版 `developer-learning.html` 延续分章讲研究与设计。#2 用 Add 算子对照先学再写与先写再问，#3 用 A06、A04、A01 原声引出三个问题，#4 研究总览。#5–34 逐章分析与演示，#35 设计架构、#36 体验反馈、#37 结语。更新封面入口、两级导航、架构返回和带版本号的旧链接。
 - 用户要求另存原来集中讲设计的版本。独立入口 `developer-learning-design-last.html` 逐字节恢复 5fec390f 的 37 页 HTML，保留 #13 OpenAI 天气案例、#15 设计架构、#16 起的集中演示。两版仍使用同一套 ASC Studio PC 原型资源。已检查两版各 17 个原型、翻页、概览与 Tab，主版检查 8 个视口及旧链接恢复。
+
+### 2026-12-26 · ResNet50 图解卡进入后逐渐变高的复现
+
+- 用户指出 ascstudio-pc 第一章「框选内容，直接指着说」里的学习画布初始高度正常，停留后动态拉长。本轮只排查原因，未修改 Demo。Firefox 独立测试配置模拟高分屏浏览器 90% 的像素比例，画布固定为 68%，图解实际内容持续 304px，外框从 380px 每次增加 1px，最终到 760px。相同画布缩放在 DPR 2 下稳定于 380px。
+- 根因在 ascend-studio/src/OfficialLearningPathCanvas.jsx 的测高与 ResizeObserver、learning-hierarchy-canvas.css 的 .lh-card-content 弹性填充。空白进入 scrollHeight，固定补 2px 与实际上下边框合计约 1.1px 不符，每次写回再次触发测量。临时仅在测试页关闭正文区 flex-grow 后同条件稳定，视频仍可独立扩高。不是同行等高或画布缩放动画。尺寸下限和 760px 上限见 shared/canvas/canvas-sizing.js。

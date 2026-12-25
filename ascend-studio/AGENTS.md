@@ -2334,3 +2334,8 @@ AddCustom 初始答复要优先给针对错误的具体处理动作和复测方�
 - 已选定 A 版项目栏。主导航 Tab 保持黑底白图标，具体任务用项目同色浅底和目录线标识。项目标题与新建任务同排，搜索与筛选同排。去掉逐条文档图标，窄栏中状态换到任务名下方。新建任务页隐藏项目关联提示。
 - 首页改为圆形纸飞机，保留「生成学习路径」和「按规则生成学习路径」悬停提示与无障碍名称。星图与任务对话沿用同一 IconSend，发送条件与任务生成逻辑不变。改动位于 ascend-studio/src/ 下的 App、NewTaskHome、CombinationTaskHome 与相关样式，build:pages 同步两份发布文件。
 - 本地 Chrome 检查 1440、1280、390 宽度，搜索、筛选、项目折叠和调整栏宽、任务选中、首页与星图发送、嵌入版按项目规则创建任务均通过。4 项 Sites 测试通过。
+
+### 2026-12-26 · ResNet50 图解卡进入后逐渐变高的复现
+
+- 用户指出 ascstudio-pc 第一章「框选内容，直接指着说」里的学习画布初始高度正常，停留后动态拉长。本轮只排查原因，未修改 Demo。Firefox 独立测试配置模拟高分屏浏览器 90% 的像素比例，画布固定为 68%，图解实际内容持续 304px，外框从 380px 每次增加 1px，最终到 760px。相同画布缩放在 DPR 2 下稳定于 380px。
+- 根因在 ascend-studio/src/OfficialLearningPathCanvas.jsx 的测高与 ResizeObserver、learning-hierarchy-canvas.css 的 .lh-card-content 弹性填充。空白进入 scrollHeight，固定补 2px 与实际上下边框合计约 1.1px 不符，每次写回再次触发测量。临时仅在测试页关闭正文区 flex-grow 后同条件稳定，视频仍可独立扩高。不是同行等高或画布缩放动画。尺寸下限和 760px 上限见 shared/canvas/canvas-sizing.js。
