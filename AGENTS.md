@@ -11524,3 +11524,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户明确要求将现有放映稿推送并提供 GitHub Pages 链接。正式入口为 [AI 时代的开发范式演变与开发者体验设计](https://schihhsin.github.io/AscendCANN/reports/ai-development-paradigms.html#cover)，含独立封面和 30 页正文。#7 为全景图，#8、#12、#16、#20 为时序图。前次复盘的补充观点与改组建议仍在讨论中。
 - 后续每次修改完放映稿，须同步 reports/ai-development-paradigms.html，核对本地与公开版本、交互和匿名信息，只提交当轮相关文件并立即 push 到 origin/main。确认 GitHub Pages 后给出带版本号和页码的链接。公开稿保留匿名案例与短引，逐字稿、带本机来源的提纲和配图包留在本地。此约定替代此前放映稿仅本地交付的安排。
+
+### 2026-12-25（开发者体验研究 · 委托案例与工具分工）
+
+- 独立全景与内嵌图统一使用「版本管理」。补入共同查看代码、设计文档、配置与日志的说明。委托执行增加主 Agent 跟进案例，多路调度、版本比较和自动交接随案例展开，路线复查衔接共创，模型与额度、评测接入分别归入设计方向。
+- 正式入口 reports/ai-development-paradigms.html，独立封面后共 31 页。四种协作时序图在 #8、#17、#21、#25，共同工作从 #29 开始。已核对重排后的跳转、原图、桌面视口和脚本。
