@@ -11778,3 +11778,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户确认执行 A。新增 developer-learning.html《AI 时代的开发者学习体验重构》，按 report-ppt-skill 从正式模板派生。#1 封面，#2–6 学习范式，#7–10 学习需求，#11 文章中的智能 UI 案例，#12 分块图解、对照、滑杆和小题，#13 设计方向，#14 原样嵌入 ascstudio-pc/ 三章 17 点，#15 结语。保留旧报告和设计源文件。分块为教学算例，不预设精度问题根因，手机回访为探索方案。
 - 以南大 22 份转写和 AI Coding 6 人访谈为背景，逐一核对 16 条匿名引语。算子与 CANNBot 05 未标段落时间，以场次和说话人定位。未提交逐字稿。界面对照采用现有官网截图与示例提问，天气对照图来自用户提供的文章配图。
 - 提取内联脚本 node --check，本地 Chrome 检查 9 种视口（窄屏页内滚动）、全屏、概览、翻页、刷新、图像放大、互动练习、三个演示入口与返回。git diff --cached --check 后只提交本文记录与新报告并推送 origin/main，按发布流程核对 Pages。未改既有报告页序、API 或运行机制。
+
+### 2026-12-25（学习体验汇报 · 第 2 页改用 Codex）
+
+- 按用户指定，developer-learning.html#2 右侧换成与参考图一致的 Codex 工作台原图，复用 cann-dashboard/ploy-interaction-lab/learning-canvas-story/images/codex-workspace-user.png，同步标题、替代文字和页脚。左侧、两条示例提问、其他页、设计演示与机制边界不变。
+- 已比对原图与 Pages 文件，执行 node --check、四种视口 Chrome 检查及 git diff --cached --check。仅提交本页调整和本条记录，推送 main 并按版本核验线上 #2。

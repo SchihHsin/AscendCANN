@@ -208,7 +208,7 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px sol
 .screen .code em{color:#f99aa7}
 .screen .code i{color:#889fbe}
 .screen.left img{left:25%;width:71%;top:21%}
-.screen.right img{width:79%;left:10%;top:9%}
+.screen.right img{inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
 .screen.right b{position:absolute;background:#fffffff2;box-shadow:0 6px 28px #28325b35;backdrop-filter:blur(8px);border-radius:1.1em;padding:.75em 1.15em;bottom:28%;left:4%;font-weight:600}
 .screen.right b+b{left:auto;right:4%;bottom:9%;color:white;background:#292b52}
 .learn .flow{display:flex;gap:2.25vw;margin-top:2.3vh}
@@ -361,9 +361,9 @@ dialog button{position:absolute;right:1vw;top:1vw;background:#252a41;color:white
 <div class="code"><span>main.cpp</span><br><br><em>void</em> AddKernel() {<br>　Init();<br>　Process();<br>}<br><br><i>// Check output</i><br>compare(x, y);</div>
 <img src="assets/learning-deck/hiascend-home.png" alt="昇腾开发者社区首页"></div>
 <p>遇到报错，带着关键词去查文档，再回到编辑器里验证。</p></article>
-<article><h3>在 AI 工作台里边做边问</h3><div class="screen right"><img src="assets/learning-deck/cursor-workbench.png" alt="Cursor 工作台示例">
+<article><h3>在 Codex 里边做边问</h3><div class="screen right"><img src="cann-dashboard/ploy-interaction-lab/learning-canvas-story/images/codex-workspace-user.png" alt="Codex 工作台中的任务对话与代码改动对照">
 <b>帮我修复这里的报错。</b><b>为什么换了输入尺寸就会出错？</b></div>
-<p>同一段代码，既可以请 AI 修改，也可以接着追问原因。</p></article></div></div><footer class="lf"><span>访谈材料　南大挑战赛 22 份转写、AI Coding 6 人访谈。界面取自昇腾社区与 Cursor 官网，提问为示例。</span><span>02　/　15</span></footer></section>
+<p>同一段代码，既可以请 AI 修改，也可以接着追问原因。</p></article></div></div><footer class="lf"><span>访谈材料　南大挑战赛 22 份转写、AI Coding 6 人访谈。界面为昇腾开发者社区与 Codex 工作台，提问为示例。</span><span>02　/　15</span></footer></section>
 <section class="slide s-gray learn l2 " data-title="先让 AI 写出初版，再对着代码追问细节">
 <header class="head"><div class="head-l"><div class="brand"><h2 class="ttl">先让 AI 写出初版，再对着代码追问细节</h2></div>
 <div class="subttl">01　学习范式　/　学习顺序</div></div><nav class="section-tabs" aria-label="章节"><span role="button" tabindex="0" class="active" data-to="2">01　学习范式</span><span role="button" tabindex="0" class="" data-to="7">02　学习需求</span><span role="button" tabindex="0" class="" data-to="11">03　设计机会</span><span role="button" tabindex="0" class="" data-to="14">04　设计演示</span></nav></header>
