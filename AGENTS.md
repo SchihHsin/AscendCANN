@@ -11666,3 +11666,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-25（开发者体验研究 · 封面只保留 Ascend）
 
 - 按用户指定，reports/ai-development-paradigms.html 封面左上仅保留 Ascend 标志，去掉 CANN 标志及中间竖线。同步本地报告和方案 B 资料包。检查桌面、窄屏及封面跳转。标题、时序动画与正文均保持原样。
+
+### 2026-12-25（开发者体验研究 · 封面署名 DEV LAB）
+
+- 按用户要求，在 reports/ai-development-paradigms.html 封面左下角加上 DEV LAB 署名，与标题左对齐。「研究概况」入口移到右下角，保留左上角 Ascend 标志、时序动画及正文。同步本地报告和方案 B 资料包，核对九种窗口尺寸下的署名和导航可点击性。
