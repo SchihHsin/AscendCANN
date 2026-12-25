@@ -11678,3 +11678,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-25（开发者体验研究 · 去掉封面英文小标题前的横线）
 
 - 仅移除 reports/ai-development-paradigms.html 封面 Developer Experience Research 前的渐变横线，英文小标题与主标题左对齐。保留 Ascend、DEV LAB 和其余内容，同步本地报告和方案 B 资料包。
+
+### 2026-12-25（开发者体验研究 · 右上角的设计案例入口，仅解释）
+
+- 用户询问为何右上角仍有「Agent 体验」与「昇腾生态」。核对正式版 0d8a34c3，精简后这两项指向选读案例库，仍使用与正文章节相同的样式。线上第 2 页实测分别打开 #2-case43 和 #2-case52。第 30 页保留设计总览和六个案例入口。本轮未改报告、提纲或导航。
