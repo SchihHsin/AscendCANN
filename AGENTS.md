@@ -11737,3 +11737,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户更正目标为 `/AscendCANN/ascstudio/` 的产品 Demo（源码 `ascend-studio/src/`），排除 `ascstudio-pc/` 的章节演示材料。本轮仅讨论，未修改正式产品或材料。
 - 线上核对新建任务、关联探索、Add 算子对话和 ResNet50 学习画布。1440×900 下，首页输入框遮住中间建议卡的提问，画布首次打开按 39% 显示全貌。本地对比稿 `~/.codex/visualizations/2026/12/22/01a29b61-dd21-73a3-a38c-2f95c291149c/ascend-work-demo-visuals.html` 可切换和放大 9 张静态画面。首页 A 输入优先、B 建议优先，内页讨论主题关系、回答重点和当前学习步骤的可读性，均待用户选择。
+
+### 2026-12-25（学习新材料 · 叙事讨论）
+
+- 用户指定附件中的 IDE / 社区与 AI 工作台对照图、觉之设计智能 UI 文章、线上 cann-usability-v2-lite.html 数字页码 #21（p06，竞赛选手干中学）与 #22（p20，何时看课和跳过），以 ascstudio-pc/ 为设计。用 curl 和 shasum 核对线上报告、设计入口和 app.js 与本地一致。访谈限于样本，文章仅作设计启发。
+- 建议用 Add 算子输入变化的疑问带出图解、副本试改、按需共创路径和手机回访，备选从官方学习资源定位切入。尾块是待核查线索，跨端短读和路径共创有各自的演示样例。方案待选，已有 ai-era-learning-experience.html 及所有正式页面、页序和机制边界不动。仅按协作约定以 git diff --cached --check 核对并单独提交推送本条记录。
