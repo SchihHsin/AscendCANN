@@ -11899,3 +11899,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户指出 ascstudio-pc 第一章「框选内容，直接指着说」里的学习画布初始高度正常，停留后动态拉长。本轮只排查原因，未修改 Demo。Firefox 独立测试配置模拟高分屏浏览器 90% 的像素比例，画布固定为 68%，图解实际内容持续 304px，外框从 380px 每次增加 1px，最终到 760px。相同画布缩放在 DPR 2 下稳定于 380px。
 - 根因在 ascend-studio/src/OfficialLearningPathCanvas.jsx 的测高与 ResizeObserver、learning-hierarchy-canvas.css 的 .lh-card-content 弹性填充。空白进入 scrollHeight，固定补 2px 与实际上下边框合计约 1.1px 不符，每次写回再次触发测量。临时仅在测试页关闭正文区 flex-grow 后同条件稳定，视频仍可独立扩高。不是同行等高或画布缩放动画。尺寸下限和 760px 上限见 shared/canvas/canvas-sizing.js。
+
+### 2026-12-26 · 穿插版直接使用 ASC Studio PC 原版演示
+
+- 用户选择 A。仅改 `developer-learning.html`，通过同源页面直接承载原版封面、设计点、讲解卡、目录、翻页和整体反馈。取消自制设计页、分块练习插页和操作开关。演示时顶部悬浮显示两级胶囊，离开自动隐藏。短屏仅在嵌入视图让封面页脚与按钮留出间距。未改独立 `ascstudio-pc/` 或集中版 `developer-learning-design-last.html`。
+- 新版共 36 页，三章演示 #8–14、#19–24、#27–33，末页往后分别接 #15、#25、#34 研究或总结。#35 原版反馈，#36 结语。更新目录锚点与旧版本映射。原型内独立操作，父页面同步页码和章间边界。小程序第 4 个状态与短读共享 #30，用 #30-handoff 恢复。
+- 本地 HTTP 检查全部 17 个设计点、原生目录及按钮、键盘、顶部 Tab、原型内输入、章间前后翻页、概览、刷新与旧地址恢复。封面核对 9 个视口。完整联动需从 Pages 或同源 HTTP 入口打开。
