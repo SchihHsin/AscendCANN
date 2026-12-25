@@ -1697,6 +1697,32 @@ body:not(.on-dark) .dx-signal :is(.dx-beam,.dx-receive),.dx-signal[aria-pressed=
   .seq-aside::before{display:none}
 }
 @media print{.seq-aside{display:none}}
+/* 图上定位与观点详解共用同一条发现，页眉在两种状态下保持对齐。 */
+.slide.collab-mode .head:has(.guide-label){margin-left:calc(3.45vw - (100vw - 100%) / 2)}
+.slide.collab-mode .head-l:has(.guide-label){gap:.44vh}
+@media(min-width:981px){
+ .slide.collab-mode .head-l:has(.guide-label) .ttl{line-height:1.32;font-size:var(--fs-h1)}
+}
+.slide.collab-mode .head-l .subttl:has(.guide-label){display:flex;align-items:center;gap:.82vw;min-width:0}
+.collab-mode .guide-label,.collab-mode .study-sub:has(.guide-label){display:flex;align-items:center;gap:.72em;line-height:1.32;white-space:nowrap;font-size:var(--fs-sm);font-weight:560;letter-spacing:0;color:#4f6079}
+.guide-label .guide-progress{color:#215ba6;font-weight:690;font-variant-numeric:tabular-nums;word-spacing:.09em}
+.guide-label .guide-topic{border-left:1px solid #b3bdcb;padding-left:.75em;color:#2e405f;font-weight:620}
+.guide-label .guide-view{color:#5c6a80}
+.slide.collab-mode .study-sub .study-back{font-size:inherit;line-height:inherit;margin-left:.1em;color:#375996}
+body.in-guides:not(.overview){scrollbar-color:transparent transparent}
+body.in-guides:not(.overview)::-webkit-scrollbar-thumb{background:transparent}
+@media(max-width:990px){
+ .collab-mode .guide-label,.collab-mode .study-sub:has(.guide-label){gap:.55em;font-size:11px}
+ .collab-mode .study-sub .guide-view{display:none}
+}
+@media(max-width:640px){
+ .collab-mode .guide-label,.collab-mode .study-sub:has(.guide-label){font-size:clamp(10px,2.8vw,11.5px);gap:.45em}
+ .slide.collab-mode .study-sub .study-back{padding-inline:0}
+}
+@media(max-width:355px){
+ .slide.collab-mode .study-sub .study-back svg{display:none}
+}
+
 .seq-svg .cue-motion{pointer-events:none;opacity:0}
 .seq-svg .cue-ripple{stroke:var(--node-color);stroke-linejoin:round;fill:none}
 .seq-svg .cue-travel{stroke:#fff;stroke-width:1.55;fill:currentColor;filter:drop-shadow(0 0 3px #23497550)}
@@ -6981,6 +7007,49 @@ const playOrder=slides.flatMap((slide,page)=>{
   return [cue,regular];
 });
 const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
+// 放映顺序、进度与回看入口都从图和观点页的既有对应关系生成。
+const guideGroups=new Map();
+for(const cue of cues.values()){
+  if(!guideGroups.has(cue.page))guideGroups.set(cue.page,[]);
+  guideGroups.get(cue.page).push(cue);
+}
+function paintGuideLabel(label,page,cue,onMap){
+  const group=guideGroups.get(page);
+  const number=n=>String(n).padStart(2,'0');
+  const mode=slides[page].dataset.title.split('型｜')[0];
+  const part=(name,value)=>{
+    const span=document.createElement('span');
+    span.className='guide-'+name;
+    span.textContent=value;
+    return span;
+  };
+  if(!cue){
+    const order=[...guideGroups.keys()].indexOf(page)+1;
+    label.replaceChildren(part('progress','协作模式 '+number(order)+' / '+number(guideGroups.size)),
+      part('topic','完整时序图'),part('view',group.length+' 个发现'));
+    return;
+  }
+  label.replaceChildren(part('progress',mode+'  '+number(group.indexOf(cue)+1)+' / '+number(group.length)),
+    part('topic',cue.topic),part('view',onMap?'图上定位':'观点详解'));
+}
+for(const [page,group] of guideGroups){
+  const sub=document.createElement('div'),label=document.createElement('span');
+  sub.className='subttl';
+  label.className='guide-label';
+  sub.append(label);
+  slides[page].querySelector('.head-l').append(sub);
+  paintGuideLabel(label,page,null,true);
+  for(const cue of group){
+    const slide=slides[cue.detail],line=slide.querySelector('.study-sub');
+    const back=line.querySelector('.study-back'),pair=document.createElement('span');
+    cue.topic=line.lastChild.textContent.trim();
+    pair.className='guide-label';
+    paintGuideLabel(pair,page,cue,false);
+    back.setAttribute('aria-label',back.textContent.trim()+'，'+cue.topic);
+    back.replaceChildren(back.querySelector('svg'),'回看时序图');
+    line.replaceChildren(pair,back);
+  }
+}
 (()=>{
   // 色号表示启用顺序。第六色补玫粉，七、八色分别插入兰紫和浅蓝。绿、黄、红仅用于状态。
   const hueOrder=[1,2,8,3,4,7,5,6];
@@ -8053,7 +8122,7 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
       aside.style.setProperty('--tip-y',tipY+'px');
       aside.style.setProperty('--turn',(horizontal?(cx<x?-45:135):(cy<y?45:225))+'deg');
     }
-    const tip=details(canvas,svg,()=>{restore();syncDeckHash(page);});
+    const tip=details(canvas,svg,()=>{restore();updateCurrent(page);});
     function present(){
       aside.hidden=!cue;
       const copy=cue?.note||'';
@@ -8167,6 +8236,7 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
       const match=/^focus(\d+)$/.exec(key);
       const chosen=match&&cues.get(Number(match[1]));
       cue=chosen?.page===page?chosen:null;
+      paintGuideLabel(slide.querySelector('.guide-label'),page,cue,true);
       if(!cue)svg.parentElement.scrollTo(0,0);
       present();
       signalPath();
@@ -8194,7 +8264,7 @@ const prevBtn=document.getElementById('prevBtn'), nextBtn=document.getElementByI
 const pad=n=>String(n).padStart(2,'0');
 /* An unnumbered cover preserves existing page and evidence links. */
 const coverLabel=i=>i===0?'封面':pad(i)+' / '+pad(slides.length-1);
-const dots=slides.map((s,i)=>{const b=document.createElement('button');b.className='nav-dot';b.title=coverLabel(i)+"　"+s.dataset.title;if([1, 2, 7, 8, 29].includes(i))b.dataset.start="1";b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);navDots.appendChild(b);return b;});
+const dots=slides.map((s,i)=>{const b=document.createElement('button');b.className='nav-dot';b.title=coverLabel(i)+"　"+s.dataset.title;if([1, 2, 7, 29].includes(i)||guideGroups.has(i))b.dataset.start="1";b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);navDots.appendChild(b);return b;});
 
 function hashPage(){const m=(location.hash||'').match(/^#(\d+)(-.+)?$/);const n=m?Number(m[1]):0;return n>=1&&n<slides.length?n:0;}
 function syncDeckHash(i){
@@ -8207,8 +8277,11 @@ function syncDeckHash(i){
 function updateCurrent(i){
   if(idx!==i)sequenceViews.get(slides[idx])?.hide();
   idx=i; const s=slides[idx];
-  dots.forEach((d,k)=>d.classList.toggle('active',k===idx));
-  counter.textContent=coverLabel(idx);
+  // idx 指向实际画面，进度则指向本次讲解的观点。原图和局部仍能分别分享。
+  const folio=sequenceViews.get(s)?.detail?.()??idx;
+  dots.forEach((d,k)=>d.classList.toggle('active',k===folio));
+  counter.textContent=coverLabel(folio);
+  document.body.classList.toggle('in-guides',guidedPages.has(idx));
   prevBtn.disabled=idx<=0; nextBtn.disabled=idx>=slides.length-1&&!sequenceViews.get(s)?.canNext();
   document.body.classList.toggle('on-dark', s.classList.contains('s-cover')||s.classList.contains('s-glow'));
   syncDeckHash(idx);
@@ -8233,6 +8306,23 @@ if(!CTRL){
   slides.forEach(s=>io.observe(s));
 }
 
+// 只过渡当前内容。保留页眉和模式导航，避免跨页回扫，也不等待动画结束才响应下一步。
+const guideMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let guideAnimations=[];
+function enterGuide(i,dir,from){
+  for(const animation of guideAnimations)animation.cancel();
+  guideAnimations=[];
+  if(!dir||guideMotion.matches||i===from||!guidedPages.has(i))return;
+  const slide=slides[i],step=cues.get(i)?.page??i,prev=cues.get(from)?.page??from;
+  const changingMode=step!==prev;
+  const offset=slide.dataset.seqPage?0:(dir>0?7:-7);
+  const items=slide.querySelectorAll(':scope > :not(.head,.refline,dialog)');
+  for(const item of items){
+    guideAnimations.push(item.animate(
+      [{opacity:changingMode ? .52 : .65,translate:'0 '+offset+'px'},{opacity:1,translate:'0 0'}],
+      {duration:changingMode?235:165,easing:'cubic-bezier(.2,.75,.35,1)'}));
+  }
+}
 let lastMove=0;
 function go(n,key,dir){
   if(document.body.classList.contains('overview'))return;
@@ -8243,8 +8333,10 @@ function go(n,key,dir){
   if(CTRL){showSlide(i,(dir??(i-idx))>0?'fwd':'back');updateCurrent(i);}
   else if(i===idx||Math.abs(i-idx)>1||guidedPages.has(i)||guidedPages.has(idx)){
     // 回到同一张图时，避免在屏幕上反向扫过已讲的观点页。
+    const from=idx;
     slides[i].scrollIntoView({behavior:'instant',block:'start'});
     updateCurrent(i);
+    enterGuide(i,dir,from);
   }else slides[i].scrollIntoView({behavior:'smooth',block:'start'});
 }
 addEventListener('hashchange',()=>{
@@ -8275,7 +8367,7 @@ function canPage(target,dx,dy){
 }
 // 触控板把一次轻滑拆成许多小位移。累计到阈值只走一个讲解停顿，
 // 滑动结束或再次明显发力时解除限制，不用固定的翻页冷却时间。
-const wheel={last:-Infinity,delta:0,spent:false,native:false,tail:false,turned:0};
+const wheel={last:-Infinity,lastSpeed:0,delta:0,spent:false,native:false,tail:false,turned:0};
 addEventListener('wheel',e=>{
   if(e.ctrlKey||e.defaultPrevented||document.body.classList.contains('overview')||
      document.querySelector('dialog[open]'))return;
@@ -8287,7 +8379,10 @@ addEventListener('wheel',e=>{
   const now=e.timeStamp,gap=now-wheel.last;
   const reverse=dy*wheel.delta<0;
   // 惯性减弱后紧接着的下一次轻扫，事件之间可能没有明显空档。
-  const again=wheel.tail&&now-wheel.turned>170&&speed>=9;
+  // 强度明显回升，或两次清晰独立的滚轮输入之间已有停顿。
+  const again=(wheel.tail&&now-wheel.turned>110&&speed>=9)||
+    (gap>=80&&speed>=14&&speed>=wheel.lastSpeed*.85);
+  wheel.lastSpeed=speed;
   if(gap>=140||again||(reverse&&speed>=3)){
     wheel.spent=wheel.native=wheel.tail=false;
     wheel.delta=0;
@@ -8336,6 +8431,9 @@ document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
   if(e.key==='Escape'&&!document.body.classList.contains('overview')){ sequenceViews.get(slides[idx])?.clear();return; }
   if(e.key===' '&&e.target.closest('button')&&e.target.matches(':focus-visible'))return;
+  if(e.repeat&&guidedPages.has(idx)&&['ArrowDown','ArrowRight','PageDown',' ','ArrowUp','ArrowLeft','PageUp'].includes(e.key)){
+    e.preventDefault();return;
+  }
   if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home'){e.preventDefault();go(0);}
