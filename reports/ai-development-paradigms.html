@@ -1619,7 +1619,35 @@ body:not(.on-dark) .dx-signal :is(.dx-beam,.dx-receive),.dx-signal[aria-pressed=
 }
 
 /* 同一位置回看不同交接。阶段、表情、消息共用一次翻页。 */
-.seq-svg .seq-scene.cue-context:not(:hover,:focus-within){opacity:.43}
+/* 放映时沿着具体交接走。阶段与情绪仍标示位置，手动筛选保留原有的整图交互。 */
+.seq-svg.by-path .seq-band,.seq-svg.by-path .seq-band:is(.selected,.active,.preview){fill-opacity:0;stroke-opacity:0;transition:none}
+.seq-svg.by-path .seq-guide{opacity:.64}
+.seq-svg.by-path .seq-life{opacity:.28}
+.seq-svg.by-path .seq-path-links path{stroke:var(--role);fill:none;stroke-width:2.4;stroke-dasharray:3 4;stroke-linecap:round;opacity:.75}
+.seq-svg.by-path .seq-scene .muted{opacity:.13}
+.seq-svg.by-path .seq-scene:has(.muted) :is(.seq-voice,.seq-simultaneous){opacity:.13}
+.seq-svg.by-path .seq-target.cue-secondary{opacity:.80}
+.seq-svg.by-path .cue-secondary .seq-shape{stroke-opacity:.58;stroke-width:1.45}
+.seq-svg.by-path .cue-secondary .seq-msg{stroke-width:2}
+.seq-svg.by-path .cue-secondary .seq-msg-label{font-weight:660}
+.seq-svg.by-path .cue-secondary.cue-end{opacity:.95}
+.seq-svg.by-path .cue-end .seq-shape{stroke-opacity:.88;stroke-width:1.75}
+.seq-svg.by-path .cue-primary .seq-shape{stroke-opacity:1;stroke-width:2.85;filter:drop-shadow(0 2.5px 3px #243b692d)}
+.seq-svg.by-path .cue-primary .seq-medallion{stroke:var(--node-color);stroke-width:2.5}
+.seq-svg.by-path .cue-primary .seq-action-label{font-weight:850}
+.seq-svg.by-path .cue-primary.neutral[data-seq-edge],.seq-svg .cue-arrow.neutral{color:#254c93}
+.seq-svg.by-path .cue-primary .seq-msg{marker-end:var(--cue-tip);stroke-width:3.3;filter:drop-shadow(0 1px 1px #17356c26)}
+.seq-svg.by-path .cue-primary .seq-msg-label{font-weight:850;stroke-width:5}
+.seq-svg.by-path .cue-primary .seq-msg.reply{stroke-dasharray:8 4}
+.seq-svg.by-path .seq-scene .seq-voice{opacity:.73}
+.seq-svg.by-path .cue-secondary:is(:hover,:focus-visible,.linked,.pinned){opacity:1}
+.seq-svg.by-path .cue-secondary:is(:hover,:focus-visible,.linked,.pinned) .seq-shape{stroke-opacity:1;stroke-width:2.25}
+.seq-svg.by-path .cue-secondary:is(:hover,:focus-visible,.linked,.pinned) .seq-msg{stroke-width:2.65}
+.seq-svg.by-path .seq-scene .seq-target.subdued{opacity:.38}
+.seq-svg .cue-motion{pointer-events:none;opacity:0}
+.seq-svg .cue-ripple{stroke:var(--node-color);stroke-linejoin:round;fill:none}
+.seq-svg .cue-travel{stroke:#fff;stroke-width:1.55;fill:currentColor;filter:drop-shadow(0 0 3px #23497550)}
+@media(prefers-reduced-motion:reduce){.seq-svg .cue-motion{display:none}}
 .mx-bridge .experience-view:not([hidden]){display:flex;flex:1;flex-direction:column;min-height:0}
 .mx-bridge.is-experience>.body-area,.mx-bridge.is-experience>.refline,.mx-bridge.is-experience>.slide-inner>.body-area,.mx-bridge.is-experience>.slide-inner>.refline,.mx-bridge .experience-view[hidden]{display:none}
 .mx-bridge .experience-open{flex:none;margin-left:auto;white-space:nowrap}
@@ -6869,17 +6897,32 @@ document.addEventListener('click',e=>{const panel=document.getElementById('panel
 
 /* ===== 时序图数据与绘制。事件 ID 在视图内唯一，节点、消息、体验分别写详情。 ===== */
 const sequenceViews=new WeakMap();
-// 用观点页已有的回链确定图与主阶段，补充需要一起看的阶段。跳转和回看共用同一停顿。
-const guideText={"9": ["先约定精度和性能要求，验收时再逐项核对", 0], "10": ["Agent 在执行，开发者未必能离开现场"], "11": ["交出实现后，开发者还要决定哪些检查可以委托", 3], "12": ["从交代要求到生成初稿，开发者还要选用哪个模型", 0], "13": ["Agent 需要查到接口说明，也要能调用评测工具", 1, 2], "14": ["委托多路尝试后，人要能比较每一路交回的结果", 1], "15": ["交接时留下改动和依据，后来才有机会重新判断", 3], "17": ["把架构画出来，双方就能看清理解上的偏差"], "18": ["双方磨合出的做法，可以留给下一次任务", 2], "19": ["每交回一个模块，开发者就能检查一次实现", 4], "21": ["为了学会新框架，开发者选择亲手写代码"], "22": ["功能测试能检查实现，学会还要看能否独立复现"], "24": ["两路分析找到同一处差异，原因还要靠实验验证", 2, 4], "25": ["要判断差异是否异常，先核对比较条件"], "26": ["两路分析的可信度，都取决于最初采集的数据"], "27": ["保留原始记录，才有机会独立复核旧结论", 2]};
-const guideEvents={"9": ["brief", "compare", "perf", "report"], "10": ["build"], "11": ["build", "audit", "cost"], "12": ["brief", "build"], "13": ["api", "lookup", "perf"], "14": ["build", "compare", "report"], "15": ["cost", "revise", "record"], "17": ["diagram", "agree"], "18": ["pref", "plan"], "19": ["module", "inspect"], "21": ["write", "gap"], "22": ["tests", "result"], "24": ["match", "handover", "pending"], "25": ["locate", "match"], "26": ["collect", "batch"], "27": ["display", "report", "locate"]};
+// 回看与连续放映使用同一路径。事件名选整条交接，.from 和 .to 选具体动作。
+const guidePaths={
+  9: {"steps": [0, 1, 2], "title": "先约定精度和性能要求，验收时再逐项核对", "path": ["brief", "lookup.from", "build.from", "compare", "perf", "report"], "primary": ["brief", "report"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"], ["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"]]},
+  10: {"steps": [1], "title": "Agent 在执行，开发者未必能离开现场", "path": ["lookup", "build"], "primary": ["build.from"], "ties": [["lookup.from", "build.from"]]},
+  11: {"steps": [1, 2, 3], "title": "交出实现后，开发者还要决定哪些检查可以委托", "path": ["build", "compare.from", "perf.from", "report", "audit", "cost"], "primary": ["audit.from", "cost.from"], "ties": [["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"], ["report.to", "audit.from"], ["audit.from", "cost.from"]]},
+  12: {"steps": [0, 1], "title": "从交代要求到生成初稿，开发者还要选用哪个模型", "path": ["brief", "lookup.from", "build"], "primary": ["brief.to", "build.from"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"]]},
+  13: {"steps": [0, 1, 2], "title": "Agent 需要查到接口说明，也要能调用评测工具", "path": ["brief", "lookup", "build.from", "compare.from", "perf"], "primary": ["lookup", "perf"], "ties": [["brief.to", "lookup.from"], ["lookup.from", "build.from"], ["build.from", "compare.from"], ["compare.from", "perf.from"]]},
+  14: {"steps": [1, 2], "title": "委托多路尝试后，人要能比较每一路交回的结果", "path": ["build", "compare", "perf", "report"], "primary": ["report.from", "report.to"], "ties": [["build.from", "compare.from"], ["compare.from", "perf.from"], ["perf.from", "report.from"]]},
+  15: {"steps": [3, 4], "title": "交接时留下改动和依据，后来才有机会重新判断", "path": ["cost", "revise", "record"], "primary": ["record", "record.to"], "ties": [["cost.from", "revise.from"], ["revise.to", "record.from"]]},
+  17: {"steps": [2], "title": "把架构画出来，双方就能看清理解上的偏差", "path": ["diagram", "agree", "loop"], "primary": ["agree.from", "loop"], "ties": [["diagram.to", "agree.from"]]},
+  18: {"steps": [2, 3], "title": "双方磨合出的做法，可以留给下一次任务", "path": ["pref", "diagram", "agree", "advance", "plan"], "primary": ["pref", "pref.to"], "ties": [["pref.to", "diagram.from"], ["diagram.to", "agree.from"]]},
+  19: {"steps": [4, 5], "title": "每交回一个模块，开发者就能检查一次实现", "path": ["module", "inspect"], "primary": ["module", "inspect.from"], "ties": [["module.to", "inspect.from"]]},
+  21: {"steps": [2, 3], "title": "为了学会新框架，开发者选择亲手写代码", "path": ["explain", "write", "gap"], "primary": ["write.from"], "ties": [["explain.to", "write.from"], ["write.from", "gap.from"]]},
+  22: {"steps": [4], "title": "功能测试能检查实现，学会还要看能否独立复现", "path": ["tests", "result"], "primary": ["result", "result.to"], "ties": [["tests.from", "result.to"]]},
+  24: {"steps": [2, 3, 4], "title": "两路分析找到同一处差异，原因还要靠实验验证", "path": ["match", "handover", "tensor", "pending"], "primary": ["match.from", "handover"], "ties": [["match.from", "handover.from"], ["handover.to", "tensor.from"], ["handover.from", "pending.from"]]},
+  25: {"steps": [2], "title": "要判断差异是否异常，先核对比较条件", "path": ["report", "locate", "match"], "primary": ["locate"], "ties": [["report.to", "locate.from"], ["locate.from", "match.from"]]},
+  26: {"steps": [0], "title": "两路分析的可信度，都取决于最初采集的数据", "path": ["collect", "batch"], "primary": ["collect", "collect.to"], "ties": [["collect.from", "batch.from"]]},
+  27: {"steps": [1, 2], "title": "保留原始记录，才有机会独立复核旧结论", "path": ["display", "parallel", "report", "locate"], "primary": ["display.from", "locate"], "ties": [["display.from", "parallel.from"], ["parallel.to", "report.from"], ["report.to", "locate.from"]]}
+};
 const cues=new Map();
 const playOrder=slides.flatMap((slide,page)=>{
   const back=slide.querySelector('.study-back[data-revisit]');
   const regular={page};
   if(!back)return [regular];
-  const [title,...extra]=guideText[page];
-  const steps=[Number(back.dataset.revisit),...extra].sort((a,b)=>a-b);
-  const cue={page:Number(back.dataset.jump),detail:page,title,steps,events:guideEvents[page]};
+  const cue={page:Number(back.dataset.jump),detail:page,...guidePaths[page]};
+  const steps=cue.steps;
   cues.set(page,cue);
   back.title='回看第 '+cue.page+' 页 · '+steps.map(s=>'阶段 '+(s+1)).join('、');
   return [cue,regular];
@@ -7254,6 +7297,51 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
       resetButton.hidden=!selected;
       paintFocus(control);
     }
+    // 将事件选择细化到动作和消息。沿用原图的端点与角色生命线，不补画跨角色的关系。
+    function markPath(control,keep){
+      const guided=!!control?.path;
+      svg.classList.toggle('by-path',guided);
+      const trace=svg.querySelector('.seq-path-links');
+      trace?.replaceChildren();
+      for(const t of svg.querySelectorAll('.cue-primary,.cue-secondary,.cue-end')){
+        t.classList.remove('cue-primary','cue-secondary','cue-end');
+      }
+      if(!guided)return;
+      const lookup=new Map();
+      for(const target of svg.querySelectorAll('.seq-scene .seq-target')){
+        const ref=target.dataset.cueRef||target.dataset.seqEdge;
+        lookup.set(ref,target);
+        if(control.path.includes(ref)||control.path.includes(target.closest('.seq-scene').dataset.event)){
+          keep.add(target);
+          for(const end of endpoints.get(target))keep.add(end);
+        }
+      }
+      for(const target of keep){
+        const ref=target.dataset.cueRef||target.dataset.seqEdge;
+        const primary=control.primary.includes(ref);
+        target.classList.add(primary?'cue-primary':'cue-secondary');
+        if(primary&&target.dataset.seqEdge){
+          for(const end of endpoints.get(target))end.classList.add('cue-end');
+        }
+      }
+      // 仅在相邻操作之间加深原有虚线，避免给同一角色的连续动作加上消息箭头。
+      for(const [start,finish] of control.ties){
+        const from=lookup.get(start),to=lookup.get(finish);
+        if(!keep.has(from)||!keep.has(to)||from.dataset.seqNode!==to.dataset.seqNode)continue;
+        const a=nodeBounds.get(from),z=nodeBounds.get(to);
+        if(z.top<=a.bottom)continue;
+        const role=[...from.classList].find(c=>c.startsWith('seq-color-'));
+        const pts=[a.bottom];
+        for(const t of svg.querySelectorAll('[data-seq-node="'+from.dataset.seqNode+'"]')){
+          const box=nodeBounds.get(t);
+          if(box.top>a.bottom&&box.bottom<z.top)pts.push(box.top,box.bottom);
+        }
+        pts.push(z.top);
+        let d='';
+        for(let i=0;i<pts.length;i+=2)d+='M'+a.x+' '+pts[i]+'V'+pts[i+1];
+        draw(trace,'path',{d,class:role});
+      }
+    }
     function paintFocus(control){
       const actor=control?.dataset?.seqRole,step=control?.dataset?.step;
       const steps=control?.steps||(step===undefined?[]:[Number(step)]);
@@ -7263,13 +7351,6 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
       for(const button of svg.querySelectorAll('.seq-phase,.seq-actor'))button.classList.toggle('current',picked(control,button));
       for(const lane of svg.querySelectorAll('.seq-lane'))lane.classList.toggle('selected',lane.dataset.lane===actor);
       for(const band of svg.querySelectorAll('.seq-band'))band.classList.toggle('selected',hasStep(band.dataset.step));
-      // 同一阶段可能承载不同观点。保留交接背景，仅突出本次要讲的动作。
-      for(const scene of svg.querySelectorAll('.seq-scene[data-event]')){
-        const relevant=!!control?.events && scene.dataset.steps.split(' ').some(hasStep);
-        const key=relevant && control.events.includes(scene.dataset.event);
-        scene.classList.toggle('cue-key',key);
-        scene.classList.toggle('cue-context',relevant&&!key);
-      }
       // 复用原曲线几何，只在选中阶段的纵向区间内恢复原色。
       const cut=svg.querySelector('.seq-curve-window');
       if(cut){
@@ -7280,7 +7361,8 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
       }
       // 按消息逐条保留收发双方。交付行包含两条消息，不能整行误选。
       const keep=new Set();
-      for(const target of svg.querySelectorAll('.seq-scene .seq-target')){
+      markPath(control,keep);
+      if(!control?.path)for(const target of svg.querySelectorAll('.seq-scene .seq-target')){
         const ends=endpoints.get(target);
         if(actor){
           if(target.dataset.seqNode!==actor&&!ends.some(n=>n.dataset.seqNode===actor))continue;
@@ -7572,6 +7654,7 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
     // 往返区域的边界在节点定位后才确定，先预留底层，避免盖住生命线、分隔线和聚焦色带。
     const cycles=draw(bg,'g',{class:'seq-cycle-layer'});
     const bands=draw(bg,'g');
+    draw(bg,'g',{class:'seq-path-links','pointer-events':'none'});
     const addMood=feel&&moodRail(defs,bg,header,index,top,end);
     for(const role of names){
       const lane=draw(bg,'g',{class:'seq-lane '+roleClass(role),'data-lane':role,transform:move(x[role],0)});
@@ -7589,7 +7672,14 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
       }
       tip.bindFocus(g);
     }
+    // 视觉加粗时限制箭头尺寸，使短消息的箭头仍停在接收端轮廓。
     const line=(g,d,style,tone)=>{
+      const focusId='seq-'+index+'-focus-'+tone;
+      if(!defs.querySelector('#'+focusId)){
+        const m=draw(defs,'marker',{id:focusId,class:'cue-arrow '+tone,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:4.2,markerHeight:4.2,orient:'auto',markerUnits:'strokeWidth'});
+        draw(m,'path',{d:'M0 0L10 5L0 10Z',fill:'currentColor'});
+      }
+      g.style.setProperty('--cue-tip','url(#'+focusId+')');
       draw(g,'path',{class:'seq-msg '+style,d,'marker-end':arrow(tone)});
       draw(g,'path',{d,fill:'none',stroke:'transparent','stroke-width':17,'pointer-events':'stroke'});
     };
@@ -7662,9 +7752,11 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
           tip.bind(el,kind,title,body,localTime?view.source+'  ·  '+localTime:rowRef,band,ends);
         };
         const from=drawNode(scene,row.from,x[row.from.actor],y,roles,bindRow,-dir,density);
+        from.dataset.cueRef=row.id+'.from';
         let to,edgeTarget;
         if(row.to){
           to=drawNode(scene,row.to,x[row.to.actor],y,roles,bindRow,dir,density);
+          to.dataset.cueRef=row.id+'.to';
           edgeTarget=message(row,y,bindRow,[from,to]);
           if(row.tally)drawTally(scene,edge(to,-1),y,row.tally,gap-(x[row.to.actor]-edge(to,-1)));
         }
@@ -7672,6 +7764,7 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
         if(row.parallel){
           // 同行两个本地动作同时发生，二者之间没有消息。
           const second=drawNode(scene,row.parallel,x[row.parallel.actor],y,roles,bindRow,1,density);
+          second.dataset.cueRef=row.id+'.to';
           const a=nodeBounds.get(from),b=nodeBounds.get(second);
           const group=draw(scene,'g',{class:'seq-simultaneous','aria-hidden':'true'});
           const lo=a.right+10,hi=b.left-10,mid=(lo+hi)/2;
@@ -7880,12 +7973,67 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
       const target=slides.findIndex(s=>s.dataset.seqPage===button.dataset.view);
       if(target>=0&&target!==idx)go(target);
     });
+    // 只在实际进入讲解时提示一次。动效不改变原图元素的位置、命中区或播放顺序。
+    let motionFrame=0;
+    const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+    function clearMotion(){
+      cancelAnimationFrame(motionFrame);
+      svg.querySelectorAll('.cue-motion').forEach(el=>el.remove());
+    }
+    function signalPath(){
+      clearMotion();
+      if(!cue||quiet.matches)return;
+      // 初次从深链接进入时，等字体与图的首次尺寸计算结束。
+      motionFrame=requestAnimationFrame(()=>{motionFrame=requestAnimationFrame(start)});
+      function start(){
+        if(!svg.classList.contains('by-path')||quiet.matches)return;
+        const effects=[];
+        for(const [i,target] of [...svg.querySelectorAll('.cue-primary')].entries()){
+          const shape=target.querySelector('.seq-shape'),line=target.querySelector('.seq-msg');
+          const delay=i*230;
+          if(shape){
+            const ring=shape.cloneNode(false);
+            ring.setAttribute('class','cue-motion cue-ripple');
+            ring.setAttribute('aria-hidden','true');
+            target.prepend(ring);
+            effects.push(t=>{
+              const age=t-delay,part=(age%840)/840;
+              const progress=1-(1-part)**2;
+              ring.style.opacity=age<0||age>=1680?0:Math.sin(part*Math.PI)**.8*.52*(1-.45*part);
+              ring.setAttribute('stroke-width',3+17*progress);
+            });
+          }else if(line){
+            const dot=draw(target,'circle',{class:'cue-motion cue-travel',r:4.7,'aria-hidden':'true'});
+            const length=line.getTotalLength(),duration=Math.min(960,530+length*.55);
+            effects.push(t=>{
+              const part=(t-delay-80)/duration;
+              if(part<0||part>=1){dot.style.opacity=0;return}
+              const pos=line.getPointAtLength(length*part);
+              dot.setAttribute('cx',pos.x);
+              dot.setAttribute('cy',pos.y);
+              dot.style.opacity=Math.min(1,part*10,(1-part)*8);
+            });
+          }
+        }
+        const zero=performance.now();
+        function tick(now){
+          if(now-zero>=2000||!svg.classList.contains('by-path')||quiet.matches||
+            document.body.classList.contains('overview')||!svg.querySelector('.cue-motion')){
+            clearMotion();return;
+          }
+          for(const paint of effects)paint(now-zero);
+          motionFrame=requestAnimationFrame(tick);
+        }
+        tick(zero);
+      }
+    }
     function restore(key=''){
       const match=/^focus(\d+)$/.exec(key);
       const chosen=match&&cues.get(Number(match[1]));
       cue=chosen?.page===page?chosen:null;
       if(!cue)svg.parentElement.scrollTo(0,0);
       present();
+      signalPath();
     }
     sequenceViews.set(slide,{restore,hide:()=>restore(),step:()=>false,canNext:()=>false,clear:()=>{},
       detail:()=>cue?.detail,suffix:()=>cue?'-focus'+cue.detail:''});
