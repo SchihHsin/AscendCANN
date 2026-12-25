@@ -1561,6 +1561,62 @@ body:not(.on-dark) .dx-signal :is(.dx-beam,.dx-receive),.dx-signal[aria-pressed=
 @media(prefers-reduced-motion:no-preference){
   .seq-phase,.seq-curve-base{transition:opacity .18s}
 }
+
+/* 四种协作 · 右上两级导航 */
+.slide.collab-mode,body.overview .slide.collab-mode .slide-inner{padding-top:2.15vh}
+.slide.collab-mode .head{align-items:center;gap:1vw;margin-right:calc(3.45vw - (100vw - 100%) / 2)}
+.slide.collab-mode .head-l{min-width:0}
+.mode-nav{
+  position:relative;flex:none;display:flex;flex-direction:column;align-items:center;
+  margin-left:auto;gap:clamp(3px,.5vh,6px);font-family:'HarmonyOS Sans SC','PingFang SC','Noto Sans SC',sans-serif;
+}
+.slide.collab-mode .mode-nav .section-tabs{margin:0;padding-block:.31vh}
+.slide.collab-mode .mode-nav .section-tabs span{font:600 var(--fs-sm)/1.2 'HarmonyOS Sans SC','PingFang SC','Noto Sans SC',sans-serif;padding-block:.35vh}
+.mode-tabs{
+  display:flex;align-items:center;justify-content:center;gap:2px;
+  padding:3px;border-radius:999px;background:rgba(255,255,255,.64);
+}
+.mode-tabs button{
+  display:block;cursor:pointer;border:0;border-radius:999px;white-space:nowrap;
+  padding:.31vh clamp(9px,.84vw,17px);color:#576578;background:transparent;
+  font:550 var(--fs-sm)/1.3 'HarmonyOS Sans SC','PingFang SC','Noto Sans SC',sans-serif;
+}
+.mode-tabs button:hover{color:#135da5;background:#e8f2fc}
+.mode-tabs button[aria-current]{background:#d6eaff;color:#125db0;font-weight:700}
+.mode-tabs button:focus-visible{outline:2px solid #377dd6;outline-offset:1px}
+.mode-nav .seq-info{position:absolute;right:0;bottom:0}
+.mode-nav .seq-info>summary{height:calc(6px + .62vh + 1.3 * var(--fs-sm));min-height:0}
+@media(max-width:1180px){
+  .slide.collab-mode .mode-nav .section-tabs span:not(.active){display:none}
+  .mode-nav .seq-info{bottom:auto;top:0}
+}
+@media(max-width:980px){
+  .mode-tabs button{padding-inline:7px;font-size:11.5px}
+  .slide.collab-mode .head .ttl{font-size:clamp(15px,1.91vw,18px)}
+}
+@media(max-width:780px){
+  .slide.collab-mode .mode-nav .section-tabs{display:flex}
+  .mode-tabs button{padding-inline:5px;font-size:11px}
+  .slide.collab-mode .head .ttl{font-size:clamp(14px,1.98vw,16px)}
+}
+@media(max-width:640px){
+  .slide.collab-mode .head{flex-wrap:wrap;justify-content:flex-end;row-gap:5px}
+  .slide.collab-mode .head-l{flex:1 0 100%}
+  .slide.collab-mode .mode-nav{flex-direction:row;gap:6px}
+  .mode-nav:has(.seq-info){padding-right:30px}
+  .mode-nav .seq-info>summary{width:26px}
+}
+@media(max-height:595px){
+  .slide.collab-mode[data-component=sequence]{padding-bottom:1.2vh}
+  .slide.collab-mode .seq-canvas{padding-block:.68vh .55vh}
+}
+@media(max-height:650px){
+  .slide.collab-mode,body.overview .slide.collab-mode .slide-inner{padding-top:1.3vh}
+  .slide.collab-mode .head{margin-bottom:1.12vh}
+  .mode-nav{gap:2px}
+  .mode-tabs{padding:2px}
+  .mode-tabs button{padding-block:.22vh}
+}
 </style>
 </head>
 <body>
@@ -7749,6 +7805,34 @@ const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
   const aliases={"决定自写": "设定目标", "决定动手": "设定目标", "说明目标": "设定目标", "选定张量": "设定目标", "接收任务": "接收目标", "接收线索": "接收目标", "提供代码": "修改代码", "提供源码": "修改代码", "编写测试": "修改代码", "保存代码": "修改代码", "保存实现": "修改代码", "亲手实现": "修改代码", "调用工具": "执行复测", "发起采集": "提交任务", "逐个交回": "提交任务", "提交数据": "提交任务", "重新核查": "核对结果", "确认差异": "核对结果", "核对实现": "核对结果", "返回结果": "回传状态", "展示改动": "查看改动", "先看仓库": "查看改动", "查看项目": "查看改动", "对照设想": "查看改动", "翻看源码": "查看改动", "对照源码": "查看改动", "看图排查": "查看改动", "计算误差": "运行对比", "估算规模": "运行对比", "展示对比": "运行对比", "发现出入": "定位疑问", "发现差距": "定位疑问", "定位疑点": "定位疑问", "指出问题": "定位疑问", "要求重查": "再次尝试", "绘制架构": "解释架构", "搭建骨架": "解释架构", "拆解练习": "解释架构", "审查接口": "评审代码", "审查代码": "评审代码", "分析代码": "评审代码", "查阅资料": "理解原理", "讲解思路": "理解原理", "提供说明": "读取要求", "读取要求": "读取要求", "提供文档": "读取要求", "读取数据": "读取要求", "调取记录": "读取要求", "记录数据": "整理输入", "列出要点": "整理输入", "选一个点": "选定主题", "指出疑问": "提出问题", "请写测试": "提出问题", "分析异常": "分析原因", "显示细节": "分析原因", "报告疑点": "整理结论", "采集张量": "拉取依赖", "补采数据": "拉取依赖", "查阅接口": "查找用法", "给出用法": "检索资料", "记录性能": "解读结果", "汇总结果": "解读结果", "判断改法": "解读结果", "接收结果": "接收经验", "接手检查": "接收经验", "接手验证": "接收经验", "同步详设": "总结经验", "更新文档": "总结经验", "保留偏好": "总结经验", "沿用画法": "细化方案", "确认范围": "细化方案", "拆分任务": "细化方案"};
   for(const [name,original] of Object.entries(aliases))glyphs[name]=glyphs[original];
 
+  // 按所属时序图归组，沿用正文的页码、回看和翻页逻辑。
+  const modes=slides.filter(s=>s.dataset.seqPage).map(s=>({
+    first:slides.indexOf(s),name:studyViews[s.dataset.seqPage].mode.replace(/型$/,'')
+  }));
+  for(const [page,slide] of slides.entries()){
+    const primary=slide.querySelector('.head .section-tabs');
+    if(!primary?.querySelector('.active[data-jump="'+modes[0].first+'"]'))continue;
+    const current=modes.filter(m=>m.first<=page).pop();
+    const stack=document.createElement('div'),tabs=document.createElement('nav');
+    slide.classList.add('collab-mode');
+    stack.className='mode-nav';
+    tabs.className='mode-tabs';
+    tabs.setAttribute('aria-label','四种协作方式');
+    for(const mode of modes){
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=mode.name;
+      button.dataset.jump=mode.first;
+      button.title='查看'+mode.name+'型完整时序图';
+      if(mode===current)button.setAttribute('aria-current','location');
+      tabs.append(button);
+    }
+    primary.before(stack);
+    stack.append(primary,tabs);
+    const info=slide.querySelector('.seq-info');
+    if(info)stack.append(info);
+  }
+
   const demos=[...document.querySelectorAll('.seq-study')];
   demos.forEach((demo,index)=>{
     const canvas=demo.querySelector('.seq-canvas'),svg=demo.querySelector('.seq-svg');
@@ -8162,6 +8246,10 @@ for(const chip of document.querySelectorAll('[data-jump]')){
   if(chip.hasAttribute('data-revisit')&&cues.has(page))go(target,'focus'+page,-1);
   else if(chip.matches('.case-next')&&target===page+1&&cues.has(target))next();
   else go(target);
+  if(chip.closest('.mode-tabs')){
+    if(chip.matches(':focus-visible'))slides[target].querySelector('.mode-tabs [aria-current]').focus({preventScroll:true});
+    else chip.blur();
+  }
  };
  chip.addEventListener('click',open);
  if(chip.tagName!=='BUTTON')chip.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();open()}});
