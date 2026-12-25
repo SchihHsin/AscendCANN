@@ -11573,3 +11573,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-25（开发者体验研究 · 统一架构图名称）
 
 - 用户确认图名「AI 时代的开发者协作架构图」。独立图 ai-era-dev-collaboration-paradigm.html 与 reports/ai-development-paradigms.html 第 7、42 页嵌入图统一使用该名称，同步英文标题、浏览器标题和无障碍名称。第 42 页保留原有观点标题。图内内容、交互与页序不变。
+
+### 2026-12-25（开发者体验研究 · 第 7 页架构图背景）
+
+- 用户选定方案 A。reports/ai-development-paradigms.html 第 7 页的嵌入框及内部画布使用透明背景，移除 SVG 蓝灰渐变底板，让图形直接显示在报告灰底上。原有图层、阴影、连线、研究发现和四种协作模式跳转不变。
+- 仅调整第 7 页。独立图、第 42 页和正式页序保持原样，前后章节的精简仍在讨论中。

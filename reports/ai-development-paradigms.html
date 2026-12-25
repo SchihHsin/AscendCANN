@@ -960,7 +960,7 @@ body:has(.pd-dialog[open]){overflow:hidden;scroll-behavior:auto}
 .slide.archpage,body.overview .slide.archpage .slide-inner{padding:2.2vh 2.4vw 1.6vh}
 .rs.archpage .head{margin-bottom:1.1vh}
 .archpage .head-l{gap:0}
-.archpage .archframe{width:100%;height:100%;border:none;display:block;flex:1;min-height:0;background:white;border-radius:1vw}
+.archpage .archframe{width:100%;height:100%;border:none;display:block;flex:1;min-height:0;background:transparent;border-radius:0}
 .rs .arch-action,.rs .summary-toggle{color:#4d47a1;background:#fff;border:1px solid #d2d6eb;padding:.55em 1em;border-radius:2em;font-size:var(--fs-sm);font-weight:650;display:inline-flex;align-items:center;gap:.55em;white-space:nowrap}
 .rs .arch-action:hover,.rs .summary-toggle:hover{color:white;background:#5346b3}
 .archpage .arch-route{margin-left:auto;background:#4840a1;color:white}
@@ -2481,7 +2481,7 @@ body:not(.on-dark) .dx-signal :is(.dx-beam,.dx-receive),.dx-signal[aria-pressed=
   }
 &lt;/style&gt;
 &lt;style id=&quot;embedfix&quot;&gt;
-html,body,.page,.canvas-card,.view-pane#pane-3d-lite,svg.diagram-svg{display:block;width:100%;max-width:none;min-width:0;height:100%;min-height:0;max-height:none;overflow:hidden;border:none;padding:0;margin:0;box-shadow:none;border-radius:0;background:white}
+html,body,.page,.canvas-card,.view-pane#pane-3d-lite,svg.diagram-svg{display:block;width:100%;max-width:none;min-width:0;height:100%;min-height:0;max-height:none;overflow:hidden;border:none;padding:0;margin:0;box-shadow:none;border-radius:0;background:transparent}
 html,body{font-family:&quot;HarmonyOS Sans SC&quot;,&quot;PingFang SC&quot;,sans-serif}
 .header,.narrow-tools,#exampleText{display:none!important}
 .example-active .layer-example{display:block!important}
@@ -2543,13 +2543,6 @@ html,body{font-family:&quot;HarmonyOS Sans SC&quot;,&quot;PingFang SC&quot;,sans
             &lt;filter id=&quot;miniLift&quot; x=&quot;-25%&quot; y=&quot;-35%&quot; width=&quot;150%&quot; height=&quot;180%&quot;&gt;
               &lt;feDropShadow dx=&quot;.4&quot; dy=&quot;2.1&quot; stdDeviation=&quot;1.75&quot; flood-color=&quot;#32478b&quot; flood-opacity=&quot;.2&quot;/&gt;
             &lt;/filter&gt;
-
-            &lt;!-- Stage Lighting --&gt;
-            &lt;radialGradient id=&quot;s3BgGlow&quot; cx=&quot;46%&quot; cy=&quot;46%&quot; r=&quot;56%&quot;&gt;
-              &lt;stop offset=&quot;0%&quot; stop-color=&quot;#FFFFFF&quot;/&gt;
-              &lt;stop offset=&quot;60%&quot; stop-color=&quot;#F2F5FB&quot;/&gt;
-              &lt;stop offset=&quot;100%&quot; stop-color=&quot;#E7EDF7&quot;/&gt;
-            &lt;/radialGradient&gt;
 
             &lt;!-- L1 Indigo 3D Glass --&gt;
             &lt;linearGradient id=&quot;s3L1Top&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;
@@ -2660,7 +2653,6 @@ html,body{font-family:&quot;HarmonyOS Sans SC&quot;,&quot;PingFang SC&quot;,sans
           &lt;/defs&gt;
 
           &lt;!-- Perspective Studio Stage &amp; Floor Grid --&gt;
-          &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;1480&quot; height=&quot;760&quot; rx=&quot;14&quot; fill=&quot;url(#s3BgGlow)&quot;/&gt;
           &lt;g stroke=&quot;#CBD5E1&quot; stroke-opacity=&quot;0.35&quot; stroke-width=&quot;1&quot;&gt;
             &lt;polygon points=&quot;115,650 1110,650 1180,746 55,746&quot; fill=&quot;#E2E8F0&quot; fill-opacity=&quot;0.22&quot;/&gt;
             &lt;line x1=&quot;260&quot; y1=&quot;650&quot; x2=&quot;195&quot; y2=&quot;746&quot;/&gt;
