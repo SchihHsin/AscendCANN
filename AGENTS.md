@@ -11519,3 +11519,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，独立图 ai-era-dev-collaboration-paradigm.html 和本地放映稿第 7 页最右侧第四层统一命名为「昇腾生态」，对应的研究详情标题同步更新。图内其余内容、位置、四种模式与跳转不变。
 - 配图包同步更新独立图与放映稿。已核对图层名、详情和时序跳转，放映稿仅第 7 页有文字改动。本轮只推送公开全景图与交接记录，访谈材料保留本地。
+
+### 2026-12-25（开发者体验研究 · 放映稿正式发布与后续同步）
+
+- 用户明确要求将现有放映稿推送并提供 GitHub Pages 链接。正式入口为 [AI 时代的开发范式演变与开发者体验设计](https://schihhsin.github.io/AscendCANN/reports/ai-development-paradigms.html#cover)，含独立封面和 30 页正文。#7 为全景图，#8、#12、#16、#20 为时序图。前次复盘的补充观点与改组建议仍在讨论中。
+- 后续每次修改完放映稿，须同步 reports/ai-development-paradigms.html，核对本地与公开版本、交互和匿名信息，只提交当轮相关文件并立即 push 到 origin/main。确认 GitHub Pages 后给出带版本号和页码的链接。公开稿保留匿名案例与短引，逐字稿、带本机来源的提纲和配图包留在本地。此约定替代此前放映稿仅本地交付的安排。
