@@ -1551,6 +1551,18 @@ body:not(.on-dark) .dx-signal :is(.dx-beam,.dx-receive),.dx-signal[aria-pressed=
 .pd-dialog:has(.pd-observed){padding-right:1.35vw}
 .pd-dialog:has(.pd-observed) .pd-slot{padding-right:3.55vw}
 
+
+/* 讲解只改变强调范围，保持原图的分栏、事件、情绪及阶段行高。 */
+.seq-curve-focus{pointer-events:none}
+.seq-svg.by-stage .seq-curve-base{opacity:.20}
+.seq-svg.by-stage [data-seq-feeling].muted{opacity:.27}
+.seq-svg.by-stage .seq-phase:not(.current){opacity:.32}
+.seq-svg.by-stage .seq-phase:is(:hover,:focus-visible){opacity:1}
+.seq-svg.by-stage .seq-band.selected{fill-opacity:.085;stroke:var(--role);stroke-opacity:.25;stroke-width:1}
+.seq-svg.by-stage .seq-phase.current .seq-phase-bg{fill-opacity:0;stroke-opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .seq-phase,.seq-curve-base{transition:opacity .18s}
+}
 </style>
 </head>
 <body>
@@ -6803,6 +6815,32 @@ document.addEventListener('click',e=>{const panel=document.getElementById('panel
 
 /* ===== 时序图数据与绘制。事件 ID 在视图内唯一，节点、消息、体验分别写详情。 ===== */
 const sequenceViews=new WeakMap();
+// 用观点页已有的回链确定图与主阶段，补充需要一起看的阶段。跳转和回看共用同一停顿。
+const guideText={
+  9: ['先约定精度和性能要求，验收时再逐项核对',0],
+  10:['Agent 在写代码，开发者未必能离开现场'],
+  11:['Agent 写出初稿，开发者再逐项审查',3],
+  15:['把架构画出来，双方就能看清理解上的偏差'],
+  16:['每交回一个模块，开发者就能检查一次实现',4],
+  18:['为了学会新框架，开发者选择亲手写代码'],
+  19:['功能测试能检查实现，学会还要看能否独立复现'],
+  21:['两路分析找到同一处差异，原因还要靠实验验证',2,4],
+  22:['要判断差异是否异常，先核对比较条件'],
+  23:['两路分析的可信度，都取决于最初采集的数据']
+};
+const cues=new Map();
+const playOrder=slides.flatMap((slide,page)=>{
+  const back=slide.querySelector('.study-back[data-revisit]');
+  const regular={page};
+  if(!back)return [regular];
+  const [title,...extra]=guideText[page];
+  const steps=[Number(back.dataset.revisit),...extra].sort((a,b)=>a-b);
+  const cue={page:Number(back.dataset.jump),detail:page,title,steps};
+  cues.set(page,cue);
+  back.title='回看第 '+cue.page+' 页 · '+steps.map(s=>'阶段 '+(s+1)).join('、');
+  return [cue,regular];
+});
+const guidedPages=new Set([...cues.values()].flatMap(c=>[c.page,c.detail]));
 (()=>{
   // 色号表示启用顺序。第六色补玫粉，七、八色分别插入兰紫和浅蓝。绿、黄、红仅用于状态。
   const hueOrder=[1,2,8,3,4,7,5,6];
@@ -7111,7 +7149,7 @@ const sequenceViews=new WeakMap();
     }
   }
   // 浮层锚在实际节点、文字或折返标签上，长边不会把弹层推到图中央。
-  function details(canvas,svg){
+  function details(canvas,svg,leaveCue){
     const card=document.createElement('div');
     card.className='seq-callout';card.hidden=true;
     card.innerHTML='<small></small><strong></strong><p></p><footer></footer><button type="button" aria-label="关闭详情">×</button>';
@@ -7149,7 +7187,13 @@ const sequenceViews=new WeakMap();
       if(e.relatedTarget&&!info.contains(e.relatedTarget))info.open=false;
     });
     // selected 保存点击锁定的角色或阶段。悬浮仅临时切换高亮，移开后恢复。
-    let active=null,pinned=null,selected=null,preview=null;
+    let active=null,pinned=null,selected=null,preview=null,guide=null;
+    const picked=(control,button)=>control===button||!!control?.steps?.includes(Number(button.dataset.step));
+    function setGuide(cue){
+      reset();
+      guide=cue;
+      if(guide)focusOn(guide);
+    }
     const endpoints=new WeakMap(),associations=new WeakMap();
     // 证据映射用于双向查找。消息端点仅作阅读上下文，不反推额外的感受。
     function relate(feeling,targets){
@@ -7162,30 +7206,41 @@ const sequenceViews=new WeakMap();
     function focusOn(control){
       selected=control;
       preview=null;
-      for(const button of svg.querySelectorAll('.seq-phase,.seq-actor'))button.setAttribute('aria-pressed',String(button===selected));
+      for(const button of svg.querySelectorAll('.seq-phase,.seq-actor'))button.setAttribute('aria-pressed',String(picked(selected,button)));
       resetButton.hidden=!selected;
       paintFocus(control);
     }
     function paintFocus(control){
-      const actor=control?.dataset.seqRole,step=control?.dataset.step;
+      const actor=control?.dataset?.seqRole,step=control?.dataset?.step;
+      const steps=control?.steps||(step===undefined?[]:[Number(step)]);
+      const hasStep=value=>steps.includes(Number(value));
       svg.classList.toggle('by-role',!!actor);
-      for(const button of svg.querySelectorAll('.seq-phase,.seq-actor'))button.classList.toggle('current',button===control);
+      svg.classList.toggle('by-stage',steps.length>0);
+      for(const button of svg.querySelectorAll('.seq-phase,.seq-actor'))button.classList.toggle('current',picked(control,button));
       for(const lane of svg.querySelectorAll('.seq-lane'))lane.classList.toggle('selected',lane.dataset.lane===actor);
-      for(const band of svg.querySelectorAll('.seq-band'))band.classList.toggle('selected',band.dataset.step===step);
+      for(const band of svg.querySelectorAll('.seq-band'))band.classList.toggle('selected',hasStep(band.dataset.step));
+      // 复用原曲线几何，只在选中阶段的纵向区间内恢复原色。
+      const cut=svg.querySelector('.seq-curve-window');
+      if(cut){
+        cut.replaceChildren();
+        for(const b of svg.querySelectorAll('.seq-band.selected')){
+          draw(cut,'rect',{x:110,width:110,y:b.getAttribute('y'),height:b.getAttribute('height')});
+        }
+      }
       // 按消息逐条保留收发双方。交付行包含两条消息，不能整行误选。
       const keep=new Set();
       for(const target of svg.querySelectorAll('.seq-scene .seq-target')){
         const ends=endpoints.get(target);
         if(actor){
           if(target.dataset.seqNode!==actor&&!ends.some(n=>n.dataset.seqNode===actor))continue;
-        }else if(step!==undefined&&!target.closest('.seq-scene').dataset.steps.split(' ').includes(step))continue;
+        }else if(steps.length&&!target.closest('.seq-scene').dataset.steps.split(' ').some(hasStep))continue;
         keep.add(target);
         for(const n of ends)keep.add(n);
       }
       for(const target of svg.querySelectorAll('.seq-target')){
         const refs=associations.get(target);
         const muted=target.hasAttribute('data-seq-feeling')
-          ? Boolean(actor&&refs?.size&&![...refs].some(t=>keep.has(t))) : !keep.has(target);
+          ? (steps.length?!hasStep(target.dataset.moodStep):Boolean(actor&&refs?.size&&![...refs].some(t=>keep.has(t)))) : !keep.has(target);
         target.classList.toggle('muted',muted);
         target.setAttribute('tabindex',muted?'-1':'0');
       }
@@ -7212,7 +7267,7 @@ const sequenceViews=new WeakMap();
         if(document.body.classList.contains('overview'))return;
         info.open=false;hide();
         band?.classList.remove('preview');
-        focusOn(selected===button?null:button);
+        focusOn(selected===button?guide:button);
       }
       if(band){
         button.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')band.classList.add('preview');});
@@ -7323,23 +7378,28 @@ const sequenceViews=new WeakMap();
     resetButton.addEventListener('click',()=>{
       const control=selected;
       reset();
-      control?.focus({preventScroll:true});
+      if(guide)leaveCue();
+      control?.focus?.({preventScroll:true});
     });
     document.addEventListener('pointerdown',e=>{
       if(info.contains(e.target))return;
       info.open=false;
       if(active&&!active.contains(e.target)&&!card.contains(e.target))hide();
-      if(selected!==null&&!e.target.closest('.seq-actor,.seq-phase,.seq-target,.seq-callout,button'))focusOn(null);
+      if(selected!==guide&&!e.target.closest('.seq-actor,.seq-phase,.seq-target,.seq-callout,button'))focusOn(guide);
     });
     document.addEventListener('keydown',e=>{
-      if(e.key!=='Escape')return;
+      if(e.key!=='Escape'||document.body.classList.contains('overview')||canvas.closest('.slide')!==slides[idx])return;
       if(info.open){closeMenu();return;}
-      if(preview)endPreview();else if(pinned)hide();else reset();
+      if(preview)endPreview();
+      else if(pinned)hide();
+      else if(selected!==guide){hide();focusOn(guide);}
+      else if(guide)leaveCue();
+      else reset();
     });
     info.addEventListener('keydown',e=>{
       if(e.key===' '||info.open&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End','PageDown','PageUp'].includes(e.key))e.stopPropagation();
     });
-    return {reset,bind,bindFocus,relate,trackHeader,closeMenu};
+    return {reset,setGuide,bind,bindFocus,relate,trackHeader,closeMenu};
   }
 
 
@@ -7362,7 +7422,11 @@ const sequenceViews=new WeakMap();
     text(header,248,26,'体验','seq-rail-label');
     draw(bg,'rect',{class:'seq-mood-rail',x:118,y:top,width:96,height:end-top,rx:12,fill:paint,opacity:.065});
     draw(bg,'path',{d:'M'+moodScale.mid.x+' '+top+'V'+end,stroke:'#abb5ca','stroke-dasharray':'3 6',opacity:.52});
-    const path=draw(bg,'g',{fill:'none',stroke:paint,'stroke-linecap':'round','pointer-events':'none'});
+    const clipId=id+'-clip',pathId=id+'-path';
+    draw(defs,'clipPath',{id:clipId,class:'seq-curve-window',clipPathUnits:'userSpaceOnUse'});
+    const base=draw(bg,'g',{class:'seq-curve-base'});
+    const path=draw(base,'g',{id:pathId,fill:'none',stroke:paint,'stroke-linecap':'round','pointer-events':'none'});
+    draw(bg,'use',{href:'#'+pathId,'clip-path':'url(#'+clipId+')',class:'seq-curve-focus'});
     const glow=draw(path,'path',{'stroke-width':9,opacity:.13});
     const line=draw(path,'path',{'stroke-width':3.2});
     let last=null,d='';
@@ -7537,7 +7601,9 @@ const sequenceViews=new WeakMap();
       if(p.mood){
         addMood(i,moodScale[p.mood.level].x,cy);
         const bindMood=(el,kind,title,body,ends)=>tip.bind(el,kind,title,body,view.source+'  ·  '+p.mood.when+'  ·  '+(p.mood.reported?'受访者评价':'行为推断'),band,ends);
-        feelings.set(moodPoint(layer,cy,p.mood,bindMood),p.mood.refs);
+        const mood=moodPoint(layer,cy,p.mood,bindMood);
+        mood.dataset.moodStep=i;
+        feelings.set(mood,p.mood.refs);
       }
       for(const row of p.rows){
         const y=top+(endOf(offset)+endOf(offset+1))/2;
@@ -7705,13 +7771,31 @@ const sequenceViews=new WeakMap();
       <span><svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="2" width="20" height="12" rx="6" fill="#e7ecf4"/><circle cx="7" cy="8" r="6" fill="#bbc7db" data-action-key/></svg>动作</span>
       <span><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 8L11 1L21 8L11 15Z" fill="#69758b" fill-opacity=".26" stroke="#69758b" stroke-width="1.5"/></svg>判断</span>
       </div>`);
-    const tip=details(canvas,svg);
+    const page=slides.indexOf(slide),heading=slide.querySelector('.ttl');
+    let cue=null;
+    const tip=details(canvas,svg,()=>{restore();syncDeckHash(page);});
+    function present(){
+      heading.textContent=cue?view.mode+'｜'+cue.title:view.title;
+      tip.setGuide(cue);
+      // 仅在小窗口确实需要图内滚动时，让选中的部分出现在固定表头下方。
+      const box=svg.parentElement;
+      if(!cue||box.scrollHeight<=box.clientHeight)return;
+      const first=svg.querySelector('.seq-band.selected');
+      if(!first)return;
+      const y=first.getBoundingClientRect().top-svg.getBoundingClientRect().top;
+      const gap=svg.querySelector('.seq-header').getBoundingClientRect().height+12;
+      const last=[...svg.querySelectorAll('.seq-band.selected')].pop();
+      if(last.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom||first.getBoundingClientRect().top<box.getBoundingClientRect().top+gap)
+        box.scrollTop=Math.max(0,y-gap);
+    }
     function layout(){
       if(!svg.parentElement.clientWidth||!svg.parentElement.clientHeight)return;
       render(svg,index,view,roles,tip);
+      if(cue)present();
       legend.querySelector('[data-action-key]').style.display=svg.querySelector('.seq-medallion')?'':'none';
     }
-    slide.querySelector('.ttl').textContent=view.title;
+    heading.textContent=view.title;
+    heading.setAttribute('aria-live','polite');
     legend.querySelector('strong').textContent=view.title;
     legend.querySelector('p').textContent=view.story;
     legend.querySelector('[data-seq-source]').textContent=view.source+' · '+view.page+'。'+view.boundary+(feels?' 体验高低仅作定性对照。':'');
@@ -7722,8 +7806,15 @@ const sequenceViews=new WeakMap();
       const target=slides.findIndex(s=>s.dataset.seqPage===button.dataset.view);
       if(target>=0&&target!==idx)go(target);
     });
-    function restore(){tip.reset();svg.parentElement.scrollTo(0,0);}
-    sequenceViews.set(slide,{restore,hide:tip.reset,step:()=>false,canNext:()=>false,clear:()=>{},suffix:()=>''});
+    function restore(key=''){
+      const match=/^focus(\d+)$/.exec(key);
+      const chosen=match&&cues.get(Number(match[1]));
+      cue=chosen?.page===page?chosen:null;
+      if(!cue)svg.parentElement.scrollTo(0,0);
+      present();
+    }
+    sequenceViews.set(slide,{restore,hide:()=>restore(),step:()=>false,canNext:()=>false,clear:()=>{},
+      detail:()=>cue?.detail,suffix:()=>cue?'-focus'+cue.detail:''});
     layout();
     new ResizeObserver(layout).observe(svg.parentElement);
     new MutationObserver(layout).observe(demo,{attributes:true,attributeFilter:['data-density']});
@@ -7775,43 +7866,94 @@ if(!CTRL){
     for(const e of entries){
       if(e.intersectionRatio<.55||e.boundingClientRect.height<innerHeight*.9)continue;
       const i=slides.indexOf(e.target);
-      if(i>=0&&i!==idx)updateCurrent(i);
+      // 快速往返时，队列中的可见性通知可能属于前一帧。只接受现在还在视口内的页面。
+      if(i<0||i===idx)continue;
+      const rect=e.target.getBoundingClientRect();
+      if(Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top)>=rect.height*.55)updateCurrent(i);
     }
   },{threshold:[.55]});
   slides.forEach(s=>io.observe(s));
 }
 
 let lastMove=0;
-function go(n){lastMove=performance.now();if(n!==idx&&!document.body.classList.contains("overview"))sequenceViews.get(slides[idx])?.hide(); if(document.body.classList.contains('overview'))return; const i=Math.max(0,Math.min(slides.length-1,n));
-  if(CTRL){ const dir=i>idx?'fwd':'back'; showSlide(i,dir); updateCurrent(i); }
-  else slides[i].scrollIntoView({behavior:'smooth',block:'start'});
+function go(n,key,dir){
+  if(document.body.classList.contains('overview'))return;
+  lastMove=performance.now();
+  const i=Math.max(0,Math.min(slides.length-1,n));
+  const target=sequenceViews.get(slides[i]);
+  if(target?.detail||key!==undefined)target?.restore(key);
+  if(CTRL){showSlide(i,(dir??(i-idx))>0?'fwd':'back');updateCurrent(i);}
+  else if(i===idx||Math.abs(i-idx)>1||guidedPages.has(i)||guidedPages.has(idx)){
+    // 回到同一张图时，避免在屏幕上反向扫过已讲的观点页。
+    slides[i].scrollIntoView({behavior:'instant',block:'start'});
+    updateCurrent(i);
+  }else slides[i].scrollIntoView({behavior:'smooth',block:'start'});
 }
 addEventListener('hashchange',()=>{
   const m=location.hash.match(/^#(\d+)(?:-(.+))?$/);
   if(location.hash==='#cover'||!location.hash){go(0);return;}
-  if(!m||!slides[Number(m[1])])return;
-  const target=Number(m[1]);
-  sequenceViews.get(slides[target])?.restore(m[2]);
-  if(idx===target)syncDeckHash(target);
-  else go(target);
+  if(m&&slides[Number(m[1])])go(Number(m[1]),m[2]||'');
 });
-function next(){if(!sequenceViews.get(slides[idx])?.step(1))go(idx+1);}
-function prev(){if(!sequenceViews.get(slides[idx])?.step(-1))go(idx-1);}
-prevBtn.onclick=prev; nextBtn.onclick=next;
-/* 受控模式：滚轮 / 触控板翻页（无原生滚动，需拦截 + 节流）*/
-if(CTRL){
-  let wlock=false;
-  addEventListener('wheel',e=>{
-    if(document.body.classList.contains('overview'))return;
-    if(document.querySelector('.pd-dialog[open], .cx-light[open], #caseLibrary[open]')||e.target.closest('.seq-panel'))return;
-    const chart=e.target.closest('.seq-scroll');
-    if(chart&&((e.deltaX&&chart.scrollWidth>chart.clientWidth)||
-       (e.deltaY<0&&chart.scrollTop>0)||(e.deltaY>0&&chart.scrollTop+chart.clientHeight<chart.scrollHeight-1)))return;
-    e.preventDefault();
-    if(wlock||Math.abs(e.deltaY)<6)return; wlock=true; setTimeout(()=>wlock=false,620);
-    if(e.deltaY>0)next(); else prev();
-  },{passive:false});
+function advance(dir){
+  if(document.body.classList.contains('overview'))return;
+  const view=sequenceViews.get(slides[idx]);
+  if(view?.step(dir))return;
+  const detail=view?.detail?.();
+  const pos=playOrder.findIndex(stop=>stop.page===idx&&stop.detail===detail);
+  const stop=playOrder[pos+dir];
+  if(stop)go(stop.page,stop.detail?'focus'+stop.detail:undefined,dir);
 }
+function next(){advance(1);}
+function prev(){advance(-1);}
+prevBtn.onclick=prev; nextBtn.onclick=next;
+
+// 仅在有讲解停顿的区域接管原生翻页。保留图内滚动、弹窗和系统缩放。
+function canPage(target,dx,dy){
+  if(document.body.classList.contains('overview')||document.querySelector('dialog[open]')||
+     target.closest('.seq-panel,.seq-callout'))return false;
+  const box=target.closest('.seq-scroll');
+  return !box||!((Math.abs(dx)>Math.abs(dy)&&box.scrollWidth>box.clientWidth)||
+    (dy<0&&box.scrollTop>1)||(dy>0&&box.scrollTop+box.clientHeight<box.scrollHeight-1));
+}
+let wheelUntil=0,wheelLast=0,nativeWheel=0;
+addEventListener('wheel',e=>{
+  const now=performance.now();
+  if(e.ctrlKey||e.defaultPrevented)return;
+  // 从相邻普通页滚入时，让同一手势的惯性结束，避免跳过整图。
+  if(!CTRL&&now>=wheelUntil&&(!guidedPages.has(idx)||(nativeWheel&&now-nativeWheel<120))){
+    nativeWheel=now;
+    return;
+  }
+  nativeWheel=0;
+  if(!canPage(e.target,e.deltaX,e.deltaY))return;
+  e.preventDefault();
+  const moving=now-wheelLast<110;
+  wheelLast=now;
+  if(now<wheelUntil||moving&&wheelUntil&&now-wheelUntil<450){
+    if(moving)wheelUntil=Math.max(wheelUntil,now+115);
+    return;
+  }
+  if(Math.abs(e.deltaY)<(e.deltaMode?1:5)||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  wheelUntil=now+420;
+  advance(Math.sign(e.deltaY));
+},{passive:false});
+let swipe=null;
+addEventListener('touchstart',e=>{
+  swipe=(CTRL||guidedPages.has(idx))&&e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!swipe||e.touches.length!==1){swipe=null;return;}
+  const x=swipe.clientX-e.touches[0].clientX,y=swipe.clientY-e.touches[0].clientY;
+  if(Math.abs(x)>Math.abs(y)||!canPage(e.target,x,y)){swipe=null;return;}
+  if(e.cancelable)e.preventDefault();
+},{passive:false});
+addEventListener('touchend',e=>{
+  const start=swipe;swipe=null;
+  if(!start||!e.changedTouches.length)return;
+  const dy=start.clientY-e.changedTouches[0].clientY;
+  if(Math.abs(dy)>52&&canPage(e.target,0,dy))advance(Math.sign(dy));
+},{passive:true});
+addEventListener('touchcancel',()=>swipe=null,{passive:true});
 
 document.addEventListener('keydown',e=>{
   if(document.querySelector('.pd-dialog[open], .cx-light[open], #caseLibrary[open]'))return;
@@ -7839,7 +7981,9 @@ syncFsIcon();
 
 /* 总览 Overview：每页包进 .slide-inner 缩放成缩略图，排网格（按当前视窗比例）*/
 function applyOverviewScale(){if(!document.body.classList.contains('overview'))return;const cellW=slides[0].getBoundingClientRect().width,scale=cellW/window.innerWidth;slides.forEach(s=>{s.style.height=(window.innerHeight*scale)+'px';const inner=s.querySelector(':scope>.slide-inner');if(inner)inner.style.transform='scale('+scale+')';});}
+let overviewCue;
 function enterOverview(){
+  overviewCue=sequenceViews.get(slides[idx])?.detail?.();
   sequenceViews.get(slides[idx])?.hide();
   slides.forEach(s=>{
     if(s.querySelector(':scope>.slide-inner'))return;
@@ -7852,6 +7996,8 @@ function enterOverview(){
   slides[idx].scrollIntoView({block:'center',behavior:'instant'});
 }
 function exitOverview(target=idx){
+  const backToCue=arguments.length===0&&overviewCue;
+  overviewCue=undefined;
   slides.forEach(s=>{
     const w=s.querySelector(':scope>.slide-inner');
     if(w){while(w.firstChild)s.insertBefore(w.firstChild,w);w.remove();}
@@ -7861,6 +8007,7 @@ function exitOverview(target=idx){
   balanceHeads();
   if(CTRL)setActive(target);
   else slides[target].scrollIntoView({block:'start',behavior:'instant'});
+  if(backToCue)sequenceViews.get(slides[target])?.restore('focus'+backToCue);
   updateCurrent(target);
 }
 function toggleOverview(){document.body.classList.contains('overview')?exitOverview():enterOverview();}
@@ -8018,11 +8165,10 @@ for(const chip of document.querySelectorAll('[data-jump]')){
  const open=()=>{
   if(document.body.classList.contains('overview'))return;
   const target=Number(chip.dataset.jump);
-  go(target);
-  if(chip.hasAttribute('data-revisit')){
-   const button=slides[target].querySelector('.seq-phase[data-step="'+chip.dataset.revisit+'"]');
-   if(button&&button.getAttribute('aria-pressed')!=='true')button.dispatchEvent(new MouseEvent('click',{bubbles:true}));
-  }
+  const page=slides.indexOf(chip.closest('.slide'));
+  if(chip.hasAttribute('data-revisit')&&cues.has(page))go(target,'focus'+page,-1);
+  else if(chip.matches('.case-next')&&target===page+1&&cues.has(target))next();
+  else go(target);
  };
  chip.addEventListener('click',open);
  if(chip.tagName!=='BUTTON')chip.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();open()}});
