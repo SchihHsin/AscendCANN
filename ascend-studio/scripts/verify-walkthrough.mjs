@@ -87,10 +87,8 @@ async function chapter(number, positions) {
     assert.equal(await position.textContent(), label);
     const keyword = await page.locator("#note-text strong").textContent();
     assert.ok(keyword && keyword === await page.locator("#note-key").textContent(), label);
-    // The 1.6s auto-fold may finish before a busy browser reaches this step.
-    const noteCard = page.locator("#note-card");
-    await noteCard.hover();
-    if (await noteCard.getAttribute("aria-expanded") === "false") await noteCard.click();
+    assert.equal(await page.locator("#note-card").getAttribute("aria-expanded"), "true", label);
+    assert.ok(await page.locator("#note-text").isVisible(), label);
     if (label === "设计点 1.5") {
       const lines = await page.locator("#note-text").evaluate(el =>
         el.clientHeight / parseFloat(getComputedStyle(el).lineHeight));
@@ -177,6 +175,13 @@ async function controls() {
   assert.equal(new URL(page.url()).hash, "#15");
   await page.keyboard.press("PageUp");
   await page.waitForURL("**#14", { waitUntil: "commit" });
+  await status("running");
+  await page.mouse.move(512, 340);
+  const note = shell.locator("#design-note");
+  const card = shell.locator("#note-card");
+  const text = shell.locator("#note-text");
+  const playingBox = await note.boundingBox();
+  const explanation = await text.innerText();
   await status("done");
   assert.equal(await fraction(), 1);
   assert.equal(await ring.isVisible(), false);
@@ -194,7 +199,15 @@ async function controls() {
   assert.equal(await page.locator("#controls.show").count(), 0);
   await page.mouse.move(512, 340);
   assert.equal(await page.locator("#navDots.show").count(), 0);
-  const card = shell.locator("#note-card");
+  // Wait past the former 1.6s collapse without hovering or focusing the note.
+  await page.waitForTimeout(2000);
+  assert.equal(await card.getAttribute("aria-expanded"), "true");
+  assert.ok(await text.isVisible());
+  assert.equal(await text.innerText(), explanation);
+  assert.deepEqual(await note.boundingBox(), playingBox);
+  assert.equal(await play.getAttribute("aria-label"), "重播");
+  assert.ok(await pagerActive());
+  await text.click();
   await shell.locator("#note-card[aria-expanded=false]").waitFor();
   assert.equal(await shell.locator("#note-key").innerText(), "更沉浸的学习体验");
   await shell.locator("#note-position").press("Enter");

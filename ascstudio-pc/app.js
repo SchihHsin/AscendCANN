@@ -2,7 +2,7 @@ import { walkthrough } from "./walkthrough.js?rev=20261226-progress-ring";
 
 const APP_URL = "./studio/";
 const MINI_URL = "../ascstudio-mini/";
-const ROUTE_REV = "20261227-demo-pager";
+const ROUTE_REV = "20261227-note-stable";
 const LEARNING_PATH_PROMPT = "我会 Python，也理解 HWC 到 CHW。每天只有 15 分钟，我想从理解概念转为能核对模型的图像输入。请把熟悉的部分改成快速回顾，增加预处理顺序判断和模型输入签名核对，并把 NCHW 检查放到练习之后。";
 const chapters = [
   {
@@ -380,9 +380,7 @@ function playbackState(status) {
     : ["loading", "ready", "paused", "done", "manual"].includes(status) ? "M6 4 16 10 6 16Z"
     : "M3.4 4v4.7h4.7M4 8a6.4 6.4 0 1 1 .5 5.2");
   if (status === "retry" || (status === "paused" && !menuOpen)) foldNote(false);
-  if (status === "done" || status === "manual") {
-    foldTimer = setTimeout(autoFold, status === "done" ? 1600 : 0);
-  }
+  if (status === "manual") foldTimer = setTimeout(autoFold, 0);
 }
 
 function cancelPoint() {

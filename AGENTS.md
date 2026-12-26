@@ -12103,3 +12103,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户选定 A。ascstudio-pc 的讲解卡只留播放键，沿用播完 1.6 秒后收起为编号、关键词和重播。底部胶囊负责翻页、总览和全屏，播放中移到底部出现，结束后显示，触屏常驻。
 - developer-learning.html 嵌入时只用外层胶囊。同步 ascstudio-pc 的 HTML、JS、CSS、design-points.md 与 17 张总览图，更新 ascend-studio 下的演示验收与说明。未调整 39 页顺序、3.3 接续或 API、Host、Application 边界。
 - H，依据用户选择和实际浏览器交互。node --check、git diff --check、ascend-studio/scripts/verify-walkthrough.mjs 覆盖 17 点、手机接续与键盘、触控、重播、总览。随本轮提交推送至 origin/main，发布后核对线上文件。无新增未定设计项。
+
+### 2026-12-27 · 播放结束保留完整讲解
+
+- 用户明确取消播完自动收起。ascstudio-pc 的 app.js、styles.css 移除结束时的折叠和第 14 页的位置切换，保留手动收起、重播和底部胶囊。更新 index.html、design-points.md、developer-learning.html 和 17 张总览图。
+- H，依据用户要求和浏览器实测。更新 ascend-studio/AGENTS.md 与 scripts/verify-walkthrough.mjs。node --check、git diff --check 和 17 个设计点、3.3 接续、总览及触控测试通过。1440 × 900 逐页比较，播完两秒后尺寸与位置保持不变。
+- 39 页页序与 API、Host、Application 边界不变。正式页面随本轮提交推送 origin/main 并核对 Pages。Report PPT Skill 已单独同步至私有库，本地对比稿留在本机。无新增待定项。
