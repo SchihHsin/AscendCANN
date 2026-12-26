@@ -1,15 +1,9 @@
-.folder-surface {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
 .folder-back {
   position: absolute;
   inset: 13px 5px 0;
   transform: rotate(-1.7deg) translateY(-4px);
-  border-radius: 15px;
-  background: linear-gradient(107deg, rgba(var(--accent), 0.88), rgba(var(--hi), 0.53));
+  border-radius: 16px;
+  background: linear-gradient(112deg, rgba(var(--accent), .92), rgba(var(--hi), .74));
   box-shadow:
     0 0 0 1px #2729440d,
     inset 0 2px 3px #fff6,

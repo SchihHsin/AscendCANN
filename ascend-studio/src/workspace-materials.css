@@ -180,7 +180,6 @@ body .app-frame {
   margin: 0 auto 0.41em;
   filter: drop-shadow(0 5px 7px #7f8cd527);
 }
-.app-frame .new-task-home__card-details :is(.new-task-home__card-continue, .new-task-home__trail-start),
 .app-frame .proactive-cue-primary,
 .app-frame button.composer-primary-voice {
   background: var(--smoky);
@@ -750,8 +749,4 @@ body .app-frame {
   height: 101px;
   background: linear-gradient(to bottom, #f8f9fcfa 48%, #f8f9fc00);
   pointer-events: none;
-}
-.app-frame .new-task-home__card-details:not([hidden]) {
-  scrollbar-color: #c7cad5 transparent;
-  overscroll-behavior: contain;
 }
