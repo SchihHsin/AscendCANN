@@ -1,7 +1,11 @@
+export const isProjectRuleFile = file => Boolean(file.sampleRules) || /^(agents|claude)\.md$/i.test(file.name);
+
 // Prepare a reviewable learning outline from the user's actual project documents.
 export function buildProjectRulesPlan(files, prompt = "", topic = "") {
   const sections = [];
+  const firstRules = [];
   for (const file of files) {
+    const start = sections.length;
     const lines = String(file.content || "").split(/\r?\n/);
     let section = { title: file.name, lines: [], file: file.name };
     const push = () => {
@@ -14,9 +18,12 @@ export function buildProjectRulesPlan(files, prompt = "", topic = "") {
       else if (line.trim() && !/^\s*(```|\|[- :|]+\|)/.test(line)) section.lines.push(line.trim());
     }
     push();
+    if (isProjectRuleFile(file) && sections[start]) firstRules.push(sections[start]);
   }
   const matching = sections.filter(section => /昇腾|ascend|cann|训练|推理|模型|算子|环境|部署|项目|规则|架构|构建|测试|开发/i.test(`${section.title} ${section.excerpt}`));
-  const chosen = [...matching, ...sections.filter(section => !matching.includes(section))].slice(0, 6);
+  // Reserve a place for each rule file before filling the six-stage outline.
+  const ranked = [...new Set([...matching, ...sections])];
+  const chosen = ranked.length <= 6 ? ranked : [...new Set([...firstRules, ...ranked])].slice(0, 6);
   if (!chosen.length) return null;
   const goalTitle = topic || (/模型输入|张量预处理/i.test(prompt) ? "模型输入约定" : "项目规则学习");
   return {

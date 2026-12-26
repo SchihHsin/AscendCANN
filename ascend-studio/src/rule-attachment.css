@@ -1,0 +1,98 @@
+.new-task-home__rule-files {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:8px;
+  margin:0 3px 9px;
+  container:rule-files / inline-size;
+}
+.new-task-home__rules-selected {
+  position:relative;
+  max-width:100%;
+  min-width:0;
+  color:var(--text);
+}
+.new-task-home__rules-selected:has(.rule-popover) {z-index:1}
+.new-task-home__composer:has(.rule-popover) {z-index:6}
+.rule-attachment {
+  display:flex;
+  align-items:center;
+  width:fit-content;
+  max-width:100%;
+  padding-right:6px;
+  border-radius:12px;
+  border:1px solid #e2e4ed;
+  background:linear-gradient(112deg,#f0f3ff 0%,#f9faff 42%,#fafaff 95%);
+  box-shadow:inset 0 1px #fff,0 1px 2px #282e5909;
+  transition:background .16s,border-color .16s;
+}
+.rule-attachment:hover,.rule-attachment:has([aria-expanded=true]) {
+  border-color:#c9cee2;
+  background:#f2f4fe;
+}
+.rule-attachment button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  border:0;
+  background:none;
+  border-radius:8px;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+  min-width:0;
+  padding:0;
+}
+.rule-attachment .new-task-home__rules-file {padding:7px 8px 7px 9px; min-height:52px}
+.rule-attachment svg {flex:none}
+.rule-sheet {filter:drop-shadow(0 1.4px 1.6px #4c519a20)}
+.new-task-home__rules-file span {display:grid;gap:1px;min-width:0;text-align:left}
+.new-task-home__rules-file strong,.new-task-home__rules-file small {
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  max-width:180px;
+}
+.new-task-home__rules-file strong {font-size:13px;line-height:18px;font-weight:600;color:#252735}
+.new-task-home__rules-file small,.rule-popover small {font-size:11.5px;line-height:16px;color:#70758a}
+.new-task-home__rules-file svg:last-child {color:#787c8a;transition:transform .16s ease}
+.new-task-home__rules-file[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+.rule-attachment .rule-remove {flex:none;color:#747888;width:25px;height:25px;border-radius:7px;}
+.rule-attachment .rule-remove:hover {background:#2f384b10;color:#191a1b}
+.rule-attachment button:focus-visible {outline:2px solid #7889cd;outline-offset:1px}
+.rule-popover {
+  position:absolute;
+  bottom:calc(100% + 8px);
+  left:0;
+  width:min(320px,100cqw);
+  padding:15px 16px;
+  background:#fff;
+  border-radius:14px;
+  border:1px solid #e4e5ed;
+  box-shadow:0 5px 24px #242a4517,0 1px 4px #242a4508;
+  display:grid;
+  gap:3px;
+  font-size:13px;
+}
+.rule-popover small {overflow-wrap:anywhere}
+.rule-popover ul {padding:10px 0 0 17px;margin:7px 0 0;display:grid;gap:5px;border-top:1px solid #eeeef3;font-size:12px;line-height:1.55;color:#414455}
+.rule-popover li::marker {color:#838fca}
+@media (any-pointer:coarse) {
+  .rule-attachment .rule-remove {width:32px;height:32px}
+}
+.rule-popover pre {
+  max-height:min(180px,25dvh);
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:6px 0 0;
+  font:12px/1.55 ui-monospace,monospace;
+  user-select:text;
+}
+@container rule-files (max-width: 590px) {
+  .rule-popover {width:100%}
+}
+@media (prefers-reduced-motion: reduce) {
+  .rule-attachment, .new-task-home__rules-file svg:last-child {transition:none}
+}

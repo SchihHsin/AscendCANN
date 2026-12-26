@@ -2401,3 +2401,9 @@ AddCustom 初始答复要优先给针对错误的具体处理动作和复测方�
 
 - 用户指出从「补充项目规则」选入 AGENTS.md 后的样式不好。现有 new-task-home__rules-selected 横跨输入框，移除按钮与文件名距离过远。基于 NewTaskHome.jsx 制作本地对比页 ascend-work-rule-attachment.html，A 双行文件卡常显项目来源，B 单行附件签在详情中显示来源。两版点文件名预览规则，移除按钮紧邻附件。
 - Chrome 检查了 1320、390 和 320 宽度下的样式切换、详情、Esc 收起及移除后保留目标。等待选型，仅记录讨论，正式页面未改。
+
+### 2026-12-26 · Ascend Work 项目规则采用 A 双行文件卡，访达支持多选
+
+- 用户选定 A，要求访达可多选项目规则。ascend-studio/src/ProjectRulesPicker.jsx 和 project-rules-picker.css 在列表与分栏视图中支持单击或轻触逐项勾选和取消、Shift 连选、⌘ / Ctrl + A 全选可见规则、空格切换、回车或「打开」确认。底部显示数量。切换目录、筛选、排序时保留勾选，再打开时带回已附加的规则，取消不改原附件。
+- NewTaskHome.jsx、RuleAttachment.jsx、rule-attachment.css、new-task-home.css 与 project-rule-samples.js 采用紧凑双行卡。示例 AGENTS.md 与 CLAUDE.md 显示项目名，本地同名上传文件标记为本地文件。卡片并排、窄屏换行，逐份预览和移除。已编辑的学习目标、其他文件与剩余规则保留。项目规则弹窗仍使用示例项目，本地文件通过「＋」上传。
+- project-rules-learning.js 的六阶段草案优先给各规则文件留位置，home-learning-path.test.js 验证两份文件来源、仅保留一份以及同时附加较长材料。同步独立版和 PC 演示。58 项源码测试、4 项站点测试通过。Chrome 检查 15 种窗口尺寸、7 种多附件布局及 PC 和汇报嵌入页，覆盖多选、搜索、预览、移除、返回重选、保留草稿与生成路径。

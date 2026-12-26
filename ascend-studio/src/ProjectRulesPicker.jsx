@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import {
   IconChevronLeft, IconChevronRight, IconChevronUp, IconChevronDown, IconCircleArrowDown,
   IconClock, IconCloud, IconDeviceDesktop, IconDeviceLaptop, IconFile, IconFolder,
-  IconLayoutSidebarRight, IconList, IconSearch, IconSelector,
+  IconCheck, IconLayoutSidebarRight, IconList, IconSearch, IconSelector,
 } from "@tabler/icons-react";
 import "./project-rules-picker.css";
 
@@ -49,7 +49,7 @@ function FileIcon({ directory }) {
   return <span className={directory ? "rules-folder" : "rules-document"} aria-hidden="true" />;
 }
 
-export function ProjectRulesPicker({ samples, onOpen, onCancel }) {
+export function ProjectRulesPicker({ samples, initialSelection = [], onOpen, onCancel }) {
   const dialog = useRef(null);
   const list = useRef(null);
   const search = useRef(null);
@@ -57,7 +57,10 @@ export function ProjectRulesPicker({ samples, onOpen, onCancel }) {
   const folders = sampleFolders(samples, project);
   const [trail, setTrail] = useState(["示例项目", project]);
   const [index, setIndex] = useState(1);
-  const [selected, select] = useState("");
+  // A folder or a preview can have focus without changing the files to open.
+  const [selected, setSelected] = useState(initialSelection);
+  const [cursor, setCursor] = useState(initialSelection[0] || "");
+  const anchor = useRef(cursor);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState({ key: "name", direction: 1 });
   const [preview, setPreview] = useState(false);
@@ -76,7 +79,7 @@ export function ProjectRulesPicker({ samples, onOpen, onCancel }) {
       : a[key].localeCompare(b[key], "zh-CN", { numeric: true });
     return sort.direction * (comparison || a.name.localeCompare(b.name));
   });
-  const active = rows.find(row => row.name === selected);
+  const active = rows.find(row => row.name === cursor);
   const available = rows.filter(row => row.sample || row.folder);
 
   useLayoutEffect(() => {
@@ -86,21 +89,41 @@ export function ProjectRulesPicker({ samples, onOpen, onCancel }) {
     return () => el.close();
   }, []);
   useLayoutEffect(() => {
-    list.current.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
-  }, [selected, sort]);
+    list.current.querySelector('[data-current]')?.scrollIntoView({ block: "nearest" });
+  }, [cursor, sort]);
+
+  const focusRow = name => {
+    anchor.current = name;
+    setCursor(name);
+  };
+  const choose = (row, event) => {
+    if (row.folder) return focusRow(row.name);
+    if (!row.sample) return;
+    const from = rows.findIndex(item => item.sample && item.name === anchor.current);
+    if (event.shiftKey && from >= 0) {
+      const to = rows.indexOf(row);
+      const range = rows.slice(Math.min(from, to), Math.max(from, to) + 1).filter(item => item.sample);
+      setSelected(range.map(item => item.name));
+      setCursor(row.name);
+      return;
+    }
+    focusRow(row.name);
+    setSelected(names => names.includes(row.name) ? names.filter(name => name !== row.name) : [...names, row.name]);
+  };
 
   const move = (next, destination) => {
     if (destination) setTrail([...trail.slice(0, index + 1), destination]);
     setIndex(next);
     setQuery("");
-    select("");
+    focusRow("");
     list.current.scrollTop = 0;
     list.current.focus({ preventScroll: true });
   };
   const visit = name => name === current ? move(index) : move(index + 1, name);
-  const open = row => {
-    if (row?.sample) onOpen(row.sample);
-    else if (row?.folder) visit(row.name);
+  const open = (row = null) => {
+    if (row?.folder) return visit(row.name);
+    const files = samples.filter(sample => selected.includes(sample.name) || sample === row?.sample);
+    if (files.length) onOpen(files);
   };
   const handleKey = event => {
     event.stopPropagation();
@@ -112,24 +135,39 @@ export function ProjectRulesPicker({ samples, onOpen, onCancel }) {
       return;
     }
     if (event.target !== list.current && event.target !== search.current) return;
-    if (command && event.key === "ArrowUp" && parent[current]) {
+    if (command && event.key.toLowerCase() === "a" && event.target === list.current) {
+      event.preventDefault();
+      const visible = rows.filter(row => row.sample).map(row => row.name);
+      if (visible.length) {
+        setSelected([...new Set([...selected, ...visible])]);
+        focusRow(visible[0]);
+      }
+    } else if (event.key === " " && event.target === list.current && active?.sample) {
+      event.preventDefault();
+      if (!event.repeat) choose(active, event);
+    } else if (command && event.key === "ArrowUp" && parent[current]) {
       event.preventDefault();
       visit(parent[current]);
     } else if (event.key === "Enter" || (command && event.key === "ArrowDown")) {
       event.preventDefault();
-      open(active || (event.target === search.current && available.length === 1 ? available[0] : null));
+      const singleResult = event.target === search.current && available.length === 1 ? available[0] : null;
+      open(active?.folder ? active : singleResult);
     } else if (["ArrowDown", "ArrowUp"].includes(event.key)) {
       event.preventDefault();
       const delta = event.key === "ArrowDown" ? 1 : -1;
       const pos = active ? available.indexOf(active) + delta : delta > 0 ? 0 : available.length - 1;
       const next = available[Math.max(0, Math.min(pos, available.length - 1))];
-      if (next) select(next.name);
+      if (next?.sample && event.shiftKey) choose(next, event);
+      else if (next) {
+        focusRow(next.name);
+        if (next.sample) setSelected([next.name]);
+      }
       list.current.focus({ preventScroll: true });
     }
   };
 
   return createPortal(
-    <dialog ref={dialog} className="rules-picker" aria-label="选择项目规则" aria-description="示例项目，可选择 AGENTS.md 或 CLAUDE.md。" onKeyDown={handleKey}
+    <dialog ref={dialog} className="rules-picker" aria-label="选择项目规则" aria-description="可多选项目规则。单击或按空格切换选择，按住 Shift 连选。" onKeyDown={handleKey}
       onCancel={event => { event.preventDefault(); onCancel(); }}
       onClick={event => { if (event.target === event.currentTarget) onCancel(); }}>
       <div className="rules-window">
@@ -158,7 +196,7 @@ export function ProjectRulesPicker({ samples, onOpen, onCancel }) {
           <label className="rules-search">
             <IconSearch size={16} />
             <input ref={search} type="search" aria-label="搜索当前文件夹" placeholder="搜索" value={query}
-              onChange={event => { setQuery(event.target.value); select(""); }} />
+              onChange={event => { setQuery(event.target.value); focusRow(""); }} />
           </label>
         </header>
         <div className={"rules-browser" + (preview ? " is-preview" : "")}>
@@ -169,16 +207,23 @@ export function ProjectRulesPicker({ samples, onOpen, onCancel }) {
                 {title}{sort.key === key && (sort.direction === 1 ? <IconChevronUp size={13} /> : <IconChevronDown size={13} />)}
               </button>)}
             </div>
-            <div ref={list} className="rules-rows" role="listbox" tabIndex={0} aria-label="项目规则文件"
+            <div ref={list} className="rules-rows" role="listbox" tabIndex={0} aria-label="项目规则文件" aria-multiselectable="true"
               aria-activedescendant={active ? "rule-row-" + rows.indexOf(active) : undefined}
-              onClick={event => { if (event.target === event.currentTarget) select(""); }}>
+              onClick={event => { if (event.target === event.currentTarget) { focusRow(""); setSelected([]); } }}>
               {rows.map((row, i) => {
                 const disabled = !row.sample && !row.folder;
+                const checked = row.sample ? selected.includes(row.name) : row === active;
                 return <div key={row.name} id={"rule-row-" + i} className="rules-row" role="option"
-                  aria-selected={row === active} aria-disabled={disabled} aria-label={row.name}
-                  onClick={() => { list.current.focus({ preventScroll: true }); select(disabled ? "" : row.name); }}
-                  onDoubleClick={() => open(row)}>
-                  <span><FileIcon directory={row.folder} /><span>{row.name}</span></span>
+                  aria-selected={checked} aria-disabled={disabled} aria-label={row.name} data-current={row === active || undefined}
+                  onClick={event => {
+                    if (disabled || event.detail > 1) return;
+                    list.current.focus({ preventScroll: true });
+                    choose(row, event);
+                  }}
+                  onDoubleClick={() => { if (!disabled) open(row); }}>
+                  <span><FileIcon directory={row.folder} /><span className="rules-name">{row.name}</span>
+                    {row.sample && <i className="rules-check" aria-hidden="true">{checked && <IconCheck size={11} stroke={3} />}</i>}
+                  </span>
                   <span><span className="rules-date-full">{row.date.replace("/", "月").replace(" ", "日 ")}</span>
                     <span className="rules-date-short">{row.date}</span></span>
                   <span>{row.size}</span><span>{row.kind}</span>
@@ -197,8 +242,9 @@ export function ProjectRulesPicker({ samples, onOpen, onCancel }) {
               {i > 0 && <IconChevronRight size={12} />}<FileIcon directory /><span>{name}</span>
             </button>)}
           </div>
+          <span className="rules-count" role="status">{selected.length ? `已选 ${selected.length} 项` : "可多选"}</span>
           <button type="button" className="rules-cancel" onClick={onCancel}>取消</button>
-          <button type="button" className="rules-open" disabled={!active} onClick={() => open(active)}>打开</button>
+          <button type="button" className="rules-open" disabled={!active?.folder && !selected.length} onClick={() => open(active?.folder ? active : null)}>打开</button>
         </footer>
       </div>
     </dialog>, document.body,

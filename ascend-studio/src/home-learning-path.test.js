@@ -6,6 +6,7 @@ import { compositionFields } from "./home-composition.js";
 import { createLearningPathDraft, createPathGenerationDemoDraft } from "./learning-path-generation.js";
 import { stagesForPlan } from "./learning-topic-stages.js";
 import { buildProjectRulesPlan } from "./project-rules-learning.js";
+import { sampleProjectRuleFiles } from "./project-rule-samples.js";
 import { commitLearningPath, moveLearningPathStep, proposeLearningPathChanges, resolveLearningPathChange, stepsForStage } from "./learning-path-collaboration.js";
 
 test("新任务卡只预填目标，已有课程只恢复进度", () => {
@@ -61,6 +62,30 @@ test("显式选点顺序、跨主题方向、编辑后的目标和项目规则�
   assert.match(path.at(-1).source, /AGENTS.md/);
   assert.match(path.at(-1).description, /CANN/);
   assert.equal(path.at(-1).steps[0].title, "确认目标环境");
+});
+
+test("多选项目规则在学习草稿中保留两份来源，移除文件后只使用保留的规则", () => {
+  const prompt = "核对模型输入";
+  for (const files of [sampleProjectRuleFiles, ...sampleProjectRuleFiles.map(file => [file])]) {
+    const rules = buildProjectRulesPlan(files, prompt);
+    const plan = buildHomeLearningPlan({ prompt, rules });
+    const { draftPath } = createLearningPathDraft(stagesForPlan(plan), "multi");
+    assert.equal(plan.sourceFieldCount, files.length);
+    assert.equal(draftPath.length, 3 * files.length);
+    assert.equal(new Set(draftPath.map(stage => stage.id)).size, draftPath.length);
+    for (const file of sampleProjectRuleFiles) {
+      const stages = draftPath.filter(stage => stage.source.startsWith(file.name));
+      assert.equal(stages.length, files.includes(file) ? 3 : 0);
+    }
+  }
+});
+
+test("较长的普通附件不会挤掉已选的项目规则", () => {
+  const notes = { name: "notes.md", content: Array.from({ length: 8 }, (_, i) => "# CANN " + i + "\n核对环境").join("\n") };
+  const plan = buildProjectRulesPlan([notes, ...sampleProjectRuleFiles]);
+  assert.equal(plan.steps.length, 6);
+  const stages = stagesForPlan(plan);
+  for (const file of sampleProjectRuleFiles) assert.ok(stages.some(stage => stage.source.startsWith(file.name)));
 });
 
 test("算子路径可以在对话中补充、采纳或忽略步骤", () => {

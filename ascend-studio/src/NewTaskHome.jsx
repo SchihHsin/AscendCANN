@@ -11,13 +11,14 @@ import {
   IconPlus,
   IconSend,
   IconX,
-  IconChevronDown,
 } from "@tabler/icons-react";
 import { HomeComputeBackdrop } from "./HomeComputeBackdrop";
+import { RuleAttachment } from "./RuleAttachment";
+import { sampleProjectRuleFiles } from "./project-rule-samples";
 import { ProjectRulesPicker } from "./ProjectRulesPicker";
 import { FolderCardSurface } from "./FolderCardSurface";
 import { buildHomeSuggestions } from "./home-recommendations";
-import { buildProjectRulesPlan } from "./project-rules-learning";
+import { buildProjectRulesPlan, isProjectRuleFile } from "./project-rules-learning";
 import { useHomeRecommendationState } from "./useHomeRecommendationState";
 import "./new-task-home.css";
 import "./home-variants.css";
@@ -28,22 +29,6 @@ const createId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Mat
 const HOME_CODE_HIGHLIGHT_PATTERN = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|auto|int|uint32_t|float|double|bool|void|Shape|PixelFormat)\b|\b(?:nullptr|true|false|RGB|NCHW|HWC)\b|\b\d+(?:\.\d+)?(?:[fFuUlL]*)\b|[A-Za-z_]\w*(?:(?:\.[A-Za-z_]\w*)|(?:::?[A-Za-z_]\w*))*?(?=\s*(?:\(|<<<))/g;
 const HOME_CODE_TYPE_TOKENS = new Set(["const", "auto", "int", "uint32_t", "float", "double", "bool", "void", "Shape", "PixelFormat"]);
 const HOME_CODE_CONSTANT_TOKENS = new Set(["nullptr", "true", "false", "RGB", "NCHW", "HWC"]);
-const sampleProjectRuleFiles = [
-  {
-    name: "AGENTS.md",
-    folder: "ascend-inference-demo",
-    size: "2.4 KB", modified: "11/12 15:32",
-    content: "# Project instructions\n\n## Environment\nUse CANN 8.0.RC3 and Ascend 910B for this project. Check the installed toolkit version before building.\n\n## Model input\nDocument input shape, layout, dtype, normalization, and resize policy before changing inference code. Keep preprocessing consistent with the model export settings.\n\n## Validation\nRun the provided sample and compare output shape and numerical tolerance with the reference before considering the change complete.",
-    rules: ["先核对 CANN 版本与目标环境", "明确输入 shape、layout、dtype 和预处理", "用样例及数值容差验证输出"],
-  },
-  {
-    name: "CLAUDE.md",
-    folder: "ascend-inference-demo",
-    size: "1.8 KB", modified: "11/11 16:08",
-    content: "# Claude project guide\n\n## Inference workflow\nStart by locating the model export configuration and its expected input contract. Explain every preprocessing step with its source.\n\n## Ascend compatibility\nCheck operator support and CANN version compatibility before suggesting code changes. Prefer the smallest reproducible example.\n\n## Verification\nShow the expected tensor shape and dtype at each boundary, then validate the final output against a known reference.",
-    rules: ["从模型导出配置确认输入约定", "检查算子支持与 CANN 兼容性", "逐个边界核对张量 shape 和 dtype"],
-  },
-];
 
 function highlightHomeCode(line) {
   const fragments = [];
@@ -115,10 +100,13 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
   const [goal, setGoal] = useState("");
   const [error, setError] = useState("");
   const [attachments, setAttachments] = useState([]);
-  const [projectRulesIntent, setProjectRulesIntent] = useState(false);
+  const [useUploadedRules, setUseUploadedRules] = useState(false);
+  const rules = attachments.filter(isProjectRuleFile);
+  const otherFiles = attachments.filter(file => !isProjectRuleFile(file));
+  const pickedRules = rules.filter(file => file.sampleRules);
+  const projectRulesIntent = useUploadedRules || pickedRules.length > 0;
   const pickerTrigger = useRef(null);
   const [projectRulesQuestion, setProjectRulesQuestion] = useState(null);
-  const [projectRulesDetailsOpen, setProjectRulesDetailsOpen] = useState(false);
   const [quickMenuOpen, setQuickMenuOpen] = useState(false);
   const [folder, setFolder] = useState(null);
   const hoverTimer = useRef(null);
@@ -213,7 +201,7 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
       return;
     }
     if (item.action?.type === "project-rules-upload") {
-      setProjectRulesIntent(true);
+      setUseUploadedRules(true);
       setGoal("请结合近期昇腾开发问题和上传的项目文件，整理学习路径。");
       fileInputRef.current?.click();
       return;
@@ -227,24 +215,26 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
     setPickerQuestion(item);
   };
 
-  const selectSampleProjectRule = (sample) => {
+  const selectSampleProjectRules = samples => {
     const question = pickerQuestion;
     setProjectRulesQuestion(question);
-    const learningGoal = question?.prompt || `请围绕“${question?.title || "昇腾开发"}”整理学习路径。`;
-    const attachment = { id: `sample-rule-${sample.name}`, name: sample.name, type: "file", size: sample.size, content: sample.content, sampleRules: sample.rules, sampleFolder: sample.folder };
-    setProjectRulesIntent(true);
-    setProjectRulesDetailsOpen(false);
-    setGoal(learningGoal);
-    setAttachments((items) => [...items.filter((file) => !file.sampleFolder), attachment]);
+    const files = samples.map(sample => ({
+      id: `sample-rule-${sample.name}`, name: sample.name, type: "file", size: sample.size,
+      content: sample.content, sampleRules: sample.rules, sampleFolder: sample.folder,
+    }));
+    if (!goal.trim()) setGoal(question.prompt || `请围绕“${question.title}”整理学习路径。`);
+    setAttachments(items => [...items.filter(file => !file.sampleRules), ...files]);
     setPickerQuestion(null);
     setError("");
     requestAnimationFrame(() => goalRef.current?.focus());
   };
 
-  const removeSampleProjectRule = (name) => {
-    setAttachments((items) => items.filter((file) => file.name !== name || !file.sampleFolder));
-    setProjectRulesIntent(false);
-    setProjectRulesDetailsOpen(false);
+  const removeAttachment = file => {
+    setAttachments(items => items.filter(item => item.id !== file.id));
+    if (file.sampleRules && pickedRules.length === 1) setProjectRulesQuestion(null);
+    if (isProjectRuleFile(file) && !rules.some(item => item.id !== file.id && !item.sampleRules)) setUseUploadedRules(false);
+    else if (attachments.length === 1) setUseUploadedRules(false);
+    setError("");
   };
 
   const submitLabel = projectRulesIntent ? "按规则生成学习路径" : "生成学习路径";
@@ -347,28 +337,21 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
       </div>
 
       <form className="new-task-home__composer" onSubmit={submit}>
-        {attachments.some((item) => !item.sampleRules) && (
+        {otherFiles.length > 0 && (
           <div className="new-task-home__attachments" aria-label="已添加材料">
-            {attachments.filter((item) => !item.sampleRules).map((item) => (
+            {otherFiles.map((item) => (
               <span className="new-task-home__attachment" key={item.id} title={item.name}>
                 {item.type === "image" ? <IconPhoto size={ICON_SIZE.inline} aria-hidden="true" /> : item.type === "code" ? <IconCode size={ICON_SIZE.inline} aria-hidden="true" /> : <IconPaperclip size={ICON_SIZE.inline} aria-hidden="true" />}
                 <span>{item.name}</span>
-                <button type="button" aria-label={`移除附件 ${item.name}`} onClick={() => { setAttachments((items) => items.filter((attachment) => attachment.id !== item.id)); if (attachments.length === 1) setProjectRulesIntent(false); }}><IconX size={ICON_SIZE.inline} /></button>
+                <button type="button" aria-label={`移除附件 ${item.name}`} onClick={() => removeAttachment(item)}><IconX size={ICON_SIZE.inline} /></button>
               </span>
             ))}
           </div>
         )}
-        {projectRulesIntent && attachments.filter((file) => file.sampleRules).map((file) => <section className="new-task-home__rules-selected" key={file.id} aria-label="项目规则文件">
-          <header>
-            <div className="new-task-home__rules-file">
-              <strong><IconFileText size={ICON_SIZE.inline} aria-hidden="true" />{file.name}<small>{file.sampleFolder}</small></strong>
-              <button className="new-task-home__rules-details-toggle" type="button" aria-expanded={projectRulesDetailsOpen} onClick={() => setProjectRulesDetailsOpen((open) => !open)}>规则详情<IconChevronDown size={ICON_SIZE.inline} aria-hidden="true" /></button>
-            </div>
-            <button type="button" onClick={() => removeSampleProjectRule(file.name)} aria-label={`移除 ${file.name}`}><IconX size={ICON_SIZE.inline} /></button>
-          </header>
-          {projectRulesDetailsOpen && <ul>{file.sampleRules.map((rule) => <li key={rule}>{rule}</li>)}</ul>}
-        </section>)}
-        {!projectRulesIntent && attachments.some(file => /^(agents|claude)\.md$/i.test(file.name)) && <button className="new-task-home__rules-suggestion" type="button" onClick={() => { setProjectRulesIntent(true); if (!goal.trim()) setGoal("请根据上传的项目规则，整理需要学习的内容。"); }}>根据项目规则生成学习路径 <IconArrowRight size={ICON_SIZE.inline} /></button>}
+        {rules.length > 0 && <div className="new-task-home__rule-files" role="group" aria-label="项目规则附件">
+          {rules.map(file => <RuleAttachment key={file.id} file={file} onRemove={() => removeAttachment(file)} />)}
+        </div>}
+        {!projectRulesIntent && rules.length > 0 && <button className="new-task-home__rules-suggestion" type="button" onClick={() => { setUseUploadedRules(true); if (!goal.trim()) setGoal("请根据上传的项目规则，整理需要学习的内容。"); }}>根据项目规则生成学习路径 <IconArrowRight size={ICON_SIZE.inline} /></button>}
         {quickMenuOpen && (
           <div className="new-task-home__quick-menu" role="group" aria-label="添加上下文">
             <button type="button" onClick={() => { setQuickMenuOpen(false); fileInputRef.current?.click(); }}><IconPaperclip size={ICON_SIZE.control} />上传文件</button>
@@ -416,7 +399,7 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
        </svg>
        <span>进入探索</span><IconArrowRight size={15} stroke={1.6}/>
       </button>
-      {pickerQuestion && <ProjectRulesPicker samples={sampleProjectRuleFiles} onOpen={selectSampleProjectRule}
+      {pickerQuestion && <ProjectRulesPicker samples={sampleProjectRuleFiles} initialSelection={pickedRules.map(file => file.name)} onOpen={selectSampleProjectRules}
         onCancel={() => {
           setPickerQuestion(null);
           requestAnimationFrame(() => pickerTrigger.current?.focus({ preventScroll: true }));
