@@ -882,7 +882,7 @@ body:not(.overview) #controls{bottom:12px}
 <section class="slide design design-point" data-title="基于当前进度推荐下一步" data-design="1" data-step="1" data-point="recommend">
 <div class="chapter-nav"></div><div class="studio-preview"><img src="assets/learning-deck/preview-recommend.jpg?rev=20261226-folder-hover" alt="" loading="lazy"><strong>基于当前进度推荐下一步</strong></div></section>
 <section class="slide design design-point" data-title="围绕关注主题，探索相关问题与路径" data-design="1" data-step="2" data-point="related-exploration">
-<div class="chapter-nav"></div><div class="studio-preview"><img src="ascstudio-pc/evidence/01-02-related-exploration.png" alt="" loading="lazy"><strong>围绕关注主题，探索相关问题与路径</strong></div></section>
+<div class="chapter-nav"></div><div class="studio-preview"><img src="ascstudio-pc/evidence/01-02-star-prompt.jpg" alt="" loading="lazy"><strong>围绕关注主题，探索相关问题与路径</strong></div></section>
 <section class="slide design design-point" data-title="和 AI 一起调整学习路径" data-design="1" data-step="3" data-point="co-create">
 <div class="chapter-nav"></div><div class="studio-preview"><img src="ascstudio-pc/evidence/01-03-co-create.png" alt="" loading="lazy"><strong>和 AI 一起调整学习路径</strong></div></section>
 <section class="slide design design-point" data-title="共创路径连接理解与实践" data-design="1" data-step="4" data-point="resnet-path">
@@ -1611,7 +1611,7 @@ function showStudioSlide(state,slide){
   const entry=state.doc?.querySelector('#menu-content '+selector);
   if(entry){entry.click();return;}
   const base=location.protocol==='file:'?'https://schihhsin.github.io/AscendCANN/ascstudio-pc/':'./ascstudio-pc/';
-  state.frame.src=base+'?rev=20261226-folder-hover&report=1&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
+  state.frame.src=base+'?rev=20261226-star-prompt&report=1&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
 }
 // Send each presentation key through one set of controls, even when focus
 // is in a nested workspace. Text editing retains ordinary arrows and Space.
@@ -1667,6 +1667,13 @@ function bindStudio(state){
   function onKey(e){
     if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.shiftKey&&e.key.toLowerCase()!=='o')return;
+    // On macOS Home/End can scroll the outer deck even while editing the star map's prompt.
+    if((e.key==='Home'||e.key==='End')&&e.target.matches?.('.sky-composer textarea')&&/Mac/.test(navigator.platform)){
+      e.preventDefault();
+      const pos=e.key==='Home'?0:e.target.value.length;
+      e.target.setSelectionRange(pos,pos);
+      return;
+    }
     if(!state.doc.querySelector('#chapter-menu').hidden||routeDesignKey(e,state))return;
     if(e.target.closest?.(editing+', [role=menu],[role=listbox],[role=tree]'))return;
     if(e.target.ownerDocument?.getSelection()?.isCollapsed===false)return;

@@ -20,13 +20,13 @@
 
 ### 1.2 围绕关注主题，探索相关问题与路径
 
-**起点页：**新建任务页 · 首页关联探索
+**起点页：**学习首页 · 关联探索
 
-从一个关注主题开始，沿着关联线索继续探索。
+通过**可视化连线**代替手动输入，自动生成学习 Prompt。
 
-![1.2 围绕关注主题，探索相关问题与路径](./evidence/01-02-related-exploration.png)
+![1.2 从模型训练连到设计并行策略和数据并行，自动生成学习 Prompt](./evidence/01-02-star-prompt.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=1#chapter-1-related-exploration)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-star-prompt&chapter=1&pointIndex=1#chapter-1-related-exploration)
 
 ### 1.3 和 AI 一起调整学习路径
 

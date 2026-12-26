@@ -445,7 +445,8 @@ export function CombinationTaskHome({ onCreateTask, visible, homeText, attachmen
       active: false,
     };
     skip.current = false;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    // Only real pointers can be captured. The walkthrough dispatches its own drag events.
+    if (e.isTrusted) e.currentTarget.setPointerCapture(e.pointerId);
   }
   function move(e) {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && e.pointerType === "mouse") {

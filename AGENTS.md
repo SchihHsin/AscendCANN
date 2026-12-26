@@ -12066,3 +12066,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户明确去掉三张推荐卡右上角的「出错记录 / 提问记录 / 学习进度」入口。NewTaskHome、FolderCardSurface 与 folder-motion.css 取消单独按钮和标题预留空间，保留卡内摘要、磨砂文件夹和扇开翻页。鼠标停留 200ms 展开，移出 230ms 收起，快速点击仍可填入目标或继续学习。触屏轻点和键盘 Enter / 空格也能展开，收起和取消项目规则选择后焦点回到卡面。
 - 同步 ascstudio、ascstudio-pc/studio 和 developer-learning.html 第 10 页。walkthrough.js 改为移动到卡面后自动翻页、填入目标，更新总览实拍缩略图。verify-walkthrough.mjs 增加整卡悬停、键盘、触屏和讲解中途翻页断言。本地 Chrome 通过三张卡、390px 触屏、17 个设计点和汇报导航检查，另通过 58 项单元测试和 4 项 Sites 测试。
+
+### 2026-12-26 · 关联探索用连线生成学习 Prompt
+
+- 用户选定设计点 1.2 讲解原句「通过可视化连线代替手动输入，自动生成学习 Prompt。」强调「可视化连线」。同步 ascstudio-pc 的讲解条、设计点说明和 developer-learning.html 第 11 页，总览使用实拍星图结果，保留旧版截图供历史材料引用。
+- 演示选中「模型训练」后，在星图上依次拖到「设计并行策略」和「数据并行」。由原型根据每次连线更新可编辑的 Prompt，停在输入框，留给用户自行发送。CombinationTaskHome 只对真实指针设置捕获，自动演示走同一个连线处理函数。修复 Mac 上在汇报的星图输入框按 Home 或 End 时外层汇报滚动的问题。
+- verify-walkthrough.mjs 增加两次拖线、选中状态、强调词及结果可编辑检查。本地 1440px 汇报与 900px 独立演示检查通过，另验证暂停、重播、键盘编辑和翻页，58 项单元测试及 4 项 Sites 测试通过。

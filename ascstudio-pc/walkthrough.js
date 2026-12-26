@@ -169,8 +169,17 @@ export function walkthrough({ frame, id, cursor, progress, onState }) {
     },
     async "related-exploration"() {
       await click('[data-field="training-topic"]');
-      await click('[data-field="parallel-strategy"]');
-      await click('[data-field="data-parallel"]');
+      // Draw each link on the live star map. The map writes the prompt itself.
+      for (const field of ["parallel-strategy", "data-parallel"]) {
+        await wait(260);
+        const source = await get(".sky-node.core");
+        const target = await get(`[data-field="${field}"]`);
+        await move(targetPoint(source.querySelector(".sky-sun")), 500);
+        await drag(source, targetPoint(target.querySelector(".sky-sun")), 1150);
+        await get(`[data-field="${field}"][aria-pressed="true"]`);
+        await wait(520);
+      }
+      await move(targetPoint(await get(".sky-composer textarea")), 650);
     },
     async "co-create"() {
       await show(await get('textarea[aria-label="继续提问"]'));
@@ -305,7 +314,7 @@ export function walkthrough({ frame, id, cursor, progress, onState }) {
       await show(await get("#screen .knowledge-row"));
     },
   };
-  const duration = ({ recommend: 6800, "related-exploration": 6200, "resnet-path": 7300, "point-and-say": 6600, "composer-layout": 5000, "desktop-handoff": 6100 })[id] || 4900;
+  const duration = ({ recommend: 6800, "related-exploration": 9600, "resnet-path": 7300, "point-and-say": 6600, "composer-layout": 5000, "desktop-handoff": 6100 })[id] || 4900;
   async function perform() {
     try {
       if (id !== "instant-delivery") await wait(740);

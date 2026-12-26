@@ -82,6 +82,7 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
 #guide-cursor { position:absolute; z-index:2; pointer-events:none; left:0; top:0; width:16px; height:16px; border-radius:50%; border:2px solid #fff; background:#6264e2; box-shadow:0 0 0 8px #6872f32e,0 1px 6px #29357666; transition:box-shadow .2s; }
 #guide-cursor.pressed { box-shadow:0 0 0 16px #6574ee33,0 0 0 7px #616afa44; }
 .design-note { position:absolute; z-index:4; left:max(22px,env(safe-area-inset-left)); bottom:max(22px,env(safe-area-inset-bottom)); width:min(382px,calc(100vw - 44px)); overflow:hidden; border-radius:15px; color:white; background:rgba(29,31,39,.95); border:1px solid #ffffff40; box-shadow:0 8px 30px #1a1c3630; backdrop-filter:blur(16px); }
+.design-note[data-point="related-exploration"] { width: max-content; max-width: calc(100vw - 32px); }
 .design-note[data-point="related-exploration"],.design-note[data-point="composer-layout"] { bottom:136px; }
 .design-note[data-point="return"] { bottom:206px; }
 .design-note[data-point="co-create"] { bottom:min(36vh,224px); }

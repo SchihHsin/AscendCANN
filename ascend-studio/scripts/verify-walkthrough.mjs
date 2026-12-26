@@ -61,10 +61,22 @@ async function chapter(number, positions) {
       await app.locator('.is-error-learning .folder-surface[aria-hidden="false"]').waitFor();
       await app.locator('.is-error-learning [aria-label="第 2 条"][aria-pressed="true"]').waitFor();
     }
+    if (label === "设计点 1.2") {
+      assert.equal(await page.locator("#note-text strong").textContent(), "可视化连线");
+      for (const field of ["parallel-strategy", "data-parallel"]) {
+        await app.locator(".sky-drag").waitFor();
+        await app.locator(`[data-field="${field}"][aria-pressed="true"]`).waitFor();
+      }
+    }
     await page.locator("#showcase:is([data-playback=done],[data-playback=retry],[data-playback=manual])").waitFor();
     assert.equal(await page.locator("#showcase").getAttribute("data-playback"), "done", label);
     assert.equal(await position.textContent(), label);
     if (label === "设计点 1.1") assert.ok(await app.locator(".new-task-home__field textarea").inputValue());
+    if (label === "设计点 1.2") {
+      const goal = app.locator(".sky-composer textarea");
+      assert.match(await goal.inputValue(), /模型训练.*设计并行策略.*理解数据并行/);
+      assert.ok(await goal.isEditable());
+    }
     if (label === "设计点 1.4") await app.locator(".og-input-practice .is-pass:visible").waitFor();
     if (label === "设计点 1.5") await app.locator(".is-conversation-floating").waitFor();
     if (label === "设计点 1.6") assert.match(await app.locator(".tw-area-composer textarea").inputValue(), /Top 1.*Top 3/);

@@ -1,8 +1,8 @@
-import { walkthrough } from "./walkthrough.js?rev=20261226-folder-hover";
+import { walkthrough } from "./walkthrough.js?rev=20261226-star-prompt";
 
 const APP_URL = "./studio/";
 const MINI_URL = "../ascstudio-mini/";
-const ROUTE_REV = "20261226-folder-hover";
+const ROUTE_REV = "20261226-star-prompt";
 const LEARNING_PATH_PROMPT = "我会 Python，也理解 HWC 到 CHW。每天只有 15 分钟，我想从理解概念转为能核对模型的图像输入。请把熟悉的部分改成快速回顾，增加预处理顺序判断和模型输入签名核对，并把 NCHW 检查放到练习之后。";
 const chapters = [
   {
@@ -14,7 +14,7 @@ const chapters = [
     ],
     points: [
       { id: "recommend", title: "基于当前进度推荐下一步", note: "基于用户当前进度与开发问题，推荐下一步学习。", emphasis: "推荐下一步学习", description: "基于用户当前进度与开发问题，推荐下一步学习。", entry: "学习首页 · 主动建议卡", home: "classic", startView: "new-task", stage: "recommend" },
-      { id: "related-exploration", title: "围绕关注主题，探索相关问题与路径", note: "从一个关注主题开始，沿着关联线索继续探索。", emphasis: "关注主题", description: "从一个关注主题开始，沿着关联线索继续探索。", entry: "学习首页 · 关联探索", home: "combine" },
+      { id: "related-exploration", title: "围绕关注主题，探索相关问题与路径", note: "通过可视化连线代替手动输入，自动生成学习 Prompt。", emphasis: "可视化连线", description: "通过可视化连线代替手动输入，自动生成学习 Prompt。", entry: "学习首页 · 关联探索", home: "combine" },
       { id: "co-create", title: "和 AI 一起调整学习路径", note: "结合个人基础和目标，和 AI 一起调整路径。", emphasis: "和 AI 一起调整路径", description: "结合个人基础和目标，和 AI 一起调整路径。", entry: "路径共创任务 · 输入框预填，等待发送", task: "图像输入预处理路径共创", group: "模型推理", stage: "path-prompt", prefill: LEARNING_PATH_PROMPT },
       { id: "resnet-path", title: "共创路径连接理解与实践", note: "让共创路径贯通理解、练习与结果核验。", emphasis: "理解、练习与结果核验", description: "让共创路径贯通理解、练习与结果核验。", entry: "ResNet50 离线推理初体验 · 追踪样例预处理实践节点", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-practice" },
       { id: "composer-layout", title: "拖动输入框，调整对话位置", note: "拖动输入框外沿，在左侧对话栏与底部浮窗之间切换。", emphasis: "拖动输入框外沿", description: "拖动输入框外沿，在左侧对话栏与底部浮窗之间切换。", entry: "ResNet50 离线推理初体验 · 学习任务对话", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-entry" },
@@ -174,7 +174,9 @@ function visibleButton(doc, selector, text) {
 }
 
 function applyPcStage(point, doc) {
-  if (point.id === "related-exploration") return Boolean(visibleButton(doc, ".sky-node"));
+  if (point.id === "related-exploration") {
+    return isVisible(doc.querySelector('.sky-node[data-field="training-topic"]')) && isVisible(doc.querySelector(".sky-composer textarea"));
+  }
   if (point.id === "point-and-say" && !doc.querySelector(".is-conversation-floating")) {
     visibleButton(doc, '[aria-label="对话显示为底部浮窗"]')?.click();
     return false;
