@@ -12004,3 +12004,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户指定沿用先前精调的「与 AI 共创学习路径」。从首页卡片、输入框、项目规则或星图发送后，阶段横排、步骤在下。新增建议可采纳或删除，修改与跳过类建议仍可忽略。支持撤销，处理完全部建议才可确认，进入学习后切为左右布局。保留手动切换、既有进度与已确认的路径。
 - ascend-studio/src/learning-path-generation.js、learning-path-collaboration.js、useLearningJourney.js 复用图像预处理草案的尺寸调整、归一化与 NCHW 检查。其他主题将最多三个阶段的后续练习作为建议，保留原主题顺序、项目来源与基础步骤。App.jsx、LearningHierarchyCanvas.jsx、learning-hierarchy-canvas.css 和 useWorkbenchState.js 同步调整入口、对话和画布。窄画布先展示待处理阶段，下一项超出可见区时才移动。独立版与 ascstudio-pc/studio 同步构建。
 - 56 项源码测试和 4 项站点测试通过。Chrome 核验桌面、手机、PC 章节及 developer-learning.html 学习起点演示，覆盖生成、采纳、删除、撤销、追加、刷新、取消重建和确认学习，另检查了 ResNet50 续学。
+
+### 2026-12-26 · 开发者学习汇报封面标题讨论
+
+- 用户提出 AI-Native、下一代开发者、探索等关键词。仅在本地用原封面试排三种标题方向，分别强调学习体验、下一代开发者、从完成任务到掌握方法。尚未选定，正式 `developer-learning.html` 和独立集中版均未改。
