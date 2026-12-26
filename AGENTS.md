@@ -12024,3 +12024,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户明确覆盖先前仅点右上角展开的交互。鼠标移到推荐文件夹的封面或上方插画停留 200 毫秒后，纸页原地扇开。离开 230 毫秒后收起，经过纸页、翻页按钮或底部操作区仍保持展开。快速扫过不触发，移向相邻文件夹一次只展开一张。
 - ascend-studio/src/NewTaskHome.jsx、FolderCardSurface.jsx、folder-motion.css 区分悬停预览与主动打开。预览不抢输入焦点、不强制滚到顶部，关闭规则窗口时静止的鼠标不会重开文件夹。保留卡面直接点击填入目标或继续学习、右上角按键和触屏入口、键盘翻页及 Esc 收起。
 - 同步 ascstudio 和 ascstudio-pc/studio，更新 PC 资源版本。56 项源码测试和 4 项站点测试通过。Chrome 检查桌面、宽屏、侧栏展开、手机、PC 演示和汇报内嵌页，覆盖悬停切换、短暂移出保留页码、翻页、选取项目规则和发送生成路径。
+
+### 2026-12-26 · Ascend Work 学习目标输入框的项目规则附件选型
+
+- 用户指出从「补充项目规则」选入 AGENTS.md 后的样式不好。现有 new-task-home__rules-selected 横跨输入框，移除按钮与文件名距离过远。基于 NewTaskHome.jsx 制作本地对比页 ascend-work-rule-attachment.html，A 双行文件卡常显项目来源，B 单行附件签在详情中显示来源。两版点文件名预览规则，移除按钮紧邻附件。
+- Chrome 检查了 1320、390 和 320 宽度下的样式切换、详情、Esc 收起及移除后保留目标。等待选型，仅记录讨论，正式页面未改。
