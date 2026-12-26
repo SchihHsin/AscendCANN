@@ -115,12 +115,78 @@ async function handoffControls() {
   console.log("Report pager, phone handoff in both directions and overview jump ✓");
 }
 
+async function overviewScope() {
+  const page = await open("developer-learning.html#33-handoff", { reducedMotion: "reduce" });
+  const shell = page.frameLocator("#studio-layer iframe");
+  const mini = shell.frameLocator("#demo-frame");
+  const fullDeck = async () => {
+    await page.locator("body.overview").waitFor();
+    assert.equal(await page.locator("#deck .slide").count(), 39);
+    assert.equal(await page.locator("#studio-layer").count(), 0);
+  };
+  for (const key of ["Shift+KeyO", "o"]) {
+    await shell.locator("#showcase[data-view=stage]").waitFor();
+    assert.equal(await shell.locator("#note-position").textContent(), "3.3 · 接续");
+    assert.equal(await mini.locator(".review-overview-card").count(), 0);
+    await mini.locator("#review-title").click();
+    await page.keyboard.press(key);
+    await fullDeck();
+    await page.keyboard.press("Escape");
+    await page.waitForURL("**#33-handoff");
+  }
+  await shell.locator("#showcase[data-view=stage]").waitFor();
+  // Exercise the embedded overview request independently of the keyboard handler.
+  await mini.locator("#review-overview-toggle").dispatchEvent("click");
+  await fullDeck();
+  await page.locator(".slide[data-point=discover]").click();
+  await page.waitForURL("**#36");
+  const search = mini.locator("#knowledge-search");
+  await search.click();
+  await page.keyboard.press("Shift+KeyO");
+  assert.equal(await search.inputValue(), "O");
+  assert.equal(await page.locator("body.overview").count(), 0);
+  await page.close();
+
+  const touch = await open("developer-learning.html#33", {
+    hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 },
+  });
+  await touch.frameLocator("#studio-layer iframe").locator("#showcase[data-view=stage]").waitFor();
+  await touch.touchscreen.tap(195, 834);
+  await touch.locator("#controls.show #ovBtn").tap();
+  await touch.locator("body.overview .slide[data-point=recommend]").tap();
+  await touch.waitForURL("**#10");
+  await touch.close();
+
+  const demo = await open("ascstudio-pc/#chapter-3-mobile-short-read");
+  await demo.locator("#showcase[data-view=stage]").waitFor();
+  await demo.mouse.move(640, 700);
+  await demo.frameLocator("#demo-frame").locator("#review-overview-toggle").click();
+  await demo.locator("#chapter-menu").waitFor();
+  assert.equal(await demo.locator("#chapter-menu [data-point]").count(), 17);
+  await demo.locator('#chapter-menu [data-point="0:0"]').click();
+  await demo.waitForURL("**#chapter-1-recommend");
+  await demo.close();
+
+  const standalone = await open("ascstudio-mini/#review-instant");
+  await standalone.locator("#review-title").click();
+  await standalone.keyboard.press("o");
+  await standalone.locator("#review-overview").waitFor();
+  assert.equal(await standalone.locator(".review-overview-card").count(), 7);
+  await standalone.close();
+  console.log("Full report, touch navigation, embedded shortcut and standalone overview scopes ✓");
+}
+
 try {
   const labels = (chapter, count) => Array.from({ length: count }, (_, i) => "设计点 " + chapter + "." + (i + 1));
   const mobile = labels(3, 6);
   mobile.splice(3, 0, "3.3 · 接续");
-  await Promise.all([chapter(1, labels(1, 6)), chapter(2, labels(2, 5)), chapter(3, mobile), controls()]);
+  const checks = [() => chapter(1, labels(1, 6)), () => chapter(2, labels(2, 5)), () => chapter(3, mobile), controls];
+  // On Pages, parallel cold loads compete with the demo's loading deadline.
+  if (new URL(base).protocol === "https:") {
+    for (const check of checks) await check();
+  } else await Promise.all(checks.map(check => check()));
   await handoffControls();
+  await overviewScope();
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

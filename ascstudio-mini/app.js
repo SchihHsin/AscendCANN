@@ -87,6 +87,7 @@ function load() {
 }
 const state = load();
 const initialReviewParams = new URLSearchParams(location.search);
+const inReport = guided && initialReviewParams.get("report") === "1";
 const isReviewThumbnail = initialReviewParams.get("thumb") === "1";
 const initialPoint = initialReviewParams.get("point");
 if (initialPoint === "5" && !location.hash) location.hash = "review-weekly-settings";
@@ -280,7 +281,22 @@ function reviewThumbnailUrl(index) {
   return url.href;
 }
 function renderReviewControls() {
+  // A guided walkthrough belongs to the full report or the three-chapter
+  // showcase. Only the standalone mini-app needs seven local thumbnails.
+  if (inReport) {
+    $("#review-toolbar").style.display = "none";
+    $("#review-dots").style.display = "none";
+    return;
+  }
   $("#review-dots").innerHTML = REVIEW_STEPS.map((step, index) => `<button class="review-dot" type="button" data-review-jump="${index}" aria-label="跳到第 ${index + 1} 个设计点：${esc(step.title)}" title="${esc(step.title)}"></button>`).join("");
+  if (guided) {
+    const button = $("#review-overview-toggle");
+    button.title = "全部章节与设计点（O）";
+    button.setAttribute("aria-label", "打开全部章节与设计点");
+    button.removeAttribute("aria-controls");
+    button.removeAttribute("aria-expanded");
+    return;
+  }
   const card = (step, index) => `<button class="review-overview-card" type="button" data-review-jump="${index}"><span class="review-overview-card-heading"><span>${String(index + 1).padStart(2, "0")}</span><strong>${esc(step.title)}</strong></span><span class="review-thumb-stage"><span class="review-thumb-device"><span class="review-thumb-screen"><iframe src="${esc(reviewThumbnailUrl(index))}" title="第 ${index + 1} 个设计点：${esc(step.title)}" tabindex="-1" loading="lazy"></iframe></span></span></span><span class="review-overview-card-caption">${esc(step.principle)}</span></button>`;
   const chapters = [...new Set(REVIEW_STEPS.map(step => step.chapter))];
   $("#review-overview-grid").innerHTML = isReviewThumbnail ? "" : chapters.map(chapter => {
@@ -306,6 +322,10 @@ function setOverviewLocation(open) {
 }
 function openReviewOverview() {
   if (isReviewThumbnail || innerWidth <= 620) return;
+  if (guided) {
+    window.parent.postMessage({ type: "ascstudio-mini-overview" }, location.origin);
+    return;
+  }
   if (reviewOverviewOpen) return;
   reviewOverviewOpen = true;
   reviewOverviewReturnFocus = document.activeElement;
@@ -331,7 +351,7 @@ function toggleReviewOverview() {
   reviewOverviewOpen ? closeReviewOverview() : openReviewOverview();
 }
 function revealReviewControls() {
-  if (isReviewThumbnail || innerWidth <= 620) return;
+  if (inReport || isReviewThumbnail || innerWidth <= 620) return;
   $("#review-toolbar").classList.add("is-visible");
   $("#review-dots").classList.add("is-visible");
   clearTimeout(reviewControlsTimer);
@@ -340,7 +360,7 @@ function revealReviewControls() {
   }, 2800);
 }
 function showReviewControls(event) {
-  if (isReviewThumbnail || innerWidth <= 620) return;
+  if (inReport || isReviewThumbnail || innerWidth <= 620) return;
   $("#review-toolbar").classList.toggle("is-visible", event.clientY >= innerHeight - 120 || $("#review-toolbar").contains(document.activeElement));
   $("#review-dots").classList.toggle("is-visible", event.clientX >= innerWidth - 110 || $("#review-dots").contains(document.activeElement));
 }
@@ -761,7 +781,7 @@ document.addEventListener("keydown", event => {
     event.preventDefault(); revealReviewControls(); jumpReviewStep(0);
   } else if (event.key === "End" && index >= 0) {
     event.preventDefault(); revealReviewControls(); jumpReviewStep(REVIEW_STEPS.length - 1);
-  } else if (event.key.toLowerCase() === "o" && !event.repeat) {
+  } else if (event.key.toLowerCase() === "o" && !event.repeat && !event.isComposing && !event.metaKey && !event.ctrlKey && !event.altKey) {
     event.preventDefault(); toggleReviewOverview();
   } else if (event.key.toLowerCase() === "f" && !event.repeat) {
     event.preventDefault(); toggleReviewFullscreen();

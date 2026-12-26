@@ -1214,6 +1214,7 @@ addEventListener('scroll',flashScrollbar,{passive:true});
 addEventListener('wheel',flashScrollbar,{passive:true});
 const navDots=document.getElementById('navDots'), controls=document.getElementById('controls'), counter=document.getElementById('counter');
 const prevBtn=document.getElementById('prevBtn'), nextBtn=document.getElementById('nextBtn'), ovBtn=document.getElementById('ovBtn'), fsBtn=document.getElementById('fsBtn');
+ovBtn.title='汇报总览 · 共 '+slides.length+' 页（O）';
 const pad=n=>String(n).padStart(2,'0');
 const dots=slides.map((s,i)=>{const b=document.createElement('button');b.className='nav-dot';b.title=pad(i+1)+' / '+pad(slides.length);b.onclick=()=>go(i);navDots.appendChild(b);return b;});
 
@@ -1308,6 +1309,7 @@ function deckKey(e){
   else if(key==='Escape'&&document.body.classList.contains('overview'))action=exitOverview;
   if(!action)return;
   e.preventDefault();e.stopImmediatePropagation();
+  if(e.repeat&&action===toggleOverview)return;
   if(e.repeat&&sequenceViews.has(slides[idx])&&(action===next||action===prev))return;
   action();
 }
@@ -1412,6 +1414,12 @@ function showDeckEdges(x,y,target){
   controls.classList.toggle('show',y>innerHeight-edge);
   navDots.classList.toggle('show',x>innerWidth-120&&!target.closest('.chapter-nav'));
 }
+function touchDeckEdge(e,y){
+  if(e.pointerType!=='touch'||e.target.closest('#controls,#navDots'))return;
+  const interactive=e.target.closest(editing+',button,a,[role=button]');
+  controls.classList.toggle('show',y>=innerHeight-56&&!interactive);
+}
+document.addEventListener('pointerdown',e=>touchDeckEdge(e,e.clientY),true);
 document.addEventListener('mousemove',e=>{
   // 时序图延伸到页底，操作最后一行时不要唤起翻页栏。
   if(e.target.closest('.order-toggle'))return;
@@ -1603,7 +1611,7 @@ function showStudioSlide(state,slide){
   const entry=state.doc?.querySelector('#menu-content '+selector);
   if(entry){entry.click();return;}
   const base=location.protocol==='file:'?'https://schihhsin.github.io/AscendCANN/ascstudio-pc/':'./ascstudio-pc/';
-  state.frame.src=base+'?rev=20261226-guided-2&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
+  state.frame.src=base+'?rev=20261226-overview&report=1&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
 }
 // Send each presentation key through one set of controls, even when focus
 // is in a nested workspace. Text editing retains ordinary arrows and Space.
@@ -1657,7 +1665,8 @@ function bindStudio(state){
     go(idx+direction,true);
   }
   function onKey(e){
-    if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+    if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(e.shiftKey&&e.key.toLowerCase()!=='o')return;
     if(!state.doc.querySelector('#chapter-menu').hidden||routeDesignKey(e,state))return;
     if(e.target.closest?.(editing+', [role=menu],[role=listbox],[role=tree]'))return;
     if(e.target.ownerDocument?.getSelection()?.isCollapsed===false)return;
@@ -1667,7 +1676,10 @@ function bindStudio(state){
   function onPointer(e){
     // Ignore scripted walkthrough gestures. The inner desktop can be scaled
     // and nested inside the phone presentation, so test the outer edges only.
-    if(!e.isTrusted||e.buttons||e.pointerType==='touch')return;
+    if(!e.isTrusted)return;
+    const touch=e.pointerType==='touch';
+    if(e.type==='pointerdown'&&!touch){layer.classList.remove('show-tabs');return;}
+    if(e.type==='pointermove'&&(e.buttons||touch))return;
     let {clientX:x,clientY:y,view}=e;
     while(view&&view!==window){
       const host=view.frameElement;
@@ -1676,6 +1688,11 @@ function bindStudio(state){
       x=box.left+x*box.width/view.innerWidth;
       y=box.top+y*box.height/view.innerHeight;
       view=view.parent;
+    }
+    if(touch){
+      layer.classList.toggle('show-tabs',y<30);
+      touchDeckEdge(e,y);
+      return;
     }
     showDeckEdges(x,y,e.target);
     if(y<=12)layer.classList.add('show-tabs');
@@ -1716,9 +1733,7 @@ function bindStudio(state){
     doc.addEventListener('keydown',onKey,capture);
     doc.addEventListener('click',onClick,capture);
     doc.addEventListener('pointermove',onPointer,capture);
-    doc.addEventListener('pointerdown',e=>{
-      layer.classList.toggle('show-tabs',e.pointerType==='touch'&&e.clientY<30);
-    },capture);
+    doc.addEventListener('pointerdown',onPointer,capture);
     // The mini-app normally loops from the last screen to its first screen.
     // Keep its own wheel threshold and internal scrolling, then exit on wrap.
     doc.addEventListener('wheel',e=>{
@@ -1728,6 +1743,13 @@ function bindStudio(state){
     doc.querySelectorAll('iframe').forEach(wire);
   }
   layer.addEventListener('pointermove',onPointer,{signal});
+  // The phone prototype can request the report overview before its iframe
+  // finishes loading, or when the report itself was opened as a local file.
+  window.addEventListener('message',e=>{
+    if(e.source!==frame.contentWindow||e.origin!==new URL(frame.src).origin||
+        e.data?.type!=='ascstudio-report-overview'||stage!==state)return;
+    enterOverview();
+  },{signal});
   frame.addEventListener('load',()=>{
     const doc=state.doc=frame.contentDocument;
     const shell=doc?.getElementById('showcase');

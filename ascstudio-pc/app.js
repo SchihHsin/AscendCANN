@@ -2,7 +2,7 @@ import { walkthrough } from "./walkthrough.js?rev=20261226-guided";
 
 const APP_URL = "./studio/";
 const MINI_URL = "../ascstudio-mini/";
-const ROUTE_REV = "20261226-guided-2";
+const ROUTE_REV = "20261226-overview";
 const LEARNING_PATH_PROMPT = "我会 Python，也理解 HWC 到 CHW。每天只有 15 分钟，我想从理解概念转为能核对模型的图像输入。请把熟悉的部分改成快速回顾，增加预处理顺序判断和模型输入签名核对，并把 NCHW 检查放到练习之后。";
 const chapters = [
   {
@@ -55,6 +55,7 @@ const $ = selector => document.querySelector(selector);
 const showcase = $("#showcase");
 let frame = $("#demo-frame");
 const params = new URLSearchParams(location.search);
+const inReport = window.parent !== window && params.get("report") === "1";
 let currentChapter = Math.min(chapters.length - 1, Math.max(0, Number(params.get("chapter") || 1) - 1));
 let currentPoint = Math.min(chapters[currentChapter].points.length - 1, Math.max(0, Number(params.get("pointIndex") || 0)));
 let activePoint = null, menuOpen = false, loadingRevision = 0;
@@ -327,6 +328,7 @@ function demoUrl(point, returning = false) {
   const url = new URL(point.mobile ? MINI_URL : APP_URL, location.href);
   if (point.mobile) {
     url.searchParams.set("guided", ROUTE_REV);
+    if (inReport) url.searchParams.set("report", "1");
     url.hash = returning ? "review-handoff/review" : point.route;
   } else {
     url.searchParams.set("showcaseRev", ROUTE_REV);
@@ -450,11 +452,11 @@ function loadPoint(chapterIndex = currentChapter, pointIndex = currentPoint, ret
   }
 }
 
-// The mini-app also has a wheel gesture, a thumbnail overview and its own
-// return-to-desktop step. Reflect a real change once, not every inner rerender.
+// Only the current phone frame may request navigation in the enclosing presentation.
 window.addEventListener("message", event => {
-  if (event.origin !== location.origin || event.source !== frame.contentWindow ||
-      event.data?.type !== "ascstudio-mini-review-step" || !activePoint?.mobile || showcase.dataset.view !== "stage") return;
+  if (event.origin !== location.origin || event.source !== frame.contentWindow || !activePoint?.mobile) return;
+  if (event.data?.type === "ascstudio-mini-overview") return requestOverview();
+  if (event.data?.type !== "ascstudio-mini-review-step" || showcase.dataset.view !== "stage") return;
   const index = event.data.index;
   const point = mobilePoints[index];
   if (point == null || (point === currentPoint && handoff === (index === 3))) return;
@@ -512,10 +514,17 @@ function previousPoint() {
 
 function handleShowcaseKeydown(event) {
   if (event.key === "Escape" && menuOpen) { menuOpen = false; renderPointMenu(); return; }
-  if (menuOpen || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (menuOpen || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
   const pageKey = ["PageUp", "PageDown"].includes(event.key);
   if (!pageKey && (event.target.closest?.("input,textarea,select,[contenteditable=true],[role=textbox],[role=slider],[role=spinbutton],[role=menu],[role=listbox],[role=tree]") ||
       event.target.ownerDocument?.getSelection()?.isCollapsed === false)) return;
+  if (event.key.toLowerCase() === "o") {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!event.repeat) requestOverview();
+    return;
+  }
+  if (event.shiftKey) return;
   const view = showcase.dataset.view;
   const stage = view === "stage" || view === "loading";
   if (event.key === " " && stage && !event.target.closest?.("button,[role=button]")) {
@@ -547,6 +556,16 @@ function openPointMenu() {
   player?.pause();
   menuOpen = true;
   renderPointMenu();
+}
+
+function requestOverview() {
+  if (inReport) {
+    // Local-file reports have an opaque origin. Send only a navigation request.
+    window.parent.postMessage({ type: "ascstudio-report-overview" }, document.referrer ? new URL(document.referrer).origin : "*");
+    return;
+  }
+  openPointMenu();
+  $("#menu-close").focus({ preventScroll: true });
 }
 
 const designNote = $("#design-note");
