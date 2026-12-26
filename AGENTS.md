@@ -11940,3 +11940,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户选定新任务「先填入目标」。首页算子启动流程、模型输入约定的卡面与主按钮只回填可编辑目标，纸飞机发送一次即进入「与 AI 共创学习路径」。星图保留方向、选点顺序与所带附件，在星图内发送即可。ResNet50 属于已有路径，直接打开或继续上次位置。触屏用单独的展开键看详情。首页仍显示三张卡，候选池保留六项，待处理的跟练失败和待保存小结优先于示例。
 - 正式工程 ascend-studio/src/ 的 NewTaskHome、CombinationTaskHome 与 App 共用 composition-learning-path.js，learning-topic-stages.js 将主题、项目规则章节或手写目标转为分阶段草案。移除星图只读清单，统一进入 LearningHierarchyCanvas 和 useLearningJourney。支持同阶段调整子步骤、撤销、对话补充、确认后按步骤学习及恢复进度，保留图像输入专用练习和原有共创演示。任务为本地示例，主题匹配使用预置内容，未知目标按通用提纲组织。
 - 验证覆盖 65 个星图条目、手写目标无连线、两张新任务卡、项目规则与附件、采纳、取消重建、确认、刷新与 ResNet50 恢复。Chrome 检查 390、1280、1440、1920 宽度和 PC 第一章前三个演示点。54 项源码测试和 4 项 Sites 测试通过。build:pages 同步 ascstudio/ 和 ascstudio-pc/studio/。
+
+### 2026-12-26 · 第 4 页以设计目标承接学习研究
+
+- 用户指出 AI 目前尚不能保证开发者在解决问题时积累可复用的经验。穿插版 `developer-learning.html` #4 的标题和 data-title 改为「我们希望开发者借助 AI 解决问题，也学到下次用得上的方法」，呼应 #36 的设计愿景。保留三阶段图、访谈和章节结构。已核对 6 个视口及导航标题。
