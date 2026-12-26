@@ -68,6 +68,19 @@ async function chapter(number, positions) {
         await app.locator(`[data-field="${field}"][aria-pressed="true"]`).waitFor();
       }
     }
+    if (label === "设计点 1.3") {
+      const input = app.locator('.composer textarea[aria-label="继续提问"]');
+      await app.locator('.composer .send-button:enabled').waitFor();
+      const prompt = await input.inputValue();
+      assert.match(prompt, /我会 Python.*每天只有 15 分钟/);
+      const sent = app.locator(".user-message .user-bubble").filter({ hasText: prompt });
+      await sent.waitFor();
+      assert.equal(await input.inputValue(), "");
+      await app.locator(".assistant-message .extra-message").waitFor();
+      await app.locator('[data-learning-step="model-signature"].is-proposed-add').waitFor();
+      await app.locator('[data-learning-step="model-signature"].is-proposal-accepted').waitFor();
+      assert.equal(await sent.count(), 1);
+    }
     await page.locator("#showcase:is([data-playback=done],[data-playback=retry],[data-playback=manual])").waitFor();
     assert.equal(await page.locator("#showcase").getAttribute("data-playback"), "done", label);
     assert.equal(await position.textContent(), label);

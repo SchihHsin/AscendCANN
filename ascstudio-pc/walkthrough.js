@@ -182,12 +182,24 @@ export function walkthrough({ frame, id, cursor, progress, onState }) {
       await move(targetPoint(await get(".sky-composer textarea")), 650);
     },
     async "co-create"() {
-      await show(await get('textarea[aria-label="继续提问"]'));
-      await wait(650);
-      const node = await get(".lh-step-node.is-proposed-add", "检查 NCHW");
+      const input = await get('.composer textarea[aria-label="继续提问"]');
+      const prompt = input.value.trim();
+      await show(input);
+      await wait(1150);
+      await tap(await get('button[type="submit"][aria-label="发送消息"]', "", input.form), 720);
+
+      // Hand the pointer to the canvas while the agent explains the changes.
+      cursor.hidden = true;
+      last = null;
+      await get(".user-message .user-bubble", prompt);
+      await get(".assistant-message .extra-message");
+      await wait(1000);
+      const step = '[data-learning-step="model-signature"]';
+      const node = await get(`body:not(:has(.lh-agent-flight)) ${step}.is-proposed-add`);
       const accept = await get(".lh-draft-node-actions button", "采纳", node.parentElement);
-      await tap(accept, 840);
-      await wait(600);
+      await move(targetPoint(node), 400);
+      await tap(accept, 640);
+      await get(`${step}.is-proposal-accepted`);
     },
     async "resnet-path"() {
       // First focus the exercise in the same canvas, then run its local shape check.
@@ -314,7 +326,7 @@ export function walkthrough({ frame, id, cursor, progress, onState }) {
       await show(await get("#screen .knowledge-row"));
     },
   };
-  const duration = ({ recommend: 6800, "related-exploration": 9600, "resnet-path": 7300, "point-and-say": 6600, "composer-layout": 5000, "desktop-handoff": 6100 })[id] || 4900;
+  const duration = ({ recommend: 6800, "related-exploration": 9600, "co-create": 10800, "resnet-path": 7300, "point-and-say": 6600, "composer-layout": 5000, "desktop-handoff": 6100 })[id] || 4900;
   async function perform() {
     try {
       if (id !== "instant-delivery") await wait(740);

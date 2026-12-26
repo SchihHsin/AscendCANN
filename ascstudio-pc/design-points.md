@@ -30,13 +30,13 @@
 
 ### 1.3 和 AI 一起调整学习路径
 
-**起点页：**路径共创任务 · 输入框预填，等待发送
+**起点页：**路径共创任务 · 发送预填的学习需求，查看并采纳新建议
 
 结合个人基础和目标，和 AI 一起调整路径。
 
-![1.3 和 AI 一起调整学习路径](./evidence/01-03-co-create.png)
+![1.3 发出学习需求后，采纳新增的「核对模型输入签名」节点](./evidence/01-03-path-send.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=2#chapter-1-co-create)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-path-send&chapter=1&pointIndex=2#chapter-1-co-create)
 
 ### 1.4 共创路径连接理解与实践
 

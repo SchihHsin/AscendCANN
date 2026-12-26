@@ -85,7 +85,21 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
 .design-note[data-point="related-exploration"] { width: max-content; max-width: calc(100vw - 32px); }
 .design-note[data-point="related-exploration"],.design-note[data-point="composer-layout"] { bottom:136px; }
 .design-note[data-point="return"] { bottom:206px; }
-.design-note[data-point="co-create"] { bottom:min(36vh,224px); }
+/* Leave the conversation and the send button visible beside the path. */
+.design-note[data-point="co-create"] {
+  left: min(36.5vw, max(436px, 29vw));
+  bottom: clamp(112px, 17vh, 156px);
+  width: clamp(276px, 26vw, 382px);
+}
+@media (max-width: 1199px) {
+  .design-note[data-point="co-create"] :is(.note-controls, .note-drag-handle p) { font-size: 11px; }
+  .design-note[data-point="co-create"] .note-controls { gap: 2px; white-space: nowrap; padding-inline: 10px 6px; }
+  .design-note[data-point="co-create"] #note-position { margin-right: 2px; }
+  .design-note[data-point="co-create"] .note-controls button { padding-inline: 5px; }
+}
+@media (max-width: 830px) {
+  .design-note[data-point="co-create"] { left: 10px; bottom: auto; top: 8vh; }
+}
 .note-card { padding:10px 12px 6px; cursor:grab; touch-action:none; user-select:none; }
 .note-card:hover { background:#ffffff0a; }
 .design-note.is-dragging .note-card { cursor:grabbing; }
