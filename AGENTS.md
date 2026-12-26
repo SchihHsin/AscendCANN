@@ -12092,3 +12092,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 已核验 ecea7995 的 GitHub Pages 资源和 17 个设计点。线上逐页检查覆盖 3.3 接续、暂停、重播、接管、整卡悬停、触屏和总览。工作台 62 项单元测试、4 项站点测试通过。汇报入口 developer-learning.html?v=ecea7995#14。
 - 个人 Skill 已在本机更新。ascend-studio-interface-style 记录磨砂文件夹、浅色星图、独立卡高、分层选中态和避让连线。design-point-walkthrough 模板提供逐页播放和柔光讲解卡。结束显示三角形，点击从头演示本页。复用时接入目标原型自己的同源控件。
 - cann-illustration 提供可编辑的代码、任务、曲线和分层纸页示例，按内容选择素材并衔接 GitCode、3D 插图规范。此次验证了组件生成、响应布局及已有透明插图的检查流程，未生成新位图。个人 Skill 文件与选型稿未放入仓库。
+
+### 2026-12-27 · 按仓库执行推送约定
+
+- 用户明确更正了推送限制的范围。历史记录中将单个远端的限制扩展到所有项目的说法已失效。AscendCANN 继续在每轮正式修改检查后自动提交并推送至 origin/main。
+- 本轮仅更新 AGENTS.md 的这条说明，按上述约定单独提交推送。用 git diff --cached --check 检查差异，用 git ls-remote 核对 main。页面、演示顺序和 API / Host / Application 边界均未变更，无待处理的页面发布事项。
