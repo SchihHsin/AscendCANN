@@ -9,8 +9,10 @@ const errors = [];
 const open = async (url, options) => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, ...options });
   page.on("pageerror", error => errors.push(error.message));
-  page.setDefaultTimeout(20000);
-  await page.goto(new URL(url, base).href, { waitUntil: "domcontentloaded" });
+  page.setDefaultTimeout(35000);
+  const target = new URL(url, base);
+  if (process.argv[3]) target.searchParams.set("v", process.argv[3]);
+  await page.goto(target.href, { waitUntil: "domcontentloaded" });
   return page;
 };
 

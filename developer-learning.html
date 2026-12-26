@@ -1593,7 +1593,7 @@ function showStudioSlide(state,slide){
   const entry=state.doc?.querySelector('#menu-content '+selector);
   if(entry){entry.click();return;}
   const base=location.protocol==='file:'?'https://schihhsin.github.io/AscendCANN/ascstudio-pc/':'./ascstudio-pc/';
-  state.frame.src=base+'?rev=20261226-guided&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
+  state.frame.src=base+'?rev=20261226-guided-2&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
 }
 // Send each presentation key through one set of controls, even when focus
 // is in a nested workspace. Text editing retains ordinary arrows and Space.

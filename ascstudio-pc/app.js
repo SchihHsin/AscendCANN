@@ -2,7 +2,7 @@ import { walkthrough } from "./walkthrough.js?rev=20261226-guided";
 
 const APP_URL = "./studio/";
 const MINI_URL = "../ascstudio-mini/";
-const ROUTE_REV = "20261226-guided";
+const ROUTE_REV = "20261226-guided-2";
 const LEARNING_PATH_PROMPT = "我会 Python，也理解 HWC 到 CHW。每天只有 15 分钟，我想从理解概念转为能核对模型的图像输入。请把熟悉的部分改成快速回顾，增加预处理顺序判断和模型输入签名核对，并把 NCHW 检查放到练习之后。";
 const chapters = [
   {
@@ -151,11 +151,16 @@ function styleStage(doc) {
   const style = doc.createElement("style");
   style.id = "pc-demo-stage";
   style.textContent = `
-    ${activePoint.id === "resnet-path" ? ".app-frame .canvas-minimap.lh-minimap { top:66px; bottom:auto; width:104px; }" : ""}
     .tw-stage .composer.tw-area-composer { width:min(420px,calc(100% - 24px)); margin:0; right:auto; box-shadow:0 5px 20px #23294114; }
     .preview-foot .review-help { visibility:hidden; }
     .preview-foot { padding-bottom:42px; }
   `;
+  if (activePoint.id === "resnet-path") {
+    style.textContent += `
+      .app-frame .canvas-minimap.lh-minimap { top:66px; bottom:auto; width:90px; padding:4px; }
+      .app-frame .lh-minimap .canvas-minimap-svg { height:42px; padding:2px; }
+    `;
+  }
   doc.head.append(style);
 }
 
