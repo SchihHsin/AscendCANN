@@ -32,7 +32,7 @@ import { OFFICIAL_LEARNING_TASK, OFFICIAL_LEARNING_STAGES, OFFICIAL_LEARNING_MAT
 import { useLearningJourney } from "./useLearningJourney";
 import { useLearningCanvasView } from "./useLearningCanvasView";
 import { LearningHierarchyCanvas } from "./LearningHierarchyCanvas";
-import { stepsForStage } from "./learning-path-collaboration";
+import { pendingPathChangeCount, stepsForStage } from "./learning-path-collaboration";
 import { useOfficialLearningPath } from "./useOfficialLearningPath";
 import { OfficialLearningPathCanvas } from "./OfficialLearningPathCanvas";
 import { OfficialLearningMaterial } from "./OfficialLearningMaterial";
@@ -597,17 +597,17 @@ function App() {
   const initialPath = useMemo(() => task.compositionPlan ? stagesForPlan(task.compositionPlan) : null, [task.compositionPlan]);
   const customStages = useMemo(() => initialPath?.[0]?.title ? new Set(["goal", "path", ...initialPath.map(stage => stage.id)]) : undefined, [initialPath]);
   const coCreation = isPathGenerationTask || Boolean(initialPath);
-  const learningCanvasView = useLearningCanvasView({ stageIds: customStages, taskId: isStandardLearningTask ? selectedTask : "__inactive-learning", enabled: isStandardLearningTask, initialStage: coCreation ? "path" : "channels", initialLayout: coCreation && window.innerWidth > 980 ? "horizontal" : "vertical", resetOnLoad: isPathGenerationTask });
+  const learningCanvasView = useLearningCanvasView({ stageIds: customStages, taskId: isStandardLearningTask ? selectedTask : "__inactive-learning", enabled: isStandardLearningTask, initialStage: coCreation ? "path" : "channels", initialLayout: coCreation ? "horizontal" : "vertical", resetOnLoad: isPathGenerationTask });
   const learningCanvasVisible = isStandardLearningTask && !workspace.state.collapsed && workspace.state.activeId === "canvas" && workspace.state.canvasMode === "free";
   const learning = useLearningJourney({ taskId: isStandardLearningTask ? selectedTask : "__inactive-learning", profile: task.learningProfile, initialPath, seedPathGeneration: isPathGenerationTask, visible: isStandardLearningTask && (contentVisible("learning-lesson") || learningCanvasVisible && learningCanvasView.state.expanded && ["channels", "environment"].includes(learningCanvasView.state.selectedStage)), onRecord: (record, ownerId) => { wb.addRecord(record, ownerId); const id = ({ "learning-path": "learning-path", "learning-attempt": "learning-practice", "learning-check": "learning-check", "learning-summary": "learning-summary" })[record.kind]; if (id) workspace.actions.open(id, { activate: false, taskId: ownerId, isMainTask: true }); } });
   const pathGenerationModeRef = useRef({ taskId: null, mode: null });
   useEffect(() => {
-    const mode = !coCreation ? null : learning.state.draftPath ? "co-create" : learning.state.path ? "learning" : "empty";
+    const mode = !isStandardLearningTask ? null : learning.state.draftPath ? "co-create" : learning.state.path ? "learning" : "empty";
     const previous = pathGenerationModeRef.current;
     if (mode === "learning" && (isPathGenerationTask && previous.taskId !== selectedTask || previous.taskId === selectedTask && previous.mode !== "learning")) learningCanvasView.actions.setLayout("vertical");
-    if (mode === "co-create" && window.innerWidth > 980 && previous.taskId === selectedTask && previous.mode === "learning") learningCanvasView.actions.setLayout("horizontal");
+    if (mode === "co-create" && previous.taskId === selectedTask && previous.mode !== "co-create") learningCanvasView.actions.setLayout("horizontal");
     pathGenerationModeRef.current = { taskId: selectedTask, mode };
-  }, [selectedTask, coCreation, isPathGenerationTask, learning.state.draftPath, learning.state.path, learningCanvasView.actions]);
+  }, [selectedTask, isStandardLearningTask, isPathGenerationTask, learning.state.draftPath, learning.state.path, learningCanvasView.actions]);
   useEffect(() => {
     if (learningAgentAction && learningAgentAction.taskId !== selectedTask) setLearningAgentAction(null);
   }, [selectedTask, learningAgentAction]);
@@ -1049,6 +1049,9 @@ function App() {
       if (/取消.*(?:路径|调整|变更)|(?:路径|调整|变更).*取消/.test(text)) {
         action = () => { learning.actions.cancelPath(); openContent("learning-path"); };
         replyText = "已取消路径调整，保留原来已确认的路径与学习记录。";
+      } else if (learning.state.draftPath && pendingPathChangeCount(learning.state.pathChanges) && /确认.*(?:路径|开始|调整)|开始学习/.test(text)) {
+        action = openLearningPathReview;
+        replyText = "请先在画布上处理待确认的节点，再确认路径并开始学习。";
       } else if (!learning.topicPath && /跳过.*环境|环境.*(?:准备好|配置好|已配|已准备)/.test(text)) {
         action = () => { const entry = (learning.state.draftPath || learning.state.path)?.find(node => node.id === "environment"); if (!entry?.skipped) learning.actions.editPath("environment", "skip"); openContent("learning-path"); };
         replyText = "已把环境准备节点的跳过调整放进路径共创中。理解 → 跟练 → 输入检查继续保留；确认后才开始学习。";
@@ -1084,7 +1087,7 @@ function App() {
             pathAgentAction = { type: "propose", label: "按新目标调整节点", targets: orderedTargets };
             const profileUpdate = proposal.profileChanged ? `已同步目标、基础和每天 ${proposal.profile.dailyMinutes} 分钟的安排。` : "";
             const orderNote = proposal.contextTargets?.length ? "NCHW 检查已放在跟练之后，我会保留这条依赖顺序。" : "";
-            replyText = `我根据你补充的学习情况提出了 ${proposal.changes.length} 项节点变化。${profileUpdate}${orderNote}Agent 已逐个定位相关节点；你可以在画布上逐项采纳或忽略，也可以继续手动调整。整条路径确认前不会开始学习。`;
+            replyText = `我根据你补充的学习情况提出了 ${proposal.changes.length} 项节点变化。${profileUpdate}${orderNote}Agent 已逐个定位相关节点；你可以逐项处理建议，也可以继续手动调整。整条路径确认前不会开始学习。`;
           } else if (proposal.profileChanged) {
             replyText = `已同步学习目标、基础和每天 ${proposal.profile.dailyMinutes} 分钟的安排。现有节点暂无变化；你可以继续说想快速回顾或新增的练习内容。`;
           } else replyText = "我已打开正在共创的路径。你可以说已掌握的节点、想补充的主题，或希望重点练习的部分；新的 AI 变化会直接出现在相应节点上。";

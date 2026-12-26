@@ -36,8 +36,26 @@ function updateStep(path, stageId, stepId, change) {
   });
 }
 
-function changeId(proposalId, stageId, stepId, kind) {
-  return `${proposalId}:${stageId}:${stepId}:${kind}`;
+function pendingChange(proposalId, stageId, stepId, kind, title, reason) {
+  const id = `${proposalId}:${stageId}:${stepId}:${kind}`;
+  return { id, proposalId, stageId, stepId, kind, title, reason, status: "pending" };
+}
+
+// Keep the selected stages and their introductions even if every extra exercise is declined.
+export function proposeTopicChecks(path, proposalId) {
+  const next = cloneLearningPath(path);
+  const changes = [];
+  for (const stage of next) {
+    if (changes.length === 3) break;
+    const intro = stage.steps.find(step => step.id === stage.id + "-intro");
+    const check = stage.steps.find(step => step.id === stage.id + "-check");
+    if (!intro || !check) continue;
+    const reason = `在「${intro.title}」之后加一次练习。`;
+    const change = pendingChange(proposalId, stage.id, check.id, "add", check.title, reason);
+    changes.push(change);
+    check.suggestion = { id: change.id, kind: change.kind, status: change.status, reason };
+  }
+  return { path: next, changes };
 }
 
 export function updateLearningProfileFromPrompt(profile, prompt) {
@@ -77,23 +95,21 @@ export function proposeLearningPathChanges(path, prompt, proposalId) {
   const wantsModelSignature = /(?:模型输入签名|模型签名|输入签名|核对模型输入|检查模型输入|模型输入约定)/i.test(text);
 
   const addChange = (stageId, stepId, kind, title, reason) => {
-    const id = changeId(proposalId, stageId, stepId, kind);
-    changes.push({ id, proposalId, stageId, stepId, kind, title, reason, status: "pending" });
-    return id;
+    const change = pendingChange(proposalId, stageId, stepId, kind, title, reason);
+    changes.push(change);
+    return change.id;
   };
   const markSkip = (stageId, stepId, title, reason) => {
     const entry = next.find(item => item.id === stageId);
     const step = stepsForStage(entry).find(item => item.id === stepId);
     if (!step || step.suggestion || step.skipped) return;
-    const id = changeId(proposalId, stageId, stepId, "skip");
-    addChange(stageId, stepId, "skip", title, reason);
+    const id = addChange(stageId, stepId, "skip", title, reason);
     return updateStep(next, stageId, stepId, item => ({ ...item, suggestion: { id, kind: "skip", status: "pending", reason } }));
   };
   const addStep = (stageId, step, reason) => {
     const entry = next.find(item => item.id === stageId);
     if (!entry || stepsForStage(entry).some(item => item.id === step.id)) return;
-    const id = changeId(proposalId, stageId, step.id, "add");
-    addChange(stageId, step.id, "add", step.title, reason);
+    const id = addChange(stageId, step.id, "add", step.title, reason);
     return next.map(item => item.id !== stageId ? item : {
       ...item,
       steps: (() => {

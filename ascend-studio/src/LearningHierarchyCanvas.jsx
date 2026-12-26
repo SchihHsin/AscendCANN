@@ -92,7 +92,7 @@ function makeTree(layout, path, positions = {}) {
       const annotated = Boolean(step.suggestion?.reason);
       const height = annotated ? (step.userAdjusted ? 132 : 118) : step.userAdjusted ? 76 : 47;
       const y = horizontal ? 88 + stepOffset : offset + 82 + stepOffset;
-      stepOffset += height + 8;
+      stepOffset += height + (annotated ? 14 : 8);
       return { ...step, rect: horizontal ? { x: index * 300 + 12, y, width: 248, height } : { x: 32, y, width: 226, height } };
     });
     offset += 95 + stepOffset;
@@ -186,7 +186,7 @@ function HierarchyGroup({ tree, layout, selectedStage, selectedStep, journey, on
               </button>;
             })}
           </div>}
-          {change && <div className="lh-draft-node-actions" aria-label={`${change.title}的建议操作`}><button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); journey.actions.resolvePathChange(change.id, true); }}>采纳</button><button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); journey.actions.resolvePathChange(change.id, false); }}>忽略</button></div>}
+          {change && <div className="lh-draft-node-actions" aria-label={`${change.title}的建议操作`}><button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); journey.actions.resolvePathChange(change.id, true); }}>采纳</button><button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); journey.actions.resolvePathChange(change.id, false); }} title={proposedAdd ? `从草稿中删除「${step.title}」` : "保留原节点"}>{proposedAdd ? "删除" : "忽略"}</button></div>}
         </div>;
       })}</div>;
     })}
@@ -264,11 +264,13 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
   const activeStage = currentStage?.id;
   const activeStageSteps = stepsForStage(currentStage);
   const requestedStep = reviewingPath && !state.draftPath ? state.activeStep : canvas.selectedStep;
-  const selectedStep = canvas.selectedStage === "summary" ? "summary"
+  const selectedStep = draftVisible && reviewingPath ? null : canvas.selectedStage === "summary" ? "summary"
     : activeStageSteps.find(item => item.id === requestedStep)?.id || activeStageSteps[0]?.id;
   const selectedStepTitle = activeStageSteps.find(item => item.id === selectedStep)?.title || "选择子步骤继续";
   const pendingChanges = (state.pathChanges || []).filter(change => change.status === "pending");
-  const proposedStepCount = (path || []).reduce((count, stage) => count + stepsForStage(stage).length, 0);
+  const nextReview = pendingChanges[0];
+  // Resolving a suggestion should not re-zoom the canvas or shift the remaining buttons.
+  const proposalCount = draftVisible ? state.pathChanges?.length : 0;
   const horizontal = layout === "horizontal";
   const diagramWidth = topic ? Math.min(570, Math.max(320, size.width - 36)) : isGoal ? 820 : horizontal ? 830 : 850;
   const detailWidth = horizontal ? 700 : 850;
@@ -370,7 +372,7 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
       const topInset = size.width < 680 ? 116 : 94;
       const bottomInset = draftVisible ? 78 : 54;
       const availableHeight = Math.max(1, size.height - topInset - bottomInset);
-      const scale = Math.max(.35, Math.min(1.1, (size.width - 46) / (right - left), availableHeight / (bottom - top)));
+      const scale = Math.max(draftVisible ? .25 : .35, Math.min(1.1, (size.width - 46) / (right - left), availableHeight / (bottom - top)));
       canvasActions.setViewport({
         scale, x: Math.max(20, (size.width - (right - left) * scale) / 2) - left * scale,
         y: topInset + Math.max(0, (availableHeight - (bottom - top) * scale) * .38) - top * scale,
@@ -400,6 +402,14 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
       const scale = Math.min(1.1, (size.width - 36) / width);
       canvasActions.setViewport({ scale, x: (size.width - width * scale) / 2 - startX * scale,
         y: (onlyLesson ? 115 : 92) - verticalContentY * scale });
+    } else if (draftVisible && horizontal && (size.width - 46) / tree.width < .68) {
+      // Start close enough to review a suggestion. Fit still gives an overview of the full path.
+      const stage = tree.stages.find(item => item.id === nextReview?.stageId) || tree.stages[0];
+      const top = size.width < 680 ? 122 : 94;
+      const scale = Math.max(.68, Math.min(1, (size.width - 40) / stage.rect.width, (size.height - top - 78) / tree.height));
+      const center = size.width / 2 - (stage.rect.x + stage.rect.width / 2) * scale;
+      const x = Math.min(20, Math.max(center, size.width - tree.width * scale - 20));
+      canvasActions.setViewport({ scale, x: x - treePoint.x * scale, y: top - treePoint.y * scale });
     } else if (draftVisible && !horizontal && size.width < 640) {
       const scale = Math.min(1, (size.width - 42) / Math.max(258,tree.width));
       canvasActions.setViewport({ scale, x: (size.width - tree.width * scale) / 2 - treePoint.x * scale, y: 122 - treePoint.y * scale });
@@ -419,7 +429,24 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
       canvasActions.rememberSize(size);
     });
     return () => cancelAnimationFrame(frame);
-  }, [visible, frameMode, topic && frameMode === "learn" && activeStage, proposedStepCount, layout, size.width, size.height]);
+  }, [visible, frameMode, topic && frameMode === "learn" && activeStage, proposalCount, layout, size.width, size.height]);
+  const previousReview = useRef(nextReview?.id);
+  useEffect(() => {
+    const changed = previousReview.current !== nextReview?.id;
+    previousReview.current = nextReview?.id;
+    if (!changed || !visible || !draftVisible || !nextReview || !size.width) return;
+    // Narrow canvases may show just one stage. Pan only when the next decision is off screen.
+    const step = tree.stages.find(stage => stage.id === nextReview.stageId)?.steps.find(item => item.id === nextReview.stepId);
+    if (!step) return;
+    const { scale, x, y } = viewport;
+    const left = (treePoint.x + step.rect.x) * scale + x;
+    const top = (treePoint.y + step.rect.y) * scale + y;
+    const right = left + step.rect.width * scale;
+    const bottom = top + step.rect.height * scale;
+    const dx = left < 8 || right > size.width - 8 ? (size.width - left - right) / 2 : 0;
+    const dy = bottom > size.height - 72 ? size.height - 72 - bottom : Math.max(0, (size.width < 680 ? 122 : 94) - top);
+    if (dx || dy) canvasActions.setViewport({ x: x + dx, y: y + dy });
+  }, [nextReview?.id]);
   useEffect(() => {
     if (!agentAction?.id) return undefined;
     if (!visible) {

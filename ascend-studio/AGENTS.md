@@ -2378,3 +2378,9 @@ AddCustom 初始答复要优先给针对错误的具体处理动作和复测方�
 - 用户选定文件夹开合原型 B。学习首页通过卡片右上角「提问记录 / 出错记录 / 学习进度」主动打开。悬停仅微动，卡面仍填入目标或继续已有路径。磨砂前盖沿底边向前翻，纸页在原处错落扇开，邻卡退让，输入框保持可用。取消此前卡片下挂详情与悬停自动展开。
 - 在 ascend-studio/src/NewTaskHome.jsx、FolderCardSurface.jsx 与 folder-motion.css 等样式中实现。提问和代码示例逐条翻阅，支持点页边、箭头、页码、键盘左右键及手机横滑。进度卡保留五个阶段总览。关闭按钮与 Escape 返回原入口，点击外部也可收起。适配减少动态效果、侧栏变宽、手机末张居中及预填学习目标换行。
 - 已同步 ascstudio 与 ascstudio-pc/studio，更新 PC 演示资源版本。54 项源码测试和 4 项站点测试通过。Chrome 核验 390、1280、1440、1920 宽度与汇报第 9 页，覆盖开合、逐页查看、补充项目规则、填入目标和发送生成路径。
+
+### 2026-12-26 · Ascend Work 恢复生成路径后的上下布局与节点取舍
+
+- 用户指定沿用先前精调的「与 AI 共创学习路径」。从首页卡片、输入框、项目规则或星图发送后，阶段横排、步骤在下。新增建议可采纳或删除，修改与跳过类建议仍可忽略。支持撤销，处理完全部建议才可确认，进入学习后切为左右布局。保留手动切换、既有进度与已确认的路径。
+- ascend-studio/src/learning-path-generation.js、learning-path-collaboration.js、useLearningJourney.js 复用图像预处理草案的尺寸调整、归一化与 NCHW 检查。其他主题将最多三个阶段的后续练习作为建议，保留原主题顺序、项目来源与基础步骤。App.jsx、LearningHierarchyCanvas.jsx、learning-hierarchy-canvas.css 和 useWorkbenchState.js 同步调整入口、对话和画布。窄画布先展示待处理阶段，下一项超出可见区时才移动。独立版与 ascstudio-pc/studio 同步构建。
+- 56 项源码测试和 4 项站点测试通过。Chrome 核验桌面、手机、PC 章节及 developer-learning.html 学习起点演示，覆盖生成、采纳、删除、撤销、追加、刷新、取消重建和确认学习，另检查了 ResNet50 续学。

@@ -379,15 +379,17 @@ export function useWorkbenchState() {
         ? `我想学习：${learningProfile.goal}\n已有基础：${learningProfile.background || "待补充"}\n每天可用时间：${learningProfile.dailyMinutes} 分钟。`
         : cleanGoal || "开始整理这项任务的上下文。"),
       reply: compositionPlan?.sourceKind === "project-rules"
-        ? "已把项目规则放入学习路径，节点上标有文件来源。你可以先调整顺序，确认后开始学习。"
+        ? "已把项目规则放入学习路径，节点上标有文件来源。你可以采纳或删除建议节点，确认路径后开始学习。"
         : compositionPlan
-        ? `已为「${compositionPlan.goalTitle}」整理好学习路径。你可以调整节点顺序，确认后再开始学习。`
+        ? `这是「${compositionPlan.goalTitle}」的学习路径草稿。你可以逐项采纳或删除建议节点，也可以告诉我想怎么调整。确认路径后再开始学习。`
         : learning
         ? "已建立学习任务。先确认目标、基础和可用时间，再整理学习路径；学习中产生的图解、练习和小结会保存在这个任务中。"
         : "已建立任务。可以继续补充代码、日志或具体问题，再选择下一步检查方向。当前尚无运行证据。",
       status: "waiting",
     } }));
-    saveConversationScroll(); updateTask(title, { attachments: storedAttachments(attachments) }); setSelectedTask(title); setOpenedGroups((all) => all.includes(groupId) ? all : [...all, groupId]); setQuery(""); setFilterScope("all"); setActionView(null); setDialog(null); notify("任务已创建"); return true;
+    saveConversationScroll(); updateTask(title, { attachments: storedAttachments(attachments) }); setSelectedTask(title); setOpenedGroups((all) => all.includes(groupId) ? all : [...all, groupId]); setQuery(""); setFilterScope("all"); setActionView(null); setDialog(null);
+    if (!compositionPlan) notify("任务已创建");
+    return true;
   };
   const startConversation = () => {
     cancelReply(selectedTask);

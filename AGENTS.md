@@ -11998,3 +11998,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户选 B。正式 `developer-learning.html` 增至 39 页。#4 大节点和右上角一级 Tab 指向 #5 学习起点、#16 人机分工、#27 学习延续。封面复用总览的图标与配色，当前节点横向展开呈现主张和可点击的研究主题，其余两个节点缩小。窄屏改为图下显示主张与主题，支持减少动态效果。总览小主题仍直达研究内容。
 - 研究内容从 #6、#17、#28 开始，三段原生 ASC Studio PC 演示为 #9–15、#21–26、#30–36，设计架构 #37、反馈 #38、结尾 #39。原箭头动画改为 #6-shift，手机接续状态改为 #33-handoff。已兼容先前分享的版本链接。独立 PC、集中版及研究正文未改。
 - 已检查 8 个视口、总览与章节导航、研究主题跳转、章节演示末页进出封面、概览、前后翻页、旧链接、手机接续状态和刷新恢复。
+
+### 2026-12-26 · Ascend Work 恢复生成路径后的上下布局与节点取舍
+
+- 用户指定沿用先前精调的「与 AI 共创学习路径」。从首页卡片、输入框、项目规则或星图发送后，阶段横排、步骤在下。新增建议可采纳或删除，修改与跳过类建议仍可忽略。支持撤销，处理完全部建议才可确认，进入学习后切为左右布局。保留手动切换、既有进度与已确认的路径。
+- ascend-studio/src/learning-path-generation.js、learning-path-collaboration.js、useLearningJourney.js 复用图像预处理草案的尺寸调整、归一化与 NCHW 检查。其他主题将最多三个阶段的后续练习作为建议，保留原主题顺序、项目来源与基础步骤。App.jsx、LearningHierarchyCanvas.jsx、learning-hierarchy-canvas.css 和 useWorkbenchState.js 同步调整入口、对话和画布。窄画布先展示待处理阶段，下一项超出可见区时才移动。独立版与 ascstudio-pc/studio 同步构建。
+- 56 项源码测试和 4 项站点测试通过。Chrome 核验桌面、手机、PC 章节及 developer-learning.html 学习起点演示，覆盖生成、采纳、删除、撤销、追加、刷新、取消重建和确认学习，另检查了 ResNet50 续学。

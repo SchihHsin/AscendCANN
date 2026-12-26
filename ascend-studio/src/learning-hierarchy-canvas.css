@@ -51,7 +51,8 @@
 .lh-node-icon.is-done { width:25px; height:25px; margin-inline:2px; border-radius:50%; background:#46c78b; color:#fff; }
 .lh-tree-node.is-selected { border-color:#9d83fa; background:linear-gradient(110deg,#fbfaff,#f3efff); color:#47348f; box-shadow:0 0 0 2px #b9a5ff15,0 4px 13px #7754e80a; }
 .lh-tree-node.is-agent-target { z-index:4; border-color:#8d77df; box-shadow:0 0 0 3px #9a88e926,0 8px 24px #5f4bb51c; animation:lh-agent-node-arrive .72s ease-in-out 2; }
-.lh-tree-node.is-agent-target::after { content:"Agent 正在操作"; position:absolute; right:8px; top:-20px; z-index:5; padding:1px 6px; border:1px solid #e4dffa; border-radius:999px; background:#fff; color:#725caf; font-size:9px; line-height:1.5; font-weight:600; white-space:nowrap; }
+.lh-tree-node.is-agent-target::after { content:"Agent 正在操作"; pointer-events:none; position:absolute; right:8px; top:-20px; z-index:5; padding:1px 6px; border:1px solid #e4dffa; border-radius:999px; background:#fff; color:#725caf; font-size:9px; line-height:1.5; font-weight:600; white-space:nowrap; }
+.lh-step-wrap .lh-step-node.is-agent-target::after { left:8px; right:auto; top:-7px; }
 @keyframes lh-agent-node-arrive { 50% { box-shadow:0 0 0 6px #9a88e91a,0 8px 24px #5f4bb523; } }
 .lh-agent-flight { position:fixed; left:0; top:0; z-index:10000; display:flex; align-items:flex-start; gap:3px; pointer-events:none; color:#6752c5; transition:transform .44s cubic-bezier(.2,.75,.2,1),opacity .28s ease; opacity:1; filter:drop-shadow(0 3px 8px #51459a35); }
 .lh-agent-flight > svg { flex:none; padding:2px; overflow:visible; border-radius:5px; background:#fff; color:#6752c5; transition:transform .16s ease; }

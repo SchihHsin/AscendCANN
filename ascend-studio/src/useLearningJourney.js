@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { readSession, writeSession } from "./session-storage";
 import { DEFAULT_LEARNING_PROFILE, LEARNING_NODES, getLearningCode, getLearningShape, getTransferCode, getTransferShape } from "./learning-data";
 import { cloneLearningPath, commitLearningPath, learningPathContextTargets, moveLearningPathStep, pendingPathChangeCount, proposeLearningPathChanges, resolveLearningPathChange, updateLearningProfileFromPrompt } from "./learning-path-collaboration";
-import { createPathGenerationDemoDraft } from "./learning-path-generation";
+import { createLearningPathDraft, createPathGenerationDemoDraft } from "./learning-path-generation";
 
 const now = () => new Date().toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit" });
 const sameParameters = (a, b) => Boolean(a && b && a.axes.join(",") === b.axes.join(",") && a.batch === b.batch);
@@ -15,7 +15,7 @@ function restore(taskId, profile, seedPathGeneration, initialPath) {
   if (seedPathGeneration) return { ...base, ...createPathGenerationDemoDraft() };
   const saved = readSession(keyFor(taskId), null);
   if (!saved || !Array.isArray(saved.attempts)) {
-    return initialPath ? { ...base, draftPath: cloneLearningPath(initialPath), draftSource: "goal", pathProposalId: crypto.randomUUID() } : base;
+    return initialPath ? { ...base, ...createLearningPathDraft(initialPath) } : base;
   }
   return { ...base, ...saved, profile: { ...base.profile, ...saved.profile }, checks: Array.isArray(saved.checks) ? saved.checks : [], summaries: Array.isArray(saved.summaries) ? saved.summaries : [], understood: Array.isArray(saved.understood) ? saved.understood : [], pathChanges: Array.isArray(saved.pathChanges) ? saved.pathChanges : [], pathUndo: Array.isArray(saved.pathUndo) ? saved.pathUndo : [], pathProposalId: saved.pathProposalId || null, transfer: saved.transfer || null, practiceView: saved.practiceView === "transfer" ? "transfer" : "base", playing: false };
 }
@@ -98,8 +98,11 @@ export function useLearningJourney({ taskId, profile, visible = false, onRecord,
   const generatePath = (source = "goal") => {
     if (!state.profile.goal.trim()) { update({ notice: "先填写想学会的内容。" }); return false; }
     const proposalId = crypto.randomUUID();
-    update({ draftPath: state.path ? cloneLearningPath(state.path) : defaultPath(), draftSource: source, pathChanges: [], pathProposalId: proposalId, pathUndo: [], pathSync: "", notice: "路径正在共创；可以继续讨论或调整，确认后才开始学习。" });
-    return { proposalId, changes: [] };
+    const draft = !state.path && source === "goal"
+      ? createLearningPathDraft(defaultPath(), proposalId)
+      : { draftPath: state.path ? cloneLearningPath(state.path) : defaultPath(), draftSource: source, pathChanges: [], pathProposalId: proposalId, notice: "路径正在共创，可以继续讨论或调整，确认后才开始学习。" };
+    update({ ...draft, pathUndo: [], pathSync: "" });
+    return { proposalId, changes: draft.pathChanges };
   };
   const startPathFromPrompt = prompt => {
     const text = String(prompt || "").trim();
@@ -112,7 +115,12 @@ export function useLearningJourney({ taskId, profile, visible = false, onRecord,
     if (backgroundMatch) nextProfile.background = `${backgroundMatch[1]}${backgroundMatch[2]}`.trim();
     if (!nextProfile.goal.trim()) { update({ notice: "先补充想学会的内容。" }); return null; }
     const proposalId = crypto.randomUUID();
-    const proposal = proposeLearningPathChanges(state.path ? cloneLearningPath(state.path) : defaultPath(), text, proposalId);
+    const proposal = proposeLearningPathChanges(state.path || defaultPath(), text, proposalId);
+    if (!state.path && !proposal.changes.length) {
+      const draft = createLearningPathDraft(proposal.path, proposalId);
+      update({ ...draft, profile: nextProfile, pathUndo: [], pathSync: "" });
+      return { proposalId, profile: nextProfile, path: draft.draftPath, changes: draft.pathChanges };
+    }
     update({ profile: nextProfile, draftPath: proposal.path, draftSource: "goal", pathChanges: proposal.changes, pathProposalId: proposalId, pathUndo: [], pathSync: "", notice: proposal.changes.length ? `路径共创已开始；${proposal.changes.length} 个 AI 节点建议等你决定。确认前不会开始学习。` : "路径共创已开始；你可以继续调整节点，确认前不会开始学习。" });
     return { proposalId, profile: nextProfile, path: proposal.path, changes: proposal.changes };
   };
@@ -129,9 +137,11 @@ export function useLearningJourney({ taskId, profile, visible = false, onRecord,
     return { proposalId, changes: proposal.changes, path: proposal.path, profile: nextProfile, profileChanged, contextTargets };
   };
   const resolvePathChange = (id, accept) => {
-    if (!state.draftPath || !state.pathChanges?.some(change => change.id === id && change.status === "pending")) return false;
+    const pending = state.pathChanges?.find(change => change.id === id && change.status === "pending");
+    if (!state.draftPath || !pending) return false;
     const result = resolveLearningPathChange(state.draftPath, state.pathChanges, id, accept);
-    update({ draftPath: result.path, pathChanges: result.changes, pathUndo: pathUndoStack(), notice: accept ? "已采纳这项路径建议；确认整条路径后才生效。" : "已忽略这项建议，保留原节点。" });
+    const notice = accept ? "已采纳这项路径建议，确认整条路径后生效。" : pending.kind === "add" ? "已删除建议节点，可以撤销。" : "已忽略这项建议，保留原节点。";
+    update({ draftPath: result.path, pathChanges: result.changes, pathUndo: pathUndoStack(), notice });
     return true;
   };
   const acceptAllPathChanges = () => {
@@ -250,6 +260,6 @@ export function useLearningJourney({ taskId, profile, visible = false, onRecord,
     startTransfer, setTransferAxis, setTransferBatch, runTransfer,
     returnToBasePractice: () => update({ practiceView: "base", notice: "已返回基础练习；其参数和尝试历史均已保留。" }),
     dismissDevelopment: () => update({ suggestionDismissed: true, notice: "后续实践建议已关闭，学习记录继续保留。" }),
-    reset: () => update({ ...initial(profile), ...(initialPath ? { draftPath: cloneLearningPath(initialPath), draftSource: "goal", pathProposalId: crypto.randomUUID() } : {}), resetVersion: state.resetVersion + 1 }),
+    reset: () => update({ ...initial(profile), ...(seedPathGeneration ? createPathGenerationDemoDraft() : initialPath ? createLearningPathDraft(initialPath) : {}), resetVersion: state.resetVersion + 1 }),
   } };
 }

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { buildHomeSuggestions } from "./home-recommendations.js";
 import { buildHomeLearningPlan } from "./composition-learning-path.js";
 import { compositionFields } from "./home-composition.js";
+import { createLearningPathDraft, createPathGenerationDemoDraft } from "./learning-path-generation.js";
 import { stagesForPlan } from "./learning-topic-stages.js";
 import { buildProjectRulesPlan } from "./project-rules-learning.js";
 import { commitLearningPath, moveLearningPathStep, proposeLearningPathChanges, resolveLearningPathChange, stepsForStage } from "./learning-path-collaboration.js";
@@ -71,4 +72,46 @@ test("算子路径可以在对话中补充、采纳或忽略步骤", () => {
   assert.equal(commitLearningPath(accept.path)[0].steps.at(-1).title, "尾块检查练习");
   const reject = resolveLearningPathChange(suggestion.path, suggestion.changes, change.id, false);
   assert.deepEqual(reject.path, path);
+});
+
+test("首页生成的图像路径复用共创示例中的三项提议", () => {
+  const path = stagesForPlan(buildHomeLearningPlan({ prompt: "学习模型输入约定" }));
+  const draft = createLearningPathDraft(path, "home");
+  const demo = createPathGenerationDemoDraft();
+  assert.deepEqual(draft.pathChanges.map(change => change.stepId), ["resize", "normalize", "shape-check"]);
+  assert.deepEqual(commitLearningPath(draft.draftPath), commitLearningPath(demo.draftPath));
+  assert.equal(path[2].steps, undefined);
+});
+
+test("首页和星图的建议可逐项采纳或删除，始终保留所选阶段、来源和基础步骤", () => {
+  const rules = buildProjectRulesPlan([{ name: "AGENTS.md", content: "# 环境\n检查 CANN 版本。" }], "了解项目");
+  const plans = [
+    buildHomeLearningPlan({ prompt: "算子启动流程" }),
+    buildHomeLearningPlan({ prompt: "了解项目", rules }),
+    buildHomeLearningPlan({ prompt: "学习多卡训练" }),
+    ...compositionFields.map(field => buildHomeLearningPlan({ prompt: field.title, fieldIds: [field.id] })),
+  ];
+  for (const plan of plans) {
+    const path = stagesForPlan(plan);
+    const original = structuredClone(path);
+    const { draftPath, pathChanges } = createLearningPathDraft(path, "home");
+    assert.deepEqual(path, original);
+    assert.equal(pathChanges.length, Math.min(path.length, 3));
+    for (const change of pathChanges) {
+      const stage = draftPath.find(entry => entry.id === change.stageId);
+      assert.equal(stage.steps[0].suggestion, undefined);
+      assert.equal(stage.steps[1].suggestion.id, change.id);
+      assert.equal(change.status, "pending");
+      assert.equal(change.kind, "add");
+    }
+    for (const accept of [true, false]) {
+      const result = pathChanges.reduce((draft, change) =>
+        resolveLearningPathChange(draft.path, draft.changes, change.id, accept), { path: draftPath, changes: pathChanges });
+      const committed = commitLearningPath(result.path);
+      assert.deepEqual(committed, original.map((stage, index) => ({
+        ...stage, steps: accept || index >= pathChanges.length ? stage.steps : stage.steps.slice(0, 1),
+      })));
+      assert.ok(result.changes.every(change => change.status === (accept ? "accepted" : "rejected")));
+    }
+  }
 });
