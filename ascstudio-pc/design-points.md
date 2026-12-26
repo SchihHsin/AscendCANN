@@ -52,11 +52,11 @@
 
 **起点页：**ResNet50 离线推理初体验 · 学习任务对话
 
-拖动输入框外沿，在左侧对话栏与底部浮窗之间切换。
+通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得**更沉浸的学习体验**。
 
-![1.5 拖动输入框，调整对话位置](./evidence/01-05-composer-layout.png)
+![1.5 把 AI 对话移至底部浮窗，展开学习画布](./evidence/01-05-immersive-learning.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=4#chapter-1-composer-layout)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-immersive-learning&chapter=1&pointIndex=4#chapter-1-composer-layout)
 
 ### 1.6 框选内容，直接指着说
 

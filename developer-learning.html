@@ -888,7 +888,7 @@ body:not(.overview) #controls{bottom:12px}
 <section class="slide design design-point" data-title="共创路径连接理解与实践" data-design="1" data-step="4" data-point="resnet-path">
 <div class="chapter-nav"></div><div class="studio-preview"><img src="ascstudio-pc/evidence/01-04-resnet-path.png" alt="" loading="lazy"><strong>共创路径连接理解与实践</strong></div></section>
 <section class="slide design design-point" data-title="拖动输入框，调整对话位置" data-design="1" data-step="5" data-point="composer-layout">
-<div class="chapter-nav"></div><div class="studio-preview"><img src="assets/learning-deck/preview-composer-layout.jpg" alt="" loading="lazy"><strong>拖动输入框，调整对话位置</strong></div></section>
+<div class="chapter-nav"></div><div class="studio-preview"><img src="ascstudio-pc/evidence/01-05-immersive-learning.jpg" alt="" loading="lazy"><strong>拖动输入框，调整对话位置</strong></div></section>
 <section class="slide design design-point" data-title="框选内容，直接指着说" data-design="1" data-step="6" data-point="point-and-say">
 <div class="chapter-nav"></div><div class="studio-preview"><img src="assets/learning-deck/preview-point-and-say.jpg" alt="" loading="lazy"><strong>框选内容，直接指着说</strong></div></section>
 <section class="slide s-gray learn lesson-cover" data-part="人机分工" data-title="人机分工 · 使用 AI 完成任务的同时，也给自己留出学习空间" style="--topic-ink:#815722">
@@ -1611,7 +1611,7 @@ function showStudioSlide(state,slide){
   const entry=state.doc?.querySelector('#menu-content '+selector);
   if(entry){entry.click();return;}
   const base=location.protocol==='file:'?'https://schihhsin.github.io/AscendCANN/ascstudio-pc/':'./ascstudio-pc/';
-  state.frame.src=base+'?rev=20261226-path-send&report=1&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
+  state.frame.src=base+'?rev=20261226-immersive-learning&report=1&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
 }
 // Send each presentation key through one set of controls, even when focus
 // is in a nested workspace. Text editing retains ordinary arrows and Space.

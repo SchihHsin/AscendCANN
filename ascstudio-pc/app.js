@@ -17,7 +17,7 @@ const chapters = [
       { id: "related-exploration", title: "围绕关注主题，探索相关问题与路径", note: "通过可视化连线代替手动输入，自动生成学习 Prompt。", emphasis: "可视化连线", description: "通过可视化连线代替手动输入，自动生成学习 Prompt。", entry: "学习首页 · 关联探索", home: "combine" },
       { id: "co-create", title: "和 AI 一起调整学习路径", note: "结合个人基础和目标，和 AI 一起调整路径。", emphasis: "和 AI 一起调整路径", description: "结合个人基础和目标，和 AI 一起调整路径。", entry: "路径共创任务 · 发送调整需求并采纳建议", task: "图像输入预处理路径共创", group: "模型推理", stage: "path-prompt", prefill: LEARNING_PATH_PROMPT },
       { id: "resnet-path", title: "共创路径连接理解与实践", note: "让共创路径贯通理解、练习与结果核验。", emphasis: "理解、练习与结果核验", description: "让共创路径贯通理解、练习与结果核验。", entry: "ResNet50 离线推理初体验 · 追踪样例预处理实践节点", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-practice" },
-      { id: "composer-layout", title: "拖动输入框，调整对话位置", note: "拖动输入框外沿，在左侧对话栏与底部浮窗之间切换。", emphasis: "拖动输入框外沿", description: "拖动输入框外沿，在左侧对话栏与底部浮窗之间切换。", entry: "ResNet50 离线推理初体验 · 学习任务对话", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-entry" },
+      { id: "composer-layout", title: "拖动输入框，调整对话位置", note: "通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得更沉浸的学习体验。", emphasis: "更沉浸的学习体验", description: "通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得更沉浸的学习体验。", entry: "ResNet50 离线推理初体验 · 学习任务对话", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-entry" },
       { id: "point-and-say", title: "框选内容，直接指着说", note: "框选学习画布里的疑问区域，再通过文字或语音直接提问。", emphasis: "框选学习画布里的疑问区域", description: "框选学习画布里的疑问区域，再通过文字或语音直接提问。", entry: "ResNet50 学习画布 · 图解节点", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-entry" },
     ],
   },
