@@ -16,12 +16,51 @@ const open = async (url, options) => {
   return page;
 };
 
+async function homeFolders() {
+  const url = "ascstudio/?home=classic";
+  const page = await open(url);
+  const cards = page.locator(".new-task-home__card");
+  const summary = ".new-task-home__card-summary";
+  await cards.nth(2).waitFor();
+  assert.equal(await cards.locator(".new-task-home__card-toggle").count(), 0);
+  for (const [index, position] of [{ x: 12, y: 42 }, { x: 120, y: 110 }, { x: 218, y: 40 }].entries()) {
+    const card = cards.nth(index);
+    await card.hover({ position });
+    await card.locator('.folder-surface[aria-hidden="false"]').waitFor();
+    assert.equal(await cards.locator('[aria-expanded="true"]').count(), 1);
+    await page.mouse.move(10, 10);
+    await card.locator('.folder-surface[aria-hidden="true"]').waitFor();
+  }
+  const first = cards.first().locator(summary);
+  await first.press("Enter");
+  await cards.first().locator(".folder-close:focus").waitFor();
+  await page.keyboard.press("ArrowRight");
+  await cards.first().locator('[aria-label="第 2 条"][aria-pressed="true"]').waitFor();
+  await page.keyboard.press("Escape");
+  await cards.first().locator(summary + ":focus").waitFor();
+  await first.click();
+  assert.ok(await page.locator(".new-task-home__field textarea").inputValue());
+  await page.close();
+
+  const touch = await open(url, { hasTouch: true });
+  await touch.locator(summary).first().tap();
+  await touch.locator('.folder-surface[aria-hidden="false"] .folder-close').tap();
+  await touch.locator(summary + '[aria-expanded="false"]').first().waitFor();
+  assert.equal(await touch.locator(".new-task-home__field textarea").inputValue(), "");
+  await touch.close();
+  console.log("Whole-card hover, keyboard, quick click and touch ✓");
+}
+
 async function chapter(number, positions) {
   const page = await open("ascstudio-pc/?chapter=" + number);
   const app = page.frameLocator("#demo-frame");
   const position = page.locator("#note-position");
   for (const label of positions) {
     await page.locator(label === positions[0] ? "#cover-enter" : "#note-next").click();
+    if (label === "设计点 1.1") {
+      await app.locator('.is-error-learning .folder-surface[aria-hidden="false"]').waitFor();
+      await app.locator('.is-error-learning [aria-label="第 2 条"][aria-pressed="true"]').waitFor();
+    }
     await page.locator("#showcase:is([data-playback=done],[data-playback=retry],[data-playback=manual])").waitFor();
     assert.equal(await page.locator("#showcase").getAttribute("data-playback"), "done", label);
     assert.equal(await position.textContent(), label);
@@ -180,7 +219,7 @@ try {
   const labels = (chapter, count) => Array.from({ length: count }, (_, i) => "设计点 " + chapter + "." + (i + 1));
   const mobile = labels(3, 6);
   mobile.splice(3, 0, "3.3 · 接续");
-  const checks = [() => chapter(1, labels(1, 6)), () => chapter(2, labels(2, 5)), () => chapter(3, mobile), controls];
+  const checks = [homeFolders, () => chapter(1, labels(1, 6)), () => chapter(2, labels(2, 5)), () => chapter(3, mobile), controls];
   // On Pages, parallel cold loads compete with the demo's loading deadline.
   if (new URL(base).protocol === "https:") {
     for (const check of checks) await check();

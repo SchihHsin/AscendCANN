@@ -71,7 +71,7 @@ export function walkthrough({ frame, id, cursor, progress, onState }) {
     const win = el.ownerDocument.defaultView;
     el.dispatchEvent(new win.PointerEvent("pointer" + type, {
       view: win, bubbles: true, cancelable: true, pointerType: "mouse", button: 0, isPrimary: true,
-      buttons: type === "up" || type === "cancel" ? 0 : 1, pointerId: 912,
+      buttons: type === "down" || (type === "move" && activeDrag) ? 1 : 0, pointerId: 912,
       clientX: position.x, clientY: position.y,
     }));
   }
@@ -157,8 +157,12 @@ export function walkthrough({ frame, id, cursor, progress, onState }) {
     async recommend() {
       const folder = await get(".new-task-home__card-summary.is-error-learning");
       const card = folder.closest("article");
-      const open = await get(".new-task-home__card-toggle", "", card);
-      if (open.getAttribute("aria-expanded") !== "true") await tap(open);
+      if (folder.getAttribute("aria-expanded") !== "true") {
+        await show(folder);
+        pointer(folder, "move", last);
+        await get('.folder-surface[aria-hidden="false"]', "", card);
+        await wait(540);
+      }
       await click('[aria-label="下一条"]', "", card);
       await click(".new-task-home__card-continue", "填入目标", card);
       await show(await get(".new-task-home__field textarea"));

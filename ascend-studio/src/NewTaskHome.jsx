@@ -1,5 +1,5 @@
 import { ICON_SIZE } from "./icon-system.js";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CombinationTaskHome } from "./CombinationTaskHome";
 import {
   IconArrowRight,
@@ -109,6 +109,8 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
   const [projectRulesQuestion, setProjectRulesQuestion] = useState(null);
   const [quickMenuOpen, setQuickMenuOpen] = useState(false);
   const [folder, setFolder] = useState(null);
+  const folderPrefix = useId();
+  const pressType = useRef(null);
   const hoverTimer = useRef(null);
   const hoveredId = useRef(null);
   const fileInputRef = useRef(null);
@@ -210,7 +212,7 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
   };
 
   const addProjectRulesToQuestionTrail = (item, button) => {
-    pickerTrigger.current = button.closest("article")?.querySelector(".new-task-home__card-toggle");
+    pickerTrigger.current = button.closest("article")?.querySelector(".new-task-home__card-summary");
     selectFolder(null);
     setPickerQuestion(item);
   };
@@ -261,27 +263,34 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
             : item.type.endsWith("-preflight") ? "checks" : ["code", "draft", "flow", "checks"][index] || "draft";
           const cardTone = { code:"lavender", questions:"sand", path:"blue", draft:"sand", flow:"blue", checks:"mint" }[artwork];
           const expanded = folder?.id === item.id;
-          const label = questionTrail ? "提问记录" : errorLearning ? "出错记录" : learningProgress ? "学习进度" : "查看详情";
+          const folderId = `${folderPrefix}-${index}`;
+          const label = questionTrail ? "提问记录" : errorLearning ? "出错记录" : learningProgress ? "学习进度" : "详情";
+          const context = errorLearning ? `${item.errorPeriod}出错${item.errorCount}次，`
+            : learningProgress ? `当前${item.learningProgress.currentStage}，已完成${item.learningProgress.completed}/${item.learningProgress.total}个学习动作，` : "";
           return (
             <article
               key={item.id}
               onPointerMove={event => hoverFolder(event, item.id)}
               onPointerLeave={event => hoverFolder(event, null)}
-              onPointerDown={cancelHover}
+              onPointerDown={event => {
+                cancelHover();
+                pressType.current = event.pointerType;
+              }}
               className={`new-task-home__card new-task-home__card--${cardTone}${errorLearning ? " is-error-learning" : ""}${questionTrail ? " is-question-trail" : ""}${learningProgress ? " is-learning-progress" : ""}${expanded ? " is-expanded" : ""}`}
             >
               <button
                 className={`new-task-home__card-summary${errorLearning ? " is-error-learning" : ""}${questionTrail ? " is-question-trail" : ""}${learningProgress ? " is-learning-progress" : ""}`}
                 type="button"
-                aria-label={errorLearning
-                  ? `建议学习${item.title}，${item.errorPeriod}出错${item.errorCount}次，填入学习目标`
-                  : questionTrail
-                    ? `学习主题：${item.title}，填入学习目标`
-                    : learningProgress
-                      ? `打开 ResNet50 推理学习路径，当前${item.learningProgress.currentStage}，已完成${item.learningProgress.completed}/${item.learningProgress.total}个学习动作`
-                      : `${item.taskName}：${item.title}，${item.actionLabel || "前往任务"}`}
+                aria-label={`${item.title}，${context}展开${label}`}
+                aria-expanded={expanded}
+                aria-controls={folderId}
                 inert={expanded}
-                onClick={() => openRecommendation(item)}
+                onClick={event => {
+                  // A quick mouse click keeps the shortcut. Touch, pen and
+                  // keyboard users open the same papers as a mouse hover.
+                  if (event.detail && pressType.current === "mouse") openRecommendation(item);
+                  else selectFolder(item.id);
+                }}
               >
                 {errorLearning ? <>
                   <span className="new-task-home__card-heading"><strong title={item.title}>{item.title}</strong></span>
@@ -313,14 +322,15 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
                 </>}
               </button>
               <FolderCardSurface
+                id={folderId}
                 artwork={artwork}
                 title={item.title}
                 label={label}
-                caption={questionTrail ? item.questionTrail.length + " 条相关提问" : errorLearning ? "出错记录 · 示例代码" : label}
+                caption={questionTrail ? item.questionTrail.length + " 条相关提问" : errorLearning ? "示例代码" : null}
                 pages={folderPages(item)}
                 expanded={expanded}
                 preview={expanded && folder.preview}
-                onToggle={() => selectFolder(expanded ? null : item.id)}
+                onDismiss={() => selectFolder(null)}
               >
                 {questionTrail ? <>
                   <button className="new-task-home__trail-rules" type="button" aria-haspopup="dialog" onClick={event => addProjectRulesToQuestionTrail(item, event.currentTarget)}><IconFileText size={ICON_SIZE.inline} aria-hidden="true" />补充项目规则</button>

@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
 import "./folder-inserts.css";
 
@@ -228,9 +228,7 @@ function positionFolder(card) {
   home.style.setProperty("--folder-space", Math.max(0, Math.min(40, (home.clientWidth - row.offsetWidth) / 2 - 13)) + "px");
 }
 
-export function FolderCardSurface({ artwork, title, label, caption, pages, expanded, preview, onToggle, children }) {
-  const id = useId();
-  const trigger = useRef(null);
+export function FolderCardSurface({ id, artwork, title, label, caption, pages, expanded, preview, onDismiss, children }) {
   const closeButton = useRef(null);
   const paper = useRef(null);
   const touch = useRef(null);
@@ -241,7 +239,7 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
 
   useLayoutEffect(() => {
     if (!expanded) return;
-    const card = trigger.current.closest("article");
+    const card = paper.current.closest("article");
     const home = card.closest(".new-task-home");
     const measure = () => positionFolder(card);
     measure();
@@ -263,8 +261,9 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
   }, [expanded, preview]);
 
   const close = () => {
-    onToggle();
-    requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+    const summary = paper.current.closest("article").querySelector(".new-task-home__card-summary");
+    onDismiss();
+    requestAnimationFrame(() => summary?.focus({ preventScroll: true }));
   };
   const turn = (direction, target = (nextPage.current + direction + pages.length) % pages.length) => {
     if (!canTurn || target === nextPage.current) return;
@@ -302,14 +301,14 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
   };
   useEffect(() => {
     if (!expanded) return;
-    const card = trigger.current.closest("article");
+    const card = paper.current.closest("article");
     const dismiss = event => {
-      if (!card.contains(event.target) && !event.target.closest(".new-task-home__card-toggle")) onToggle();
+      if (!card.contains(event.target)) onDismiss();
     };
     // Hover leaves focus where it was. Don't intercept cursor movement in the composer.
     const handlePreviewKey = event => {
       if (event.defaultPrevented || event.isComposing || card.contains(event.target)) return;
-      if (event.key === "Escape") onToggle();
+      if (event.key === "Escape") onDismiss();
       else if (event.target === document.body) handleKey(event);
     };
     document.addEventListener("click", dismiss, true);
@@ -318,7 +317,7 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
       document.removeEventListener("click", dismiss, true);
       document.removeEventListener("keydown", handlePreviewKey, true);
     };
-  }, [expanded, preview, onToggle, handleKey]);
+  }, [expanded, preview, onDismiss, handleKey]);
   const swipe = event => {
     const start = touch.current;
     touch.current = null;
@@ -328,15 +327,11 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
     if (Math.abs(dx) > Math.max(34, Math.abs(end.clientY - start.clientY))) turn(dx < 0 ? 1 : -1);
   };
 
-  return <>
-    <button ref={trigger} type="button" className="new-task-home__card-toggle"
-      aria-label={title + "，" + label} aria-controls={id} aria-expanded={expanded} onClick={onToggle}>
-      {label}<IconChevronRight size={13} />
-    </button>
+  return (
     <div className="folder-surface" id={id} inert={!expanded} aria-hidden={!expanded}
       role="group" tabIndex={-1} aria-label={title + "，" + label} onKeyDown={handleKey}
       onBlur={event => {
-        if (expanded && event.relatedTarget?.matches(":focus-visible") && !event.currentTarget.contains(event.relatedTarget)) onToggle();
+        if (expanded && event.relatedTarget?.matches(":focus-visible") && !event.currentTarget.contains(event.relatedTarget)) onDismiss();
       }}>
       <div className="folder-shadow" />
       <div className="folder-back" />
@@ -352,7 +347,7 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
         touch.current = event.touches.length === 1 ? event.touches[0] : null;
       }} onTouchEnd={swipe} onTouchCancel={() => { touch.current = null; }}>
         <header className="folder-header">
-          <strong title={title}>{title}</strong><small>{caption}</small>
+          <strong title={title}>{title}</strong>{caption && <small>{caption}</small>}
           <button ref={closeButton} type="button" className="folder-close" aria-label="收起文件夹" onClick={close}><IconX size={16} /></button>
         </header>
         <div className="folder-body" aria-live="polite" aria-atomic="true">
@@ -399,5 +394,5 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
       </div>
       <footer className="folder-actions">{children}</footer>
     </div>
-  </>;
+  );
 }

@@ -880,7 +880,7 @@ body:not(.overview) #controls{bottom:12px}
 <section class="slide design design-cover" data-title="让学习贴合当前需要与现有基础" data-design="1" data-topic="设计演示" data-detail="路径共创">
 <div class="chapter-nav"></div><div class="studio-preview"><img src="ascstudio-pc/assets/cover-learning.png" alt="" loading="lazy"><strong>让学习贴合当前需要与现有基础</strong></div></section>
 <section class="slide design design-point" data-title="基于当前进度推荐下一步" data-design="1" data-step="1" data-point="recommend">
-<div class="chapter-nav"></div><div class="studio-preview"><img src="assets/learning-deck/preview-recommend.jpg" alt="" loading="lazy"><strong>基于当前进度推荐下一步</strong></div></section>
+<div class="chapter-nav"></div><div class="studio-preview"><img src="assets/learning-deck/preview-recommend.jpg?rev=20261226-folder-hover" alt="" loading="lazy"><strong>基于当前进度推荐下一步</strong></div></section>
 <section class="slide design design-point" data-title="围绕关注主题，探索相关问题与路径" data-design="1" data-step="2" data-point="related-exploration">
 <div class="chapter-nav"></div><div class="studio-preview"><img src="ascstudio-pc/evidence/01-02-related-exploration.png" alt="" loading="lazy"><strong>围绕关注主题，探索相关问题与路径</strong></div></section>
 <section class="slide design design-point" data-title="和 AI 一起调整学习路径" data-design="1" data-step="3" data-point="co-create">
@@ -1611,7 +1611,7 @@ function showStudioSlide(state,slide){
   const entry=state.doc?.querySelector('#menu-content '+selector);
   if(entry){entry.click();return;}
   const base=location.protocol==='file:'?'https://schihhsin.github.io/AscendCANN/ascstudio-pc/':'./ascstudio-pc/';
-  state.frame.src=base+'?rev=20261226-overview&report=1&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
+  state.frame.src=base+'?rev=20261226-folder-hover&report=1&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
 }
 // Send each presentation key through one set of controls, even when focus
 // is in a nested workspace. Text editing retains ordinary arrows and Space.

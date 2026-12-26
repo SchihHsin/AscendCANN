@@ -2433,3 +2433,8 @@ AddCustom 初始答复要优先给针对错误的具体处理动作和复测方�
 - 用户指出打开总览只看到手机内容。在 developer-learning.html 第 33 页复现，焦点在嵌入的手机演示里时，Shift + O 越过了外层快捷键处理，打开了小程序自己的 7 屏弹窗。原来的鼠标胶囊能打开 39 页，隐藏小程序工具条仍会留下独立快捷键。
 - 汇报、ascstudio-pc 与 ascstudio-mini 传递总览所属范围。嵌入汇报时由外层打开完整 39 页缩略图，保留 #33-handoff 和 Esc 返回，触屏轻点底部空白可唤出胶囊。单独打开 PC 演示时，总览进入已有的三章 17 个设计点目录。仅独立小程序生成 7 屏缩略图。未改产品工作台和演示顺序。
 - 扩展 ascend-studio/scripts/verify-walkthrough.mjs，增加 Shift + O、o、内层总览请求、接续页返回、手机搜索框输入、390×844 触屏跨章跳转与独立入口检查，Pages 上按顺序检查以减少并行冷加载超时。本地 Chrome 全部通过。
+
+### 2026-12-26 · Ascend Work 学习首页整卡悬停展开
+
+- 用户明确去掉三张推荐卡右上角的「出错记录 / 提问记录 / 学习进度」入口。NewTaskHome、FolderCardSurface 与 folder-motion.css 取消单独按钮和标题预留空间，保留卡内摘要、磨砂文件夹和扇开翻页。鼠标停留 200ms 展开，移出 230ms 收起，快速点击仍可填入目标或继续学习。触屏轻点和键盘 Enter / 空格也能展开，收起和取消项目规则选择后焦点回到卡面。
+- 同步 ascstudio、ascstudio-pc/studio 和 developer-learning.html 第 10 页。walkthrough.js 改为移动到卡面后自动翻页、填入目标，更新总览实拍缩略图。verify-walkthrough.mjs 增加整卡悬停、键盘、触屏和讲解中途翻页断言。本地 Chrome 通过三张卡、390px 触屏、17 个设计点和汇报导航检查，另通过 58 项单元测试和 4 项 Sites 测试。

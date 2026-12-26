@@ -1,8 +1,8 @@
-import { walkthrough } from "./walkthrough.js?rev=20261226-guided";
+import { walkthrough } from "./walkthrough.js?rev=20261226-folder-hover";
 
 const APP_URL = "./studio/";
 const MINI_URL = "../ascstudio-mini/";
-const ROUTE_REV = "20261226-overview";
+const ROUTE_REV = "20261226-folder-hover";
 const LEARNING_PATH_PROMPT = "我会 Python，也理解 HWC 到 CHW。每天只有 15 分钟，我想从理解概念转为能核对模型的图像输入。请把熟悉的部分改成快速回顾，增加预处理顺序判断和模型输入签名核对，并把 NCHW 检查放到练习之后。";
 const chapters = [
   {
@@ -200,7 +200,7 @@ function applyPcStage(point, doc) {
   };
 
   if (point.stage === "recommend") {
-    // Focusing a card opens its details over the learning prompt.
+    // Let the walkthrough hover a card once the suggestions are ready.
     return [...doc.querySelectorAll(".new-task-home__card, .new-task-home__empty")].some(isVisible);
   }
 
