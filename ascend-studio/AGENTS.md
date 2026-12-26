@@ -2511,3 +2511,8 @@ AddCustom 初始答复要优先给针对错误的具体处理动作和复测方�
 
 - 用户认为回转箭头像刷新。ascstudio-pc/app.js 将演示结束时的图标改为与暂停状态一致的三角形。点击仍从头播放本页，保留「重播」操作提示。播放和暂停时的进度环不变。同步 index.html、developer-learning.html 和 design-points.md，本地版本 20261226-play-end。
 - ascend-studio/scripts/verify-walkthrough.mjs 增加结束与暂停图标一致性检查。第 14 页另用 1440px 桌面与 390px 触屏实际核对暂停、继续、结束、自动收起、重新展开和重播。仅本地，未推送。
+
+### 2026-12-27 · Ascend Work 正式演示与复用规范
+
+- 已核验 ecea7995 的 GitHub Pages 资源和 17 个设计点。线上逐页检查覆盖 3.3 接续、暂停、重播、接管、整卡悬停、触屏和总览。工作台 62 项单元测试、4 项站点测试通过。汇报入口 developer-learning.html?v=ecea7995#14。
+- 个人 Skill 已在本机更新。ascend-studio-interface-style 记录磨砂文件夹、浅色星图、独立卡高、分层选中态和避让连线。design-point-walkthrough 模板提供逐页播放和柔光讲解卡。结束显示三角形，点击从头演示本页。复用时接入目标原型自己的同源控件。

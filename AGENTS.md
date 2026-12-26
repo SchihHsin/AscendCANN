@@ -12086,3 +12086,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户要求每次更改自动推送。本仓正式修改完成并验证后，及时提交并推送 origin/main，检查适用的 Pages。临时比较稿与其他项目沿用各自约定。
 - 补齐 Ascend Work 的画布卡片、同色路径与避让连线、紧凑讲解卡、按钮进度环、结束态三角播放键，以及 17 张总览图。独立入口为 ascstudio/、ascstudio-pc/，汇报第 14 页为 developer-learning.html#14。
+
+### 2026-12-27 · Ascend Work 正式演示与复用规范
+
+- 已核验 ecea7995 的 GitHub Pages 资源和 17 个设计点。线上逐页检查覆盖 3.3 接续、暂停、重播、接管、整卡悬停、触屏和总览。工作台 62 项单元测试、4 项站点测试通过。汇报入口 developer-learning.html?v=ecea7995#14。
+- 个人 Skill 已在本机更新。ascend-studio-interface-style 记录磨砂文件夹、浅色星图、独立卡高、分层选中态和避让连线。design-point-walkthrough 模板提供逐页播放和柔光讲解卡。结束显示三角形，点击从头演示本页。复用时接入目标原型自己的同源控件。
+- cann-illustration 提供可编辑的代码、任务、曲线和分层纸页示例，按内容选择素材并衔接 GitCode、3D 插图规范。此次验证了组件生成、响应布局及已有透明插图的检查流程，未生成新位图。个人 Skill 文件与选型稿未放入仓库。
