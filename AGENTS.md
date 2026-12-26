@@ -1,6 +1,7 @@
 # AscendCANN · AGENTS.md
 
 > 新会话必读。本文件由 Codex 自动维护，每次对话后更新。
+> 2026-12-27 最新交付约定。AscendCANN 每轮正式修改并检查后自动提交、推送到 origin/main，并核验适用的 GitHub Pages。用户明确要求只讨论、只预览或暂停发布时按指定范围执行。
 
 ---
 
@@ -72,7 +73,7 @@ open cann-dashboard/design-options.html
 git --git-dir=/Users/hsin/Documents/Coding/AscendCANN/.git \
     --work-tree=/Users/hsin/Documents/Coding/AscendCANN <命令>
 
-# 推送
+# 正式改动检查后推送
 git --git-dir=/Users/hsin/Documents/Coding/AscendCANN/.git \
     --work-tree=/Users/hsin/Documents/Coding/AscendCANN push
 ```
@@ -83,13 +84,10 @@ git --git-dir=/Users/hsin/Documents/Coding/AscendCANN/.git \
 
 ## 协作规则（每次必须执行）
 
-1. **每次修改完成后立即 git push**，不要堆积
-   - 2026-09-14 用户再次确认：每次修改并检查完成后均推送。本要求替代此前学习 / Ploy 材料“仅本地，先别推送”的临时限制；只有用户后续再次明确要求才暂停推送。
-   - 执行口径：每轮修改完成后，当轮完成必要检查、只暂存本任务文件、提交并立即推送 `origin/main`；随后确认推送回执及适用的 Pages 发布结果。不得把“本地已改 / 待隔离发布 / 等截图 QA”作为延期理由。共享工作区有其他改动时，使用隔离 worktree 或按文件暂存，保留所有无关改动；推送遇到并行更新时，先同步并合并保留双方内容，禁止强推。若 push 或 Pages 发布失败，明确报告实际状态并继续处理，不得记为完成。
-   - 2026-12-20 用户明确要求：每次修改经检查后自动提交并推送，无需再次询问。核验 GitHub Pages 发布结果后，在回复中主动提供可点击的对应页面链接。修改具体幻灯片时优先附该页的稳定锚点直达链接。
-   - 2026-12-20 交付时先说正式版状态。用户要求先讨论时明确「仅讨论，正式版未改」。用户选定方案或明确要求修改后，按确认范围直接改正式文件、检查并推送，不以预览代替交付，不重复索要同一确认。尚未上线时说清进度，线上核验通过后写「已上线」并附正式链接。
-   - 2026-12-21 用户再次明确，每次改完自动 push，不再单独询问是否发布。检查后直接提交、推送并核对 GitHub Pages，给出带版本号与目标页码的链接。只讨论或明确暂不发布时不提前改动正式报告。
-   - 2026-12-21 最新约定：照常提交推送。为节省构建额度，CANN 易用性报告改为按需发布，日常推送不触发 Cloudflare 构建。用户明确要求发布或同步到 Cloudflare 时，再在 main 手动运行 cann-usability-pages.yml 并核验正式网址。
+1. **本仓每次正式修改检查后立即提交并推送，不再逐次确认。**
+   - 2026-12-27 用户明确恢复本仓自动推送，取代此前的本地交付约定。只暂存和提交本任务相关内容，核对差异后推送 origin/main。保留无关工作，不强推。
+   - 若有并行更新先整合双方改动。核对远端提交及适用的 GitHub Pages 页面，提供带版本号和目标页锚点的链接。失败时如实说明。
+   - 只讨论、仅预览或用户要求暂停的内容留在本地。Cloudflare 仍按需发布，不另行触发。其他仓库及个人 Skill 按各自授权处理。
 2. **每次对话结束后更新本文件（AGENTS.md）**，追加本次对话的关键决策和改动摘要
 3. **视觉/设计类改动先提 2–4 个选项**让用户选，不要直接实现
 4. **用中文**与用户交流
@@ -199,7 +197,7 @@ git --git-dir=/Users/hsin/Documents/Coding/AscendCANN/.git \
 
 ### 7. 交接、验证与仓库卫生
 
-- 每次改动后：仅暂存本任务文件 → 执行与改动风险匹配的检查（JS 至少 `node --check`，文本 / CSS 至少 `git diff --check`，视觉页优先桌面视口核验）→ commit → **立即 push 到 `main`** → 更新本文件。不可混入用户已有的无关脏文件。
+- 每次改动后完成本地检查（JS 至少 `node --check`，文本 / CSS 至少 `git diff --check`，视觉页优先桌面视口核验），更新本文件。仅提交本轮正式修改并自动推送，保留无关工作。
 - 当前工作区长期可能含无关改动 / 未跟踪物，例如 `.DS_Store`、`cann-dashboard/智能学习方案-张宸梓访谈分析.html`、`CANN学习高保真离线标注/`、`cann/`、`cann.zip`、项目封面 meta JSON、研究截图裁切物等；在未确认来源和范围前均不得清理、重置、提交或覆盖。
 - 根仓 GitHub Pages 根地址为 `https://schihhsin.github.io/AscendCANN/`。常用交付链接需以实际发布文件拼接；例如学习汇报为 `/ascend-community-progress.html`。不同历史子项目可能有各自 Pages，不能假设所有 `cann-dashboard/` 文件都已独立发布。
 - 本仓根目录也有 `CLAUDE.md`、`cann-dashboard/context.md`、`backend-context.md`、`process-log.md` 等辅助材料。它们可补充事实，但 `AGENTS.md` 是 Codex 新会话的总交接文件；更新时应同步吸收新增业务信息，而不是让关键决策只散落在其他文件。
@@ -12083,3 +12081,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户选定第 14 页讲解句「通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得更沉浸的学习体验。」沿用现有关键词样式强调「更沉浸的学习体验」。讲解卡视觉方案仍在讨论，未调整样式、翻页或自动演示动作。
 - 同步 ascstudio-pc/app.js、design-points.md、独立入口和 developer-learning.html，更新总览实拍图为 ascstudio-pc/evidence/01-05-immersive-learning.jpg。保留旧图及历史版本。检查 390、1024、1280 和 1440px，讲解显示为两行，强调词完整，自动切至底部浮窗及第 14、15 页往返正常。
+
+### 2026-12-27 · AscendCANN 恢复每轮正式修改后自动推送
+
+- 用户要求每次更改自动推送。本仓正式修改完成并验证后，及时提交并推送 origin/main，检查适用的 Pages。临时比较稿与其他项目沿用各自约定。
+- 补齐 Ascend Work 的画布卡片、同色路径与避让连线、紧凑讲解卡、按钮进度环、结束态三角播放键，以及 17 张总览图。独立入口为 ascstudio/、ascstudio-pc/，汇报第 14 页为 developer-learning.html#14。

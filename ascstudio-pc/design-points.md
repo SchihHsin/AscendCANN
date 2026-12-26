@@ -1,10 +1,12 @@
 # Ascend Work PC 设计点
 
-共 3 条体验主线、17 个设计点。每一项都附有 Demo 起点截图、对应页面状态、简要说明和直达链接。
+共 3 条体验主线、17 个设计点。每一项都附有 Demo 演示截图、对应页面状态、简要说明和直达链接。
 
 在线材料：[打开 Ascend Work PC 设计材料](https://schihhsin.github.io/AscendCANN/ascstudio-pc/)
 
-> 每个设计点自动示范一次，停在结果上等你翻页。用讲解条、方向键或 Page Up / Page Down 翻页，输入时方向键仍可移动光标。点击画布或滚动即可接管，点「重播」从当前设计点开头再看。
+> 每个设计点自动示范一次，结束后讲解卡收成横条，保留编号、关键词和翻页箭头。点正文收起，点关键词展开，点编号打开设计点目录。拖动文字可以移动讲解卡。
+>
+> 播放按钮外圈显示本页讲解的预计进度。暂停时进度环停在原处，继续播放时接着走。讲解结束后，点击中间的三角形播放按钮可从头观看本页讲解。点击画布或滚动即可接管。用箭头或 Page Up / Page Down 翻页，编辑文字时方向键仍可移动光标。
 
 ## 第一章｜让学习贴合当前需要与现有基础
 
@@ -14,7 +16,7 @@
 
 基于用户当前进度与开发问题，推荐下一步学习。
 
-![1.1 基于当前进度推荐下一步](./evidence/01-01-recommend.png)
+![1.1 基于当前进度推荐下一步](./evidence/01-01-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=0#chapter-1-recommend)
 
@@ -24,7 +26,7 @@
 
 通过**可视化连线**代替手动输入，自动生成学习 Prompt。
 
-![1.2 从模型训练连到设计并行策略和数据并行，自动生成学习 Prompt](./evidence/01-02-star-prompt.jpg)
+![1.2 从模型训练连到设计并行策略和数据并行，自动生成学习 Prompt](./evidence/01-02-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-star-prompt&chapter=1&pointIndex=1#chapter-1-related-exploration)
 
@@ -34,7 +36,7 @@
 
 结合个人基础和目标，和 AI 一起调整路径。
 
-![1.3 发出学习需求后，采纳新增的「核对模型输入签名」节点](./evidence/01-03-path-send.jpg)
+![1.3 发出学习需求后，采纳新增的「核对模型输入签名」节点](./evidence/01-03-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-path-send&chapter=1&pointIndex=2#chapter-1-co-create)
 
@@ -44,7 +46,7 @@
 
 让共创路径贯通理解、练习与结果核验。
 
-![1.4 共创路径连接理解与实践](./evidence/01-04-resnet-path.png)
+![1.4 共创路径连接理解与实践](./evidence/01-04-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=3#chapter-1-resnet-path)
 
@@ -54,7 +56,7 @@
 
 通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得**更沉浸的学习体验**。
 
-![1.5 把 AI 对话移至底部浮窗，展开学习画布](./evidence/01-05-immersive-learning.jpg)
+![1.5 把 AI 对话移至底部浮窗，展开学习画布](./evidence/01-05-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-immersive-learning&chapter=1&pointIndex=4#chapter-1-composer-layout)
 
@@ -64,7 +66,7 @@
 
 框选学习画布里的疑问区域，再通过文字或语音直接提问。
 
-![1.6 框选内容，直接指着说](./evidence/01-06-point-and-say.png)
+![1.6 框选内容，直接指着说](./evidence/01-06-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=5#chapter-1-point-and-say)
 
@@ -77,7 +79,7 @@
 
 从关联图解看清排查线索与处理思路。
 
-![2.1 打开图解看懂判断依据](./evidence/02-01-diagram.png)
+![2.1 打开图解看懂判断依据](./evidence/02-01-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=0#chapter-2-diagram)
 
@@ -87,7 +89,7 @@
 
 在可编辑的示例副本中尝试修改，原始材料继续保留，方便对照和回看。
 
-![2.2 在示例副本里动手修改](./evidence/02-02-edit.png)
+![2.2 在示例副本里动手修改](./evidence/02-02-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=1#chapter-2-edit)
 
@@ -97,7 +99,7 @@
 
 完成处理后出现经验整理入口，让只留在个人对话中的经验有机会回到社区。
 
-![2.3 处理完成后回流经验](./evidence/02-03-return.png)
+![2.3 处理完成后回流经验](./evidence/02-03-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=2#chapter-2-return)
 
@@ -107,7 +109,7 @@
 
 将问题、尝试和验证情况整理为草稿，补充后再决定是否提交。
 
-![2.4 把处理过程整理成社区经验](./evidence/02-04-community.png)
+![2.4 把处理过程整理成社区经验](./evidence/02-04-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=3#chapter-2-community)
 
@@ -117,7 +119,7 @@
 
 同一份经验可按不同平台的表达方式整理，并提供 GitCode、CSDN 和抖音等分享入口。
 
-![2.5 把经验带到更多平台](./evidence/02-05-channels.png)
+![2.5 把经验带到更多平台](./evidence/02-05-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=4#chapter-2-channels)
 
@@ -130,7 +132,7 @@
 
 在 Agent 回答或学习内容里收下一条知识，标记感兴趣或还没弄懂，再选择即时送达或加入定期速览。
 
-![3.1 从电脑端的一条回答，接上手机里的下一步](./evidence/03-01-desktop-handoff.png)
+![3.1 从电脑端的一条回答，接上手机里的下一步](./evidence/03-01-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=0#chapter-3-desktop-handoff)
 
@@ -140,7 +142,7 @@
 
 发送后，手机微信会话列表出现带有知识标题的服务通知；手机样机与电脑端共用这一条内容。
 
-![3.2 电脑端选「现在看」，微信列表收到同一条知识](./evidence/03-02-instant-delivery.png)
+![3.2 电脑端选「现在看」，微信列表收到同一条知识](./evidence/03-02-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=1#chapter-3-instant-delivery)
 
@@ -150,7 +152,7 @@
 
 从通知打开知识卡，用简明解释、重点和理解小题完成一次轻量学习；感兴趣或存疑也能继续保留。
 
-![3.3 手机短读卡，把一个知识点拆成几分钟](./evidence/03-03-mobile-short-read.png)
+![3.3 手机短读卡，把一个知识点拆成几分钟](./evidence/03-03-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=2#chapter-3-mobile-short-read)
 
@@ -160,7 +162,7 @@
 
 电脑端可将知识加入定期速览；手机端再选择主题、接收时间并确认订阅。
 
-![3.4 把关注或存疑的内容，放进每周回访](./evidence/03-04-weekly-review.png)
+![3.4 把关注或存疑的内容，放进每周回访](./evidence/03-04-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=3#chapter-3-weekly-review)
 
@@ -170,7 +172,7 @@
 
 速览用一条重点资讯开场，再优先带上电脑端安排的内容，并参考感兴趣或还没弄懂的信号。
 
-![3.5 每周一条重点资讯，再补两张个性化卡片](./evidence/03-05-weekly-briefing.png)
+![3.5 每周一条重点资讯，再补两张个性化卡片](./evidence/03-05-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=4#chapter-3-weekly-briefing)
 
@@ -180,6 +182,6 @@
 
 用户可以搜索、浏览分类或从推荐知识卡继续探索；发现的兴趣与问题还能成为之后回访的线索。
 
-![3.6 没有当前任务，也能主动发现下一点新知](./evidence/03-06-discover.png)
+![3.6 没有当前任务，也能主动发现下一点新知](./evidence/03-06-diagonal-note.jpg)
 
 [打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=5#chapter-3-discover)

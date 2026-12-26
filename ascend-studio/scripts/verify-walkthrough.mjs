@@ -84,6 +84,30 @@ async function chapter(number, positions) {
     await page.locator("#showcase:is([data-playback=done],[data-playback=retry],[data-playback=manual])").waitFor();
     assert.equal(await page.locator("#showcase").getAttribute("data-playback"), "done", label);
     assert.equal(await position.textContent(), label);
+    const keyword = await page.locator("#note-text strong").textContent();
+    assert.ok(keyword && keyword === await page.locator("#note-key").textContent(), label);
+    // The 1.6s auto-fold may finish before a busy browser reaches this step.
+    const noteCard = page.locator("#note-card");
+    await noteCard.hover();
+    if (await noteCard.getAttribute("aria-expanded") === "false") await noteCard.click();
+    if (label === "设计点 1.5") {
+      const lines = await page.locator("#note-text").evaluate(el =>
+        el.clientHeight / parseFloat(getComputedStyle(el).lineHeight));
+      assert.equal(lines, 2, label);
+    }
+    const controls = await page.locator(".note-controls button").evaluateAll(buttons =>
+      buttons.map(el => ({ id: el.id, rect: el.getBoundingClientRect().toJSON() })));
+    assert.deepEqual(controls.map(button => button.id), ["note-prev", "note-play", "note-next"]);
+    for (let i = 1; i < controls.length; i++) {
+      assert.equal(controls[i].rect.top, controls[0].rect.top, label);
+      assert.ok(controls[i - 1].rect.right <= controls[i].rect.left, label);
+    }
+    await page.locator("#note-text").click();
+    await page.locator("#note-card[aria-expanded=false]").waitFor();
+    assert.equal(await page.locator("#note-text").isVisible(), false);
+    assert.ok(await page.locator("#note-key").isVisible());
+    assert.ok(await page.locator("#note-prev").isVisible() && await page.locator("#note-next").isVisible());
+    assert.ok((await page.locator("#design-note").boundingBox()).height <= 40, label);
     if (label === "设计点 1.1") assert.ok(await app.locator(".new-task-home__field textarea").inputValue());
     if (label === "设计点 1.2") {
       const goal = app.locator(".sky-composer textarea");
@@ -91,7 +115,24 @@ async function chapter(number, positions) {
       assert.ok(await goal.isEditable());
     }
     if (label === "设计点 1.4") await app.locator(".og-input-practice .is-pass:visible").waitFor();
-    if (label === "设计点 1.5") await app.locator(".is-conversation-floating").waitFor();
+    if (label === "设计点 1.5") {
+      await app.locator(".is-conversation-floating").waitFor();
+      const route = await app.locator(".lh-step-node.is-selected").evaluate(step => {
+        const canvas = step.closest(".learning-hierarchy-canvas");
+        const inks = (selector, key) => [...canvas.querySelectorAll(selector)].map(el => getComputedStyle(el)[key]);
+        return {
+          edge: getComputedStyle(step).borderRightColor,
+          branch: inks(".lh-child-line.is-current", "stroke"),
+          lines: inks(".lh-material-lines path", "stroke"),
+          dots: inks(".lh-material-lines circle", "fill"),
+          other: inks(".lh-child-line:not(.is-current)", "stroke"),
+        };
+      });
+      assert.deepEqual(route.branch, [route.edge]);
+      assert.ok(route.lines.length && route.dots.length && route.other.length);
+      assert.ok([...route.lines, ...route.dots].every(color => color === route.edge));
+      assert.ok(route.other.every(color => color !== route.edge));
+    }
     if (label === "设计点 1.6") assert.match(await app.locator(".tw-area-composer textarea").inputValue(), /Top 1.*Top 3/);
     if (label === "设计点 2.2") assert.match(await app.locator(".cm-code-editor:visible").inputValue(), /index >= total/);
     if (label === "设计点 2.3") await app.locator(".community-entry-button:visible").waitFor();
@@ -109,21 +150,34 @@ async function controls() {
   const inner = shell.frameLocator("#demo-frame");
   const status = name => shell.locator("#showcase[data-playback=" + name + "]").waitFor();
   const play = shell.locator("#note-play");
+  const ring = play.locator("#guide-progress");
+  const fraction = () => ring.evaluate(el => Number(el.style.getPropertyValue("--progress")));
   await shell.locator("#guide-cursor.pressed").waitFor();
   await play.click();
   await status("paused");
+  const playIcon = await play.locator("path").getAttribute("d");
+  assert.ok(await ring.isVisible());
+  const pausedAt = await fraction();
+  assert.ok(pausedAt > 0 && pausedAt < 1);
+  await ring.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await fraction(), pausedAt);
   await play.click();
   await page.keyboard.press("PageDown");
+  // Check the report's slide first, then the new demo frame's playback.
+  await page.waitForURL("**#15", { waitUntil: "commit" });
   await status("running");
-  await page.waitForURL("**#15");
+  assert.equal(await shell.locator("#note-position").textContent(), "设计点 1.6");
   await inner.locator(".tw-area-composer textarea").click();
   await status("manual");
+  assert.equal(await ring.isVisible(), false);
   await page.keyboard.type("Top 1");
   await page.keyboard.press("ArrowLeft");
   assert.equal(new URL(page.url()).hash, "#15");
   await page.keyboard.press("PageUp");
-  await page.waitForURL("**#14");
+  await page.waitForURL("**#14", { waitUntil: "commit" });
   await status("done");
+  assert.equal(await fraction(), 1);
+  assert.equal(await ring.isVisible(), false);
   // The demonstration's synthetic drag must not reveal the presentation UI.
   assert.equal(await page.locator("#controls.show").count(), 0);
   await page.mouse.move(512, 670);
@@ -137,11 +191,25 @@ async function controls() {
   assert.equal(await page.locator("#controls.show").count(), 0);
   await page.mouse.move(512, 340);
   assert.equal(await page.locator("#navDots.show").count(), 0);
+  const card = shell.locator("#note-card");
+  await shell.locator("#note-card[aria-expanded=false]").waitFor();
+  assert.equal(await shell.locator("#note-key").innerText(), "更沉浸的学习体验");
+  await shell.locator("#note-position").press("Enter");
+  await shell.locator("#chapter-menu").waitFor();
+  await page.keyboard.press("Escape");
+  await shell.locator("#chapter-menu").waitFor({ state: "hidden" });
+  assert.equal(await card.getAttribute("aria-expanded"), "false");
+  await shell.locator("#note-key").click();
+  assert.equal(await card.getAttribute("aria-expanded"), "true");
+  assert.ok(await shell.locator("#note-text").isVisible());
+  assert.equal(await play.getAttribute("aria-label"), "重播");
+  assert.equal(await play.locator("path").getAttribute("d"), playIcon);
   await play.click();
   await status("running");
+  assert.ok(await ring.isVisible() && await fraction() < 1);
   await page.mouse.move(512, 670);
   await page.locator("#nextBtn").click();
-  await page.waitForURL("**#15");
+  await page.waitForURL("**#15", { waitUntil: "commit" });
   await shell.locator("#note-next").click();
   await page.waitForURL("**#16");
   await page.locator("#studio-layer").waitFor({ state: "detached" });

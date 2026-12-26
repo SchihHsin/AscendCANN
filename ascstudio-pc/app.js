@@ -1,8 +1,8 @@
-import { walkthrough } from "./walkthrough.js?rev=20261226-path-send";
+import { walkthrough } from "./walkthrough.js?rev=20261226-progress-ring";
 
 const APP_URL = "./studio/";
 const MINI_URL = "../ascstudio-mini/";
-const ROUTE_REV = "20261226-path-send";
+const ROUTE_REV = "20261226-play-end";
 const LEARNING_PATH_PROMPT = "我会 Python，也理解 HWC 到 CHW。每天只有 15 分钟，我想从理解概念转为能核对模型的图像输入。请把熟悉的部分改成快速回顾，增加预处理顺序判断和模型输入签名核对，并把 NCHW 检查放到练习之后。";
 const chapters = [
   {
@@ -17,7 +17,7 @@ const chapters = [
       { id: "related-exploration", title: "围绕关注主题，探索相关问题与路径", note: "通过可视化连线代替手动输入，自动生成学习 Prompt。", emphasis: "可视化连线", description: "通过可视化连线代替手动输入，自动生成学习 Prompt。", entry: "学习首页 · 关联探索", home: "combine" },
       { id: "co-create", title: "和 AI 一起调整学习路径", note: "结合个人基础和目标，和 AI 一起调整路径。", emphasis: "和 AI 一起调整路径", description: "结合个人基础和目标，和 AI 一起调整路径。", entry: "路径共创任务 · 发送调整需求并采纳建议", task: "图像输入预处理路径共创", group: "模型推理", stage: "path-prompt", prefill: LEARNING_PATH_PROMPT },
       { id: "resnet-path", title: "共创路径连接理解与实践", note: "让共创路径贯通理解、练习与结果核验。", emphasis: "理解、练习与结果核验", description: "让共创路径贯通理解、练习与结果核验。", entry: "ResNet50 离线推理初体验 · 追踪样例预处理实践节点", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-practice" },
-      { id: "composer-layout", title: "拖动输入框，调整对话位置", note: "通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得更沉浸的学习体验。", emphasis: "更沉浸的学习体验", description: "通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得更沉浸的学习体验。", entry: "ResNet50 离线推理初体验 · 学习任务对话", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-entry" },
+      { id: "composer-layout", title: "拖动输入框，调整对话位置", note: "通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得更沉浸的学习体验。", emphasis: "更沉浸的学习体验", description: "通过拖动输入框切换对话布局，在保留 AI 陪伴的同时，获得更沉浸的学习体验。", entry: "ResNet50 离线推理初体验 · 学习任务对话", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-entry" },
       { id: "point-and-say", title: "框选内容，直接指着说", note: "框选学习画布里的疑问区域，再通过文字或语音直接提问。", emphasis: "框选学习画布里的疑问区域", description: "框选学习画布里的疑问区域，再通过文字或语音直接提问。", entry: "ResNet50 学习画布 · 图解节点", task: "ResNet50 离线推理初体验", group: "模型推理", stage: "resnet-entry" },
     ],
   },
@@ -119,25 +119,41 @@ function renderPointMenu() {
       ${chapter.points.map((point, pointIndex) => `<button class="menu-point ${chapterIndex === currentChapter && pointIndex === currentPoint ? "is-current" : ""}" type="button" data-point="${chapterIndex}:${pointIndex}"><span>${chapterIndex + 1}.${pointIndex + 1}</span><span>${escapeHTML(point.title)}</span></button>`).join("")}
     </section>`).join("") + `<button class="menu-point menu-closing-item ${showcase.dataset.view === "closing" ? "is-current" : ""}" type="button" data-closing><span>✦</span><span>整体体验反馈</span></button>`;
   $("#chapter-menu").hidden = !menuOpen;
+  $("#note-position").setAttribute("aria-expanded", String(menuOpen));
 }
 
 function renderPointNote() {
-  $("#design-note").dataset.point = activePoint.id;
-  $("#note-position").textContent = handoff ? "3.3 · 接续" : "设计点 " + (currentChapter + 1) + "." + (currentPoint + 1);
+  designNote.dataset.point = activePoint.id;
+  designNote.dataset.chapter = chapters[currentChapter].id;
+  for (const edge of ["left", "right", "top", "bottom"]) designNote.style.removeProperty(edge);
+  const position = $("#note-position");
+  if (handoff) position.textContent = "3.3 · 接续";
+  else {
+    const prefix = document.createElement("span");
+    prefix.className = "note-sr";
+    prefix.textContent = "设计点 ";
+    position.replaceChildren(prefix, (currentChapter + 1) + "." + (currentPoint + 1));
+  }
+  position.setAttribute("aria-label", position.textContent + "，打开设计点目录");
   const noteText = $("#note-text");
-  const emphasis = activePoint.emphasis || "";
-  const emphasisStart = activePoint.note.indexOf(emphasis);
-  if (!emphasis || emphasisStart < 0) noteText.textContent = activePoint.note;
+  // The return to the desktop shares the phone chapter's 3.3 route.
+  const { note, emphasis } = handoff
+    ? { note: "内容和理解状态跨设备接续", emphasis: "跨设备接续" }
+    : activePoint;
+  $("#note-key").textContent = emphasis || activePoint.title;
+  const emphasisStart = note.indexOf(emphasis);
+  if (!emphasis || emphasisStart < 0) noteText.textContent = note;
   else {
     const emphasisEnd = emphasisStart + emphasis.length;
     const emphasized = document.createElement("strong");
     emphasized.textContent = emphasis;
     noteText.replaceChildren(
-      document.createTextNode(activePoint.note.slice(0, emphasisStart)),
+      document.createTextNode(note.slice(0, emphasisStart)),
       emphasized,
-      document.createTextNode(activePoint.note.slice(emphasisEnd)),
+      document.createTextNode(note.slice(emphasisEnd)),
     );
   }
+  foldNote(false);
   const previousLabel = handoff ? "返回手机短读" : currentPoint === 0 ? "返回本章封面" : "上一个设计点";
   $("#note-prev").disabled = false;
   $("#note-prev").setAttribute("aria-label", previousLabel);
@@ -161,6 +177,23 @@ function styleStage(doc) {
       .app-frame .canvas-minimap.lh-minimap { top:66px; bottom:auto; width:90px; padding:4px; }
       .app-frame .lh-minimap .canvas-minimap-svg { height:42px; padding:2px; }
     `;
+  }
+  if (activePoint.id === "composer-layout" && !inReport) {
+    style.textContent += `
+      .workspace-grid.is-task-workspace.is-conversation-floating > .conversation-panel.is-composer-only {
+        margin-bottom: 56px;
+      }
+    `;
+  }
+  if (designNote.dataset.chapter === "development") {
+    // Reserve a stable space below the chat, including the invitation to share.
+    // Keep it inside the guided frame so ordinary workspaces are unaffected.
+    style.textContent += `
+      .app-frame .workspace-grid:not(.is-conversation-floating) .conversation-panel > .composer-stack {
+        margin-bottom: max(var(--deck-footer, 0px), var(--note-space));
+      }
+    `;
+    fitNoteSpace(doc);
   }
   doc.head.append(style);
 }
@@ -290,8 +323,20 @@ function applyPcStage(point, doc) {
 
 const viewport = $("#demo-viewport");
 const progress = $("#guide-progress");
+function setProgress(fraction) {
+  progress.style.setProperty("--progress", fraction);
+}
 let player, standby, guardTimer, handoff = false;
 const mobilePoints = [0, 1, 2, 2, 3, 4, 5];
+let expandedHeight = 0;
+
+function fitNoteSpace(doc) {
+  if (!doc?.documentElement || designNote.hidden) return;
+  const scale = innerWidth / viewport.offsetWidth;
+  const gap = parseFloat(getComputedStyle(designNote).getPropertyValue("--note-footer"));
+  if (!designNote.classList.contains("is-folded")) expandedHeight = designNote.offsetHeight;
+  doc.documentElement.style.setProperty("--note-space", Math.ceil((gap + expandedHeight + 10) / scale) + "px");
+}
 
 function sizeViewport() {
   // Keep the desktop drag targets available even in a narrow presentation panel.
@@ -299,28 +344,40 @@ function sizeViewport() {
   viewport.style.width = innerWidth / scale + "px";
   viewport.style.height = innerHeight / scale + "px";
   viewport.style.transform = "scale(" + scale + ")";
+  if (activePoint && designNote.dataset.chapter === "development" && frame.contentDocument) fitNoteSpace(frame.contentDocument);
 }
 window.addEventListener("resize", sizeViewport);
 sizeViewport();
 
 function playbackState(status) {
+  cancelAutoFold();
   showcase.dataset.playback = status;
   $("#play-state").textContent = ({
     loading: "准备中", ready: "准备就绪", running: "演示中", paused: "已暂停",
     manual: "自由操作", done: "演示结束", retry: "可重试",
   })[status];
-  $("#note-play").disabled = status === "loading";
-  $("#note-play").title = status === "manual" ? "从本页开头重播" : "空格键控制演示";
-  $("#note-play").textContent = ({
+  const play = $("#note-play");
+  const label = ({
     loading: "播放", ready: "播放", running: "暂停", paused: "继续", retry: "重试",
   })[status] || "重播";
+  play.disabled = status === "loading";
+  play.title = label + "（空格键）";
+  play.setAttribute("aria-label", label);
+  play.querySelector("path").setAttribute("d", status === "running" ? "M7 4v12M13 4v12"
+    : ["loading", "ready", "paused", "done"].includes(status) ? "M6 4 16 10 6 16Z"
+    : "M3.4 4v4.7h4.7M4 8a6.4 6.4 0 1 1 .5 5.2");
+  if (status === "retry" || (status === "paused" && !menuOpen)) foldNote(false);
+  if (status === "done" || status === "manual") {
+    foldTimer = setTimeout(autoFold, status === "done" ? 1600 : 0);
+  }
 }
 
 function cancelPoint() {
+  cancelAutoFold();
   clearTimeout(guardTimer);
   player?.stop();
   player = null;
-  progress.style.transform = "scaleX(0)";
+  setProgress(0);
   loadingRevision++;
 }
 
@@ -387,7 +444,8 @@ function begin(point, revision) {
     nested.onload = () => bindFrameKeyboard(nested.contentDocument);
   }
   player = walkthrough({
-    frame, id: handoff ? "understanding-handoff" : point.id, cursor: $("#guide-cursor"), progress,
+    frame, id: handoff ? "understanding-handoff" : point.id, cursor: $("#guide-cursor"),
+    onProgress: setProgress,
     onState: playbackState,
   });
   if (menuOpen) player.pause();
@@ -518,8 +576,9 @@ function previousPoint() {
 }
 
 function handleShowcaseKeydown(event) {
-  if (event.key === "Escape" && menuOpen) { menuOpen = false; renderPointMenu(); return; }
+  if (event.key === "Escape" && menuOpen) { closePointMenu(); return; }
   if (menuOpen || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "Escape" && designNote.contains(event.target)) { foldNote(true); return; }
   const pageKey = ["PageUp", "PageDown"].includes(event.key);
   if (!pageKey && (event.target.closest?.("input,textarea,select,[contenteditable=true],[role=textbox],[role=slider],[role=spinbutton],[role=menu],[role=listbox],[role=tree]") ||
       event.target.ownerDocument?.getSelection()?.isCollapsed === false)) return;
@@ -557,10 +616,21 @@ function bindFrameKeyboard(doc) {
   doc?.addEventListener("keydown", handleShowcaseKeydown, true);
 }
 
-function openPointMenu() {
-  player?.pause();
+let menuTrigger = null;
+function openPointMenu(event) {
+  cancelAutoFold();
+  menuTrigger = event?.currentTarget || document.activeElement;
   menuOpen = true;
+  player?.pause();
   renderPointMenu();
+  $("#menu-close").focus({ preventScroll: true });
+}
+
+function closePointMenu() {
+  menuOpen = false;
+  renderPointMenu();
+  menuTrigger?.focus({ preventScroll: true });
+  menuTrigger = null;
 }
 
 function requestOverview() {
@@ -570,15 +640,63 @@ function requestOverview() {
     return;
   }
   openPointMenu();
-  $("#menu-close").focus({ preventScroll: true });
 }
 
 const designNote = $("#design-note");
 const noteCard = $("#note-card");
-let noteDrag = null;
+let noteDrag = null, foldTimer, suppressClick = false;
+
+function cancelAutoFold() {
+  clearTimeout(foldTimer);
+  designNote.removeEventListener("pointerleave", autoFold);
+}
+
+function autoFold() {
+  if (menuOpen || noteDrag || designNote.querySelector(":focus-visible")) return;
+  if (matchMedia("(hover: hover)").matches && designNote.matches(":hover")) {
+    designNote.addEventListener("pointerleave", autoFold, { once: true });
+    return;
+  }
+  foldNote(true);
+}
+
+function keepNoteInView() {
+  if (designNote.hidden || !designNote.style.left) return;
+  const box = designNote.getBoundingClientRect();
+  designNote.style.left = Math.max(0, Math.min(box.left, innerWidth - box.width)) + "px";
+  designNote.style.top = Math.max(0, Math.min(box.top, innerHeight - box.height)) + "px";
+}
+
+function foldNote(folded) {
+  cancelAutoFold();
+  const restoreFocus = document.activeElement === $(folded ? "#note-play" : "#note-position");
+  designNote.classList.toggle("is-folded", folded);
+  noteCard.setAttribute("aria-expanded", String(!folded));
+  const action = folded ? "展开讲解" : "收起讲解";
+  noteCard.title = action + "，可拖动";
+  noteCard.setAttribute("aria-label", [
+    $("#note-position").textContent, $(folded ? "#note-key" : "#note-text").textContent, action,
+  ].join("，"));
+  keepNoteInView();
+  if (!folded && showcase.dataset.view === "stage" && designNote.dataset.chapter === "development") fitNoteSpace(frame.contentDocument);
+  if (restoreFocus) noteCard.focus({ preventScroll: true });
+}
+
+window.addEventListener("resize", keepNoteInView);
+$("#note-position").addEventListener("click", event => {
+  if (menuOpen) closePointMenu();
+  else openPointMenu(event);
+});
+noteCard.addEventListener("click", event => {
+  if (suppressClick && event.detail) return;
+  if (menuOpen) closePointMenu();
+  foldNote(!designNote.classList.contains("is-folded"));
+});
 
 noteCard.addEventListener("pointerdown", event => {
-  if (event.button !== 0 || designNote.hidden) return;
+  if (event.button !== 0 || designNote.hidden || !event.isPrimary) return;
+  cancelAutoFold();
+  suppressClick = false;
   const rect = designNote.getBoundingClientRect();
   noteDrag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top, moved: false, rect };
   noteCard.setPointerCapture(event.pointerId);
@@ -605,19 +723,15 @@ noteCard.addEventListener("pointermove", event => {
 
 function finishNoteDrag(event) {
   if (!noteDrag || event.pointerId !== noteDrag.pointerId) return;
-  const shouldOpenMenu = !noteDrag.moved && event.type === "pointerup";
+  suppressClick = noteDrag.moved;
   noteDrag = null;
   designNote.classList.remove("is-dragging");
   if (noteCard.hasPointerCapture(event.pointerId)) noteCard.releasePointerCapture(event.pointerId);
-  if (shouldOpenMenu) openPointMenu();
 }
 
 noteCard.addEventListener("pointerup", finishNoteDrag);
 noteCard.addEventListener("pointercancel", finishNoteDrag);
 noteCard.addEventListener("lostpointercapture", finishNoteDrag);
-noteCard.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openPointMenu(); }
-});
 
 $("#cover-enter").addEventListener("click", () => loadPoint(currentChapter, 0));
 $("#cover-index").addEventListener("click", openPointMenu);
@@ -627,7 +741,7 @@ $("#closing-home").addEventListener("click", () => showChapterCover(0));
 $("#note-play").addEventListener("click", togglePlayback);
 $("#note-next").addEventListener("click", nextPoint);
 $("#note-prev").addEventListener("click", previousPoint);
-$("#menu-close").addEventListener("click", () => { menuOpen = false; renderPointMenu(); });
+$("#menu-close").addEventListener("click", closePointMenu);
 $("#mobile-return").addEventListener("click", () => showChapterCover(2));
 $("#fullscreen-button").addEventListener("click", async () => {
   try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); } catch { /* Fullscreen may be unavailable in the embedded preview. */ }

@@ -1,5 +1,6 @@
+import { LearningRelations, TreeRelations } from "./shared/canvas/CanvasRelations.jsx";
 import { ICON_SIZE } from "./icon-system.js";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconAdjustments, IconArrowDown, IconArrowRight, IconArrowUp, IconBook, IconCheck, IconChevronDown, IconCode, IconCube, IconGripVertical, IconHistory, IconMessageQuestion, IconPhoto, IconPlayerPause, IconPlayerPlay, IconPointer, IconSearch, IconSettings, IconSparkles, IconX } from "@tabler/icons-react";
 import LearningCanvasToolbar from "./LearningCanvasToolbar";
@@ -11,7 +12,7 @@ import { normalizeCanvasStatus } from "./shared/canvas/node-semantics.js";
 import { useCanvasDrawing } from "./shared/canvas/useCanvasDrawing.js";
 import { LEARNING_NODES, LEARNING_SEGMENTS, getLearningCode, getLearningShape } from "./learning-data";
 import { stepsForStage } from "./learning-path-collaboration";
-import { canvasNodeKey, nodeConnector, positionTreeNodes } from "./canvas-node-position";
+import { canvasNodeKey, positionTreeNodes } from "./canvas-node-position";
 import "./learning-hierarchy-canvas.css";
 
 const asset = name => `${import.meta.env.BASE_URL}assets/${name}`;
@@ -61,7 +62,7 @@ export function TensorShape({ label, dimensions, kind, active }) {
 function Player({ journey, onAsk }) {
   const { state, actions } = journey;
   const segment = [...LEARNING_SEGMENTS].reverse().find(item => state.time >= item.time) || LEARNING_SEGMENTS[0];
-  return <section className="lh-player"><header><IconPlayerPlay size={ICON_SIZE.control} /><strong>图像输入预处理</strong><span>动态讲解示例 · 60 秒</span></header><div className="lh-player-caption"><small>{stamp(state.time)} · {segment.title}</small><p>{segment.caption}</p><button type="button" className="lh-text-button" onClick={() => onAsk?.({ kind: "learning", focus: segment.focus, time: state.time, subtitle: segment.caption, title: segment.title })}><IconMessageQuestion size={ICON_SIZE.inline} />解释这句</button></div><div className="lh-player-controls"><button type="button" className="lh-icon-button" aria-label={state.playing ? "暂停学习讲解" : "播放学习讲解"} onClick={actions.play}>{state.playing ? <IconPlayerPause size={ICON_SIZE.heading} /> : <IconPlayerPlay size={ICON_SIZE.heading} />}</button><input type="range" min="0" max="60" step=".5" value={state.time} aria-label="学习讲解进度" onChange={event => actions.seek(event.target.value)} /><span>{stamp(state.time)} / 01:00</span></div><div className="lh-player-chapters">{LEARNING_SEGMENTS.map(item => <button type="button" key={item.focus} aria-pressed={state.focus === item.focus} onClick={() => actions.seek(item.time)}><small>{stamp(item.time)}</small>{item.title}</button>)}</div></section>;
+  return <section className="lh-player"><header><IconPlayerPlay size={ICON_SIZE.control} /><strong>图像输入预处理</strong><span>动态讲解示例 · 60 秒</span></header><div className="lh-player-caption"><small>{stamp(state.time)} · {segment.title}</small><p>{segment.caption}</p><button type="button" className="lh-text-button" onClick={() => onAsk?.({ kind: "learning", focus: segment.focus, time: state.time, subtitle: segment.caption, title: segment.title })}><IconMessageQuestion size={ICON_SIZE.inline} />解释这句</button></div><div className="lh-player-controls"><button type="button" className="lh-icon-button" aria-label={state.playing ? "暂停学习讲解" : "播放学习讲解"} onClick={actions.play}>{state.playing ? <IconPlayerPause size={ICON_SIZE.heading} /> : <IconPlayerPlay size={ICON_SIZE.heading} />}</button><input type="range" min="0" max="60" step=".5" value={state.time} style={{ "--at": (state.time / 60 * 100) + "%" }} aria-label="学习讲解进度" onChange={event => actions.seek(event.target.value)} /><span>{stamp(state.time)} / 01:00</span></div><div className="lh-player-chapters">{LEARNING_SEGMENTS.map(item => <button type="button" key={item.focus} aria-pressed={state.focus === item.focus} onClick={() => actions.seek(item.time)}><small>{stamp(item.time)}</small>{item.title}</button>)}</div></section>;
 }
 
 function CodePractice({ journey, activeSubstep, onCopy, onContinue }) {
@@ -146,11 +147,7 @@ function HierarchyGroup({ tree, layout, selectedStage, selectedStep, journey, on
   const liveTree = dragPreview ? positionTreeNodes(tree, { [dragPreview.key]: dragPreview.point }, "stages", "steps") : tree;
   return <div className={`lh-hierarchy is-${layout}${editing ? " is-position-editing" : ""}`} style={{ width: liveTree.width, height: liveTree.height }}>
     {onDrag && <div className="lh-tree-grab" role="button" tabIndex={0} aria-label="移动完整学习层级" title={pinned ? "层级已固定" : "拖动学习层级"} onPointerDown={onDrag}><IconPointer size={ICON_SIZE.micro} />学习路径</div>}
-    <svg className="lh-tree-lines" width={liveTree.width + 20} height={liveTree.height + 20} aria-hidden="true"><defs><marker id="lh-tree-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8" /></marker></defs>{liveTree.stages.map((stage, index) => {
-      const next = liveTree.stages[index + 1];
-      const rect = stage.rect;
-      return <g key={stage.id}>{next && <path className="lh-stage-line" data-relation-type="precedes" markerEnd="url(#lh-tree-arrow)" d={nodeConnector(rect, next.rect)} />}{stage.steps.map(step => <path className={`lh-child-line${stage.id === selectedStage && step.id === selectedStep ? " is-current" : ""}`} data-relation-type="contains" key={step.id} d={nodeConnector(rect, step.rect)} />)}</g>;
-    })}</svg>
+    <TreeRelations stages={liveTree.stages} columns={layout === "horizontal"} currentStage={selectedStage} currentStep={selectedStep} width={liveTree.width} height={liveTree.height} />
     {liveTree.stages.map(stage => {
       const Icon = stageIcons[stage.id] || topicIcons[stage.index % topicIcons.length];
       const number = stage.title ? stage.index + 1 : stage.index;
@@ -283,7 +280,8 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
   const verticalDetailX = verticalDiagramX;
   const stageTop = tree.stages.find(stage => stage.id === activeStage)?.rect.y || 0;
   const verticalContentY = verticalHierarchy.y + (topic ? stageTop : reviewingPath ? 175 : 0);
-  const verticalSecondaryY = verticalContentY + (verticalPrimary === "detail" ? 900 : 460);
+  const [cardSizes, setCardSizes] = useState({});
+  const verticalSecondaryY = verticalContentY + (cardSizes[verticalPrimary] || (verticalPrimary === "detail" ? 760 : 390)) + 36;
   const defaults = isGoal
     ? { hierarchy: { x: 40, y: 90 }, goal: { x: 45, y: 105 }, diagram: { x: 550, y: 105 }, detail: { x: 550, y: 600 } }
     : horizontal
@@ -301,6 +299,19 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
   const showDiagram = topic ? !isGoal && !reviewingPath && canvas.expanded && !state.draftPath : isGoal || canvas.expanded && !state.draftPath;
   const showDetail = !topic && !isGoal && canvas.expanded && !state.draftPath;
   const showRestore = !isGoal && !canvas.expanded;
+  // Measure the real content height after a step changes, without resizing its sibling.
+  useLayoutEffect(() => {
+    if (!visible || isGoal || !showDiagram) return;
+    const cards = [...host.current.querySelectorAll(".lh-card[data-object-id]")];
+    const measure = () => {
+      const sizes = cards.map(card => [card.dataset.objectId,card.offsetHeight]).filter(([,h])=>h);
+      setCardSizes(prev => sizes.every(([id,h])=>prev[id]===h) ? prev : {...prev,...Object.fromEntries(sizes)});
+    };
+    const observer = new ResizeObserver(measure);
+    cards.forEach(card=>observer.observe(card));
+    measure();
+    return () => observer.disconnect();
+  }, [visible, isGoal, showDiagram, showDetail, activeStage]);
   const userNotes = (canvasContent?.state.cards || []).filter(card => ["note", "drawing"].includes(card.kind) && card.visible);
   const hiddenUserNotes = (canvasContent?.state.cards || []).filter(card => ["note", "drawing"].includes(card.kind) && !card.visible);
   const drawingPoints = drawing.drawings.filter(item => !item.cardId).flatMap(item => item.points || []);
@@ -592,16 +603,11 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
   const generate = source => { if (actions.generatePath(source)) { canvasActions.select("path"); canvasActions.setExpanded(true); } };
   const chosenStage = tree.stages.find(stage => stage.id === activeStage);
   const selectedNode = chosenStage?.steps.find(step => step.id === selectedStep) || chosenStage?.steps[0];
-  const start = selectedNode ? { x: treePoint.x + selectedNode.rect.x + (horizontal ? selectedNode.rect.width : selectedNode.rect.width / 2), y: treePoint.y + selectedNode.rect.y + (horizontal ? selectedNode.rect.height / 2 : selectedNode.rect.height) } : null;
-  const horizontalMaterialsBelowTree = horizontal && Math.min(position("diagram").y, position("detail").y) >= treePoint.y + tree.height;
-  const verticalMaterialsBesideTree = !horizontal && position("diagram").x >= treePoint.x + tree.width;
-  const connection = (point, targetWidth, targetIndex) => horizontalMaterialsBelowTree
-    ? `M${start.x},${start.y} V${treePoint.y + tree.height + 28 + targetIndex * 10} H${point.x + Math.min(targetWidth / 2, 70)} V${point.y - 3}`
-    : verticalMaterialsBesideTree
-      ? `M${start.x},${start.y} H${treePoint.x + tree.width + 28 + targetIndex * 9} V${point.y + 28} H${point.x - 3}`
-      : horizontal
-        ? `M${start.x},${start.y} H${treePoint.x + tree.width + 18 + targetIndex * 9} V${point.y + 28} H${point.x - 3}`
-        : `M${start.x},${start.y} V${treePoint.y + tree.height + 35 + targetIndex * 10} H${point.x + Math.min(targetWidth / 2, 70)} V${point.y - 3}`;
+  const selectedRect = selectedNode && { ...selectedNode.rect, x: treePoint.x + selectedNode.rect.x, y: treePoint.y + selectedNode.rect.y };
+  const materials = [
+    { id: "diagram", point: position("diagram"), width: diagramWidth, height: cardSizes.diagram || 390 },
+    ...(showDetail ? [{ id: "detail", point: position("detail"), width: detailWidth, height: cardSizes.detail || 470 }] : []),
+  ];
   return <CanvasSurface as="div" ref={host} middlePan={{ x: viewport.x, y: viewport.y, onMove: ({ x, y }) => canvasActions.setViewport({ x, y }) }} className={`learning-hierarchy-canvas path-editing-canvas${hand ? " is-hand" : ""}${positionEditing ? " is-position-editing" : ""}${drawing.drawingMode ? " is-drawing" : ""}`} style={{ backgroundSize: `${Math.max(12, 20 * viewport.scale)}px ${Math.max(12, 20 * viewport.scale)}px`, backgroundPosition: `${viewport.x}px ${viewport.y}px` }} aria-label="可移动的学习层级与内容画布；按住鼠标滚轮拖动画布" onPointerDown={event => {
     if (drawing.drawingMode) return;
     if (event.button !== 0 || event.target.closest(canvasPanBlocked)) return;
@@ -626,14 +632,14 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
     <div className="lh-world" style={{ width: world.width, height: world.height, transform: `translate(${viewport.x}px,${viewport.y}px) scale(${viewport.scale})` }}>
       <CanvasLegacyDrawings className="canvas-user-drawings" width={world.width} height={world.height} drawings={drawing.drawings.filter(item => !item.cardId)} editable={positionEditing} selectedId={drawing.selectedLegacyDrawingId} onSelect={drawing.selectLegacyDrawing} onDelete={drawing.deleteLegacyDrawing} />
     {!isGoal && <div className="lh-tree-position" style={{ left: treePoint.x, top: treePoint.y, width: tree.width, height: tree.height }}><HierarchyGroup tree={tree} layout={layout} selectedStage={activeStage} selectedStep={selectedStep} journey={journey} onSelect={select} onMoveNode={(id, point) => canvasActions.moveObject(id, point)} scale={viewport.scale} minX={8 - treePoint.x} minY={8 - treePoint.y} pinned={pinned("hierarchy")} agentTarget={agentTarget} editing={positionEditing} onDrag={positionEditing && !pinned("hierarchy") ? event => beginObjectDrag(event, "hierarchy", treePoint) : undefined} /></div>}
-      {start && canvas.expanded && !state.draftPath && !reviewingPath && <svg className="lh-material-lines" width={world.width} height={world.height} aria-hidden="true"><defs><marker id="lh-material-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8" /></marker></defs><path d={connection(position("diagram"), diagramWidth, 0)} markerEnd="url(#lh-material-arrow)" />{showDetail && <path d={connection(position("detail"), detailWidth, 1)} markerEnd="url(#lh-material-arrow)" />}<circle cx={start.x} cy={start.y} r="5" /></svg>}
-      {isGoal && <CanvasCard id="goal" title="学习目标与基础" point={position("goal")} width={440} pinned={pinned("goal")} onDrag={positionEditing && !pinned("goal") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin}><GoalObject journey={journey} onGenerate={generate} onReturn={() => canvasActions.select("path")} /></CanvasCard>}
-      {!isGoal && reviewingPath && !state.draftPath && <CanvasCard id="goal" title="已确认的学习路径" point={position("goal")} width={goalWidth} pinned={pinned("goal")} onDrag={positionEditing && !pinned("goal") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin}><div className="lh-path-draft"><div><strong>{state.profile.goal}</strong><p>{state.profile.background && state.profile.background + " · "}每天 {state.profile.dailyMinutes} 分钟</p><small>{journey.pathCurrent ? "按节点继续学习，或审阅路径调整。" : "目标或基础已改变，请重新审阅路径。"}</small></div><div className="lh-actions"><Button primary disabled={!journey.pathCurrent} onClick={() => select(activeStage, selectedStep)}>继续学习<IconArrowRight size={ICON_SIZE.inline} /></Button><Button onClick={() => actions.generatePath()}>调整路径</Button><Button onClick={() => canvasActions.select("goal")}>修改目标</Button></div></div></CanvasCard>}
-      {topic && showDiagram && selectedNode && <CanvasCard id="diagram" title={currentStage.title} point={position("diagram")} width={diagramWidth} pinned={pinned("diagram")} onDrag={positionEditing && !pinned("diagram") ? beginObjectDrag : undefined} onFocus={focusObject} onTogglePin={canvasActions.togglePin} onCollapse={canvasActions.collapse}>
+      {showDiagram && !isGoal && !reviewingPath && <LearningRelations source={selectedRect} cards={materials} below={horizontal} stages={tree.stages} origin={treePoint} world={world} obstacles={userNotes} />}
+      {isGoal && <CanvasCard id="goal" nodeType="goal" contentType="summary" title="学习目标与基础" point={position("goal")} width={440} pinned={pinned("goal")} onDrag={positionEditing && !pinned("goal") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin}><GoalObject journey={journey} onGenerate={generate} onReturn={() => canvasActions.select("path")} /></CanvasCard>}
+      {!isGoal && reviewingPath && !state.draftPath && <CanvasCard id="goal" nodeType="goal" contentType="summary" title="已确认的学习路径" point={position("goal")} width={goalWidth} pinned={pinned("goal")} onDrag={positionEditing && !pinned("goal") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin}><div className="lh-path-draft"><div><strong>{state.profile.goal}</strong><p>{state.profile.background && state.profile.background + " · "}每天 {state.profile.dailyMinutes} 分钟</p><small>{journey.pathCurrent ? "按节点继续学习，或审阅路径调整。" : "目标或基础已改变，请重新审阅路径。"}</small></div><div className="lh-actions"><Button primary disabled={!journey.pathCurrent} onClick={() => select(activeStage, selectedStep)}>继续学习<IconArrowRight size={ICON_SIZE.inline} /></Button><Button onClick={() => actions.generatePath()}>调整路径</Button><Button onClick={() => canvasActions.select("goal")}>修改目标</Button></div></div></CanvasCard>}
+      {topic && showDiagram && selectedNode && <CanvasCard id="diagram" contentType="diagram" title={currentStage.title} point={position("diagram")} width={diagramWidth} pinned={pinned("diagram")} onDrag={positionEditing && !pinned("diagram") ? beginObjectDrag : undefined} onFocus={focusObject} onTogglePin={canvasActions.togglePin} onCollapse={canvasActions.collapse}>
         <TopicLesson stage={currentStage} step={selectedNode} journey={journey} onNext={select} />
       </CanvasCard>}
-      {!topic && showDiagram && <CanvasCard id="diagram" title={isGoal ? "图像输入预处理 · 路径预览" : "图像到模型输入"} icon={IconPhoto} point={position("diagram")} width={diagramWidth} pinned={pinned("diagram")} onDrag={positionEditing && !pinned("diagram") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin} onCollapse={isGoal ? null : canvasActions.collapse}><TensorVisual journey={journey} activeSubstep={selectedStep} stage={isGoal ? "channels" : activeStage} />{isGoal && <div className="lh-preview-path"><div><strong>图像输入预处理入门</strong><span>RGB 通道 → 维度转换 → 跟练 → 输入检查 · 约 30 分钟</span></div><Button onClick={() => generate("existing")}>选用现成路径<IconArrowRight size={ICON_SIZE.inline} /></Button></div>}</CanvasCard>}
-      {showDetail && <CanvasCard id="detail" title={activeStage === "practice" ? "preprocess.py" : activeStage === "check" ? "输入检查与学习成果" : activeStage === "environment" ? "认识这次学习示例" : "讲解与理解记录"} icon={activeStage === "practice" ? IconCode : activeStage === "check" ? IconCheck : IconBook} point={position("detail")} width={detailWidth} pinned={pinned("detail")} onDrag={positionEditing && !pinned("detail") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin} onCollapse={canvasActions.collapse}>
+      {!topic && showDiagram && <CanvasCard id="diagram" contentType="diagram" title={isGoal ? "图像输入预处理 · 路径预览" : "图像到模型输入"} icon={IconPhoto} point={position("diagram")} width={diagramWidth} pinned={pinned("diagram")} onDrag={positionEditing && !pinned("diagram") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin} onCollapse={isGoal ? null : canvasActions.collapse}><TensorVisual journey={journey} activeSubstep={selectedStep} stage={isGoal ? "channels" : activeStage} />{isGoal && <div className="lh-preview-path"><div><strong>图像输入预处理入门</strong><span>RGB 通道 → 维度转换 → 跟练 → 输入检查 · 约 30 分钟</span></div><Button onClick={() => generate("existing")}>选用现成路径<IconArrowRight size={ICON_SIZE.inline} /></Button></div>}</CanvasCard>}
+      {showDetail && <CanvasCard id="detail" nodeType={["practice", "check"].includes(activeStage) ? "action" : "material"} contentType={activeStage === "practice" ? "code" : activeStage === "check" ? "interactive" : "lesson"} title={activeStage === "practice" ? "preprocess.py" : activeStage === "check" ? "输入检查与学习成果" : activeStage === "environment" ? "认识这次学习示例" : "讲解与理解记录"} icon={activeStage === "practice" ? IconCode : activeStage === "check" ? IconCheck : IconBook} point={position("detail")} width={detailWidth} pinned={pinned("detail")} onDrag={positionEditing && !pinned("detail") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin} onCollapse={canvasActions.collapse}>
         {activeStage === "practice" ? <CodePractice journey={journey} activeSubstep={selectedStep} onCopy={onCopy} onContinue={() => select("check", "input")} /> : activeStage === "check" ? <InputCheck journey={journey} onRestore={() => select("practice", "result")} onArchive={onArchive} onEnterDevelopment={onEnterDevelopment} /> : <div className="lh-lesson-body">{activeStage === "environment" && <p>浏览器中可完成维度演算，无需安装环境。迁移到本地时需 Python 与 NumPy；真实模型另核对输入签名。</p>}<Player journey={journey} onAsk={onAsk} /><div className="lh-actions"><Button primary disabled={!journey.pathCurrent} onClick={() => { actions.markUnderstood(); select("practice", "layout"); }}>理解了，继续跟练<IconArrowRight size={ICON_SIZE.inline} /></Button></div><p className="lh-boundary">动态讲解为本地概念演示；“看过”与练习检查通过分别记录。</p></div>}
       </CanvasCard>}
       {!isGoal && !canvas.expanded && <button type="button" className="lh-restore-material" style={{ left: position("diagram").x, top: position("diagram").y }} onClick={() => canvasActions.select(activeStage, selectedStep)}><IconBook size={ICON_SIZE.navigation} /><span>材料已收起<strong>恢复{stageLabel(currentStage)}的内容</strong></span><IconChevronDown size={ICON_SIZE.heading} /></button>}
@@ -643,8 +649,8 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
     <CanvasMiniMap className="lh-minimap" viewBox={{ x: 0, y: 0, width: world.width, height: world.height }} viewport={{ x: -viewport.x / viewport.scale, y: -viewport.y / viewport.scale, width: size.width / viewport.scale, height: size.height / viewport.scale }} onNavigate={({ x, y }) => canvasActions.setViewport({ x: size.width / 2 - x * viewport.scale, y: size.height / 2 - y * viewport.scale })} onFit={fitPath}>
       {!isGoal && tree.stages.map(stage => <rect className={`canvas-minimap-item${stage.id === activeStage ? " is-current" : ""}`} key={stage.id} x={treePoint.x + stage.rect.x} y={treePoint.y + stage.rect.y} width={stage.rect.width} height={stage.rect.height} rx="8" />)}
       {showGoal && <rect className="canvas-minimap-item" x={position("goal").x} y={position("goal").y} width={goalWidth} height={isGoal ? 420 : 170} rx="8" />}
-      {showDiagram && <rect className="canvas-minimap-item" x={position("diagram").x} y={position("diagram").y} width={diagramWidth} height={topic ? 230 : 390} rx="8" />}
-      {showDetail && <rect className="canvas-minimap-item" x={position("detail").x} y={position("detail").y} width={detailWidth} height="470" rx="8" />}
+      {showDiagram && <rect className="canvas-minimap-item" x={position("diagram").x} y={position("diagram").y} width={diagramWidth} height={cardSizes.diagram || (topic ? 230 : 390)} rx="8" />}
+      {showDetail && <rect className="canvas-minimap-item" x={position("detail").x} y={position("detail").y} width={detailWidth} height={cardSizes.detail || 470} rx="8" />}
       {userNotes.map(card => <rect className={`canvas-minimap-item${canvasContent?.state.selectedCardId === card.id ? " is-selected" : ""}`} key={card.id} x={card.x} y={card.y} width={card.width} height={card.height} rx="7" />)}
       {drawing.drawings.filter(item => !item.cardId).map(item => <polyline key={item.id} className="canvas-minimap-drawing" points={item.points.map(point => `${point.x},${point.y}`).join(" ")} />)}
     </CanvasMiniMap>

@@ -46,7 +46,7 @@ export function canvasCardDefaultSize(card = {}, domain) {
 export function canvasCardContentHeight(card = {}, measuredHeight, domain) {
   const profile = canvasCardProfile(card, domain);
   const measured = Number.isFinite(measuredHeight) ? Math.ceil(measuredHeight) : profile.height;
-  return Math.min(profile.maxHeight, Math.max(profile.height, measured));
+  return Math.min(profile.maxHeight, Math.max(profile.minHeight, measured));
 }
 
 export function canvasCardIsResizableContent(card = {}, domain) {

@@ -1,0 +1,997 @@
+/* Canvas-only presentation. Shared by the embedded walkthrough and the workbench. */
+.app-frame .canvas-surface .canvas-card-frame {
+  --card-ink: #25252a;
+  --card-copy: #444957;
+  --card-sub: #686d7c;
+  --card-faint: #737986;
+  --card-line: #e7e8ec;
+  --card-wash: #f6f7fa;
+  --card-accent: #565bbb;
+  --card-tint: #f0f1ff;
+  --tint-line: #d6d8fc;
+  --canvas-card-radius: 12px;
+  --canvas-card-inner-radius: 11px;
+  --hue: #fbe5c3;
+  background: white;
+  color: var(--card-ink);
+  box-shadow:
+    0 2px 3px #222a5010,
+    0 12px 32px -12px #3e476d27,
+    inset 0 1px #fff;
+  border: 1px solid #fff;
+}
+.app-frame .canvas-card-frame .canvas-card-header:not(.canvas-user-note-header) {
+  min-height: 48px;
+  height: 48px;
+  flex: none;
+  gap: 10px;
+  padding: 8px 12px 8px 16px;
+  background: white;
+  border-bottom: 1px solid var(--card-line);
+}
+.app-frame .canvas-card-frame.is-collapsed .canvas-card-header {
+  min-height: 42px;
+  height: 42px;
+}
+.app-frame .canvas-surface .canvas-card-title :is(h3, strong) {
+  font-size: 14px;
+  color: inherit;
+  font-weight: 650;
+  letter-spacing: 0.05px;
+}
+
+.app-frame .canvas-card-title .canvas-node-type-marker {
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 560;
+  border-radius: 6px;
+  padding: 2px 7px;
+  color: color-mix(in srgb, var(--canvas-node-marker), #15162f 30%);
+}
+.app-frame .canvas-card-header .canvas-node-status,
+.app-frame .canvas-card-frame .cm-tag {
+  border-radius: 20px;
+  font-size: 11px;
+  padding: 2px 8px;
+  line-height: 1.5;
+}
+.app-frame .canvas-card-actions .canvas-card-button {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+  color: #717683;
+}
+.app-frame .canvas-card-actions .canvas-card-button svg {
+  width: 15px;
+  height: 15px;
+}
+.app-frame
+  .canvas-card-frame
+  :is(.lh-lesson-body, .lh-code-body, .lh-check-body, .tc-card-content:not(.is-note-card, .is-drawing-card)) {
+  padding: 16px 18px;
+  color: var(--card-copy);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.app-frame .canvas-card-frame .lh-lesson-body {
+  gap: 14px;
+}
+.app-frame .canvas-card-frame :is(.lh-button, .cm-button, .lh-text-button, .cm-text-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5;
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-height: 32px;
+  border: 1px solid #dfe1e7;
+  background: white;
+  color: var(--card-copy);
+  cursor: pointer;
+  text-decoration: none;
+}
+.app-frame .canvas-card-frame :is(.lh-text-button, .cm-text-button) {
+  padding: 4px 7px;
+  min-height: 28px;
+  color: var(--card-accent);
+  background: none;
+  border: 0;
+}
+.app-frame .canvas-card-frame :is(.lh-button, .cm-button, .lh-text-button, .cm-text-button):hover:not(:disabled) {
+  background: #f2f3f9;
+  color: var(--card-ink);
+  text-decoration: none;
+}
+.app-frame .canvas-card-frame :is(.lh-button.is-primary, .cm-button-primary) {
+  background: #191a1b;
+  color: white;
+  border-color: #191a1b;
+}
+.app-frame .canvas-card-frame :is(.lh-button.is-primary, .cm-button-primary):hover:not(:disabled) {
+  background: #303132;
+  color: white;
+}
+.app-frame .canvas-card-frame .lh-player {
+  background: transparent;
+  border: 0;
+  gap: 13px;
+  padding: 0;
+}
+.app-frame
+  .canvas-card-frame
+  :is(.lh-player header, .og-local-lesson > header, .og-local-lesson > header > div > strong) {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--card-ink);
+}
+.app-frame
+  .canvas-card-frame
+  :is(
+    .lh-player header > span,
+    .og-local-lesson > header span,
+    .lh-boundary,
+    .cm-meta-line,
+    .cm-note,
+    .lh-code-actions > span
+  ) {
+  font-weight: 400;
+  color: var(--card-sub);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.app-frame .canvas-card-frame .lh-boundary {
+  margin: 0;
+}
+.app-frame .canvas-card-frame .lh-player-caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--card-wash);
+}
+.app-frame .canvas-card-frame .lh-player-caption small {
+  font-size: 11px;
+  color: var(--card-accent);
+  font-weight: 550;
+}
+.app-frame .canvas-card-frame .lh-player-caption p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--card-ink);
+  margin: 0;
+  grid-column: 1;
+}
+.app-frame .canvas-card-frame .lh-player-caption button {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.app-frame .canvas-card-frame :is(.lh-player-controls, .rs-playback) {
+  gap: 12px;
+}
+.app-frame .canvas-card-frame :is(.lh-player-controls, .rs-playback) button:first-child {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: #202126;
+  color: white;
+  border: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+.app-frame .canvas-card-frame .lh-player-controls span {
+  font-size: 11px;
+  color: var(--card-sub);
+}
+.app-frame .canvas-card-frame :is(.lh-player-controls, .og-demo-controls, .rs-playback) input[type="range"] {
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--card-accent) var(--at, 0%), #e3e5ec var(--at, 0%));
+  border: 0;
+  cursor: pointer;
+}
+.app-frame .canvas-card-frame .og-demo-controls input[type="range"] {
+  background: linear-gradient(90deg, #b9bafa var(--og-demo-progress), #ffffff50 var(--og-demo-progress));
+}
+.app-frame
+  .canvas-card-frame
+  :is(.lh-player-controls, .og-demo-controls, .rs-playback)
+  input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--card-accent);
+  box-shadow:
+    0 0 0 1px #555b9d2b,
+    0 1px 4px #23294f35;
+}
+.app-frame .canvas-card-frame :is(.lh-player-chapters, .og-chapters) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+}
+.app-frame .canvas-card-frame :is(.lh-player-chapters, .og-chapters) button {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px 12px;
+  color: var(--card-copy);
+  background: var(--card-wash);
+  font-size: 12px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.app-frame .canvas-card-frame :is(.lh-player-chapters, .og-chapters) button small {
+  font:
+    500 11px/1.4 -apple-system,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  color: var(--card-sub);
+}
+.app-frame .canvas-card-frame :is(.lh-player-chapters, .og-chapters) button[aria-pressed="true"] {
+  background: var(--card-tint);
+  border-color: var(--tint-line);
+  color: var(--card-accent);
+  font-weight: 600;
+}
+.app-frame .canvas-card-frame :is(.lh-player-chapters, .og-chapters) [aria-pressed="true"] small {
+  color: inherit;
+}
+.app-frame .canvas-card-frame .og-local-lesson {
+  padding: 0;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+}
+.app-frame .canvas-card-frame :is(.og-lesson, .og-practice) {
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+}
+.app-frame .canvas-card-frame .og-flow-focus {
+  background: var(--card-wash);
+  border: 0;
+  border-radius: 8px;
+  gap: 4px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  padding: 12px 14px;
+}
+.app-frame .canvas-card-frame .og-flow-focus span {
+  font-size: 11px;
+  color: var(--card-accent);
+  margin-right: 6px;
+}
+.app-frame .canvas-card-frame .og-flow-focus strong {
+  color: var(--card-ink);
+  font-size: 13px;
+}
+.app-frame .canvas-card-frame .og-flow-focus p {
+  color: var(--card-copy);
+  font-size: 13px;
+  grid-column: 1/-1;
+}
+.app-frame .canvas-card-frame .og-demo-screen {
+  border-radius: 10px;
+}
+.app-frame .canvas-card-frame .og-demo-screen :is(.og-demo-code-line, .og-demo-pane-title) {
+  font-size: 11px;
+}
+.app-frame .canvas-card-frame .cm-card-preview {
+  gap: 12px;
+}
+.app-frame .canvas-card-frame .cm-body-copy {
+  font-size: 13px;
+  color: var(--card-copy);
+}
+.app-frame .canvas-card-frame .cm-evidence-facts {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 8px;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  border: none;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div svg {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  color: var(--card-sub);
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div svg.tabler-icon-check {
+  color: #21804a;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div svg.tabler-icon-alert-triangle {
+  color: #b3263e;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div span {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  align-items: center;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts strong {
+  color: var(--card-ink);
+  font-weight: 550;
+  font-size: 13px;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts small {
+  font-size: 12px;
+  color: var(--card-sub);
+  margin: 0;
+}
+.app-frame .canvas-card-frame .cm-tag {
+  color: #656979;
+  background: #f5f6f8;
+}
+.app-frame .canvas-card-frame .cm-card-preview-source .tw-viewer-tools {
+  padding: 0;
+  background: none;
+  border: 0;
+  min-height: 24px;
+}
+.app-frame .canvas-card-frame .cm-card-preview-source .tw-tool-context {
+  font:
+    500 12px/1.6 ui-monospace,
+    monospace;
+  color: var(--card-copy);
+}
+.app-frame .canvas-card-frame .cm-card-preview-source .tw-tool-context small {
+  font:
+    400 11px/1.5 -apple-system,
+    sans-serif;
+  color: var(--card-sub);
+}
+.app-frame .canvas-card-frame .cm-card-preview-source .cm-linked-code {
+  padding-block: 10px;
+  border: 1px solid var(--card-line);
+  background: #f8f9fc;
+  border-radius: 9px;
+}
+.app-frame .canvas-card-frame .cm-card-preview-source .cm-code-line {
+  grid-template-columns: 42px 1fr;
+  font:
+    12px/22px ui-monospace,
+    monospace;
+  color: #33394e;
+}
+.app-frame .canvas-card-frame .cm-card-preview-source .cm-code-line > span {
+  font-size: 11px;
+  color: var(--card-faint);
+}
+.app-frame .canvas-card-frame .cm-card-preview-source .cm-code-line.is-focused {
+  background: #e7eaff;
+  box-shadow: inset 3px 0 #6666ce;
+  color: #363d86;
+}
+.app-frame .canvas-card-frame .cm-code-link.is-compact {
+  border: 0;
+  padding: 8px 2px;
+  background: transparent;
+}
+.app-frame .canvas-card-frame .cm-code-link.is-compact strong {
+  font-size: 13px;
+  color: var(--card-ink);
+}
+.app-frame .canvas-card-frame .cm-code-link.is-compact small {
+  font-size: 12px;
+  color: var(--card-sub);
+}
+
+.app-frame .canvas-surface .canvas-card-frame[data-node-type="evidence"] {
+  --hue: #dfdcfb;
+}
+.app-frame .canvas-surface .canvas-card-frame[data-node-type="action"] {
+  --hue: #ffe2dc;
+}
+.app-frame .canvas-surface .canvas-card-frame[data-node-type="goal"] {
+  --hue: #d9e7ff;
+}
+.app-frame .canvas-surface .canvas-card-frame:not(.is-selected, .is-current) > .canvas-card-header {
+  background:
+    radial-gradient(ellipse 64% 200% at 2% -30%, color-mix(in srgb, var(--hue) 64%, transparent), transparent 90%),
+    linear-gradient(126deg, #fff 36%, #f9faff 75%, #eff1fb);
+  border-bottom-color: #2025420a;
+}
+.app-frame .canvas-card-frame .canvas-card-title .canvas-node-type-marker {
+  background: linear-gradient(135deg, #ffffffdf, #ffffff5f), var(--canvas-node-marker-surface);
+  border: 1px solid white;
+  box-shadow:
+    0 1px 3px #24294412,
+    0 0 0 1px #3533450c;
+  border-radius: 7px;
+  padding: 3px 7px;
+}
+.app-frame .canvas-card-frame .canvas-card-title > svg {
+  display: block;
+  background: none;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+}
+.app-frame .canvas-card-frame .canvas-card-title {
+  gap: 9px;
+}
+.app-frame .canvas-card-frame .canvas-card-actions {
+  padding: 1px 3px;
+  border-radius: 9px;
+  box-shadow: 0 1px 2px #3740770b;
+  background: #ffffff8a;
+}
+.app-frame .canvas-card-frame.is-selected .canvas-card-actions {
+  background: #ffffff12;
+}
+.app-frame .canvas-card-frame :is(.lh-player-caption, .og-flow-focus, .cm-code-link.is-compact) {
+  background: linear-gradient(107deg, #f3f3ff, #f5f8fd 64%, #f8f9fc);
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+.app-frame .canvas-card-frame .lh-player-caption button {
+  background: white;
+  border: 1px solid #20235610;
+  box-shadow: 0 2px 5px #26356808;
+  padding: 5px 10px;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div {
+  background: #f7f8fb;
+  border-radius: 9px;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div:has(.tabler-icon-check) {
+  background: linear-gradient(112deg, #ecf8f2, #f4faf8);
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div:has(.tabler-icon-alert-triangle) {
+  background: linear-gradient(112deg, #fff0ee, #fef7f6);
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div:has(.tabler-icon-check) strong {
+  color: #176340;
+}
+.app-frame .canvas-card-frame .cm-evidence-facts > div:has(.tabler-icon-alert-triangle) strong {
+  color: #a53643;
+}
+.app-frame .canvas-card-frame .cm-card-preview-evidence .cm-actions {
+  padding-top: 12px;
+  border-top: 1px solid var(--card-line);
+}
+
+/* The selected header is dark. Keep the reading surface and status colours intact. */
+.app-frame .canvas-surface .canvas-card-frame:is(.is-current, .is-selected) {
+  border-color: #252631;
+  box-shadow:
+    0 0 0 1px #25263116,
+    0 8px 24px #2523441f;
+}
+.app-frame .canvas-surface .canvas-card-frame:is(.is-current, .is-selected) > .canvas-card-header {
+  background: linear-gradient(118deg, #383a49, #202127 74%);
+  color: white;
+}
+.app-frame .canvas-surface .canvas-card-frame[data-node-type="result"] {
+  --hue: #d2f1ec;
+}
+.app-frame .canvas-surface .canvas-card-frame[data-node-type="step"] {
+  --hue: #dfe5ff;
+}
+.app-frame .canvas-surface .canvas-card-frame:is(.canvas-user-note, [data-node-type="note"]) {
+  --hue: #e7dff7;
+}
+.app-frame .canvas-card-frame .canvas-card-button:is([aria-pressed="true"], .is-active) {
+  background: var(--card-tint);
+  color: var(--card-accent);
+}
+.app-frame .canvas-card-frame .canvas-card-button:disabled {
+  opacity: 0.45;
+}
+.app-frame .canvas-card-frame :is(.lh-button, .cm-button, .lh-text-button, .cm-text-button):disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+.app-frame .canvas-card-frame :is(button, select, input, textarea):focus-visible {
+  outline: 2px solid #8084df;
+  outline-offset: 2px;
+}
+.app-frame .canvas-card-frame .cm-tag.is-complete {
+  background: #e8f5ec;
+  color: #21804a;
+}
+.app-frame .canvas-card-frame .cm-card-preview-evidence .cm-actions :is(.cm-button, .cm-text-button) {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 5px 10px;
+}
+.app-frame .canvas-card-frame .cm-card-preview-source .cm-code-line code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.app-frame .canvas-card-frame :is(.cm-code, .lh-code, .cm-diff, .cm-code-editor) {
+  border-color: var(--card-line);
+  color: var(--card-copy);
+  font-size: 12px;
+  border-radius: 9px;
+  background: #f8f9fc;
+  line-height: 1.75;
+}
+.app-frame .canvas-card-frame .lh-code .is-highlighted {
+  background: #e7eaff;
+  box-shadow: inset 3px 0 #6666ce;
+}
+.app-frame .canvas-card-frame :is(.cm-preview-metrics > div, .cm-attempt-result, .cm-bounds, .lh-check-body dl > div) {
+  background: var(--card-wash);
+  border-color: transparent;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.app-frame
+  .canvas-card-frame
+  :is(
+    .cm-preview-metrics dt,
+    .cm-bounds legend,
+    .cm-parameter-fields label,
+    .cm-copy-message,
+    .lh-history,
+    .og-lesson-body details,
+    .og-input-practice small,
+    .lh-parameter-label
+  ) {
+  font-size: 11px;
+  color: var(--card-sub);
+}
+.app-frame
+  .canvas-card-frame
+  :is(
+    .og-lesson-body h3,
+    .og-checkpoint h3,
+    .og-checkpoint legend,
+    .cm-preview-metrics dd,
+    .og-lesson p,
+    .og-checkpoint p,
+    .og-practice p,
+    .lh-check-body p,
+    .og-lesson-body ul,
+    .lh-lesson-body > p:not(.lh-boundary),
+    .cm-bounds label
+  ) {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--card-copy);
+}
+.app-frame .canvas-card-frame :is(.og-lesson-body h3, .og-checkpoint h3, .cm-preview-metrics dd) {
+  color: var(--card-ink);
+  font-weight: 600;
+}
+.app-frame .canvas-card-frame .og-lesson-body {
+  padding: 0;
+  gap: 10px;
+}
+.app-frame .canvas-card-frame .og-lesson-body ul {
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px 12px 30px;
+  border-radius: 9px;
+  background: var(--card-wash);
+}
+.app-frame .canvas-card-frame .og-lesson-body li::marker {
+  color: var(--card-accent);
+}
+.app-frame .canvas-card-frame .og-checkpoint {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.app-frame .canvas-card-frame .og-checkpoint label {
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  color: var(--card-copy);
+  background: var(--card-wash);
+  border: 1px solid transparent;
+}
+.app-frame .canvas-card-frame .og-checkpoint label:has(:checked) {
+  border-color: #c4c8f6;
+  background: var(--card-tint);
+  color: #404594;
+}
+.app-frame .canvas-card-frame :is(input[type="radio"], input[type="checkbox"]) {
+  accent-color: var(--card-accent);
+}
+.app-frame
+  .canvas-card-frame
+  :is(.lh-axis-selects, .cm-parameter-fields, .og-axis-selects, .cm-history-select)
+  :is(select, input:not([type="checkbox"], [type="radio"])) {
+  background: white;
+  border: 1px solid #dfe1e7;
+  border-radius: 8px;
+  color: var(--card-ink);
+  font-size: 12px;
+  min-height: 32px;
+  padding-inline: 9px;
+}
+.app-frame .canvas-card-frame :is(.lh-player-controls, .rs-playback) button:first-child:hover {
+  background: #383b48;
+}
+.app-frame .canvas-card-frame :is(.lh-player-chapters, .og-chapters) button[aria-pressed="true"]:hover {
+  background: #e4e6ff;
+  color: #404594;
+}
+.app-frame .canvas-card-frame .og-local-lesson > .lh-text-button {
+  background: var(--card-wash);
+  padding: 6px 10px;
+}
+.app-frame
+  .canvas-card-frame
+  :is(.lh-player-controls, .og-demo-controls, .rs-playback)
+  input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--card-accent);
+  border: 2px solid white;
+}
+.app-frame .canvas-card-frame .lh-player-caption button svg {
+  flex-shrink: 0;
+}
+.app-frame .canvas-card-frame .lh-player-caption p {
+  overflow-wrap: anywhere;
+}
+.app-frame .canvas-card-frame .og-demo-output-waiting {
+  color: #bbc0d1;
+}
+.app-frame .canvas-card-frame .og-demo-controls button svg {
+  width: 15px;
+  height: 15px;
+}
+.app-frame .canvas-card-frame .og-demo-screen .og-demo-pipeline-step strong {
+  font-size: 10px;
+}
+.app-frame .canvas-card-frame .lh-card-content {
+  background: white;
+}
+.app-frame .canvas-surface .lh-stage-node {
+  border-radius: 12px;
+}
+.app-frame .canvas-surface .lh-step-node {
+  border-radius: 10px;
+}
+.app-frame .canvas-surface .lh-step-node strong {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.app-frame .canvas-surface .lh-step-node small:not(.lh-step-reason, .lh-step-user-adjusted),
+.app-frame .canvas-surface .lh-stage-node small {
+  font-size: 11px;
+  line-height: 1.35;
+}
+/* A selected step and its route share one ink, including the SVG endpoints. */
+.app-frame .learning-hierarchy-canvas {
+  --learning-route-ink: #343537;
+  --canvas-node-line: #ced0d2;
+}
+.app-frame .canvas-surface .lh-step-node.is-selected {
+  background: #fff;
+  color: #1c1c1e;
+  border-color: var(--learning-route-ink);
+  box-shadow:
+    0 0 0 0.55px var(--learning-route-ink),
+    0 2px 4px #00000008,
+    0 5px 12px #0000000c;
+}
+.app-frame .canvas-surface .lh-step-node.is-selected strong {
+  color: inherit;
+}
+.app-frame .canvas-surface .lh-step-node.is-selected small:not(.lh-step-reason, .lh-step-user-adjusted),
+.app-frame .canvas-surface .lh-step-node.is-selected .lh-node-move-grip {
+  color: #66686b;
+}
+.app-frame .canvas-surface .lh-step-node.is-selected .lh-step-index {
+  background: #292a2c;
+  color: #fff;
+  box-shadow: none;
+}
+.app-frame .canvas-surface .lh-stage-node.is-selected .lh-node-icon::after {
+  display: none;
+}
+.app-frame .canvas-surface .lh-stage-node.is-selected .lh-node-icon.is-done {
+  border-radius: 50%;
+  background: #ffffff21;
+  color: #c2f3d6;
+}
+.app-frame .canvas-surface .lh-step-node.is-selected .og-step-status.is-completed {
+  color: #21804a;
+}
+.app-frame .canvas-surface .lh-step-node.is-selected .og-step-status.is-in-progress {
+  background: var(--learning-route-ink);
+}
+.app-frame .tco-map-node-wrap > :is(.tco-card, .tco-summary-node) {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #1d28420a;
+  border-color: #e5e6ed;
+  background: linear-gradient(125deg, #f7f8ff, white 32%);
+}
+.app-frame .tco-map-node-wrap > :is(.tco-card, .tco-summary-node):is(.is-current, .is-linked, :hover) {
+  border-color: #b7bce3;
+  background: linear-gradient(125deg, #eff0ff, white 62%);
+}
+.app-frame .tco-card .tco-card-title strong {
+  font-size: 13px;
+  color: #25252a;
+}
+.app-frame .tco-card .tco-card-summary {
+  color: #535767;
+  font-size: 12px;
+}
+
+/* Keep arrowheads and endpoints matched to the stroke even at low zoom. */
+.app-frame .canvas-surface {
+  --canvas-relation-line: #989eb2;
+}
+.app-frame .canvas-surface .lh-tree-lines :is(.lh-stage-line, .lh-stage-spine, .lh-child-line) {
+  stroke: var(--canvas-node-line);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.app-frame .canvas-surface .lh-tree-lines .lh-child-line.is-current {
+  stroke: var(--learning-route-ink);
+  stroke-width: 1.55;
+}
+.app-frame .canvas-surface .lh-tree-lines marker path {
+  stroke: none;
+  fill: var(--canvas-node-line);
+}
+.app-frame .canvas-surface .lh-material-lines path {
+  fill: none;
+  stroke: var(--learning-route-ink);
+  stroke-width: 1.55;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.app-frame .canvas-surface .og-all-material-lines path:not(.is-current) {
+  stroke: var(--canvas-node-line);
+  stroke-width: 1.4;
+}
+.app-frame .canvas-surface .lh-material-lines circle {
+  fill: var(--learning-route-ink);
+  stroke: none;
+}
+.app-frame .canvas-surface .tc-connections .tc-connection path {
+  stroke: var(--canvas-relation-line);
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.app-frame .canvas-surface .tc-connections marker path {
+  fill: var(--canvas-relation-line);
+  stroke: none;
+}
+.app-frame .canvas-surface .tc-connection rect {
+  fill: #fafbff;
+  stroke: #e3e5ef;
+  stroke-width: 0.8;
+}
+.app-frame .canvas-surface .tc-connection text {
+  font-size: 11px;
+  fill: #545a71;
+  font-weight: 500;
+}
+.app-frame .goal-learning-canvas .lh-stage-node small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.app-frame .goal-learning-canvas .lh-stage-node .og-stage-status {
+  font-size: 10px;
+}
+.app-frame .goal-learning-canvas .lh-stage-node strong {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.app-frame .goal-learning-canvas .lh-stage-node {
+  gap: 8px;
+  padding-inline: 10px;
+}
+.app-frame .goal-learning-canvas:before {
+  height: 80px;
+  background: linear-gradient(to bottom, #f8f9fcf2, #f8f9fc00);
+}
+.app-frame .canvas-surface .lh-material-lines circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.app-frame .canvas-card-frame .og-demo-screen .og-demo-code-line {
+  min-height: 23px;
+}
+.app-frame
+  .canvas-card-frame
+  .og-demo-screen
+  :is(.og-demo-code-line i, .og-demo-topbar small, .og-demo-pane-title small) {
+  font-size: 10px;
+  color: #aeb4c9;
+}
+.app-frame
+  .canvas-card-frame
+  .og-demo-screen
+  :is(.og-demo-topbar strong, .og-demo-output-heading, .og-demo-output-waiting) {
+  font-size: 11px;
+}
+.app-frame .canvas-card-frame .og-demo-screen :is(.og-demo-editor, .og-demo-side) {
+  padding-block: 14px;
+}
+.app-frame .canvas-card-frame .og-demo-screen .og-demo-side {
+  gap: 16px;
+}
+.app-frame .canvas-card-frame .og-demo-controls {
+  font-size: 11px;
+}
+
+/* Short material previews shrink independently. Only long cards scroll. */
+.app-frame .tc-card .tc-card-content .cm-material-body {
+  min-height: 0;
+}
+.app-frame .canvas-card-frame .og-check-card > .lh-button {
+  align-self: flex-start;
+}
+.app-frame .canvas-card-frame .og-check-card > .lh-button[aria-pressed="true"] {
+  background: #e8f5ec;
+  color: #176340;
+  border-color: #c7e6d3;
+}
+.app-frame .canvas-card-frame :is(.lh-current-shape, .lh-inline-result, .og-input-practice > p:first-child) {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 12px;
+  background: linear-gradient(105deg, #f2f2ff, #f5f8fc);
+  color: var(--card-copy);
+}
+.app-frame .canvas-card-frame .lh-inline-result.is-pass {
+  color: #176340;
+  background: #ecf8f2;
+}
+.app-frame .canvas-card-frame :is(.lh-inline-result, .lh-current-shape) :is(code, small, span, p) {
+  font-size: 12px;
+  color: inherit;
+}
+.app-frame .canvas-card-frame .lh-axis-selects label > span {
+  font-size: 11px;
+  color: var(--card-sub);
+}
+.app-frame .canvas-card-frame .lh-checkbox {
+  font-size: 12px;
+  color: var(--card-copy);
+}
+.app-frame .canvas-card-frame .lh-code code {
+  color: #363f56;
+}
+.app-frame .canvas-card-frame .lh-code .is-highlighted code {
+  color: #363d86;
+}
+.app-frame .canvas-card-frame .lh-run-button {
+  align-self: flex-start;
+}
+.app-frame .canvas-card-frame .og-lesson-body details,
+.app-frame .canvas-card-frame .og-sources {
+  margin: 0;
+  padding: 10px 0 0;
+  font-size: 12px;
+}
+.app-frame .canvas-card-frame .og-lesson-body details > summary,
+.app-frame .canvas-card-frame .og-sources > summary {
+  color: var(--card-accent);
+  font-weight: 500;
+}
+.app-frame .tc-card :is(.rd-heading, .rd-plot-heading, .ex-canvas-summary, .rd-key, .ex-diagram-foot, .ex-heading) {
+  font-size: 12px;
+  color: var(--card-copy);
+}
+.app-frame .tc-card :is(.rd-plot-heading, .rd-heading, .ex-heading) strong {
+  font-size: 13px;
+  color: var(--card-ink);
+}
+.app-frame .tc-card :is(.rd-plot, .rd-focus-controls) {
+  border-radius: 9px;
+}
+.app-frame .tc-card .rd-focus-controls button {
+  min-height: 28px;
+  font-size: 12px;
+}
+.app-frame .tc-card :is(.rd-key, .ex-diagram-foot, .rd-plot-heading) :is(span, small) {
+  font-size: 11px;
+  color: var(--card-sub);
+}
+
+/* The range explorer has the same play and seek controls, plus a step action. */
+.app-frame .canvas-card-frame .rs-playback button:last-child {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  color: var(--card-copy);
+  border-color: #dfe1e7;
+}
+.app-frame .canvas-card-frame .rs-playback button:last-child:hover:not(:disabled) {
+  background: var(--card-wash);
+}
+.app-frame .canvas-card-frame .rs-playback button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.app-frame .canvas-card-frame .rs-playback button:first-child svg {
+  width: 16px;
+  height: 16px;
+}
+.app-frame .canvas-card-frame :is(.rs-structure, .rs-access-stepper) {
+  margin: 0;
+  padding: 12px 14px;
+  background: linear-gradient(108deg, #f6f6ff, #f8fafd);
+  border: 0;
+  border-radius: 10px;
+}
+.app-frame .canvas-card-frame :is(.rs-structure, .rs-access-stepper) header strong {
+  font-size: 13px;
+  color: var(--card-ink);
+}
+.app-frame .canvas-card-frame :is(.rs-structure, .rs-access-stepper) header span {
+  font-size: 11px;
+  color: var(--card-sub);
+}
+.app-frame .canvas-card-frame .rs-access-stepper p {
+  color: var(--card-sub);
+  font-size: 11px;
+  margin: 6px 0 0;
+}
+.app-frame .canvas-card-frame .rs-observation {
+  font-size: 12px;
+  color: #285f53;
+}
+.app-frame .canvas-card-frame .rs-observation.is-outside {
+  color: #a53643;
+}
+.app-frame .canvas-card-frame .rs-observation code {
+  font-size: 12px;
+  background: #ffffffcf;
+  border-radius: 6px;
+  padding: 3px 7px;
+  color: var(--card-copy);
+}
+.app-frame .canvas-card-frame .rd-focus-controls button[aria-pressed="true"] {
+  color: var(--card-accent);
+  border-color: var(--tint-line);
+  border-radius: 6px;
+  font-weight: 600;
+}
+.app-frame .canvas-card-frame .im-canvas-summary {
+  font-size: 13px;
+  color: var(--card-copy);
+}
+.app-frame .canvas-card-frame .im-canvas-summary pre {
+  font-size: 12px;
+  background: var(--card-wash);
+  border-radius: 9px;
+  line-height: 1.75;
+}

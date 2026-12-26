@@ -592,40 +592,8 @@ body .app-frame {
   background: linear-gradient(135deg, #ffffff3d, #ffffff09);
   border-color: #ffffff20;
 }
-.app-frame .canvas-surface .lh-step-node.is-selected {
-  background: linear-gradient(113deg, #fafaff, var(--spot));
-  border: 1px solid var(--hot);
-  box-shadow:
-    0 0 0 3px rgba(var(--tint2), 0.35),
-    var(--raised);
-}
-.app-frame .canvas-surface .lh-step-node.is-selected strong {
-  color: #333854;
-}
-.app-frame .canvas-surface .lh-step-node.is-selected small {
-  color: #565977;
-}
-.app-frame .canvas-surface .lh-step-node.is-selected .lh-step-index {
-  color: white;
-  background: var(--hot);
-}
-.app-frame .canvas-surface .lh-stage-node strong,
-.app-frame .canvas-surface .lh-card-title strong {
-  font-size: 13px;
-}
-.app-frame .canvas-surface .lh-card {
-  border: 1px solid white;
-  background: #fffe;
-  box-shadow:
-    var(--raised),
-    0 12px 36px -16px #282e501f;
-}
-.app-frame .canvas-surface .lh-card-header {
-  background: linear-gradient(95deg, #fff 10%, rgba(var(--tint3), 0.14) 68%, rgba(var(--tint2), 0.19));
-  border-bottom: 1px solid #41496010;
-}
-.app-frame .canvas-surface .lh-card-content {
-  background: white;
+.app-frame .canvas-surface .lh-stage-node strong {
+  font-size: 14px;
 }
 .app-frame .canvas-surface .og-classification {
   padding: 14px 9px;

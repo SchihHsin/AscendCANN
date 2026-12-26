@@ -5,7 +5,7 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const visible = node => node.getClientRects().length && !node.closest("[hidden]");
 const center = rect => ({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
 
-export function walkthrough({ frame, id, cursor, progress, onState }) {
+export function walkthrough({ frame, id, cursor, onProgress, onState }) {
   const doc = frame.contentDocument;
   const listeners = new AbortController();
   const { signal } = listeners;
@@ -50,7 +50,7 @@ export function walkthrough({ frame, id, cursor, progress, onState }) {
         const delta = Math.max(0, Math.min(65, time - previous));
         passed += delta;
         elapsed += delta;
-        progress.style.transform = 'scaleX(' + Math.min(.97, elapsed / duration) + ')';
+        onProgress(Math.min(.97, elapsed / duration));
         paint?.(Math.min(1, passed / ms));
       }
       previous = time;
@@ -334,7 +334,7 @@ export function walkthrough({ frame, id, cursor, progress, onState }) {
       await wait(600);
       doc.activeElement?.blur?.();
       cursor.hidden = true;
-      progress.style.transform = "scaleX(1)";
+      onProgress(1);
       state("done");
     } catch (error) {
       if (error === cancelled) return;

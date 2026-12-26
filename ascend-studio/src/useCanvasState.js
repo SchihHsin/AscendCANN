@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { readSession, writeSession } from "./session-storage";
 import { ADD_CUSTOM_CARD_POSITIONS, ADD_CUSTOM_LAYOUT_VERSION, positionNewAddCustomCard, reflowAddCustomCards } from "./addcustom-canvas-layout";
-import { CANVAS_CARD_GAP_X, CANVAS_CARD_GAP_Y, canvasCardDefaultSize, canvasCardIsResizableContent, canvasCardProfile, reflowContentCards } from "./shared/canvas/canvas-sizing.js";
+import { CANVAS_CARD_GAP_X, CANVAS_CARD_GAP_Y, canvasCardContentHeight, canvasCardDefaultSize, canvasCardIsResizableContent, canvasCardProfile, reflowContentCards } from "./shared/canvas/canvas-sizing.js";
 
 const MIN_ZOOM = 0.15;
 const MAX_ZOOM = 1.5;
@@ -396,9 +396,7 @@ export function useCanvasState({ startEmpty = false, cardDefinitions, initialVis
     if (!isFiniteNumber(height)) return;
     const card = current.current.cards.find(item => item.id === id);
     if (!card || card.sizeMode !== "content" || card.pinned || card.collapsed) return;
-    const limits = canvasCardProfile(card, semanticDomain);
-    const baseHeight = isFiniteNumber(card.baseHeight) ? card.baseHeight : card.height;
-    const nextHeight = Math.min(limits.maxHeight, Math.max(baseHeight, Math.ceil(height)));
+    const nextHeight = canvasCardContentHeight(card, height, semanticDomain);
     if (Math.abs(nextHeight - card.height) < 3) return;
     const cards = current.current.cards.map(item => item.id === id ? { ...item, height: nextHeight } : item);
     update({ cards: reflowContentCards(cards) });

@@ -1,3 +1,4 @@
+import { TaskRelations } from "./shared/canvas/CanvasRelations.jsx";
 import { ICON_SIZE } from "./icon-system.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -70,7 +71,7 @@ export function TaskCanvas({ visible = true, embedded = false, isAddCustom = fal
   const selected = state.cards.find((card) => card.id === state.selectedCardId && card.visible) || null;
   const nodeSemanticsById = useMemo(() => new Map(nodeSemantics.map(node => [node.id, node])), [nodeSemantics]);
   const cardSummary = (card) => card.summary || ({ "task-brief": "问题现象与待补条件", source: "来源只读", evidence: "根因待确认", explanation: "线索解释", draft: flow?.state.mode === "isolated" ? "隔离示例副本" : "任务内示例副本", parameters: `输入 [${flow?.state.rows},${flow?.state.columns}]`, attempts: `${flow?.state.attempts.length || 0} 次范围尝试`, diff: flow?.state.proposedCode ? "保留修改差异" : "待生成提案", validation: flow?.state.validation ? "已存范围复核" : "真实项目待验证", precision: "数值误差核对", review: "观察与待补证据" }[card.id] || "内容保留");
-  const visibleCards = state.cards.filter((card) => card.visible);
+  const visibleCards = useMemo(() => state.cards.filter((card) => card.visible), [state.cards]);
   const hiddenCards = state.cards.filter((card) => !card.visible && card.opened);
   const availableNodeCards = isAddCustom ? state.cards.filter((card) => !card.visible) : [];
   const flowNotice = String(flow?.state?.notice || "");
@@ -86,6 +87,9 @@ export function TaskCanvas({ visible = true, embedded = false, isAddCustom = fal
       : positionEditing ? "编辑中：拖动卡片标题移动 · 完成编辑按钮或 Esc 退出" : "";
   const isCollapsed = (card) => card.collapsed ?? collapsedIds.includes(card.id);
 
+  const relationCards = useMemo(() => visibleCards.map(card => ({
+    id: card.id, x: card.x, y: card.y, width: card.width, height: isCollapsed(card) ? COLLAPSED_HEIGHT : card.height,
+  })), [visibleCards, collapsedIds]);
   const minimapBounds = useMemo(() => {
     const drawingPoints = worldDrawings.flatMap((drawing) => drawing.points || []);
     if (!visibleCards.length && !drawingPoints.length) return { x: -30, y: -30, width: 600, height: 500 };
@@ -143,10 +147,9 @@ export function TaskCanvas({ visible = true, embedded = false, isAddCustom = fal
           // would include the current canvas zoom and make card sizes drift with zoom.
           const bodyHeight = body ? Math.max(body.offsetHeight, body.scrollHeight) : 0;
           const requiredHeight = Math.ceil(header.offsetHeight + bodyHeight + padding + 2);
-          const baseHeight = Number.isFinite(card.baseHeight) ? card.baseHeight : card.height;
-          const nextHeight = Math.max(baseHeight, requiredHeight);
-          if (Math.abs(nextHeight - card.height) < 3) continue;
-          actionsRef.current.fitCardContent?.(card.id, nextHeight);
+          if (bodyHeight && Math.abs(requiredHeight - card.height) >= 3) {
+            actionsRef.current.fitCardContent?.(card.id, requiredHeight);
+          }
         }
       });
     };
@@ -387,25 +390,7 @@ export function TaskCanvas({ visible = true, embedded = false, isAddCustom = fal
     }} onKeyUp={(event) => { if (event.key === " ") setSpaceHeld(false); }} onBlur={() => setSpaceHeld(false)}>
       <div className="tc-floating-tools">{canvasToolbar}{nodePicker}</div>
       <div className="tc-world" style={{ transform: `translate(${panX}px, ${panY}px) scale(${zoom})` }}>
-        {connections.length > 0 && <svg className="tc-connections" aria-hidden="true"><defs><marker id="task-canvas-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="currentColor" strokeWidth="1.3" /></marker></defs>{connections.map((connection, index) => {
-          const from = visibleCards.find((card) => card.id === connection.from);
-          const to = visibleCards.find((card) => card.id === connection.to);
-          if (!from || !to) return null;
-          const fromHeight = isCollapsed(from) ? COLLAPSED_HEIGHT : from.height;
-          const toHeight = isCollapsed(to) ? COLLAPSED_HEIGHT : to.height;
-          const fromCenter = { x: from.x + from.width / 2, y: from.y + fromHeight / 2 };
-          const toCenter = { x: to.x + to.width / 2, y: to.y + toHeight / 2 };
-          const horizontal = Math.abs(toCenter.x - fromCenter.x) >= Math.abs(toCenter.y - fromCenter.y);
-          const direction = horizontal ? Math.sign(toCenter.x - fromCenter.x) || 1 : Math.sign(toCenter.y - fromCenter.y) || 1;
-          const startX = horizontal ? fromCenter.x + direction * from.width / 2 : fromCenter.x;
-          const startY = horizontal ? fromCenter.y : fromCenter.y + direction * fromHeight / 2;
-          const endX = horizontal ? toCenter.x - direction * to.width / 2 : toCenter.x;
-          const endY = horizontal ? toCenter.y : toCenter.y - direction * toHeight / 2;
-          const distance = Math.max(8, Math.abs(horizontal ? endX - startX : endY - startY) * 0.4);
-          const path = horizontal ? `M ${startX} ${startY} C ${startX + direction * distance} ${startY}, ${endX - direction * distance} ${endY}, ${endX} ${endY}` : `M ${startX} ${startY} C ${startX} ${startY + direction * distance}, ${endX} ${endY - direction * distance}, ${endX} ${endY}`;
-          const relationType = connection.relationType || "related-to";
-          return <g key={`${connection.from}:${connection.to}:${connection.id || index}`} className={`tc-connection is-${relationType.replace(/[^a-z0-9-]/g, "-")}`} data-relation-type={relationType} aria-label={connection.label || relationType}><path d={path} markerEnd="url(#task-canvas-arrow)" />{connection.label && <text x={(startX + endX) / 2} y={(startY + endY) / 2 - 8}>{connection.label}</text>}</g>;
-        })}</svg>}
+        {connections.length > 0 && <TaskRelations connections={connections} cards={relationCards} />}
         <CanvasLegacyDrawings className="tc-drawings" drawings={worldDrawings} editable={positionEditing} selectedId={drawing.selectedLegacyDrawingId} onSelect={drawing.selectLegacyDrawing} onDelete={drawing.deleteLegacyDrawing} />
 
         {state.cards.map((card, index) => {

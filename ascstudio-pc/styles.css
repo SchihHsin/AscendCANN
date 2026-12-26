@@ -81,44 +81,218 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
 .demo-frame.is-warming { visibility:hidden; pointer-events:none; }
 #guide-cursor { position:absolute; z-index:2; pointer-events:none; left:0; top:0; width:16px; height:16px; border-radius:50%; border:2px solid #fff; background:#6264e2; box-shadow:0 0 0 8px #6872f32e,0 1px 6px #29357666; transition:box-shadow .2s; }
 #guide-cursor.pressed { box-shadow:0 0 0 16px #6574ee33,0 0 0 7px #616afa44; }
-.design-note { position:absolute; z-index:4; left:max(22px,env(safe-area-inset-left)); bottom:max(22px,env(safe-area-inset-bottom)); width:min(382px,calc(100vw - 44px)); overflow:hidden; border-radius:15px; color:white; background:rgba(29,31,39,.95); border:1px solid #ffffff40; box-shadow:0 8px 30px #1a1c3630; backdrop-filter:blur(16px); }
-.design-note[data-point="related-exploration"] { width: max-content; max-width: calc(100vw - 32px); }
-.design-note[data-point="related-exploration"],.design-note[data-point="composer-layout"] { bottom:136px; }
-.design-note[data-point="return"] { bottom:206px; }
-/* Leave the conversation and the send button visible beside the path. */
+/* The left edge flows into the top rim. A softer reflection sits below the controls. */
+.design-note {
+  --note-inset: max(22px, env(safe-area-inset-left));
+  --note-width: 352px;
+  --note-button: 24px;
+  position: absolute;
+  z-index: 4;
+  left: var(--note-inset);
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  isolation: isolate;
+  align-items: stretch;
+  width: var(--note-width);
+  min-height: 58px;
+  max-width: calc(100vw - var(--note-inset) - 10px);
+  gap: 2px;
+  padding: 4px 2px 4px 18px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(112deg, #282a36f7, #191a24fa 66%, #201f2cf7);
+  color: #ececf4;
+  font-size: 14px;
+  line-height: 21px;
+  box-shadow: inset 0 0 0 1px #fff2, inset 0 1px #fff2, 0 4px 12px -4px #1c1e3f42, 0 1px 3px #1a1d3721;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.design-note::before, .design-note::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .78;
+  border-radius: inherit;
+}
+.design-note::before {
+  background:
+    radial-gradient(ellipse 18px 56% at 0 40%, #78cfff70, transparent),
+    radial-gradient(ellipse 17px 54% at 0 77%, #a37bff85, transparent),
+    radial-gradient(ellipse 69px 20px at 13px -3px, #a3edffd9, #6dcfff61 39%, #73b9ff1d 70%, transparent),
+    radial-gradient(ellipse 88px 18px at 64px -6px, #a993ff8c, #8985ff31 47%, transparent),
+    radial-gradient(ellipse 50px 19px at 4px calc(100% + 1px), #be89ff5e, transparent),
+    radial-gradient(ellipse 86px 22px at calc(100% - 50px) calc(100% + 6px), #ccacff96, #a685ff44 46%, transparent),
+    radial-gradient(ellipse 45px 26px at calc(100% - 8px) calc(100% + 5px), #abedff87, #79ccff36 47%, transparent);
+}
+.design-note::after {
+  padding: 1px 1px 1px 2.5px;
+  background:
+    linear-gradient(180deg, transparent, #9aefff 30%, #b4d7ff 52%, #d2a9ff 76%, transparent) left / 14px 100% no-repeat,
+    radial-gradient(ellipse 107px 22px at 12px 0, #dcfbff 2%, #9aefff 26%, #abbcffb5 60%, transparent),
+    radial-gradient(ellipse 45px 17px at 0 100%, #d1abffda, transparent),
+    radial-gradient(ellipse 50px 25px at 100% 100%, #ccf6ffcd, #9aefff97 54%, transparent),
+    radial-gradient(ellipse 84px 12px at calc(100% - 55px) 100%, #ccbbffd1, #c7a2ff85 49%, transparent),
+    linear-gradient(107deg, #92c4f339, #ffffff0e 41%, #dad4ff36 93%, #cacbff45);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.design-note button {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.design-note button:focus-visible { outline: 2px solid #adbdff; outline-offset: -2px; }
+.design-note .note-card {
+  flex: 1;
+  text-align: left;
+  padding-block: 3px;
+  border-radius: 8px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.design-note.is-dragging .note-card { cursor: grabbing; }
+.note-card:hover { color: #fff; }
+#note-text { display: block; text-wrap: balance; overflow-wrap: anywhere; letter-spacing: -.01em; }
+#note-text strong { color: #d1dcff; font-weight: 650; white-space: nowrap; }
+.note-controls {
+  flex: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--note-button);
+  grid-template-rows: max(34px, var(--note-button));
+  align-self: center;
+  color: #e6e6f1;
+}
+.note-controls button { display: grid; place-items: center; border-radius: 7px; cursor: pointer; }
+.note-controls svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.note-controls #note-play {
+  position: relative;
+  border-radius: 50%;
+  color: white;
+  background: radial-gradient(circle at center, #ffffff1a 11.5px, transparent 12.5px);
+}
+#note-play svg { width: 15px; height: 15px; stroke-width: 2.1; }
+.note-controls #note-play:is(:hover,:active):not(:disabled) {
+  background: radial-gradient(circle at center, #ffffff36 11.5px, transparent 12.5px);
+}
+.note-controls button:is(:hover,:active):not(:disabled) { background: #ffffff30; color: white; }
+.note-controls button:disabled { opacity: .4; cursor: default; }
+.note-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+#guide-progress {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: conic-gradient(#a3ebff 0turn, #dfd1ff calc(var(--progress, 0) * 1turn), #ffffff33 0);
+  mask: radial-gradient(closest-side, transparent 81%, #000 86%, #000 96%, transparent);
+  pointer-events: none;
+}
+.showcase:not([data-playback="running"],[data-playback="paused"]) #guide-progress { display: none; }
+
+/* A single pair of navigation buttons stays active in both sizes. */
+.design-note:not(.is-folded) :is(#note-position, #note-key),
+.is-folded :is(#note-play, #note-text) { display: none; }
+.design-note.is-folded {
+  width: max-content;
+  min-width: min(224px, 100vw - 24px);
+  min-height: 38px;
+  gap: 6px;
+  border-radius: 13px;
+  padding: 0 5px 0 0;
+}
+#note-position {
+  flex: none;
+  padding: 0 3px 0 15px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #c6d1f3;
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+#note-position:is(:hover, :focus-visible) { color: white; text-decoration: underline; text-underline-offset: 3px; }
+#note-key { display: block; color: #fff; font-weight: 530; text-wrap: balance; }
+.note-card:hover #note-key { color: #d3ddff; }
+.is-folded .note-controls { --note-button: 27px; grid-template-rows: 28px; gap: 1px; }
+.is-folded #note-next:not(:hover) { background: #ffffff1f; color: white; }
+.is-folded .note-controls svg { width: 17px; height: 17px; }
+
+/* Leave room for chat, the star-map prompt and the report's bottom pager. */
+.design-note[data-point="related-exploration"] { bottom: 136px; }
+.design-note[data-chapter="development"] { --note-footer: 12px; bottom: var(--note-footer); }
 .design-note[data-point="co-create"] {
   left: min(36.5vw, max(436px, 29vw));
   bottom: clamp(112px, 17vh, 156px);
-  width: clamp(276px, 26vw, 382px);
+  --note-width: clamp(276px, 26vw, 352px);
 }
-@media (max-width: 1199px) {
-  .design-note[data-point="co-create"] :is(.note-controls, .note-drag-handle p) { font-size: 11px; }
-  .design-note[data-point="co-create"] .note-controls { gap: 2px; white-space: nowrap; padding-inline: 10px 6px; }
-  .design-note[data-point="co-create"] #note-position { margin-right: 2px; }
-  .design-note[data-point="co-create"] .note-controls button { padding-inline: 5px; }
+.design-note[data-point="co-create"] #note-text strong { display: inline-block; }
+.design-note:is([data-point="composer-layout"],[data-point="resnet-path"]) {
+  left: 5vw;
+  bottom: clamp(112px, 19vh, 180px);
+  --note-width: 352px;
+}
+.design-note[data-point="point-and-say"] { left: 29.7vw; bottom: max(60px, 7vh); }
+@media (min-width: 960px) and (min-height: 855px) {
+  [data-playback="done"] .design-note[data-point="composer-layout"] {
+    left: max(29.7vw, min(35vw, 416px));
+    bottom: calc(20vh - 26px);
+  }
+}
+@media (min-width: 960px) and (max-height: 854px) and (pointer: fine) {
+  /* Use the gap under the input, between the report pager and minimap. */
+  [data-playback="done"] .design-note.is-folded[data-point="composer-layout"] {
+    left: calc(50vw + 112px);
+    bottom: 9px;
+  }
+}
+@media (max-width: 1160px) {
+  .design-note { --note-inset: max(12px, env(safe-area-inset-left)); bottom: max(60px, env(safe-area-inset-bottom)); }
+  .design-note[data-point="point-and-say"] { --note-width: 300px; }
+}
+@media (max-width: 960px) {
+  .design-note[data-chapter="development"] { --note-footer: 58px; }
+}
+@media (min-width: 831px) and (max-width: 1159px) {
+  .design-note:is([data-point="composer-layout"],[data-point="resnet-path"]) { left: var(--note-inset); }
 }
 @media (max-width: 830px) {
-  .design-note[data-point="co-create"] { left: 10px; bottom: auto; top: 8vh; }
+  .design-note[data-point="co-create"] { left: var(--note-inset); bottom: auto; top: 8vh; }
+  .design-note:is([data-point="composer-layout"],[data-point="resnet-path"],[data-point="point-and-say"]) { left: var(--note-inset); }
 }
-.note-card { padding:10px 12px 6px; cursor:grab; touch-action:none; user-select:none; }
-.note-card:hover { background:#ffffff0a; }
-.design-note.is-dragging .note-card { cursor:grabbing; }
-.note-drag-handle p { margin:0; color:#fff; font-size:14px; line-height:22px; letter-spacing:.2px; }
-.note-drag-handle strong { color:#cfdbff; font-weight:620; }
-.note-controls { display:flex; align-items:center; gap:4px; padding:2px 8px 9px 12px; font-size:12px; color:#d8dae5; }
-#note-position { font-variant-numeric:tabular-nums; margin-right:6px; }
-#play-state { flex:1; white-space:nowrap; }
-#play-state::before { content:""; display:inline-block; width:6px; height:6px; margin-right:6px; vertical-align:1px; border-radius:50%; background:#acb8ec; }
-[data-playback="running"] #play-state::before { background:#97e4cb; }
-.note-controls button { padding:5px 9px; min-height:28px; border:0; background:transparent; color:inherit; border-radius:7px; cursor:pointer; }
-.note-controls button:hover { color:#fff; background:#ffffff21; }
-.note-controls button:disabled { opacity:.45; cursor:default; }
-.note-card:focus-visible,.note-controls button:focus-visible { outline:2px solid #adbdff; outline-offset:-2px; }
-#note-next { color:#212329; background:#f4f5f8; font-weight:550; }
-#note-next:hover { background:white; }
-#guide-progress { position:absolute; bottom:0; height:2px; left:0; width:100%; background:#aabaff; transform:scaleX(0); transform-origin:left; }
-.showcase.is-mobile .note-card { display:none; }
-.showcase.is-mobile .note-controls { padding-top:9px; }
+@media (max-width: 560px) {
+  .design-note {
+    --note-inset: max(10px, env(safe-area-inset-left));
+    font-size: 13px;
+    line-height: 19px;
+  }
+  .design-note[data-point] { --note-width: 352px; }
+  #note-text strong { white-space: normal; }
+  .design-note:not(.is-folded) { padding-left: 15px; }
+}
+@media (pointer: coarse) {
+  .design-note, .design-note.is-folded .note-controls { --note-button: 44px; }
+  #note-text strong { white-space: normal; }
+  .is-folded .note-controls { grid-template-rows: 44px; }
+  #note-position { min-width: 44px; }
+  .design-note.is-folded { min-height: 46px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note-controls button, #note-key { transition: color .15s, background-color .15s; }
+  .is-folded #note-key, #note-text { animation: note-reveal .18s ease-out; }
+  @keyframes note-reveal { from { opacity: .35; translate: 0 2px; } }
+}
 @media (prefers-reduced-motion:reduce) { .demo-frame,#guide-cursor { transition:none; } }
 .chapter-menu { position: absolute; z-index: 6; left: max(22px, env(safe-area-inset-left)); bottom: calc(max(22px, env(safe-area-inset-bottom)) + 58px); width: min(372px, calc(100vw - 44px)); max-height: min(72vh, 620px); overflow: auto; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: 0 16px 44px rgba(22,28,44,.18); }
 .menu-heading { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 10px; border-bottom: 1px solid #efeff0; font-size: 13px; }
@@ -175,11 +349,7 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
   .closing-mark { top: 38px; }
   .closing-footer { align-items: flex-start; flex-direction: column; }
   .closing-actions { width: 100%; justify-content: space-between; gap: 12px; }
-  .design-note { left: 10px; bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100vw - 20px); }
-  .design-note { width:min(340px,calc(100vw - 20px)); }
-  .note-controls button { padding-inline:6px; }
   .chapter-menu { left: 10px; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 55px); width: min(360px, calc(100vw - 20px)); }
-  .note-drag-handle p { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }

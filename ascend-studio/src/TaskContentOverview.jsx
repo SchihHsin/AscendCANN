@@ -1,3 +1,4 @@
+import { routeConnections } from "./shared/canvas/connectors.js";
 import { ICON_SIZE } from "./icon-system.js";
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
@@ -146,52 +147,24 @@ function MapConnections({ gridRef, edges, highlightedId, visible, layoutKey }) {
     const measure=()=>{
       const bounds=grid.getBoundingClientRect();
       if(!bounds.width || !bounds.height)return;
-      const nodes=new Map([...grid.querySelectorAll('[data-map-node]')].map(node=>{
-        const r=node.getBoundingClientRect();
-        return [node.dataset.mapNode,{x:r.left-bounds.left,y:r.top-bounds.top,w:r.width,h:r.height}];
-      }));
-      const seen=new Set();
-      const paths=[];
-      for(const edge of edges){
-        const a=nodes.get(edge.sourceId),b=nodes.get(edge.targetId);
-        if(!a || !b || edge.sourceId===edge.targetId)continue;
-        const pair=[edge.sourceId,edge.targetId].join('\u001f');
-        if(seen.has(pair))continue;
-        seen.add(pair);
-        const ay=a.y+a.h/2,by=b.y+b.h/2;
-        let d;
-        if(Math.abs(a.y-b.y)<3 && Math.abs(a.x-b.x)>3){
-          const forward=a.x+a.w/2<b.x+b.w/2;
-          const sx=forward?a.x+a.w:a.x,tx=forward?b.x:b.x+b.w;
-          const sy=a.y+a.h/2,ty=b.y+b.h/2,mid=(sx+tx)/2;
-          d=`M ${sx} ${sy} C ${mid} ${sy}, ${mid} ${ty}, ${tx} ${ty}`;
-        }else if(Math.abs(a.x-b.x)<3){
-          const right=a.x>bounds.width/2;
-          const x=right?Math.max(a.x+a.w,b.x+b.w)+10:Math.min(a.x,b.x)-10;
-          d=`M ${right?a.x+a.w:a.x} ${ay} H ${x} V ${by} H ${right?b.x+b.w:b.x}`;
-        }else{
-          const aright=a.x>b.x;
-          const left=aright?b:a,right=aright?a:b;
-          const middle=(left.x+left.w+right.x)/2;
-          const history=grid.querySelector('.tco-history-panel')?.getBoundingClientRect();
-          const crossesHistory=history && history.top-bounds.top<Math.max(ay,by) && history.bottom-bounds.top>Math.min(ay,by);
-          if(!crossesHistory){
-            d=`M ${aright?a.x:a.x+a.w} ${ay} H ${middle} V ${by} H ${aright?b.x+b.w:b.x}`;
-          }else{
-            const ax=aright?a.x+a.w:a.x,bx=aright?b.x:b.x+b.w;
-            const outsideA=aright?bounds.width-6:6,outsideB=aright?6:bounds.width-6;
-            const top=5+(paths.length%3)*4;
-            d=`M ${ax} ${ay} H ${outsideA} V ${top} H ${outsideB} V ${by} H ${bx}`;
-          }
-        }
-        paths.push({id:pair,d,sourceId:edge.sourceId,targetId:edge.targetId,type:edge.type});
+      const boxes = [...grid.querySelectorAll("[data-map-node],.tco-history-panel")].map(node => {
+        const r = node.getBoundingClientRect();
+        return {id:node.dataset.mapNode, x:r.left-bounds.left, y:r.top-bounds.top, width:r.width, height:r.height};
+      });
+      const pairs = new Map();
+      for (const {sourceId, targetId, type} of edges) {
+        const id = JSON.stringify([sourceId,targetId]);
+        if (!pairs.has(id)) pairs.set(id,{id,from:sourceId,to:targetId,type});
       }
+      const paths = routeConnections(boxes, [...pairs.values()], 6).map(({edge,d}) => ({
+        id:edge.id, d, sourceId:edge.from, targetId:edge.to, type:edge.type,
+      }));
       const next={width:bounds.width,height:bounds.height,paths};
       setDrawing(previous=>JSON.stringify(previous)===JSON.stringify(next)?previous:next);
     };
     const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(measure);};
     const observer=new ResizeObserver(schedule);observer.observe(grid);
-    [...grid.querySelectorAll('[data-map-node]')].forEach(node=>observer.observe(node));
+    [...grid.querySelectorAll('[data-map-node],.tco-history-panel')].forEach(node=>observer.observe(node));
     measure();return()=>{cancelAnimationFrame(frame);observer.disconnect();};
   },[visible,edges,gridRef,layoutKey]);
   return <svg className="tco-connection-layer" width={drawing.width} height={drawing.height} viewBox={`0 0 ${drawing.width||1} ${drawing.height||1}`} aria-hidden="true"><defs><marker id={arrowId} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M1 1L5 3L1 5" fill="none" stroke="currentColor" strokeWidth="1" /></marker></defs>{drawing.paths.map(path=><path key={path.id} d={path.d} markerEnd={`url(#${arrowId})`} className={`tco-map-edge is-${String(path.type||"related-to").replace(/[^a-z0-9-]/g,"-")}${highlightedId && [path.sourceId,path.targetId].includes(highlightedId)?" is-highlighted":""}`} />)}</svg>;

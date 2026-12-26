@@ -2450,3 +2450,64 @@ AddCustom 初始答复要优先给针对错误的具体处理动作和复测方�
 - 用户要求设计点 1.3「结合个人基础和目标，和 AI 一起调整路径」演示发出预填需求。独立演示和 developer-learning.html 第 12 页现在点击输入框纸飞机，等待对话中出现所发需求、示例回复和画布逐项定位，再采纳本次新增的「核对模型输入签名」。原先直接采纳的 NCHW 检查在发送前就已存在。
 - 讲解条避开输入框和新消息，更新说明与总览实拍截图，保留历史图。自动发送只在逐页演示的独立示例会话中发生，手动接管后停止。正常工作台和星图仍由用户发送。
 - verify-walkthrough.mjs 核对输入框清空、消息仅一条、回复与新建议先出现再采纳。本地另查 1024、1280、1440px，验证暂停、接管、重播、纸飞机命中、窄屏翻页按钮和下一页。
+
+### 2026-12-26 · Ascend Work 画布卡片采用 A 版柔光分区
+
+- 用户选定淡彩标题栏与证据并排对照。学习画布、任务画布和内容总览共用卡片层级，统一播放器、章节、范围演示、代码、练习及操作控件。各卡按自身内容定高，保留手动尺寸与固定位置。首页、星图及设计点讲解条沿用原样。
+- 连线从卡片边缘出入，经留白绕行，转弯处圆滑过渡。移动、折叠和布局切换后按实际尺寸重新计算。图解与讲解共用分支，全部展开时每步对应一张材料卡。新增 canvas-connectors.test.js 检查穿卡、标签、移位、短线及内容高度。
+- 本地同步 ascstudio、ascstudio-pc/studio、developer-learning.html 和 ascstudio-pc/design-points.md，替换总览第 12–15、22、24 页的预览引用，保留历史截图。62 项单元测试、4 项 Sites 测试及 17 个设计点逐页演示通过。实测 1024px、上下及左右布局、拖动、折叠、复原、15 张卡全部展开及范围演示。仅本地交付，未推送。
+
+### 2026-12-26 · ASC Studio 学习画布二级节点与当前连线同色
+
+- 用户选定 A 白底黑边，要求二级节点描边与引出的连线一致。shared/canvas/card-surfaces.css 统一使用 --learning-route-ink（#343537）绘制当前步骤描边、选中短分支、材料连线和端点，普通分支用 #CED0D2。一级选中仍为深底。移除与 SVG 端点重复的固定紫色圆点，保留原有布局、路径和卡片内容。
+- OfficialLearningPathCanvas.jsx 和 CanvasRelations.jsx 在全部展开时仅加深当前步骤对应的那条材料线。已同步本地 ascstudio、ascstudio-pc/studio、设计点 1.3–1.6 的实拍预览及 developer-learning.html，保留之前的预览。未发布或推送。
+- verify-walkthrough.mjs 在设计点 1.5 对比实际渲染的描边、连线和端点颜色。已通过 62 项单元测试、4 项 Sites 测试和 17 个设计点的逐页演示，另检查了切换步骤、上下和左右布局、折叠、拖动、1024px 窗口和全部展开 15 个节点。
+
+### 2026-12-26 · Ascend Work 设计点采用 A 版横向短条
+
+- 用户希望在高密度 Demo 里把讲解卡的装饰尽量抽象，减少遮挡。原「夜幕光带」从选型稿完整导出为 visual-assets/ascend-work/night-ribbon.svg，保留渐变和 129 条矢量路径供其他场景使用。讲解卡只用深色玻璃边缘的静态柔光，去掉星点、线束和循环装饰动画。
+- ascstudio-pc/index.html、styles.css、app.js 共用展开和收起两种状态。讲解时显示原句，结束 1.6 秒后或手动接管时收成编号、关键词、翻页箭头，操作中暂缓收起。点关键词展开、点原句进目录，保留拖动、播放、重播、键盘和汇报底部胶囊。第 3.3 接续页使用手机演示本身的「内容和理解状态跨设备接续」。
+- 第二章为讲解卡预留输入框下方的空间，矮屏第 1.5 页收起后避开输入框、学习节点、翻页胶囊与小地图。仅逐页演示调整，不改变普通工作台。developer-learning.html 与 ascstudio-pc/design-points.md 同步 17 张实拍 *-quiet-note.jpg，原截图保留。
+- 本地 Chromium 通过 ascend-studio/scripts/verify-walkthrough.mjs 的 17 个设计点及 3.3 跨端接续、接管、暂停、重播、目录与总览。另查 320、390、960、1024、1280、1440、1920px 代表页面，拖动后缩窗、短条翻页、键盘开合与 17 张总览图加载。1440px 的第 1.5 页由 382×101px 调至展开 352×58px、收起约 234×38px。仅本地交付，未推送。
+
+### 2026-12-26 · Ascend Work 讲解卡文字前采用 B 版半透叠片
+
+- 用户选定两片半透明玻璃作抽象装饰。ascstudio-pc/assets/note-glass.svg 配合 styles.css 在收起时替换编号和关键词之间的竖线，展开时与正文首行居中，后续行与首行文字左对齐。桌面 16px，560px 及以下 13px。装饰不接收点击、无独立动画。保留原有讲解句、按钮、自动收起及拖动操作。
+- 本地更新 ascstudio-pc/index.html 样式版本、developer-learning.html 和 ascstudio-pc/design-points.md，17 张 *-glass-note.jpg 来自实际演示，保留旧图与 night-ribbon.svg。核对 17 个设计点和接续页的展开、收起，桌面和触屏测试尺寸未新增卡片宽高或文字溢出，另查拖动、翻页和菜单。未推送。
+
+### 2026-12-26 · Ascend Work 讲解卡改用 C 版左侧柔光边
+
+- 用户觉得叠片只对齐第一行，令两行讲解失衡。比较渐变竖线、短光条、左侧柔光边和编号分隔线后，选定左侧柔光边。ascstudio-pc/styles.css 将静态青紫柔光贴合整张卡的左侧轮廓，随高度伸缩。展开、收起共用，文字前不再放图标。保留 note-glass.svg 和夜幕光带原稿。app.js 让「AI 陪伴」连排，正文按可用宽度均衡换行。保留 1.6 秒后自动收起、拖动、播放和翻页。
+- 第 14 页桌面展开 352×58px，收起 224×38px。长句和窄屏保留完整内容。ascstudio-pc/index.html、developer-learning.html 和 ascstudio-pc/design-points.md 已同步版本及 17 张 *-edge-note.jpg，保留旧图。ascend-studio/scripts/verify-walkthrough.mjs 兼容检查前已自动收起，增加 1.5 两行检查。
+- 本地验证通过 17 个设计点和 3.3 接续页、17 张总览图解码、键盘、触屏、重播、接管、拖动与 320–1920px 代表视口。仅本地修改，未推送。
+
+### 2026-12-26 · Ascend Work 讲解卡保留独立收起按钮
+
+- 用户选 B。ascstudio-pc/index.html 的向下箭头改成居中短横线，收起按钮保留原有位置、点击范围、键盘操作和「收起讲解」提示。点关键词展开、点正文进目录，自动收起不变。styles.css 保留右上光晕，改用左侧柔光边的浅青和淡紫，亮点与控制区保持固定间距。默认短横线浅灰，悬浮或键盘聚焦时提亮。
+- 本地版本 20261226-note-glow。developer-learning.html 和 ascstudio-pc/design-points.md 已引用 17 张实拍 *-glow-note.jpg，保留原图。检查了 17 页讲解和自动收起、总览跳转和图片加载、手动收起、目录、拖动、键盘和触屏、暂停及重播。桌面与触屏点击范围分别为 25×25px 和 44×44px。未推送。
+
+### 2026-12-26 · Ascend Work 讲解卡光晕位置对比
+
+- 用户希望光晕与左侧柔光边更协调，位置不限定在右上角。沿用卡片、短横线和原有按钮，预览 A 左上延展、B 上沿居中、C 右下呼应。推荐 A，顶部浅青光顺着左侧圆角延展，控件区保持深色。当前为选型预览，未改正式演示。
+- 本地预览位于 ~/.codex/visualizations/2026/12/22/01a29b61-dd21-73a3-a38c-2f95c291149c/ascend-work-halo.html 及同名 PNG。检查过第 14 页局部、整张画布、展开、收起和触屏切换。桌面展开、收起分别为 352×58px、224×38px。未推送。
+
+### 2026-12-26 · Ascend Work 讲解卡采用横排三键和左上、右下柔光
+
+- 用户以截图改选 A 版，取代短横线方案。ascstudio-pc/index.html、styles.css、app.js 的控制区从左至右依次为上一页、圆形播放键、下一页。点正文收起，点关键词展开，收起时点编号打开目录。编号使用独立按钮，Esc 关闭目录后焦点返回，点正文与拖动区分。保留自动收起、暂停、重播和手动接管。
+- 保留左侧青紫柔光边，浅青色沿左上角延展，右下角辅以更淡的紫青反光，右上角回到深色底。第 14 页桌面展开仍为 352×58px，收起 224×38px。触屏控制键保留 44px 点击范围，长关键词按可用宽度换行。
+- developer-learning.html 和 ascstudio-pc/design-points.md 使用 17 张 *-diagonal-note.jpg，原图保留。ascend-studio/scripts/verify-walkthrough.mjs 检查横排三键、文字收起、编号进目录和键盘操作。已检查 17 个设计点和 3.3 接续、总览截图、320–1920px 代表视口以及触屏操作。版本 20261226-diagonal，仅本地修改，未推送。
+
+### 2026-12-26 · 设计点讲解卡播放进度可见性复核
+
+- 第 14 页实测播放进度仍在更新。底部进度线高 2px，紧贴卡片边缘，无完整底轨，与右下光晕接近。播放和暂停时显示，结束后立即隐藏。进度按演示预设时长估算。
+- 仅提供当前效果实测和 A 播放按钮进度环、B 内嵌进度条两个预览，未选定，未改正式演示或推送。文件位于 ~/.codex/visualizations/2026/12/22/01a29b61-dd21-73a3-a38c-2f95c291149c/ 下的 ascend-work-progress-live.png、ascend-work-progress-options.html 和同名 PNG。
+
+### 2026-12-26 · 讲解卡使用 A 版按钮进度环
+
+- 用户确认 A。ascstudio-pc/index.html、styles.css 在播放键周围显示直径 25px 的浅青至淡紫进度环，移除卡片底部进度线。横排三键和两处柔光不变。walkthrough.js 通过 onProgress 把原有的预计进度交给 app.js。暂停保留进度，手动收起时随播放键隐藏，重新展开按当前进度显示。结束显示重播，换页或重播归零。
+- 同步 ascstudio-pc/design-points.md 和 developer-learning.html 版本 20261226-progress-ring。ascend-studio/scripts/verify-walkthrough.mjs 新增暂停、接管、完成及重播检查。17 个设计点、3.3 接续页与汇报导航测试通过。另验证 320、390、768px 触屏和 1440px 桌面，触屏仍为 44px 点击范围。总览沿用收起状态截图。仅本地交付，未推送。
+
+### 2026-12-26 · 讲解结束后显示三角形播放图标
+
+- 用户认为回转箭头像刷新。ascstudio-pc/app.js 将演示结束时的图标改为与暂停状态一致的三角形。点击仍从头播放本页，保留「重播」操作提示。播放和暂停时的进度环不变。同步 index.html、developer-learning.html 和 design-points.md，本地版本 20261226-play-end。
+- ascend-studio/scripts/verify-walkthrough.mjs 增加结束与暂停图标一致性检查。第 14 页另用 1440px 桌面与 390px 触屏实际核对暂停、继续、结束、自动收起、重新展开和重播。仅本地，未推送。

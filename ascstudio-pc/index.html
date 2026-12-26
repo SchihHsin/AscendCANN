@@ -7,8 +7,8 @@
   <meta name="description" content="Ascend Work 桌面端设计点演示：从表达目标到理解、实践与经验回流。">
   <title>Ascend Work · 桌面端设计点</title>
   <link rel="icon" type="image/svg+xml" href="../ascstudio-mini/mark.svg">
-  <link rel="stylesheet" href="./styles.css?rev=20261226-path-send">
-  <script type="module" src="./app.js?rev=20261226-immersive-learning"></script>
+  <link rel="stylesheet" href="./styles.css?rev=20261226-progress-ring">
+  <script type="module" src="./app.js?rev=20261226-play-end"></script>
 </head>
 <body>
   <main class="showcase" id="showcase" data-view="cover">
@@ -75,20 +75,25 @@
       </footer>
     </section>
 
-    <aside class="design-note" id="design-note" aria-live="polite" aria-label="当前设计点讲解">
-      <div class="note-card" id="note-card" role="button" tabindex="0" aria-labelledby="note-text" aria-description="点击打开章节与设计点目录，拖动移动讲解卡。" title="点击打开目录，拖动移动讲解卡">
-        <div class="note-drag-handle">
-          <p id="note-text"></p>
-        </div>
-      </div>
+    <aside class="design-note" id="design-note" aria-label="当前设计点讲解" hidden>
+      <button type="button" id="note-position" aria-controls="chapter-menu" aria-expanded="false" title="打开设计点目录"></button>
+      <button type="button" class="note-card" id="note-card" aria-expanded="true" aria-description="拖动可移动讲解卡">
+        <strong id="note-key"></strong>
+        <span id="note-text" aria-live="polite"></span>
+      </button>
       <div class="note-controls" role="group" aria-label="设计点导航">
-        <span id="note-position"></span>
-        <span id="play-state" role="status"></span>
-        <button id="note-prev" type="button">上页</button>
-        <button id="note-play" type="button" aria-keyshortcuts="Space">暂停</button>
-        <button id="note-next" type="button">下一页 <span aria-hidden="true">→</span></button>
+        <button id="note-prev" type="button" aria-label="上一页">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.4 4.8-5.3 5.2 5.3 5.2"/></svg>
+        </button>
+        <button id="note-play" type="button" aria-keyshortcuts="Space" aria-label="暂停">
+          <span id="guide-progress" aria-hidden="true"></span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg>
+        </button>
+        <button id="note-next" type="button" aria-label="下一页">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.6 4.8 5.3 5.2-5.3 5.2"/></svg>
+        </button>
       </div>
-      <span id="guide-progress" aria-hidden="true"></span>
+      <span id="play-state" class="note-sr" role="status"></span>
     </aside>
     <nav class="chapter-menu" id="chapter-menu" aria-label="章节与设计点" hidden>
       <div class="menu-heading"><strong>选择章节与设计点</strong><button class="icon-button" id="menu-close" type="button" aria-label="关闭章节目录">×</button></div>
