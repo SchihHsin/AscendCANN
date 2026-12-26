@@ -112,5 +112,5 @@ export function useOfficialLearningPath({ taskId, enabled = true, visible = fals
     },
     reset: () => update(() => initialOfficialProgress()),
   }), [update, taskId, onRecord]);
-  return { state: { ...raw, statuses: deriveOfficialStatuses(raw), time: raw.times[raw.selectedNodeId] || 0 }, actions, inputAttempt: currentInputAttempt(raw), sequenceAttempt: currentSequenceAttempt(raw) };
+  return { getTaskState: ownerId => tasks.current.get(ownerId), state: { ...raw, statuses: deriveOfficialStatuses(raw), time: raw.times[raw.selectedNodeId] || 0 }, actions, inputAttempt: currentInputAttempt(raw), sequenceAttempt: currentSequenceAttempt(raw) };
 }

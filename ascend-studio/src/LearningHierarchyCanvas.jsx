@@ -17,6 +17,8 @@ import "./learning-hierarchy-canvas.css";
 const asset = name => `${import.meta.env.BASE_URL}assets/${name}`;
 const stamp = seconds => `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 const stageLabels = { environment: "环境准备", channels: "理解模型输入", practice: "完成输入转换", check: "核对输入与保存" };
+const stageLabel = stage => stage?.title || stageLabels[stage?.id] || "";
+const topicIcons = [IconBook, IconAdjustments, IconCube, IconSearch];
 const stageIcons = { environment: IconSettings, channels: IconBook, practice: IconCube, check: IconSearch };
 function Button({ children, primary, className = "", ...props }) { return <button type="button" className={`lh-button${primary ? " is-primary" : ""} ${className}`} {...props}>{children}</button>; }
 
@@ -104,7 +106,7 @@ function HierarchyGroup({ tree, layout, selectedStage, selectedStep, journey, on
   const [dragPreview, setDragPreview] = useState(null);
   const pointerDrag = useRef(null);
   const suppressClick = useRef(false);
-  const done = id => id === "channels" ? state.understood.includes("channels") : id === "practice" ? currentAttempt?.passed : id === "check" ? currentCheck?.passed : false;
+  const done = id => journey.topicPath ? state.understood.includes(id) : id === "channels" ? state.understood.includes("channels") : id === "practice" ? currentAttempt?.passed : id === "check" ? currentCheck?.passed : false;
   const finishNodeDrag = (event, commit = true) => {
     const drag = pointerDrag.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
@@ -150,11 +152,15 @@ function HierarchyGroup({ tree, layout, selectedStage, selectedStep, journey, on
       return <g key={stage.id}>{next && <path className="lh-stage-line" data-relation-type="precedes" markerEnd="url(#lh-tree-arrow)" d={nodeConnector(rect, next.rect)} />}{stage.steps.map(step => <path className={`lh-child-line${stage.id === selectedStage && step.id === selectedStep ? " is-current" : ""}`} data-relation-type="contains" key={step.id} d={nodeConnector(rect, step.rect)} />)}</g>;
     })}</svg>
     {liveTree.stages.map(stage => {
-      const Icon = stageIcons[stage.id] || IconBook;
+      const Icon = stageIcons[stage.id] || topicIcons[stage.index % topicIcons.length];
+      const number = stage.title ? stage.index + 1 : stage.index;
+      const title = stageLabel(stage);
+      const description = stage.source || stage.description || LEARNING_NODES.find(item => item.id === stage.id)?.description;
       const stageKey = canvasNodeKey("stage", stage.id);
-      const completedSteps = stage.steps.filter(step => done(step.id)).length;
+      const completedSteps = stage.steps.filter(step => step.skipped || done(step.id)).length;
+      const stageDone = journey.topicPath ? completedSteps === stage.steps.length : done(stage.id);
       const stageStatus = completedSteps === stage.steps.length && stage.steps.length ? "completed" : completedSteps || stage.id === selectedStage ? "in-progress" : "available";
-      return <div key={stage.id}><button data-node-id={stage.id} data-learning-stage={stage.id} data-node-type="step" data-content-type="summary" data-node-status={normalizeCanvasStatus(stageStatus)} data-node-domain="learning" className={`lh-tree-node lh-stage-node${stage.id === selectedStage ? " is-selected" : ""}${stage.skipped ? " is-skipped" : ""}${agentTarget?.stageId === stage.id && !agentTarget.stepId ? " is-agent-target" : ""}${dragPreview?.key === stageKey ? " is-node-dragging" : ""}`} type="button" style={{ left: stage.rect.x, top: stage.rect.y, width: stage.rect.width, height: stage.rect.height }} onClick={() => { if (suppressClick.current) { suppressClick.current = false; return; } onSelect(stage.id, stage.steps[0]?.id); }} aria-pressed={stage.id === selectedStage} aria-label={editing ? `${stageLabels[stage.id]}；拖动调整画布位置，学习顺序不变` : stageLabels[stage.id]} title={editing ? "拖动调整画布位置；Alt + 方向键可微调" : "选择学习阶段"} {...dragHandlers(stageKey, stage.rect)}><span className={`lh-node-icon${done(stage.id) ? " is-done" : ""}`}>{done(stage.id) ? <IconCheck size={ICON_SIZE.navigation} /> : <Icon size={20} />}</span><span><strong>{stage.id === "environment" ? "" : `0${stage.index}　`}{stageLabels[stage.id]}</strong><small>{stage.skipped ? state.draftPath ? "拟跳过 · 待你决定" : "已跳过" : LEARNING_NODES.find(item => item.id === stage.id)?.description}</small></span>{stage.skipped && <em>跳过</em>}{editing && <IconGripVertical className="lh-node-move-grip" size={ICON_SIZE.inline} aria-hidden="true" />}</button>{stage.steps.map((step, index) => {
+      return <div key={stage.id}><button data-node-id={stage.id} data-learning-stage={stage.id} data-path-color={stage.title ? stage.index % 4 : undefined} data-node-type="step" data-content-type="summary" data-node-status={normalizeCanvasStatus(stageStatus)} data-node-domain="learning" className={`lh-tree-node lh-stage-node${stage.id === selectedStage ? " is-selected" : ""}${stage.skipped ? " is-skipped" : ""}${agentTarget?.stageId === stage.id && !agentTarget.stepId ? " is-agent-target" : ""}${dragPreview?.key === stageKey ? " is-node-dragging" : ""}`} type="button" style={{ left: stage.rect.x, top: stage.rect.y, width: stage.rect.width, height: stage.rect.height }} onClick={() => { if (suppressClick.current) { suppressClick.current = false; return; } onSelect(stage.id, stage.steps[0]?.id); }} aria-pressed={stage.id === selectedStage} aria-label={editing ? `${title}；拖动调整画布位置，学习顺序不变` : title} title={editing ? "拖动调整画布位置；Alt + 方向键可微调" : description} {...dragHandlers(stageKey, stage.rect)}><span className={`lh-node-icon${stageDone ? " is-done" : ""}`}>{stageDone ? <IconCheck size={ICON_SIZE.navigation} /> : <Icon size={20} />}</span><span><strong>{stage.id === "environment" ? "" : `${String(number).padStart(2, "0")}　`}{title}</strong><small>{stage.skipped ? state.draftPath ? "拟跳过 · 待你决定" : "已跳过" : description}</small></span>{stage.skipped && <em>跳过</em>}{editing && <IconGripVertical className="lh-node-move-grip" size={ICON_SIZE.inline} aria-hidden="true" />}</button>{stage.steps.map((step, index) => {
         const proposedSkip = step.suggestion?.kind === "skip" && step.suggestion.status === "pending";
         const proposedAdd = step.suggestion?.kind === "add" && step.suggestion.status === "pending";
         const proposedRevise = step.suggestion?.kind === "revise" && step.suggestion.status === "pending";
@@ -164,11 +170,22 @@ function HierarchyGroup({ tree, layout, selectedStage, selectedStep, journey, on
         const nodeClass = `lh-tree-node lh-step-node${stage.id === selectedStage && step.id === selectedStep ? " is-selected" : ""}${step.skipped || proposedSkip ? " is-skipped" : ""}${proposedAdd ? " is-proposed-add" : ""}${proposedRevise ? " is-proposed-revise" : ""}${acceptedSuggestion ? " is-proposal-accepted" : ""}${dragPreview?.key === stepKey ? " is-node-dragging" : ""}${agentTarget?.stageId === stage.id && agentTarget.stepId === step.id ? " is-agent-target" : ""}`;
         const change = step.suggestion?.status === "pending" ? (state.pathChanges || []).find(item => item.id === step.suggestion.id && item.status === "pending") : null;
         return <div className={`lh-step-wrap${step.suggestion?.reason ? " has-review" : ""}${step.userAdjusted ? " is-user-adjusted" : ""}${dragPreview?.key === stepKey ? " is-dragging" : ""}`} key={step.id} style={{ left: step.rect.x, top: step.rect.y, width: step.rect.width, height: step.rect.height }}>
-          <button data-node-id={step.id} data-learning-stage={stage.id} data-learning-step={step.id} data-node-type="step" data-content-type="lesson" data-node-status={normalizeCanvasStatus(nodeStatus)} data-node-domain="learning" data-parent-id={stage.id} className={nodeClass} type="button" onClick={() => { if (suppressClick.current) { suppressClick.current = false; return; } onSelect(stage.id, step.id); }} aria-pressed={stage.id === selectedStage && step.id === selectedStep} aria-label={editing ? `${step.title}；拖动调整画布位置，学习顺序不变` : `${step.title}；选择节点查看学习内容`} title={editing ? "拖动调整画布位置；Alt + 方向键可微调" : "选择学习节点查看内容"} {...dragHandlers(stepKey, step.rect)}>
-            <span className="lh-step-index">{stage.index}.{index + 1}</span><span className="lh-step-copy"><strong>{proposedRevise ? step.suggestion.patch?.title || step.title : step.title}</strong><small>{proposedRevise ? step.suggestion.patch?.subtitle || step.subtitle : step.subtitle}</small>{step.userAdjusted && <small className="lh-step-user-adjusted">你已调整顺序</small>}{step.suggestion?.reason && <small className="lh-step-reason">{step.suggestion.reason}</small>}</span>
+          <button data-node-id={step.id} data-learning-stage={stage.id} data-path-color={stage.title ? stage.index % 4 : undefined} data-learning-step={step.id} data-node-type="step" data-content-type="lesson" data-node-status={normalizeCanvasStatus(nodeStatus)} data-node-domain="learning" data-parent-id={stage.id} className={nodeClass} type="button" onClick={() => { if (suppressClick.current) { suppressClick.current = false; return; } onSelect(stage.id, step.id); }} aria-pressed={stage.id === selectedStage && step.id === selectedStep} aria-label={editing ? `${step.title}；拖动调整画布位置，学习顺序不变` : `${step.title}；选择节点查看学习内容`} title={editing ? "拖动调整画布位置；Alt + 方向键可微调" : "选择学习节点查看内容"} {...dragHandlers(stepKey, step.rect)}>
+            <span className="lh-step-index">{journey.topicPath && done(step.id) ? <IconCheck size={14} /> : `${number}.${index + 1}`}</span><span className="lh-step-copy"><strong>{proposedRevise ? step.suggestion.patch?.title || step.title : step.title}</strong><small>{proposedRevise ? step.suggestion.patch?.subtitle || step.subtitle : step.subtitle}</small>{step.userAdjusted && <small className="lh-step-user-adjusted">你已调整顺序</small>}{step.suggestion?.reason && <small className="lh-step-reason">{step.suggestion.reason}</small>}</span>
             {proposedSkip && <em className="lh-step-suggestion is-skip">AI 提议跳过</em>}{proposedAdd && <em className="lh-step-suggestion">AI 提议 · 待确认</em>}{proposedRevise && <em className="lh-step-suggestion">AI 提议 · 调整内容</em>}{acceptedSuggestion && <em className="lh-step-suggestion is-accepted">已采纳</em>}
             {editing && <IconGripVertical className="lh-node-move-grip" size={ICON_SIZE.inline} aria-hidden="true" />}
           </button>
+          {state.draftPath && !editing && !change && stage.steps.length > 1 && <div className="lh-reorder-actions">
+            {[-1, 1].map(offset => {
+              const target = stage.steps[index + offset];
+              if (!target) return null;
+              const label = offset < 0 ? "上移" : "下移";
+              return <button key={offset} type="button" title={label} aria-label={label + step.title}
+                onClick={() => { journey.actions.reorderPathStep(stage.id, step.id, target.id); onSelect(stage.id, step.id); }}>
+                {offset < 0 ? <IconArrowUp size={14} /> : <IconArrowDown size={14} />}
+              </button>;
+            })}
+          </div>}
           {change && <div className="lh-draft-node-actions" aria-label={`${change.title}的建议操作`}><button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); journey.actions.resolvePathChange(change.id, true); }}>采纳</button><button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); journey.actions.resolvePathChange(change.id, false); }}>忽略</button></div>}
         </div>;
       })}</div>;
@@ -179,7 +196,27 @@ function HierarchyGroup({ tree, layout, selectedStage, selectedStep, journey, on
 function GoalObject({ journey, onGenerate, onReturn }) {
   const { state, actions } = journey;
   const id = useId();
-  return <div className="lh-goal-body"><span className="lh-kicker">从学习目标开始</span><h2>这次想学会什么？</h2><label htmlFor={`${id}-goal`}>学习目标<textarea id={`${id}-goal`} rows={2} maxLength={2000} value={state.profile.goal} onChange={event => actions.setProfile({ goal: event.target.value })} /></label><label htmlFor={`${id}-background`}>已有基础<textarea id={`${id}-background`} rows={2} maxLength={1000} value={state.profile.background} onChange={event => actions.setProfile({ background: event.target.value })} /></label><label className="lh-time-label" htmlFor={`${id}-time`}>每天可用时间<select id={`${id}-time`} value={state.profile.dailyMinutes} onChange={event => actions.setProfile({ dailyMinutes: Number(event.target.value) })}>{[10, 15, 20, 30, 45, 60].map(minutes => <option key={minutes} value={minutes}>{minutes} 分钟</option>)}</select></label><Button primary disabled={!state.profile.goal.trim()} onClick={() => onGenerate("goal")}>生成学习路径<IconArrowRight size={ICON_SIZE.inline} /></Button>{state.path && <button type="button" className="lh-text-button" onClick={onReturn}>回看已有路径</button>}<p className="lh-boundary">当前路径由图像预处理示例模板准备，目标与基础会保留在任务中。</p></div>;
+  return <div className="lh-goal-body"><span className="lh-kicker">从学习目标开始</span><h2>这次想学会什么？</h2><label htmlFor={`${id}-goal`}>学习目标<textarea id={`${id}-goal`} rows={2} maxLength={2000} value={state.profile.goal} onChange={event => actions.setProfile({ goal: event.target.value })} /></label><label htmlFor={`${id}-background`}>已有基础<textarea id={`${id}-background`} rows={2} maxLength={1000} value={state.profile.background} onChange={event => actions.setProfile({ background: event.target.value })} /></label><label className="lh-time-label" htmlFor={`${id}-time`}>每天可用时间<select id={`${id}-time`} value={state.profile.dailyMinutes} onChange={event => actions.setProfile({ dailyMinutes: Number(event.target.value) })}>{[10, 15, 20, 30, 45, 60].map(minutes => <option key={minutes} value={minutes}>{minutes} 分钟</option>)}</select></label><Button primary disabled={!state.profile.goal.trim()} onClick={() => onGenerate("goal")}>生成学习路径<IconArrowRight size={ICON_SIZE.inline} /></Button>{state.path && <button type="button" className="lh-text-button" onClick={onReturn}>回看已有路径</button>}{!journey.topicPath && <p className="lh-boundary">当前路径由图像预处理示例模板准备，目标与基础会保留在任务中。</p>}</div>;
+}
+
+function TopicLesson({ stage, step, journey, onNext }) {
+  const completed = journey.state.understood.includes(step.id);
+  const steps = journey.state.path.flatMap(entry => entry.steps.filter(item => !item.skipped).map(item => ({ stage: entry.id, id: item.id })));
+  const current = steps.findIndex(item => item.id === step.id);
+  const pending = item => item.id !== step.id && !journey.state.understood.includes(item.id);
+  const next = steps.slice(current + 1).find(pending) || steps.find(pending);
+  return <div className="lh-topic-lesson">
+    {stage.source && <small>{stage.source}</small>}
+    <p>{stage.description}</p>
+    <section><strong>{step.title}</strong><p>{step.subtitle}</p></section>
+    <div className="lh-actions">
+      <Button primary disabled={!journey.pathCurrent || (completed || step.skipped) && !next} onClick={() => {
+        if (!step.skipped) journey.actions.finishTopicStep(step.id);
+        if (next) onNext(next.stage, next.id);
+      }}>{next ? completed || step.skipped ? "继续学习" : "学完这一步，继续" : completed ? "已完成学习" : "完成学习"}<IconCheck size={14} /></Button>
+      <span>{steps.filter(item => journey.state.understood.includes(item.id)).length} / {steps.length} 步已完成</span>
+    </div>
+  </div>;
 }
 
 export function LearningHierarchyCanvas({ journey, view, canvasContent, visible = true, agentAction = null, onAgentActionComplete, onOpen, onAsk, onCopy, onArchive, onEnterDevelopment }) {
@@ -188,9 +225,9 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
   const host = useRef(null);
   const gesture = useRef(null);
   const current = useRef(null);
-  const previousReview = useRef({ draft: false, stage: null, stepCount: 0 });
+  const previousFrame = useRef(null);
   const agentCompleteRef = useRef(onAgentActionComplete);
-  const [size, setSize] = useState({ width: 1000, height: 760 });
+  const [size, setSize] = useState({ width: 0, height: 0 });
   const [hand, setHand] = useState(false);
   const [positionEditing, setPositionEditing] = useState(false);
   const drawing = useCanvasDrawing({ canvasContent, editing: positionEditing });
@@ -219,23 +256,31 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
   const isGoal = !path || canvas.selectedStage === "goal";
   const reviewingPath = canvas.selectedStage === "path";
   const tree = makeTree(layout, path || [], canvas.positions);
-  const activeStage = canvas.selectedStage === "summary" ? "check" : ["environment", "channels", "practice", "check"].includes(canvas.selectedStage) ? canvas.selectedStage : state.activeNode || "channels";
-  const activeStageSteps = stepsForStage(path?.find(stage => stage.id === activeStage));
-  const selectedStep = canvas.selectedStage === "summary" ? "summary" : canvas.selectedStep || activeStageSteps[0]?.id;
+  const topic = journey.topicPath;
+  const draftVisible = state.draftPath && !isGoal;
+  const currentStage = path?.find(stage => stage.id === canvas.selectedStage)
+    || path?.find(stage => stage.id === (canvas.selectedStage === "summary" ? "check" : state.activeNode))
+    || (topic ? path?.[0] : path?.find(stage => stage.id === "channels"));
+  const activeStage = currentStage?.id;
+  const activeStageSteps = stepsForStage(currentStage);
+  const requestedStep = reviewingPath && !state.draftPath ? state.activeStep : canvas.selectedStep;
+  const selectedStep = canvas.selectedStage === "summary" ? "summary"
+    : activeStageSteps.find(item => item.id === requestedStep)?.id || activeStageSteps[0]?.id;
   const selectedStepTitle = activeStageSteps.find(item => item.id === selectedStep)?.title || "选择子步骤继续";
   const pendingChanges = (state.pathChanges || []).filter(change => change.status === "pending");
   const proposedStepCount = (path || []).reduce((count, stage) => count + stepsForStage(stage).length, 0);
   const horizontal = layout === "horizontal";
-  const diagramWidth = isGoal ? 820 : horizontal ? 830 : 850;
+  const diagramWidth = topic ? Math.min(570, Math.max(320, size.width - 36)) : isGoal ? 820 : horizontal ? 830 : 850;
   const detailWidth = horizontal ? 700 : 850;
   const verticalPrimary = ["practice", "check"].includes(activeStage) ? "detail" : "diagram";
   const horizontalHierarchy = canvas.positions.hierarchy || { x: 42, y: 100 };
   const horizontalMaterialsY = horizontalHierarchy.y + tree.height + 96;
   const horizontalReviewY = horizontalMaterialsY + 160;
   const verticalHierarchy = canvas.positions.hierarchy || { x: 45, y: 90 };
-  const verticalDiagramX = verticalHierarchy.x + tree.width + 60;
+  const verticalDiagramX = verticalHierarchy.x + tree.width + (topic ? 38 : 60);
   const verticalDetailX = verticalDiagramX;
-  const verticalContentY = verticalHierarchy.y + (reviewingPath ? 175 : 0);
+  const stageTop = tree.stages.find(stage => stage.id === activeStage)?.rect.y || 0;
+  const verticalContentY = verticalHierarchy.y + (topic ? stageTop : reviewingPath ? 175 : 0);
   const verticalSecondaryY = verticalContentY + (verticalPrimary === "detail" ? 900 : 460);
   const defaults = isGoal
     ? { hierarchy: { x: 40, y: 90 }, goal: { x: 45, y: 105 }, diagram: { x: 550, y: 105 }, detail: { x: 550, y: 600 } }
@@ -249,10 +294,10 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
       : { hierarchy: verticalHierarchy, goal: { x: verticalDiagramX, y: verticalHierarchy.y }, diagram: { x: verticalDiagramX, y: verticalPrimary === "diagram" ? verticalContentY : verticalSecondaryY }, detail: { x: verticalDetailX, y: verticalPrimary === "detail" ? verticalContentY : verticalSecondaryY } };
   const position = id => canvas.positions[id] || defaults[id];
   const treePoint = position("hierarchy");
-  const goalWidth = isGoal ? 440 : horizontal ? 830 : 1215;
+  const goalWidth = isGoal ? 440 : topic ? diagramWidth : horizontal ? 830 : 1215;
   const showGoal = isGoal || reviewingPath && !state.draftPath;
-  const showDiagram = isGoal || canvas.expanded && !state.draftPath;
-  const showDetail = !isGoal && canvas.expanded && !state.draftPath;
+  const showDiagram = topic ? !isGoal && !reviewingPath && canvas.expanded && !state.draftPath : isGoal || canvas.expanded && !state.draftPath;
+  const showDetail = !topic && !isGoal && canvas.expanded && !state.draftPath;
   const showRestore = !isGoal && !canvas.expanded;
   const userNotes = (canvasContent?.state.cards || []).filter(card => ["note", "drawing"].includes(card.kind) && card.visible);
   const hiddenUserNotes = (canvasContent?.state.cards || []).filter(card => ["note", "drawing"].includes(card.kind) && !card.visible);
@@ -321,6 +366,17 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
     const top = Math.min(...measured.map(rect => rect.y));
     const right = Math.max(...measured.map(rect => rect.x + rect.width));
     const bottom = Math.max(...measured.map(rect => rect.y + rect.height));
+    if (draftVisible || topic || isGoal) {
+      const topInset = size.width < 680 ? 116 : 94;
+      const bottomInset = draftVisible ? 78 : 54;
+      const availableHeight = Math.max(1, size.height - topInset - bottomInset);
+      const scale = Math.max(.35, Math.min(1.1, (size.width - 46) / (right - left), availableHeight / (bottom - top)));
+      canvasActions.setViewport({
+        scale, x: Math.max(20, (size.width - (right - left) * scale) / 2) - left * scale,
+        y: topInset + Math.max(0, (availableHeight - (bottom - top) * scale) * .38) - top * scale,
+      });
+      return;
+    }
     const topWithToolbarClearance = Math.min(top, 100) - 75;
     fitBounds({ x: left - 20, y: topWithToolbarClearance, width: right - left + 40, height: bottom - topWithToolbarClearance });
   };
@@ -333,16 +389,37 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
   }, []);
   useEffect(() => {
     if (!visible || canvas.initialized || size.width < 50 || size.height < 50) return;
-    fitPath();
     canvasActions.markInitialized();
   }, [visible, canvas.initialized, layout, size.width, size.height]);
+  // On small screens prefer a readable starting view. The fit control still shows the full tree.
+  const frameSelection = () => {
+    if (topic && showDiagram && !horizontal && !canvas.positions.diagram && !canvas.positions.hierarchy) {
+      const onlyLesson = size.width < 640;
+      const startX = onlyLesson ? verticalDiagramX : verticalHierarchy.x;
+      const width = verticalDiagramX + diagramWidth - startX;
+      const scale = Math.min(1.1, (size.width - 36) / width);
+      canvasActions.setViewport({ scale, x: (size.width - width * scale) / 2 - startX * scale,
+        y: (onlyLesson ? 115 : 92) - verticalContentY * scale });
+    } else if (draftVisible && !horizontal && size.width < 640) {
+      const scale = Math.min(1, (size.width - 42) / Math.max(258,tree.width));
+      canvasActions.setViewport({ scale, x: (size.width - tree.width * scale) / 2 - treePoint.x * scale, y: 122 - treePoint.y * scale });
+    } else fitPath();
+  };
+  const frameMode = isGoal ? "goal" : draftVisible ? "draft" : reviewingPath ? "review" : "learn";
   useEffect(() => {
-    const previous = previousReview.current;
-    const shouldFit = visible && state.draftPath && canvas.selectedStage === "path"
-      && (!previous.draft || previous.stage !== "path" || previous.stepCount !== proposedStepCount);
-    previousReview.current = { draft: Boolean(state.draftPath), stage: canvas.selectedStage, stepCount: proposedStepCount };
-    if (shouldFit) requestAnimationFrame(fitPath);
-  }, [visible, Boolean(state.draftPath), canvas.selectedStage, proposedStepCount, layout, size.width, size.height]);
+    if (!visible || size.width < 50 || size.height < 50) return;
+    // Preserve a manually positioned, saved view when returning to a task.
+    if (!previousFrame.current && canvas.initialized && canvas.canvasSize?.width === size.width && canvas.canvasSize.height === size.height) {
+      previousFrame.current = frameMode;
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      previousFrame.current = frameMode;
+      frameSelection();
+      canvasActions.rememberSize(size);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [visible, frameMode, topic && frameMode === "learn" && activeStage, proposedStepCount, layout, size.width, size.height]);
   useEffect(() => {
     if (!agentAction?.id) return undefined;
     if (!visible) {
@@ -482,7 +559,7 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
   const canvasPanBlocked = "button,input,textarea,select,summary,a,.lh-card,.lh-tree-node,.canvas-user-note,.canvas-legacy-drawing-hit-target";
   const select = (stage, step) => {
     canvasActions.select(stage, step);
-    actions.openNode(stage);
+    if (!state.draftPath) actions.openNode(stage, step);
     if (stage === "channels" && ["channels", "layout", "batch"].includes(step)) { const segment = LEARNING_SEGMENTS.find(item => item.focus === step); if (segment) actions.seek(segment.time); }
   };
   const generate = source => { if (actions.generatePath(source)) { canvasActions.select("path"); canvasActions.setExpanded(true); } };
@@ -511,27 +588,36 @@ export function LearningHierarchyCanvas({ journey, view, canvasContent, visible 
     else if (drag.id.startsWith("user-note:")) canvasContent?.actions.moveCard(drag.id.slice("user-note:".length), drag.original.x + deltaX / viewport.scale, drag.original.y + deltaY / viewport.scale);
     else canvasActions.moveObject(drag.id, { x: drag.original.x + deltaX / viewport.scale, y: drag.original.y + deltaY / viewport.scale });
   }} onPointerUp={() => { gesture.current = null; }} onPointerCancel={() => { gesture.current = null; }}>
-    <div className={`lh-canvas-title${state.draftPath ? " is-draft-path" : ""}`}><IconBook size={ICON_SIZE.feature} /><div className="lh-canvas-title-copy">{state.draftPath && <div className="lh-editing-state"><span className="lh-editing-dot" />学习路径草案 · 正在编辑<span>尚未开始学习</span></div>}<h2>{state.draftPath ? "与 AI 共创学习路径" : state.profile.goal || "我的学习目标"}</h2><p>{state.draftPath ? `目标：${state.profile.goal} · 进入位置编辑后可移动节点与关联卡片，路径顺序不变${pendingChanges.length ? ` · ${pendingChanges.length} 项 AI 调整待你决定` : " · 也可在左侧对话继续增删重点"}` : isGoal ? "从目标或现成路径开始一段可验证的学习" : `${stageLabels[activeStage]} · ${selectedStepTitle}`}</p></div></div>
+    <div className={`lh-canvas-title${draftVisible ? " is-draft-path" : ""}`}><IconBook size={ICON_SIZE.feature} /><div className="lh-canvas-title-copy">{draftVisible && <div className="lh-editing-state"><span className="lh-editing-dot" />学习路径草案 · 正在编辑<span>尚未开始学习</span></div>}<h2>{draftVisible ? "与 AI 共创学习路径" : state.profile.goal || "我的学习目标"}</h2><p title={state.profile.goal}>{draftVisible ? `目标 · ${state.profile.goal}${pendingChanges.length ? ` · ${pendingChanges.length} 项建议待确认` : ""}` : isGoal ? "设置学习目标与每天可用时间" : `${stageLabel(currentStage)} · ${selectedStepTitle}`}</p></div></div>
     <LearningCanvasToolbar layout={layout} leftRightLayout="vertical" upDownLayout="horizontal" scale={viewport.scale} hand={hand} positionEditing={positionEditing} drawingMode={drawing.drawingMode} hasHiddenContent={hiddenUserNotes.length > 0} hasLegacyDrawings={drawing.drawings.some(item => !item.cardId)} canDeleteSelectedDrawing={Boolean(drawing.selectedLegacyDrawingId)} onTogglePositionEditing={togglePositionEditing} onLayout={canvasActions.setLayout} onZoom={zoom} onResetZoom={() => canvasActions.setViewport({ scale: 1 })} onHand={() => { setHand(value => !value); setPositionEditing(false); drawing.stop(); }} onFit={fitPath} onAddNode={canvasContent ? addUserNote : undefined} onToggleDrawing={canvasContent ? toggleDrawing : undefined} onDeleteSelectedDrawing={drawing.deleteSelectedLegacyDrawing} onRestoreContent={canvasContent ? () => canvasContent.actions.restore(hiddenUserNotes.at(-1)?.id) : undefined} />
-    {state.draftPath && <div className="lh-draft-controls" aria-label="路径共创整体操作"><Button primary disabled={pendingChanges.length > 0} title={pendingChanges.length ? "先决定所有 AI 调整" : "确认这条路径并进入学习"} onClick={() => { if (actions.confirmPath()) select("channels", "channels"); }}>确认路径并开始学习<IconArrowRight size={ICON_SIZE.inline} /></Button><Button disabled={!state.pathUndo?.length} onClick={actions.undoPathEdit}><IconHistory size={ICON_SIZE.inline} />撤销</Button><Button onClick={actions.cancelPath}>取消</Button></div>}
+    {draftVisible && <div className="lh-draft-controls" aria-label="路径共创整体操作"><Button primary disabled={pendingChanges.length > 0} title={pendingChanges.length ? "先决定所有 AI 调整" : "确认这条路径并进入学习"} onClick={() => { if (actions.confirmPath()) {
+      const first = topic ? path[0] : path.find(stage => stage.id === "channels") || path[0];
+      const step = stepsForStage(first).find(child => !child.skipped)?.id;
+      actions.openNode(first.id, step);
+      select(first.id, step);
+    } }}>确认路径并开始学习<IconArrowRight size={ICON_SIZE.inline} /></Button><Button disabled={!state.pathUndo?.length} onClick={actions.undoPathEdit}><IconHistory size={ICON_SIZE.inline} />撤销</Button><Button onClick={() => { actions.cancelPath(); canvasActions.select(state.path ? "path" : "goal"); }}>取消</Button></div>}
     <div className="lh-world" style={{ width: world.width, height: world.height, transform: `translate(${viewport.x}px,${viewport.y}px) scale(${viewport.scale})` }}>
       <CanvasLegacyDrawings className="canvas-user-drawings" width={world.width} height={world.height} drawings={drawing.drawings.filter(item => !item.cardId)} editable={positionEditing} selectedId={drawing.selectedLegacyDrawingId} onSelect={drawing.selectLegacyDrawing} onDelete={drawing.deleteLegacyDrawing} />
     {!isGoal && <div className="lh-tree-position" style={{ left: treePoint.x, top: treePoint.y, width: tree.width, height: tree.height }}><HierarchyGroup tree={tree} layout={layout} selectedStage={activeStage} selectedStep={selectedStep} journey={journey} onSelect={select} onMoveNode={(id, point) => canvasActions.moveObject(id, point)} scale={viewport.scale} minX={8 - treePoint.x} minY={8 - treePoint.y} pinned={pinned("hierarchy")} agentTarget={agentTarget} editing={positionEditing} onDrag={positionEditing && !pinned("hierarchy") ? event => beginObjectDrag(event, "hierarchy", treePoint) : undefined} /></div>}
-      {start && canvas.expanded && !state.draftPath && !reviewingPath && <svg className="lh-material-lines" width={world.width} height={world.height} aria-hidden="true"><defs><marker id="lh-material-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8" /></marker></defs><path d={connection(position("diagram"), diagramWidth, 0)} markerEnd="url(#lh-material-arrow)" /><path d={connection(position("detail"), detailWidth, 1)} markerEnd="url(#lh-material-arrow)" /><circle cx={start.x} cy={start.y} r="5" /></svg>}
+      {start && canvas.expanded && !state.draftPath && !reviewingPath && <svg className="lh-material-lines" width={world.width} height={world.height} aria-hidden="true"><defs><marker id="lh-material-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8" /></marker></defs><path d={connection(position("diagram"), diagramWidth, 0)} markerEnd="url(#lh-material-arrow)" />{showDetail && <path d={connection(position("detail"), detailWidth, 1)} markerEnd="url(#lh-material-arrow)" />}<circle cx={start.x} cy={start.y} r="5" /></svg>}
       {isGoal && <CanvasCard id="goal" title="学习目标与基础" point={position("goal")} width={440} pinned={pinned("goal")} onDrag={positionEditing && !pinned("goal") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin}><GoalObject journey={journey} onGenerate={generate} onReturn={() => canvasActions.select("path")} /></CanvasCard>}
-      {!isGoal && reviewingPath && !state.draftPath && <CanvasCard id="goal" title="已确认的学习路径" point={position("goal")} width={horizontal ? 830 : 1215} pinned={pinned("goal")} onDrag={positionEditing && !pinned("goal") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin}><div className="lh-path-draft"><div><strong>{state.profile.goal}</strong><p>{state.profile.background} · 每天 {state.profile.dailyMinutes} 分钟</p><small>{journey.pathCurrent ? "按节点继续学习，或审阅路径调整。" : "目标或基础已改变，请重新审阅路径。"}</small></div><div className="lh-actions"><Button primary disabled={!journey.pathCurrent} onClick={() => select(state.activeNode || "channels", "channels")}>继续学习<IconArrowRight size={ICON_SIZE.inline} /></Button><Button onClick={() => actions.generatePath()}>调整路径</Button><Button onClick={() => canvasActions.select("goal")}>修改目标</Button></div></div></CanvasCard>}
-      {(isGoal || canvas.expanded && !state.draftPath) && <CanvasCard id="diagram" title={isGoal ? "图像输入预处理 · 路径预览" : "图像到模型输入"} icon={IconPhoto} point={position("diagram")} width={diagramWidth} pinned={pinned("diagram")} onDrag={positionEditing && !pinned("diagram") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin} onCollapse={isGoal ? null : canvasActions.collapse}><TensorVisual journey={journey} activeSubstep={selectedStep} stage={isGoal ? "channels" : activeStage} />{isGoal && <div className="lh-preview-path"><div><strong>图像输入预处理入门</strong><span>RGB 通道 → 维度转换 → 跟练 → 输入检查 · 约 30 分钟</span></div><Button onClick={() => generate("existing")}>选用现成路径<IconArrowRight size={ICON_SIZE.inline} /></Button></div>}</CanvasCard>}
-      {!isGoal && canvas.expanded && !state.draftPath && <CanvasCard id="detail" title={activeStage === "practice" ? "preprocess.py" : activeStage === "check" ? "输入检查与学习成果" : activeStage === "environment" ? "认识这次学习示例" : "讲解与理解记录"} icon={activeStage === "practice" ? IconCode : activeStage === "check" ? IconCheck : IconBook} point={position("detail")} width={detailWidth} pinned={pinned("detail")} onDrag={positionEditing && !pinned("detail") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin} onCollapse={canvasActions.collapse}>
+      {!isGoal && reviewingPath && !state.draftPath && <CanvasCard id="goal" title="已确认的学习路径" point={position("goal")} width={goalWidth} pinned={pinned("goal")} onDrag={positionEditing && !pinned("goal") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin}><div className="lh-path-draft"><div><strong>{state.profile.goal}</strong><p>{state.profile.background && state.profile.background + " · "}每天 {state.profile.dailyMinutes} 分钟</p><small>{journey.pathCurrent ? "按节点继续学习，或审阅路径调整。" : "目标或基础已改变，请重新审阅路径。"}</small></div><div className="lh-actions"><Button primary disabled={!journey.pathCurrent} onClick={() => select(activeStage, selectedStep)}>继续学习<IconArrowRight size={ICON_SIZE.inline} /></Button><Button onClick={() => actions.generatePath()}>调整路径</Button><Button onClick={() => canvasActions.select("goal")}>修改目标</Button></div></div></CanvasCard>}
+      {topic && showDiagram && selectedNode && <CanvasCard id="diagram" title={currentStage.title} point={position("diagram")} width={diagramWidth} pinned={pinned("diagram")} onDrag={positionEditing && !pinned("diagram") ? beginObjectDrag : undefined} onFocus={focusObject} onTogglePin={canvasActions.togglePin} onCollapse={canvasActions.collapse}>
+        <TopicLesson stage={currentStage} step={selectedNode} journey={journey} onNext={select} />
+      </CanvasCard>}
+      {!topic && showDiagram && <CanvasCard id="diagram" title={isGoal ? "图像输入预处理 · 路径预览" : "图像到模型输入"} icon={IconPhoto} point={position("diagram")} width={diagramWidth} pinned={pinned("diagram")} onDrag={positionEditing && !pinned("diagram") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin} onCollapse={isGoal ? null : canvasActions.collapse}><TensorVisual journey={journey} activeSubstep={selectedStep} stage={isGoal ? "channels" : activeStage} />{isGoal && <div className="lh-preview-path"><div><strong>图像输入预处理入门</strong><span>RGB 通道 → 维度转换 → 跟练 → 输入检查 · 约 30 分钟</span></div><Button onClick={() => generate("existing")}>选用现成路径<IconArrowRight size={ICON_SIZE.inline} /></Button></div>}</CanvasCard>}
+      {showDetail && <CanvasCard id="detail" title={activeStage === "practice" ? "preprocess.py" : activeStage === "check" ? "输入检查与学习成果" : activeStage === "environment" ? "认识这次学习示例" : "讲解与理解记录"} icon={activeStage === "practice" ? IconCode : activeStage === "check" ? IconCheck : IconBook} point={position("detail")} width={detailWidth} pinned={pinned("detail")} onDrag={positionEditing && !pinned("detail") ? beginObjectDrag : undefined} onFocus={focusObject} onMaximize={maximizeObject} onTogglePin={canvasActions.togglePin} onCollapse={canvasActions.collapse}>
         {activeStage === "practice" ? <CodePractice journey={journey} activeSubstep={selectedStep} onCopy={onCopy} onContinue={() => select("check", "input")} /> : activeStage === "check" ? <InputCheck journey={journey} onRestore={() => select("practice", "result")} onArchive={onArchive} onEnterDevelopment={onEnterDevelopment} /> : <div className="lh-lesson-body">{activeStage === "environment" && <p>浏览器中可完成维度演算，无需安装环境。迁移到本地时需 Python 与 NumPy；真实模型另核对输入签名。</p>}<Player journey={journey} onAsk={onAsk} /><div className="lh-actions"><Button primary disabled={!journey.pathCurrent} onClick={() => { actions.markUnderstood(); select("practice", "layout"); }}>理解了，继续跟练<IconArrowRight size={ICON_SIZE.inline} /></Button></div><p className="lh-boundary">动态讲解为本地概念演示；“看过”与练习检查通过分别记录。</p></div>}
       </CanvasCard>}
-      {!isGoal && !canvas.expanded && <button type="button" className="lh-restore-material" style={{ left: position("diagram").x, top: position("diagram").y }} onClick={() => canvasActions.select(activeStage, selectedStep)}><IconBook size={ICON_SIZE.navigation} /><span>材料已收起<strong>恢复{stageLabels[activeStage]}的图解与内容</strong></span><IconChevronDown size={ICON_SIZE.heading} /></button>}
+      {!isGoal && !canvas.expanded && <button type="button" className="lh-restore-material" style={{ left: position("diagram").x, top: position("diagram").y }} onClick={() => canvasActions.select(activeStage, selectedStep)}><IconBook size={ICON_SIZE.navigation} /><span>材料已收起<strong>恢复{stageLabel(currentStage)}的内容</strong></span><IconChevronDown size={ICON_SIZE.heading} /></button>}
       {userNotes.map(card => <CanvasUserNote key={card.id} card={card} selected={canvasContent?.state.selectedCardId === card.id} editing={positionEditing} onMoveStart={beginUserNoteDrag} onUpdate={(id, patch) => canvasContent?.actions.updateCard(id, patch)} onHide={id => canvasContent?.actions.hideCard(id)} {...drawingCardProps(card)} />)}
     </div>
     {state.notice && !state.draftPath && <div className="lh-canvas-notice" role="status">{state.notice}</div>}
     <CanvasMiniMap className="lh-minimap" viewBox={{ x: 0, y: 0, width: world.width, height: world.height }} viewport={{ x: -viewport.x / viewport.scale, y: -viewport.y / viewport.scale, width: size.width / viewport.scale, height: size.height / viewport.scale }} onNavigate={({ x, y }) => canvasActions.setViewport({ x: size.width / 2 - x * viewport.scale, y: size.height / 2 - y * viewport.scale })} onFit={fitPath}>
       {!isGoal && tree.stages.map(stage => <rect className={`canvas-minimap-item${stage.id === activeStage ? " is-current" : ""}`} key={stage.id} x={treePoint.x + stage.rect.x} y={treePoint.y + stage.rect.y} width={stage.rect.width} height={stage.rect.height} rx="8" />)}
-      <rect className="canvas-minimap-item" x={position("diagram").x} y={position("diagram").y} width={diagramWidth} height="390" rx="8" />
-      {!isGoal && canvas.expanded && <rect className="canvas-minimap-item" x={position("detail").x} y={position("detail").y} width={detailWidth} height="470" rx="8" />}
+      {showGoal && <rect className="canvas-minimap-item" x={position("goal").x} y={position("goal").y} width={goalWidth} height={isGoal ? 420 : 170} rx="8" />}
+      {showDiagram && <rect className="canvas-minimap-item" x={position("diagram").x} y={position("diagram").y} width={diagramWidth} height={topic ? 230 : 390} rx="8" />}
+      {showDetail && <rect className="canvas-minimap-item" x={position("detail").x} y={position("detail").y} width={detailWidth} height="470" rx="8" />}
       {userNotes.map(card => <rect className={`canvas-minimap-item${canvasContent?.state.selectedCardId === card.id ? " is-selected" : ""}`} key={card.id} x={card.x} y={card.y} width={card.width} height={card.height} rx="7" />)}
       {drawing.drawings.filter(item => !item.cardId).map(item => <polyline key={item.id} className="canvas-minimap-drawing" points={item.points.map(point => `${point.x},${point.y}`).join(" ")} />)}
     </CanvasMiniMap>

@@ -1,6 +1,6 @@
-import { LEARNING_TASK } from "./learning-data";
-import { OFFICIAL_LEARNING_STAGES } from "./official-learning-data";
-import { deriveOfficialStatuses } from "./official-learning-progress";
+import { LEARNING_TASK } from "./learning-data.js";
+import { OFFICIAL_LEARNING_STAGES } from "./official-learning-data.js";
+import { deriveOfficialStatuses } from "./official-learning-progress.js";
 
 const MODES = new Set(["learning", "development"]);
 const clean = value => String(value ?? "").trim();
@@ -98,12 +98,13 @@ function errorLearningSuggestions(tasks) {
         activity: `近 7 天出错 ${pattern.count} 次`,
         evidence: facts,
         steps: [],
-        action: { type: "learning-lesson", materialId: "learning-lesson" },
-        actionLabel: "开始学习",
-        prompt: `请围绕“${pattern.topic}”讲解${pattern.learningDirection}，并结合示例记录说明检查方法。`,
+        action: { type: "fill-learning-goal" },
+        actionLabel: "填入目标",
+        prompt: `我想学习${pattern.pathTitle}，结合近期的${pattern.examples.map(item => item.summary).join("和")}问题，${pattern.learningDirection}`,
         priority: 130 - index,
         deps: pattern,
       }),
+      chatTaskName: pattern.id === "kernel-parameter-validation" ? "AddCustom 精度异常" : task.name,
       errorCount: pattern.count,
       errorPeriod: "示例 · 近 7 天",
       errorExamples: pattern.examples,
@@ -126,6 +127,15 @@ function candidate({ task, mode, type, title, reason, evidence: facts, steps, ac
 function learningSuggestions(task) {
   const name = clean(task.name);
   const state = object(task.learningState) ? task.learningState : {};
+  // Custom paths own their lesson content. Never suggest a tensor exercise for them.
+  if (task.compositionPlan) {
+    const progress = state.path ? "继续学习" : state.draftPath ? "继续共创" : "打开任务";
+    return [candidate({
+      task, mode: "learning", type: "resume-learning", title: task.compositionPlan.goalTitle, activity: progress,
+      reason: task.goal, evidence: [], steps: [], action: { type: "continue-task" }, actionLabel: progress,
+      prompt: task.goal, priority: 96, deps: [task.goal, state.path, state.draftPath, state.activeNode],
+    })];
+  }
   const records = arr(task.records);
   const byData = records.filter(record => object(record?.data));
   const out = [];
@@ -163,7 +173,7 @@ function learningSuggestions(task) {
     if (!laterPassed && failedAttempt === latestAttempt) {
       const facts = [evidence(attemptRecord?.id || latestAttempt.id, "学习跟练尝试", `${latestAttempt.valid ? `当前示例形状 [${arr(latestAttempt.dimensions).join(",")}]` : "轴顺序无效"}，尚未符合目标示例约定。`, attemptRecord?.time || latestAttempt.time), goalFact].filter(Boolean);
       facts[0].activity = `最近跟练未通过：${latestAttempt.valid ? `形状 [${arr(latestAttempt.dimensions).join(",")}]` : "轴顺序无效"}`;
-      out.push(candidate({ task, mode: "learning", type: "learning-practice", title: "修正当前维度转换练习", reason: "当前参数下的跟练未通过，需调整轴顺序或 batch。", evidence: facts, steps: ["查看失败尝试的轴顺序与 batch", "调整参数后重新检查示例形状"], action: { type: "learning-practice", materialId: "learning-practice", sourceSummaryId: currentSummary?.id }, actionLabel: "回到练习", prompt: "请根据这次失败尝试的结构化输入，解释需要调整的轴顺序或 batch；只讨论当前形状示例，不推断真实推理结果。", priority: 100, deps: [latestAttempt.id, latestAttempt.snapshot, latestAttempt.passed, matchingAttempts.map(item => [item.id, item.snapshot, item.passed])] }));
+      out.push(candidate({ task, mode: "learning", type: "learning-practice", title: "修正当前维度转换练习", reason: "当前参数下的跟练未通过，需调整轴顺序或 batch。", evidence: facts, steps: ["查看失败尝试的轴顺序与 batch", "调整参数后重新检查示例形状"], action: { type: "learning-practice", materialId: "learning-practice", sourceSummaryId: currentSummary?.id }, actionLabel: "回到练习", prompt: "请根据这次失败尝试的结构化输入，解释需要调整的轴顺序或 batch；只讨论当前形状示例，不推断真实推理结果。", priority: 140, deps: [latestAttempt.id, latestAttempt.snapshot, latestAttempt.passed, matchingAttempts.map(item => [item.id, item.snapshot, item.passed])] }));
     }
   } else if (!understood && !out.some(item => item.type === "learning-practice")) {
     const facts = [goalFact, evidence("learning-path", "已确认学习路径", `目标「${goal}」的学习路径已确认，前置理解节点尚未记录完成。`)].filter(Boolean);
@@ -190,7 +200,7 @@ function learningSuggestions(task) {
     const record = latestRecord("learning-check", data => data.id === latestCheck.id);
       const facts = [evidence(record?.id || latestCheck.id, "已通过的输入检查", `关联当前跟练快照 [${arr(latestCheck.dimensions || latestAttempt.dimensions).join(",")}]; 真实模型推理尚未运行。`, record?.time || latestCheck.time), goalFact].filter(Boolean);
       facts[0].activity = `最近输入检查已通过：形状 [${arr(latestCheck.dimensions || latestAttempt.dimensions).join(",")}]`;
-      out.push(candidate({ task, mode: "learning", type: "learning-summary", title: "保存本次学习小结", reason: "当前目标、跟练与输入检查已关联通过；学习记录尚未保存。", evidence: facts, steps: ["保存当前目标、路径与检查快照", "之后可从首页继续迁移练习"], action: { type: "learning-summary", materialId: "learning-summary" }, actionLabel: "保存学习小结", prompt: `请基于“${goal}”的当前路径、跟练与输入检查整理学习小结，并保留仅完成浏览器形状核对的边界。`, priority: 80, deps: [latestAttempt.id, latestCheck.id, state.path, state.profile, state.understood] }));
+      out.push(candidate({ task, mode: "learning", type: "learning-summary", title: "保存本次学习小结", reason: "当前目标、跟练与输入检查已关联通过；学习记录尚未保存。", evidence: facts, steps: ["保存当前目标、路径与检查快照", "之后可从首页继续迁移练习"], action: { type: "learning-summary", materialId: "learning-summary" }, actionLabel: "保存学习小结", prompt: `请基于“${goal}”的当前路径、跟练与输入检查整理学习小结，并保留仅完成浏览器形状核对的边界。`, priority: 135, deps: [latestAttempt.id, latestCheck.id, state.path, state.profile, state.understood] }));
   } else if (latestAttempt?.passed && !latestCheck?.passed && !succeededAfterFailure) {
     const record = latestRecord("learning-attempt", data => data.id === latestAttempt.id);
     const facts = [evidence(record?.id || latestAttempt.id, "通过的跟练快照", `形状 [${arr(latestAttempt.dimensions).join(",")}]；仅浏览器形状演算。`, record?.time || latestAttempt.time)];
@@ -292,7 +302,7 @@ export function buildHomeSuggestions({ tasks = [], currentTaskName = "", mode = 
         task, mode, type: "question-trail", title: "模型输入约定", activity: "3 条相关提问 · 11月05日—12日",
         reason: "从任务里的输入处理，延伸到另一个项目的模型约定。",
         evidence: questionTrail.map((item, index) => evidence(`question-trail-${index}`, item.date, item.question)),
-        steps: [],
+        steps: [], action: { type: "fill-learning-goal" }, actionLabel: "填入目标",
         prompt: "请把这几次关于模型输入约定的问题串起来，围绕模型输入描述与张量预处理，整理适用的学习路径。",
         priority: 129, deps: questionTrail,
       });
@@ -312,11 +322,13 @@ export function buildHomeSuggestions({ tasks = [], currentTaskName = "", mode = 
         completed: stage.children.filter(node => statuses[node.id] === "completed").length,
         total: stage.children.length,
       }));
+      const hasProgress = completedCount > 0 || learningState.started?.length > 0
+        || (selectedNodeId && selectedNodeId !== OFFICIAL_LEARNING_STAGES[0].children[0].id);
       const suggestion = candidate({
         task: official, mode, type: "continue-official-learning", title: "ResNet50 推理学习",
         activity: `${completedCount}/${Object.keys(statuses).length} 个学习动作完成 · 当前：${currentStage.title}`,
         reason: "沿着学习路径继续，从当前阶段接上图解、课程与练习。",
-        evidence: [], steps: [], action: { type: "continue-task" }, actionLabel: completedCount ? "继续学习" : "开始学习",
+        evidence: [], steps: [], action: { type: "continue-task" }, actionLabel: hasProgress ? "继续学习" : "打开已有路径",
         prompt: "继续 ResNet50 离线推理学习。", priority: 127,
         deps: [official.name, learningState.selectedNodeId, learningState.started, learningState.understood, learningState.answers, learningState.checks],
       });
@@ -341,7 +353,7 @@ export function buildHomeSuggestions({ tasks = [], currentTaskName = "", mode = 
     for (const task of tasks) {
       if (!object(task) || !clean(task.name)) continue;
       const eligible = mode === "learning" ? task.kind === "learning" : task.kind !== "learning" && task.kind !== "official-learning";
-      if (!eligible) continue;
+      if (!eligible || task.compositionPlan) continue;
       for (const item of demoSuggestions(task, mode)) {
         if (item.action.type === "task-create" && hasDemoTaskCreation) continue;
         const key = `${item.taskName}:${item.type}`;
@@ -352,5 +364,5 @@ export function buildHomeSuggestions({ tasks = [], currentTaskName = "", mode = 
       }
     }
   }
-  return [...unique.values()].sort((a, b) => b.priority - a.priority || Number(b.taskName === currentTaskName) - Number(a.taskName === currentTaskName) || a.taskName.localeCompare(b.taskName, "zh-CN")).slice(0, mode === "learning" ? 3 : 6);
+  return [...unique.values()].sort((a, b) => b.priority - a.priority || Number(b.taskName === currentTaskName) - Number(a.taskName === currentTaskName) || a.taskName.localeCompare(b.taskName, "zh-CN")).slice(0, 6);
 }

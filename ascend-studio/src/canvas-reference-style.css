@@ -57,21 +57,25 @@
 }
 .lh-node-icon.is-done { background: #36a879; color: #fff; }
 
+[data-path-color="0"],
 [data-learning-stage="environment"],
 [data-official-stage="learning-official-stage-environment"] {
   --node-accent: #2787e8;
   --node-accent-soft: #e9f2ff;
 }
+[data-path-color="1"],
 [data-learning-stage="channels"],
 [data-official-stage="learning-official-stage-input"] {
   --node-accent: #ec7169;
   --node-accent-soft: #fff0ee;
 }
+[data-path-color="2"],
 [data-learning-stage="practice"],
 [data-official-stage="learning-official-stage-execution"] {
   --node-accent: #e6a12d;
   --node-accent-soft: #fff5e3;
 }
+[data-path-color="3"],
 [data-learning-stage="check"],
 [data-official-stage="learning-official-stage-result"],
 [data-official-stage="learning-official-stage-chain"] {

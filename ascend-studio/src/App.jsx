@@ -1,5 +1,5 @@
 import { ICON_SIZE } from "./icon-system.js";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { readSession, writeSession, sessionSaveAvailable } from "./session-storage";
 import { useWorkbenchState, MAIN_TASK } from "./useWorkbenchState";
 import { resolveTaskUrlValue, taskUrlIdentifier } from "./task-url";
@@ -38,7 +38,8 @@ import { OfficialLearningPathCanvas } from "./OfficialLearningPathCanvas";
 import { OfficialLearningMaterial } from "./OfficialLearningMaterial";
 import { LearningJourneyMaterial } from "./LearningJourney";
 import { NewTaskHome } from "./NewTaskHome";
-import { CompositionLearningPathCanvas } from "./CompositionLearningPathCanvas.jsx";
+import { buildHomeLearningPlan } from "./composition-learning-path.js";
+import { stagesForPlan } from "./learning-topic-stages.js";
 import { LearningDiscoveryPage } from "./LearningDiscoveryPage";
 import { buildHomeSuggestions } from "./home-recommendations";
 import { AutomationList, CapabilityList } from "./WorkbenchDialogs";
@@ -555,24 +556,28 @@ function App() {
   }, [areaInteractionActive]);
   const visibleContentId = layout.contentWidth <= 620 && workspace.state.splitId && [workspace.state.activeId, workspace.state.splitId].includes(workspace.state.comparisonFocusId) ? workspace.state.comparisonFocusId : workspace.state.activeId;
   const contentVisible = id => !workspace.state.collapsed && workspace.state.activeId !== "canvas" && (layout.contentWidth <= 620 ? visibleContentId === id : workspace.state.activeId === id || workspace.state.splitId === id);
-  const learningCanvasView = useLearningCanvasView({ taskId: isStandardLearningTask ? selectedTask : "__inactive-learning", enabled: isStandardLearningTask, initialStage: isPathGenerationTask ? "path" : "channels", initialLayout: isPathGenerationTask ? "horizontal" : "vertical", resetOnLoad: isPathGenerationTask });
+  const initialPath = useMemo(() => task.compositionPlan ? stagesForPlan(task.compositionPlan) : null, [task.compositionPlan]);
+  const customStages = useMemo(() => initialPath?.[0]?.title ? new Set(["goal", "path", ...initialPath.map(stage => stage.id)]) : undefined, [initialPath]);
+  const coCreation = isPathGenerationTask || Boolean(initialPath);
+  const learningCanvasView = useLearningCanvasView({ stageIds: customStages, taskId: isStandardLearningTask ? selectedTask : "__inactive-learning", enabled: isStandardLearningTask, initialStage: coCreation ? "path" : "channels", initialLayout: coCreation && window.innerWidth > 980 ? "horizontal" : "vertical", resetOnLoad: isPathGenerationTask });
   const learningCanvasVisible = isStandardLearningTask && !workspace.state.collapsed && workspace.state.activeId === "canvas" && workspace.state.canvasMode === "free";
-  const learning = useLearningJourney({ taskId: isStandardLearningTask ? selectedTask : "__inactive-learning", profile: task.learningProfile, seedPathGeneration: isPathGenerationTask, visible: isStandardLearningTask && (contentVisible("learning-lesson") || learningCanvasVisible && learningCanvasView.state.expanded && ["channels", "environment"].includes(learningCanvasView.state.selectedStage)), onRecord: (record, ownerId) => { wb.addRecord(record, ownerId); const id = ({ "learning-path": "learning-path", "learning-attempt": "learning-practice", "learning-check": "learning-check", "learning-summary": "learning-summary" })[record.kind]; if (id) workspace.actions.open(id, { activate: false, taskId: ownerId, isMainTask: true }); } });
+  const learning = useLearningJourney({ taskId: isStandardLearningTask ? selectedTask : "__inactive-learning", profile: task.learningProfile, initialPath, seedPathGeneration: isPathGenerationTask, visible: isStandardLearningTask && (contentVisible("learning-lesson") || learningCanvasVisible && learningCanvasView.state.expanded && ["channels", "environment"].includes(learningCanvasView.state.selectedStage)), onRecord: (record, ownerId) => { wb.addRecord(record, ownerId); const id = ({ "learning-path": "learning-path", "learning-attempt": "learning-practice", "learning-check": "learning-check", "learning-summary": "learning-summary" })[record.kind]; if (id) workspace.actions.open(id, { activate: false, taskId: ownerId, isMainTask: true }); } });
   const pathGenerationModeRef = useRef({ taskId: null, mode: null });
   useEffect(() => {
-    const mode = !isPathGenerationTask ? null : learning.state.draftPath ? "co-create" : learning.state.path ? "learning" : "empty";
+    const mode = !coCreation ? null : learning.state.draftPath ? "co-create" : learning.state.path ? "learning" : "empty";
     const previous = pathGenerationModeRef.current;
-    if (mode === "learning" && (previous.taskId !== selectedTask || previous.mode !== "learning")) learningCanvasView.actions.setLayout("vertical");
+    if (mode === "learning" && (isPathGenerationTask && previous.taskId !== selectedTask || previous.taskId === selectedTask && previous.mode !== "learning")) learningCanvasView.actions.setLayout("vertical");
+    if (mode === "co-create" && window.innerWidth > 980 && previous.taskId === selectedTask && previous.mode === "learning") learningCanvasView.actions.setLayout("horizontal");
     pathGenerationModeRef.current = { taskId: selectedTask, mode };
-  }, [selectedTask, isPathGenerationTask, learning.state.draftPath, learning.state.path, learningCanvasView.actions]);
+  }, [selectedTask, coCreation, isPathGenerationTask, learning.state.draftPath, learning.state.path, learningCanvasView.actions]);
   useEffect(() => {
     if (learningAgentAction && learningAgentAction.taskId !== selectedTask) setLearningAgentAction(null);
   }, [selectedTask, learningAgentAction]);
   const statusForTask = name => {
-    if (name === LEARNING_PATH_GENERATION_TASK && name === selectedTask) {
-      if (learning.state.path) return { label: "路径已确认", tone: "confirmed" };
+    if (coCreation && name === selectedTask) {
       if (learning.state.draftPath) return { label: "路径共创中", tone: "review" };
-      return { label: "生成中", tone: "review" };
+      if (learning.state.path) return { label: "路径已确认", tone: "confirmed" };
+      return { label: "待生成", tone: "review" };
     }
     const details = wb.getTask(name);
     return details.sidebarStatus ? { label: details.sidebarStatus, tone: details.sidebarStatusTone || "review" } : null;
@@ -707,6 +712,9 @@ function App() {
   useLayoutEffect(() => {
     if (!pendingCompositionPath || pendingCompositionPath !== selectedTask) return;
     setPendingCompositionPath(null);
+    if (window.innerWidth <= 980) requestAnimationFrame(() => {
+      document.querySelector(".diagnostic-panel .path-editing-canvas")?.closest(".diagnostic-panel")?.scrollIntoView({ block: "end" });
+    });
     learningCanvasView.actions.select("path");
     learningCanvasView.actions.setExpanded(true);
     workspace.actions.open("learning-path", { activate: false, restore: true, taskId: selectedTask, isMainTask: true });
@@ -1003,12 +1011,12 @@ function App() {
       if (/取消.*(?:路径|调整|变更)|(?:路径|调整|变更).*取消/.test(text)) {
         action = () => { learning.actions.cancelPath(); openContent("learning-path"); };
         replyText = "已取消路径调整，保留原来已确认的路径与学习记录。";
-      } else if (/跳过.*环境|环境.*(?:准备好|配置好|已配|已准备)/.test(text)) {
+      } else if (!learning.topicPath && /跳过.*环境|环境.*(?:准备好|配置好|已配|已准备)/.test(text)) {
         action = () => { const entry = (learning.state.draftPath || learning.state.path)?.find(node => node.id === "environment"); if (!entry?.skipped) learning.actions.editPath("environment", "skip"); openContent("learning-path"); };
         replyText = "已把环境准备节点的跳过调整放进路径共创中。理解 → 跟练 → 输入检查继续保留；确认后才开始学习。";
         const environment = (learning.state.draftPath || learning.state.path)?.find(node => node.id === "environment");
         if (!environment?.skipped) pathAgentAction = { type: "adjust", label: "调整节点", targets: [{ stageId: "environment", stepId: "environment-intro" }] };
-      } else if (/恢复.*环境|环境.*恢复/.test(text)) {
+      } else if (!learning.topicPath && /恢复.*环境|环境.*恢复/.test(text)) {
         action = () => { const entry = (learning.state.draftPath || learning.state.path)?.find(node => node.id === "environment"); if (entry?.skipped) learning.actions.editPath("environment", "skip"); openContent("learning-path"); };
         replyText = "已把环境节点恢复放进路径共创中，等你决定后再开始学习。";
         const environment = (learning.state.draftPath || learning.state.path)?.find(node => node.id === "environment");
@@ -1042,6 +1050,40 @@ function App() {
           } else if (proposal.profileChanged) {
             replyText = `已同步学习目标、基础和每天 ${proposal.profile.dailyMinutes} 分钟的安排。现有节点暂无变化；你可以继续说想快速回顾或新增的练习内容。`;
           } else replyText = "我已打开正在共创的路径。你可以说已掌握的节点、想补充的主题，或希望重点练习的部分；新的 AI 变化会直接出现在相应节点上。";
+        }
+      } else if (learning.topicPath) {
+        const { draftPath, path, activeNode, activeStep } = learning.state;
+        const stages = draftPath || path || initialPath;
+        const stage = stages.find(item => text.includes(item.title))
+          || stages.find(item => item.id === learningCanvasView.state.selectedStage)
+          || stages.find(item => item.id === activeNode) || stages[0];
+        const step = stage.steps.find(item => text.includes(item.title))
+          || stage.steps.find(item => item.id === learningCanvasView.state.selectedStep)
+          || stage.steps.find(item => item.id === activeStep) || stage.steps[0];
+        action = openLearningPathReview;
+        if (/撤销/.test(text)) {
+          replyText = learning.actions.undoPathEdit() ? "已撤销上一步调整。" : "还没有可以撤销的调整。";
+        } else if (draftPath && /确认.*路径|开始学习/.test(text)) {
+          const first = draftPath[0];
+          if (learning.actions.confirmPath()) {
+            action = () => {
+              const start = first.steps.find(item => !item.skipped);
+              openLearningPathReview();
+              learning.actions.openNode(first.id, start?.id);
+              learningCanvasView.actions.select(first.id, start?.id);
+            };
+            replyText = `已确认路径，从「${first.title}」开始。`;
+          } else replyText = "请先在画布上处理待确认的调整。";
+        } else if (!draftPath && (!path || /重新生成|生成路径/.test(text))) {
+          learning.actions.generatePath();
+          replyText = "学习路径已放回画布，确认后就可以开始学习。";
+        } else {
+          replyText = `${stage.title} · ${step.title}\n\n${stage.description}\n\n${step.subtitle}`;
+          action = () => {
+            workspace.actions.openCanvas({ mode: "free" });
+            learningCanvasView.actions.select(stage.id, step.id);
+            if (!draftPath) learning.actions.openNode(stage.id, step.id);
+          };
         }
       } else if (!learning.state.path && !learning.state.draftPath && /(?:我想|希望|想要|帮我|我要).{0,36}(?:学会|学习|掌握|了解)|(?:生成|准备|制定).{0,16}(?:学习)?路径/i.test(text)) {
         const proposal = learning.actions.startPathFromPrompt(text);
@@ -1154,8 +1196,8 @@ function App() {
       }
       const learningNodeTitles = { "learning-goal": "学习目标与已有基础", "learning-path": "图像预处理学习路径", "learning-lesson": "RGB、HWC 与 CHW：图像维度怎么排", "learning-practice": "把 HWC 转成 NCHW", "learning-check": "核对模型输入形状", "learning-summary": "图像预处理学习记录" };
       const sourceKey = `learning-node:${ownerId}:${id}`;
-      const nodeTitle = learningNodeTitles[id] || "学习内容";
-      const nodeSummary = id === "learning-practice"
+      const nodeTitle = learning.topicPath ? learning.state.profile.goal : learningNodeTitles[id] || "学习内容";
+      const nodeSummary = learning.topicPath ? task.goal : id === "learning-practice"
         ? `当前 transpose(${learning.state.axes.join(",")}) · batch ${learning.state.batch ? "已增加" : "未增加"}。示例检查目标 NCHW [1, 3, 224, 224]。`
         : id === "learning-check"
           ? `当前示例输出为 ${learning.shape.valid ? `[${learning.shape.dimensions.join(", ")}]` : "轴顺序无效"}；输入签名仍需在真实模型中核对。`
@@ -1227,7 +1269,7 @@ function App() {
       disabledReason: item.id === "validation" ? "应用示例修改后可用" : "运行一次范围算例后可用",
     })),
     ...mainSession.records.map(record => ({ ...getMaterialMeta("record:" + record.id, { title: record.title }), description: record.time + " · " + (record.isDemo ? "示例记录" : "待验证") })),
-  ] : isOfficialLearningTask ? OFFICIAL_LEARNING_MATERIALS.map(item => ({ ...item, available: true, statusLabel: officialStatusLabel(getOfficialLearningStatus(item.id, officialLearning.state.statuses)), disabledReason: "来自昇腾开发者成长路径的学习材料" })) : isStandardLearningTask ? LEARNING_MATERIALS.map(item => ({ ...item, available: ["learning-goal", "learning-path"].includes(item.id) || (item.id === "learning-summary" ? learning.state.summaries.length > 0 : Boolean(learning.state.path)), disabledReason: item.id === "learning-summary" ? "完成输入检查并保存后可用" : "确认学习路径后可用" })) : isImageTask ? [...IMAGE_MATERIALS.map(item => ({ ...item, available: item.id === "image-attempts" || item.id === "image-diff" ? inference.state.attempts.length > 0 : item.id === "image-validation" ? Boolean(inference.state.applied) : true, disabledReason: "完成示例尝试后可用" })), ...imageSession.records.map(record => getMaterialMeta("record:" + record.id, { title: record.title }))] : [MATERIAL_DEFINITIONS["task-brief"]];
+  ] : isOfficialLearningTask ? OFFICIAL_LEARNING_MATERIALS.map(item => ({ ...item, available: true, statusLabel: officialStatusLabel(getOfficialLearningStatus(item.id, officialLearning.state.statuses)), disabledReason: "来自昇腾开发者成长路径的学习材料" })) : isStandardLearningTask ? LEARNING_MATERIALS.filter(item => !learning.topicPath || ["learning-goal", "learning-path"].includes(item.id)).map(item => ({ ...item, available: ["learning-goal", "learning-path"].includes(item.id) || (item.id === "learning-summary" ? learning.state.summaries.length > 0 : Boolean(learning.state.path)), disabledReason: item.id === "learning-summary" ? "完成输入检查并保存后可用" : "确认学习路径后可用" })) : isImageTask ? [...IMAGE_MATERIALS.map(item => ({ ...item, available: item.id === "image-attempts" || item.id === "image-diff" ? inference.state.attempts.length > 0 : item.id === "image-validation" ? Boolean(inference.state.applied) : true, disabledReason: "完成示例尝试后可用" })), ...imageSession.records.map(record => getMaterialMeta("record:" + record.id, { title: record.title }))] : [MATERIAL_DEFINITIONS["task-brief"]];
   const getTaskItems = (ownerId) => {
     const ownerKind = wb.getTask(ownerId).kind;
     if (ownerKind === "learning") return ownerId === selectedTask ? normalizeCanvasNodes(buildLearningContentItems({ journey: learning, workspaceState: workspace.getTaskState(ownerId), records: wb.getSession(ownerId).records }), "learning") : [];
@@ -1263,7 +1305,7 @@ function App() {
       ...(details.kind === "learning" ? {
         learningState: learning.getTaskState(name) || readSession(`learning-journey:${name}`, null),
       } : {}),
-      ...(details.kind === "official-learning" ? { officialLearningState: officialLearning.state } : {}),
+      ...(details.kind === "official-learning" ? { officialLearningState: officialLearning.getTaskState(name) || readSession(`learning-official-path:${name}`, null) } : {}),
     };
   }));
   const saveLearningSummary = () => {
@@ -1339,7 +1381,7 @@ function App() {
     runRecommendationAction(current);
   }, [selectedTask, pendingRecommendationAction]);
   const chatAboutRecommendation = item => {
-    if (wb.prepareTaskSuggestion({ taskName: item.taskName, prompt: item.prompt })) {
+    if (wb.prepareTaskSuggestion({ taskName: item.chatTaskName || item.taskName, prompt: item.prompt })) {
       setMainView("task");
       setProjectPanelOpen(false);
       requestAnimationFrame(() => wb.draftRef.current?.focus());
@@ -1370,8 +1412,6 @@ function App() {
     }).filter(Boolean) : [];
     const showOverview = visible && !free && !ownerMain;
     if (ownerLearning && free) {
-      const compositionPlan = wb.getTask(ownerId).compositionPlan;
-      if (compositionPlan) return <CompositionLearningPathCanvas plan={compositionPlan} />;
       return <LearningHierarchyCanvas journey={learning} view={learningCanvasView} canvasContent={learningCanvas} visible={visible} agentAction={ownerId === selectedTask ? learningAgentAction : null} onAgentActionComplete={id => setLearningAgentAction(current => current?.id === id ? null : current)} onOpen={openContent} onAsk={askExplanation} onCopy={wb.copyText} onArchive={archiveLearning} onEnterDevelopment={enterLearningDevelopment} />;
     }
     if (ownerOfficialLearning && free) return <OfficialLearningPathCanvas journey={officialLearning} view={officialCanvasView} canvasContent={learningCanvas} visible={visible} onAsk={askExplanation} onCopy={wb.copyText} onOpenContent={openOfficialLearningContent} onOpenPreprocessing={() => selectExistingTask(LEARNING_TASK)} />;
@@ -1646,7 +1686,7 @@ function App() {
         </div>}
         {showTaskWorkspace && !saveAvailable && <span className="save-unavailable" role="status">暂未保存</span>}
         {showTaskWorkspace && workspace.state.collapsed && <button className="light-button reopen-content" type="button" onClick={() => workspace.actions.setCollapsed(false)}>打开内容{workspace.state.visitedTabs.some(item => item.unread) && <span className="reopen-update-count">{workspace.state.visitedTabs.filter(item => item.unread).length} 项更新</span>}</button>}
-        {showTaskWorkspace && <span className={`proposal-badge${(isPathGenerationTask && learning.state.draftPath) || task.compositionPlan ? " proposal-badge--learning-edit" : ""}`}><span className="proposal-dot" />{task.compositionPlan ? "学习路径 · 草案" : isPathGenerationTask ? learning.state.draftPath ? "学习路径 · 编辑中" : learning.state.path ? "学习路径 · 已确认" : "学习路径 · 待生成" : "设计提案 · 待开发者确认"}</span>}
+        {showTaskWorkspace && <span className={`proposal-badge${coCreation && learning.state.draftPath ? " proposal-badge--learning-edit" : ""}`}><span className="proposal-dot" />{coCreation ? learning.state.draftPath ? "学习路径 · 编辑中" : learning.state.path ? "学习路径 · 已确认" : "学习路径 · 待生成" : isOfficialLearningTask ? "已有学习路径" : "设计提案 · 待开发者确认"}</span>}
         <button className="icon-button top-icon" type="button" aria-label="通知" data-menu-trigger aria-expanded={wb.menu?.name === "notifications"} onClick={(event) => openMenu("notifications", event)}><IconBell size={ICON_SIZE.heading} />{wb.notifications.length > 0 && <span className="notification-dot" />}</button>
         <button className="profile-button" type="button" aria-label="用户菜单" data-menu-trigger aria-expanded={wb.menu?.name === "profile"} onClick={(event) => openMenu("profile", event)}>D</button>
       </header>
@@ -1703,13 +1743,15 @@ function App() {
         </aside>
         {projectPanelOpen && <div className="workspace-divider workspace-divider--projects" role="separator" tabIndex={0} aria-label="调整项目栏宽度" title="拖动调整项目栏宽度；双击恢复默认布局" {...layout.separatorProps("projects")} />}
 
-        {showNewTaskHome ? <NewTaskHome onOpenCapabilities={() => navigateMainView("capabilities")} currentTaskName={selectedTask} tasks={recommendationTasks} onRecommendationAction={selectRecommendationAction} onRecommendationChat={chatAboutRecommendation} onCreateTask={({ goal, kind, attachments, groupId: requestedGroupId, compositionPlan }) => {
-          const groupId = wb.groups.some((group) => group.id === requestedGroupId) ? requestedGroupId : kind === "learning" ? "inference" : (currentGroup?.id || "operator");
-          let taskName = compositionPlan?.title || goal.slice(0, 60);
+        {showNewTaskHome ? <NewTaskHome onOpenCapabilities={() => navigateMainView("capabilities")} currentTaskName={selectedTask} tasks={recommendationTasks} onRecommendationAction={selectRecommendationAction} onRecommendationChat={chatAboutRecommendation} onCreateTask={({ goal, kind, attachments, fieldIds, compositionPlan: rules }) => {
+          const compositionPlan = buildHomeLearningPlan({ prompt: goal, fieldIds, rules });
+          const groupId = wb.groups.some(group => group.id === compositionPlan.groupId) ? compositionPlan.groupId : "other";
+          let taskName = compositionPlan.title;
           let suffix = 2;
-          while (wb.groups.some(group => group.tasks.includes(taskName))) taskName = `${compositionPlan?.title || goal.slice(0, 52)} · ${suffix++}`;
-          const created = wb.createTask({ name: taskName, groupId, goal, kind, attachments, compositionPlan });
-          if (created) { setMainView("task"); setProjectPanelOpen(false); if (compositionPlan) setPendingCompositionPath(taskName); }
+          while (wb.groups.some(group => group.tasks.includes(taskName))) taskName = `${compositionPlan.title} · ${suffix++}`;
+          const dailyMinutes = goal.match(/每天(?:可用|可以|只有|约)?\s*(\d+)\s*分钟/)?.[1];
+          const created = wb.createTask({ name: taskName, groupId, goal, kind, attachments, compositionPlan, dailyMinutes });
+          if (created) { setMainView("task"); setProjectPanelOpen(false); setPendingCompositionPath(taskName); }
           return created;
         }} /> : showLearningDiscovery ? <LearningDiscoveryPage onOpenItem={openDiscoveryItem} /> : showKnowledgePocket ? <KnowledgePocketPage items={knowledgePocket.items} selectedId={selectedPocketId} onSelect={setSelectedPocketId} onSendNow={sendPocketItemNow} onSchedule={schedulePocketItem} onSignal={setPocketSignal} onRemove={removePocketItem} /> : showKnowledgeGraph ? <section className="management-page" aria-label="知识图谱" style={{ padding: 0, overflow: "hidden" }}><iframe src="./knowledge-graph/index.html" title="知识图谱" style={{ width: "100%", height: "100%", border: 0, display: "block" }} /></section> : showAutomations ? <section className="management-page" aria-labelledby="automations-page-title">
           <header className="management-page-header"><div className="management-page-title"><span className="management-page-eyebrow">任务协作 · 自动化</span><h1 id="automations-page-title">自动化任务</h1><p>查看自动化状态，安排演示任务，或手动运行一次检查。</p></div><div className="management-page-summary"><strong>{wb.automations.filter(item => item.enabled).length}</strong><span>项已启用</span><i /><strong>{wb.automations.length}</strong><span>项任务</span></div></header>
@@ -1789,7 +1831,7 @@ function App() {
                   <div className="message-meta">Ascend Work · 演示</div>
                   <div className="assistant-response">
                     {task.reply.split("\n\n").map((text, index) => <p key={index}>{text}</p>)}
-                    {isStandardLearningTask && <div className="task-suggestion-actions"><button className="task-plain-button" type="button" onClick={() => openContent("learning-goal")}>设置学习目标<IconArrowRight size={ICON_SIZE.inline} /></button><button className="task-plain-button" type="button" onClick={() => openContent(learning.state.summaries.length ? "learning-summary" : "learning-path")}>{learning.state.summaries.length ? "回看学习记录" : "查看学习路径"}</button>{isPathGenerationTask && <button className="task-plain-button" type="button" onClick={() => { setDraft(PATH_REFINEMENT_DEMO_PROMPT); wb.draftRef.current?.focus(); }}>填入共创演示需求</button>}</div>}
+                    {isStandardLearningTask && <div className="task-suggestion-actions"><button className="task-plain-button" type="button" onClick={() => openContent("learning-goal")}>{coCreation ? "修改学习目标" : "设置学习目标"}<IconArrowRight size={ICON_SIZE.inline} /></button><button className="task-plain-button" type="button" onClick={() => openContent(learning.state.summaries.length ? "learning-summary" : "learning-path")}>{learning.state.summaries.length ? "回看学习记录" : "查看学习路径"}</button>{isPathGenerationTask && <button className="task-plain-button" type="button" onClick={() => { setDraft(PATH_REFINEMENT_DEMO_PROMPT); wb.draftRef.current?.focus(); }}>填入共创演示需求</button>}</div>}
                     {isOfficialLearningTask && <div className="task-suggestion-actions"><button className="task-plain-button" type="button" onClick={() => openContent("learning-official-stage-chain")}>查看目标学习路径<IconArrowRight size={ICON_SIZE.inline} /></button><button className="task-plain-button" type="button" onClick={() => openContent("learning-official-step-image-classification")}>从图像推理链路开始</button></div>}
                     {isImageTask && <div className="task-suggestion-actions"><button className="task-plain-button" type="button" onClick={() => dispatchTaskIntent("explain", "layout")}>返回关联图解<IconArrowRight size={ICON_SIZE.inline} /></button><button className="task-plain-button" type="button" onClick={() => openContent("image-source")}>查看代码与来源</button></div>}
                   </div>

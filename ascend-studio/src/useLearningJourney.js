@@ -8,13 +8,15 @@ const now = () => new Date().toLocaleTimeString("zh-CN", { timeZone: "Asia/Shang
 const sameParameters = (a, b) => Boolean(a && b && a.axes.join(",") === b.axes.join(",") && a.batch === b.batch);
 const initial = profile => ({ profile: { ...DEFAULT_LEARNING_PROFILE, ...profile }, path: null, draftPath: null, pathSource: null, draftSource: null, pathProfile: null, pathChanges: [], pathProposalId: null, pathUndo: [], pathSync: "", activeNode: null, understood: [], axes: [0, 1, 2], batch: false, attempts: [], checks: [], summaries: [], transfer: null, practiceView: "base", time: 0, focus: "channels", channel: "all", playing: false, suggestionDismissed: false, notice: "", resetVersion: 0 });
 const keyFor = taskId => `learning-journey:${taskId}`;
-function restore(taskId, profile, seedPathGeneration) {
+function restore(taskId, profile, seedPathGeneration, initialPath) {
   const base = initial(profile);
   // This task is a repeatable co-creation demo. Start with the reviewable draft
   // on every page load; other learning tasks keep their persisted progress.
   if (seedPathGeneration) return { ...base, ...createPathGenerationDemoDraft() };
   const saved = readSession(keyFor(taskId), null);
-  if (!saved || !Array.isArray(saved.attempts)) return base;
+  if (!saved || !Array.isArray(saved.attempts)) {
+    return initialPath ? { ...base, draftPath: cloneLearningPath(initialPath), draftSource: "goal", pathProposalId: crypto.randomUUID() } : base;
+  }
   return { ...base, ...saved, profile: { ...base.profile, ...saved.profile }, checks: Array.isArray(saved.checks) ? saved.checks : [], summaries: Array.isArray(saved.summaries) ? saved.summaries : [], understood: Array.isArray(saved.understood) ? saved.understood : [], pathChanges: Array.isArray(saved.pathChanges) ? saved.pathChanges : [], pathUndo: Array.isArray(saved.pathUndo) ? saved.pathUndo : [], pathProposalId: saved.pathProposalId || null, transfer: saved.transfer || null, practiceView: saved.practiceView === "transfer" ? "transfer" : "base", playing: false };
 }
 function exposeTaskState(task) {
@@ -40,12 +42,12 @@ function exposeTaskState(task) {
 }
 
 /** Task-owned state changes are written at action time, never during task restore. */
-export function useLearningJourney({ taskId, profile, visible = false, onRecord, seedPathGeneration = false }) {
+export function useLearningJourney({ taskId, profile, visible = false, onRecord, seedPathGeneration = false, initialPath = null }) {
   const tasks = useRef(new Map());
   const [, render] = useState(0);
   const activeTask = useRef(taskId);
   activeTask.current = taskId;
-  if (!tasks.current.has(taskId)) tasks.current.set(taskId, restore(taskId, profile, seedPathGeneration));
+  if (!tasks.current.has(taskId)) tasks.current.set(taskId, restore(taskId, profile, seedPathGeneration, initialPath));
   const state = tasks.current.get(taskId);
   const update = (change, ownerId = taskId) => {
     const previous = tasks.current.get(ownerId);
@@ -92,7 +94,7 @@ export function useLearningJourney({ taskId, profile, visible = false, onRecord,
       }
     };
   }, [taskId, visible, state.playing]);
-  const defaultPath = () => LEARNING_NODES.map(node => ({ id: node.id, skipped: false }));
+  const defaultPath = () => initialPath ? cloneLearningPath(initialPath) : LEARNING_NODES.map(node => ({ id: node.id, skipped: false }));
   const generatePath = (source = "goal") => {
     if (!state.profile.goal.trim()) { update({ notice: "先填写想学会的内容。" }); return false; }
     const proposalId = crypto.randomUUID();
@@ -230,11 +232,14 @@ export function useLearningJourney({ taskId, profile, visible = false, onRecord,
   };
   const setTransferAxis = (index, axis) => update(previous => previous.transfer ? ({ transfer: { ...previous.transfer, axes: previous.transfer.axes.map((value, i) => i === index ? Number(axis) : value) }, notice: "迁移参数已改变；旧尝试仍保留在历史中，当前需重新运行。" }) : { notice: "先从有效学习小结开始迁移练习。" });
   const setTransferBatch = batch => update(previous => previous.transfer ? ({ transfer: { ...previous.transfer, batch: Boolean(batch) }, notice: "迁移参数已改变；旧尝试仍保留在历史中，当前需重新运行。" }) : { notice: "先从有效学习小结开始迁移练习。" });
-  return { state, shape, latestAttempt, currentAttempt, currentCheck, pathCurrent, readyToComplete, currentSummary, summaryCurrent, transferShape, transferSource, transferSourceCurrent, transferCurrentAttempt, getTaskState: ownerId => exposeTaskState(tasks.current.get(ownerId)), actions: {
+  return { state, topicPath: Boolean(initialPath?.[0]?.title), shape, latestAttempt, currentAttempt, currentCheck, pathCurrent, readyToComplete, currentSummary, summaryCurrent, transferShape, transferSource, transferSourceCurrent, transferCurrentAttempt, getTaskState: ownerId => exposeTaskState(tasks.current.get(ownerId)), actions: {
     setProfile: patch => update(previous => ({ profile: { ...previous.profile, ...patch }, notice: previous.path ? "目标或基础已修改；请回到路径共创中继续调整。" : "" })),
     generatePath, startPathFromPrompt, proposePathChanges, resolvePathChange, acceptAllPathChanges, dismissPathSuggestions, undoPathEdit, reorderPathStep, editPath, confirmPath,
     cancelPath: () => update({ draftPath: null, draftSource: null, pathChanges: [], pathProposalId: null, pathUndo: [], pathSync: "", notice: state.path ? "已取消调整，保留原学习路径与记录。" : "已取消草案，可修改目标或选择现成路径。" }),
-    openNode: id => update({ activeNode: id }),
+    openNode: (id, step) => update({ activeNode: id, activeStep: step }),
+    finishTopicStep: id => update(previous => ({
+      understood: [...new Set([...previous.understood, id])], notice: "已保存学习进度。",
+    })),
     markUnderstood: () => update(previous => ({ understood: [...new Set([...previous.understood, "channels"])], notice: "已记录看过并理解这一段；可继续跟练。" })),
     axis: (index, axis) => update(previous => ({ axes: previous.axes.map((old, i) => i === index ? Number(axis) : old), notice: "参数已改变；已有尝试和检查按原条件保留。" })),
     batch: batch => update({ batch, notice: "参数已改变；已有尝试和检查按原条件保留。" }),
@@ -245,6 +250,6 @@ export function useLearningJourney({ taskId, profile, visible = false, onRecord,
     startTransfer, setTransferAxis, setTransferBatch, runTransfer,
     returnToBasePractice: () => update({ practiceView: "base", notice: "已返回基础练习；其参数和尝试历史均已保留。" }),
     dismissDevelopment: () => update({ suggestionDismissed: true, notice: "后续实践建议已关闭，学习记录继续保留。" }),
-    reset: () => update({ ...initial(profile), resetVersion: state.resetVersion + 1 }),
+    reset: () => update({ ...initial(profile), ...(initialPath ? { draftPath: cloneLearningPath(initialPath), draftSource: "goal", pathProposalId: crypto.randomUUID() } : {}), resetVersion: state.resetVersion + 1 }),
   } };
 }

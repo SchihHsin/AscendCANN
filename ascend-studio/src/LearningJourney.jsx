@@ -20,6 +20,16 @@ function TransferShapeResult({ snapshot, title }) {
 export function LearningJourneyMaterial({ id, journey, onOpen, onAsk, onCopy, onEnterDevelopment, onArchive, onTaskComplete, onSaveToPocket, pocketSaved = false, presentation = "content" }) {
   const { state, actions, shape, currentAttempt, currentCheck, currentSummary, summaryCurrent, pathCurrent, readyToComplete, transferShape, transferSource, transferSourceCurrent, transferCurrentAttempt } = journey;
   const path = state.draftPath || state.path;
+  if (journey.topicPath) {
+    const target = id === "learning-goal" || !path ? "learning-goal" : "learning-path";
+    return <div className="learning-journey">
+      <Heading eyebrow={state.draftPath ? "学习路径草案" : "学习目标"} title={state.profile.goal} />
+      {target === "learning-path" && <ol className="lj-path-nodes">{path.map(stage => <li key={stage.id}>
+        <div className="lj-node-copy"><strong>{stage.title}</strong><p>{stage.description}</p><small>{stage.source}</small></div>
+      </li>)}</ol>}
+      <Button onClick={() => onOpen(target)}>{target === "learning-path" ? "打开学习画布" : "修改学习目标"}</Button>
+    </div>;
+  }
   const segment = [...LEARNING_SEGMENTS].reverse().find(item => state.time >= item.time) || LEARNING_SEGMENTS[0];
   const adapter = { state: { ...state, channel: state.channel || "all", exploring: true }, actions };
   const lessonSnapshot = { axes: state.focus === "channels" ? [0, 1, 2] : [2, 0, 1], batch: state.focus === "batch" };

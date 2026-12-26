@@ -116,6 +116,27 @@ export function proposeLearningPathChanges(path, prompt, proposalId) {
     return updateStep(next, stageId, stepId, item => ({ ...item, suggestion: { id, kind: "revise", status: "pending", reason, patch } }));
   };
 
+  if (next[0]?.title) {
+    // Topic drafts use the same accept / ignore / undo controls as the image exercise.
+    const subject = text.match(/(?:补充|添加|增加|加入)(?:一个|一节|关于)?[“「]?([^，。！？；”」\n]{1,36})/u)?.[1].trim();
+    const stage = next.find(entry => text.includes(entry.title)) || next.find(entry =>
+      entry.title.split(/[\s、与和]+/).some(word => word.length > 1 && text.includes(word))) || next[0];
+    if (subject) {
+      const stepId = `extra-${proposalId}`;
+      const updated = addStep(stage.id, { id: stepId, title: subject, subtitle: `结合${stage.title}核对这个问题` }, "根据你补充的学习目标加入这一步。");
+      if (updated) return { path: updated, changes };
+    }
+    if (/已掌握|跳过|会了|熟悉|学过|不需要|减少/.test(text)) {
+      for (const entry of next) {
+        const match = entry.steps.find(step => text.includes(step.title) && !step.skipped);
+        if (!match || entry.steps.filter(step => !step.skipped && !step.suggestion).length < 2) continue;
+        const updated = markSkip(entry.id, match.id, match.title, "按你的要求略过已掌握的内容。");
+        if (updated) return { path: updated, changes };
+      }
+    }
+    return { path: next, changes };
+  }
+
   if (knowsLayout) {
     if (wantsQuickReview) {
       const revised = reviseStep("channels", "layout", { title: "快速回顾 HWC → CHW", subtitle: "复习轴顺序 · H、W、C" }, "把 HWC → CHW 改为快速回顾", "你已理解 HWC → CHW，保留简短回顾并缩减基础讲解。");

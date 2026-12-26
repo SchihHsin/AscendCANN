@@ -9,7 +9,7 @@ import {
   IconCheck,
 } from "@tabler/icons-react";
 import { compositionFields, initialCompositionIds, buildCompositionPrompt } from "./home-composition.js";
-import { buildCompositionLearningPlan } from "./composition-learning-path.js";
+import { buildProjectRulesPlan } from "./project-rules-learning.js";
 import { drawSky, seedStream } from "./exploration-sky.js";
 import "./combination-task-home.css";
 const fieldById = new Map(compositionFields.map((x) => [x.id, x]));
@@ -279,7 +279,7 @@ function Lines({ points, bright, drag }) {
     </svg>
   );
 }
-export function CombinationTaskHome({ onCreateTask, visible, homeText, onClose }) {
+export function CombinationTaskHome({ onCreateTask, visible, homeText, attachments, projectRulesIntent, onClose }) {
   const [keyboardSource, setKeyboardSource] = useState(null);
   const [viewWidth, setViewWidth] = useState(innerWidth);
   const [state, setState] = useState(blank),
@@ -498,15 +498,9 @@ export function CombinationTaskHome({ onCreateTask, visible, homeText, onClose }
     e.preventDefault();
     const goal = text.trim();
     if (!goal) return;
-    const ids = [...trail, ...chosen],
-      plan = buildCompositionLearningPlan({ fieldIds: ids, connectionPath: ids, prompt: goal });
-    const action = onCreateTask?.({
-      goal,
-      kind: "learning",
-      attachments: [],
-      groupId: "other",
-      compositionPlan: plan,
-    });
+    const rules = projectRulesIntent ? buildProjectRulesPlan(attachments.filter(file => file.type === "file"), goal) : null;
+    if (projectRulesIntent && !rules) { setError("没有读取到项目规则，请返回首页检查文件。"); return; }
+    const action = onCreateTask?.({ goal, kind: "learning", attachments, compositionPlan: rules, fieldIds: [...trail, ...chosen] });
     if (!action) setError("请补充学习目标后重试。");
     else box.current?.close();
   }
@@ -642,7 +636,7 @@ export function CombinationTaskHome({ onCreateTask, visible, homeText, onClose }
             rows="1"
             value={text}
             onKeyDown={(e) => {
-              if ((e.metaKey || e.ctrlKey) && e.key === "Enter") submit(e);
+              if (!e.nativeEvent.isComposing && (e.metaKey || e.ctrlKey) && e.key === "Enter") submit(e);
             }}
             onChange={(e) => {
               setError("");
@@ -659,8 +653,8 @@ export function CombinationTaskHome({ onCreateTask, visible, homeText, onClose }
             </button>
             <button
               className="sky-send"
-              title="发送并开始"
-              aria-label="发送并开始"
+              title="生成学习路径"
+              aria-label="生成学习路径"
               disabled={!text.trim()}
               type="submit"
             >

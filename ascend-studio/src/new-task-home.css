@@ -232,7 +232,7 @@
 }
 .new-task-home__field textarea::placeholder { color: #9ba1ae; }
 .new-task-home__field textarea:focus-visible { outline: 0; }
-.new-task-home__count { position: absolute; right: 6px; bottom: 8px; color: #9aa0ad; font-size: 10px; }
+.new-task-home__count { margin-left: auto; color: #9aa0ad; font-size: 10px; }
 .new-task-home__toolbar { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; }
 .new-task-home__tools { display: flex; min-width: 0; align-items: center; gap: 8px; }
 .new-task-home__add-button,
@@ -379,3 +379,12 @@
 .new-task-home__picker-file-arrow { color:#9b9da5; }
 .new-task-home__picker footer { padding:0 20px 16px; color:#868992; font-size:9px; }
 @media (max-width:600px) { .new-task-home__picker-backdrop { padding:14px; } .new-task-home__picker-heading { padding:17px 16px 13px; } .new-task-home__picker-location { padding-inline:16px; } .new-task-home__picker footer { padding-inline:16px; } }
+
+.new-task-home__card-toggle { display:none; }
+@media (any-pointer:coarse) {
+  .new-task-home__card-toggle {
+    display:grid; place-items:center; position:absolute; right:10px; top:24px;
+    width:32px; height:32px; border:0; border-radius:50%; color:var(--text); background:#ffffffa8;
+  }
+  .new-task-home__card-toggle[aria-expanded=true] svg { transform:rotate(180deg); }
+}

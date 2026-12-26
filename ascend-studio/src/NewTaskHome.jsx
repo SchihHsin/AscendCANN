@@ -79,7 +79,6 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
   const [expandedCardId, setExpandedCardId] = useState(null);
   const fileInputRef = useRef(null);
   const goalRef = useRef(null);
-  const touchPreviewRef = useRef(null);
   const cardHoverTimer = useRef(null);
   useEffect(() => () => clearTimeout(cardHoverTimer.current), []);
   const candidates = buildHomeSuggestions({ tasks, currentTaskName, mode: "learning" }).map((item, index) => ({
@@ -88,6 +87,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
     revision: item.revision ?? item.updatedAt ?? item.evidenceRevision ?? "1",
     evidence: item.evidence || [],
     action: item.action || {},
+    actionLabel: item.action?.preparePath || item.action?.type === "task-create" ? "填入目标" : item.actionLabel,
     steps: item.steps || [],
     reason: item.reason || "根据该任务的现有记录，建议继续核对下一步。",
   }));
@@ -127,13 +127,20 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
       goalRef.current?.focus();
       return;
     }
-    const compositionPlan = projectRulesIntent ? buildProjectRulesPlan(attachments.filter(file => file.type === "file"), cleanGoal, projectRulesQuestion?.title || "") : null;
+    const compositionPlan = projectRulesIntent ? buildProjectRulesPlan(attachments.filter(file => file.type === "file"), cleanGoal, projectRulesQuestion && cleanGoal.includes(projectRulesQuestion.title) ? projectRulesQuestion.title : "") : null;
     if (projectRulesIntent && !compositionPlan) { setError("没有读取到文件中的文字，请选择可读取的文本或 Markdown 文件。"); return; }
     const created = onCreateTask?.({ goal: cleanGoal, kind: "learning", attachments, compositionPlan });
     if (!created) setError("任务没有创建成功，请调整目标后重试。");
   };
 
   const openRecommendation = (item) => {
+    if (item.action?.type === "fill-learning-goal" || item.action?.preparePath || item.action?.type === "task-create") {
+      setGoal(item.action?.goal || item.prompt);
+      setError("");
+      setCardExpanded(null);
+      goalRef.current?.focus();
+      return;
+    }
     if (item.action?.type === "project-rules-upload") {
       setProjectRulesIntent(true);
       setGoal("请结合近期昇腾开发问题和上传的项目文件，整理学习路径。");
@@ -141,14 +148,6 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
       return;
     }
     onRecommendationAction?.(item);
-  };
-
-  const startLearningFromQuestionTrail = (item) => {
-    setProjectRulesIntent(false);
-    setGoal(item.prompt || `请围绕“${item.title}”整理学习路径。`);
-    setError("");
-    setCardExpanded(null);
-    requestAnimationFrame(() => goalRef.current?.focus());
   };
 
   const addProjectRulesToQuestionTrail = (item) => {
@@ -214,7 +213,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
                 clearTimeout(cardHoverTimer.current);
                 if (event.pointerType !== "touch" && !event.currentTarget.contains(document.activeElement)) setCardExpanded(null);
               }}
-              onFocusCapture={() => setCardExpanded(item.id)}
+              onFocusCapture={event => { if (!event.target.closest(".new-task-home__card-toggle")) setCardExpanded(item.id); }}
               onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setCardExpanded(null); }}
               onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); event.currentTarget.querySelector(".new-task-home__card-summary")?.blur(); setCardExpanded(null); } }}
             >
@@ -222,27 +221,15 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
                 className={`new-task-home__card-summary${errorLearning ? " is-error-learning" : ""}${questionTrail ? " is-question-trail" : ""}${learningProgress ? " is-learning-progress" : ""}`}
                 type="button"
                 aria-label={errorLearning
-                  ? `建议学习${item.title}，${item.errorPeriod}出错${item.errorCount}次，查看错误详情`
+                  ? `建议学习${item.title}，${item.errorPeriod}出错${item.errorCount}次，填入学习目标`
                   : questionTrail
-                    ? `学习主题：${item.title}，查看相关提问或开始学习`
+                    ? `学习主题：${item.title}，填入学习目标`
                     : learningProgress
                       ? `打开 ResNet50 推理学习路径，当前${item.learningProgress.currentStage}，已完成${item.learningProgress.completed}/${item.learningProgress.total}个学习动作`
-                      : `${item.taskName}：${item.title}，前往任务`}
+                      : `${item.taskName}：${item.title}，${item.actionLabel || "前往任务"}`}
                 aria-controls={detailsId}
                 aria-expanded={expanded}
-                onPointerDown={(event) => { touchPreviewRef.current = event.pointerType === "touch" && !expanded ? item.id : null; }}
-                onClick={(event) => {
-                  if (event.detail && touchPreviewRef.current === item.id) {
-                    touchPreviewRef.current = null;
-                    setCardExpanded(item.id);
-                    return;
-                  }
-                  if (questionTrail) {
-                    startLearningFromQuestionTrail(item);
-                    return;
-                  }
-                  openRecommendation(item);
-                }}
+                onClick={() => openRecommendation(item)}
               >
                 <FolderCardSurface artwork={artwork} />
                 {errorLearning ? <>
@@ -274,6 +261,12 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
                   <span className="new-task-home__card-title"><strong title={item.title}>{item.title}</strong></span>
                 </>}
               </button>
+              <button type="button" className="new-task-home__card-toggle"
+                aria-label={`${expanded ? "收起" : "展开"}${item.title}详情`}
+                aria-controls={detailsId} aria-expanded={expanded}
+                onClick={() => setCardExpanded(expanded ? null : item.id)}>
+                <IconChevronDown size={16} />
+              </button>
               <div className="new-task-home__card-details" id={detailsId} hidden={!expanded}>
                 {errorLearning ? <>
                   <div className="new-task-home__card-error-detail-list" aria-label="近期错误详情">
@@ -300,7 +293,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
                     </section>)}
                   </div>
                   <div className="new-task-home__trail-actions" aria-label="学习操作">
-                    <button className="new-task-home__trail-start" type="button" onClick={() => startLearningFromQuestionTrail(item)}><IconBook size={ICON_SIZE.inline} aria-hidden="true" />开始学习</button>
+                    <button className="new-task-home__trail-start" type="button" onClick={() => openRecommendation(item)}><IconBook size={ICON_SIZE.inline} aria-hidden="true" />{item.actionLabel}</button>
                     <button className="new-task-home__trail-rules" type="button" onClick={() => addProjectRulesToQuestionTrail(item)}><IconFileText size={ICON_SIZE.inline} aria-hidden="true" />补充项目规则</button>
                   </div>
                 </> : learningProgress ? <>
@@ -335,7 +328,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
               <span className="new-task-home__attachment" key={item.id} title={item.name}>
                 {item.type === "image" ? <IconPhoto size={ICON_SIZE.inline} aria-hidden="true" /> : item.type === "code" ? <IconCode size={ICON_SIZE.inline} aria-hidden="true" /> : <IconPaperclip size={ICON_SIZE.inline} aria-hidden="true" />}
                 <span>{item.name}</span>
-                <button type="button" aria-label={`移除附件 ${item.name}`} onClick={() => setAttachments((items) => items.filter((attachment) => attachment.id !== item.id))}><IconX size={ICON_SIZE.inline} /></button>
+                <button type="button" aria-label={`移除附件 ${item.name}`} onClick={() => { setAttachments((items) => items.filter((attachment) => attachment.id !== item.id)); if (attachments.length === 1) setProjectRulesIntent(false); }}><IconX size={ICON_SIZE.inline} /></button>
               </span>
             ))}
           </div>
@@ -363,17 +356,20 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
             ref={goalRef}
             value={goal}
             onChange={(event) => { setGoal(event.target.value); setError(""); }}
+            onKeyDown={event => {
+              if (!event.nativeEvent.isComposing && (event.metaKey || event.ctrlKey) && event.key === "Enter") submit(event);
+            }}
             placeholder="描述你的学习目标、遇到的问题或想掌握的主题…"
             maxLength={2000}
             rows={2}
             aria-label="学习目标"
           />
-          {goal.length > 0 && <span className="new-task-home__count">{goal.length} / 2000</span>}
         </label>
         <div className="new-task-home__toolbar">
           <div className="new-task-home__tools">
             <button className="new-task-home__add-button" type="button" aria-label="添加上下文" title="添加上下文" aria-expanded={quickMenuOpen} onClick={() => setQuickMenuOpen((open) => !open)}><IconPlus size={ICON_SIZE.feature} /></button>
           </div>
+          {goal.length > 0 && <span className="new-task-home__count">{goal.length} / 2000</span>}
           <button
             className="new-task-home__submit"
             type="submit"
@@ -387,7 +383,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
         {error && <p className="new-task-home__error" role="alert">{error}</p>}
         <input ref={fileInputRef} className="new-task-home__file-input" type="file" multiple onChange={(event) => handleInputFiles(event)} aria-label="选择文件" />
       </form>
-      <button className="aw-star-door" type="button" onClick={()=>goExplore(goal)} aria-haspopup="dialog">
+      <button className="aw-star-door" type="button" onClick={() => goExplore(goal, attachments, projectRulesIntent)} aria-haspopup="dialog">
        <svg width="27" height="22" viewBox="0 0 30 24" fill="none" aria-hidden="true">
         <defs><linearGradient id="skydoor" x2=".95" y2=".15"><stop stopColor="#3177b9"/><stop offset=".56" stopColor="#756fe1"/><stop offset="1" stopColor="#bb86d9"/></linearGradient></defs>
         <g stroke="url(#skydoor)" strokeWidth="1.2"><path d="M4 16 11 7l8 9 7-13" opacity=".68"/><circle cx="4" cy="16" r="1.6" fill="#d2e9ff"/><circle cx="19" cy="16" r="2.2" fill="#dde5ff"/></g>
@@ -432,9 +428,9 @@ export function NewTaskHome(props) {
     url.searchParams.delete("task");
     window.history.replaceState(window.history.state, "", url);
   };
-  const [homeText, setHomeText] = useState("");
-  const enter = (text) => {
-    setHomeText(text);
+  const [homeDraft, setHomeDraft] = useState({ homeText: "", attachments: [], projectRulesIntent: false });
+  const enter = (homeText, attachments, projectRulesIntent) => {
+    setHomeDraft({ homeText, attachments, projectRulesIntent });
     switchView("combine");
   };
   const close = () => {
@@ -443,6 +439,6 @@ export function NewTaskHome(props) {
   };
   return <section className="home-variants" aria-label="新建任务首页">
     <div className="home-variants__panel" id="home-panel-classic"><ClassicTaskHome {...props} goExplore={enter} /></div>
-    <CombinationTaskHome onCreateTask={props.onCreateTask} visible={view === "combine"} homeText={homeText} onClose={close} />
+    <CombinationTaskHome onCreateTask={props.onCreateTask} visible={view === "combine"} {...homeDraft} onClose={close} />
   </section>;
 }

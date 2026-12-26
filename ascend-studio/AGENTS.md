@@ -2345,3 +2345,9 @@ AddCustom 初始答复要优先给针对错误的具体处理动作和复测方�
 - 用户纠正了误选，正式采用草稿 B「分步核对」和总览 B「单稿精读」。后续多页选型分开问，直接标注各页名称与方案，避免组合选项易混。审阅使用暖杏至淡紫蓝的背景、半透明叠页、问题与排查、复现环境、验证状态。示例中对比两组输入，尾块图解按需展开。保留标题和正文编辑、环境补充与未实测提示。总览点击平台名只切换当前阅读的稿件，圆形勾选独立决定模拟发布范围。窄屏显示草稿时给 PC 演示讲解卡留出位置。
 - 源码见 ascend-studio/src/CommunityDraftPanel.jsx、CommunityReview.jsx、community-review.css 等。保留四个渠道的详情、返回、放大、重新整理与发布预览。演示使用本地数据，不对外投稿。两份构建同步至 ascstudio/ 与 ascstudio-pc/studio/，入口为第二章 community、channels。Chrome 390、1080、1280、1440 和 1920 宽度检查与 4 项 Sites 测试通过。
 - 第一章 point-and-say 的 ResNet50 画布不再给内容卡写回高度。OfficialLearningPathCanvas.jsx 使用卡片自然高度，仅测量实际外框用于布局、连线和小地图。保留收起 44px 与长内容上限 760px、卡内滚动。Firefox 在画布缩放 68%、设备像素比约 1.82 和 2 下分别观察 28 秒，图解卡高度稳定为 352 和 353px。Chrome 测试添加及移除 95px 内容只改变当前卡片，长内容、折叠、恢复与全部展开布局均已检查。
+
+### 2026-12-26 · Ascend Work 首页与星图共用学习路径画布
+
+- 用户选定新任务「先填入目标」。首页算子启动流程、模型输入约定的卡面与主按钮只回填可编辑目标，纸飞机发送一次即进入「与 AI 共创学习路径」。星图保留方向、选点顺序与所带附件，在星图内发送即可。ResNet50 属于已有路径，直接打开或继续上次位置。触屏用单独的展开键看详情。首页仍显示三张卡，候选池保留六项，待处理的跟练失败和待保存小结优先于示例。
+- 正式工程 ascend-studio/src/ 的 NewTaskHome、CombinationTaskHome 与 App 共用 composition-learning-path.js，learning-topic-stages.js 将主题、项目规则章节或手写目标转为分阶段草案。移除星图只读清单，统一进入 LearningHierarchyCanvas 和 useLearningJourney。支持同阶段调整子步骤、撤销、对话补充、确认后按步骤学习及恢复进度，保留图像输入专用练习和原有共创演示。任务为本地示例，主题匹配使用预置内容，未知目标按通用提纲组织。
+- 验证覆盖 65 个星图条目、手写目标无连线、两张新任务卡、项目规则与附件、采纳、取消重建、确认、刷新与 ResNet50 恢复。Chrome 检查 390、1280、1440、1920 宽度和 PC 第一章前三个演示点。54 项源码测试和 4 项 Sites 测试通过。build:pages 同步 ascstudio/ 和 ascstudio-pc/studio/。

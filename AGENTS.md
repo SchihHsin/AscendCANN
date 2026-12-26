@@ -11934,3 +11934,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户选择 A 版开场。仅 `developer-learning.html` #6 采用 Before、After 两张独立卡片，各自包含图解和原声。首次向前翻页时分开双卡、绘出「实践提前」「理解后置」交叉箭头，再翻进入 #7。总页数仍为 36。
 - 沿用全局翻页机制，方向键、翻页按钮、滚轮共用页内步骤，#6-shift 可恢复展开状态。反向操作先收起箭头，#7 向前回看时先显示完整对照。触屏提供「显示变化」按钮。已检查 7 个视口、触屏、刷新、概览、章节跳转、减少动态效果和脚本语法。
+
+### 2026-12-26 · Ascend Work 首页与星图共用学习路径画布
+
+- 用户选定新任务「先填入目标」。首页算子启动流程、模型输入约定的卡面与主按钮只回填可编辑目标，纸飞机发送一次即进入「与 AI 共创学习路径」。星图保留方向、选点顺序与所带附件，在星图内发送即可。ResNet50 属于已有路径，直接打开或继续上次位置。触屏用单独的展开键看详情。首页仍显示三张卡，候选池保留六项，待处理的跟练失败和待保存小结优先于示例。
+- 正式工程 ascend-studio/src/ 的 NewTaskHome、CombinationTaskHome 与 App 共用 composition-learning-path.js，learning-topic-stages.js 将主题、项目规则章节或手写目标转为分阶段草案。移除星图只读清单，统一进入 LearningHierarchyCanvas 和 useLearningJourney。支持同阶段调整子步骤、撤销、对话补充、确认后按步骤学习及恢复进度，保留图像输入专用练习和原有共创演示。任务为本地示例，主题匹配使用预置内容，未知目标按通用提纲组织。
+- 验证覆盖 65 个星图条目、手写目标无连线、两张新任务卡、项目规则与附件、采纳、取消重建、确认、刷新与 ResNet50 恢复。Chrome 检查 390、1280、1440、1920 宽度和 PC 第一章前三个演示点。54 项源码测试和 4 项 Sites 测试通过。build:pages 同步 ascstudio/ 和 ascstudio-pc/studio/。
