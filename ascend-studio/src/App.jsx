@@ -1,6 +1,6 @@
 import { ICON_SIZE } from "./icon-system.js";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { readSession, writeSession, sessionSaveAvailable } from "./session-storage";
+import { readSession, writeSession, sessionSaveAvailable, showcasePoint } from "./session-storage";
 import { useWorkbenchState, MAIN_TASK } from "./useWorkbenchState";
 import { resolveTaskUrlValue, taskUrlIdentifier } from "./task-url";
 import { capabilities, modelOptions, LOG_DIAGNOSTIC_TASK, displayTaskName } from "./prototype-data";
@@ -576,7 +576,7 @@ function App() {
     if (areaInteractionActive || window.innerWidth <= 980 || event.button !== 0 || !event.isPrimary || conversationDragRef.current || !isConversationDragEdge(event)) return;
     setConversationDragEdgeHover(false);
     conversationDragRef.current = { pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY, moved: false, sourceLayout: conversationLayout, handle: event.currentTarget };
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (event.isTrusted) event.currentTarget.setPointerCapture(event.pointerId);
   };
   const finishConversationDrag = (event, cancelled = false) => {
     const active = conversationDragRef.current;
@@ -882,6 +882,14 @@ function App() {
     // 把旧会话里已打开的分组总览迁移到新的任务画布入口。
     openCanvas({ mode: "free", fit: true });
   }, [isImageTask, selectedTask, workspace.state.activeId, workspace.state.canvasMode]);
+  // Start this demonstration in the real editable material, leaving the source read-only.
+  useEffect(() => {
+    if (showcasePoint === "edit" && isMainTask) {
+      workspace.actions.open("draft", { activate: false, restore: true, viewedInCanvas: true });
+      openCanvas({ mode: "detail", focusId: "draft" });
+    }
+  }, []);
+
   const openLearningPathReview = () => {
     if (!isStandardLearningTask) return;
     learningCanvasView.actions.select("path");

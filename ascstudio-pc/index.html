@@ -7,12 +7,15 @@
   <meta name="description" content="Ascend Work 桌面端设计点演示：从表达目标到理解、实践与经验回流。">
   <title>Ascend Work · 桌面端设计点</title>
   <link rel="icon" type="image/svg+xml" href="../ascstudio-mini/mark.svg">
-  <link rel="stylesheet" href="./styles.css?rev=20261116-overall-feedback">
-  <script type="module" src="./app.js?rev=20261226-rule-attachments"></script>
+  <link rel="stylesheet" href="./styles.css?rev=20261226-guided">
+  <script type="module" src="./app.js?rev=20261226-guided"></script>
 </head>
 <body>
   <main class="showcase" id="showcase" data-view="cover">
-    <iframe id="demo-frame" class="demo-frame" title="Ascend Work 桌面端交互 Demo" allow="clipboard-read; clipboard-write"></iframe>
+    <div id="demo-viewport">
+      <iframe id="demo-frame" class="demo-frame" title="Ascend Work 桌面端交互 Demo" allow="clipboard-read; clipboard-write"></iframe>
+      <span id="guide-cursor" aria-hidden="true" hidden></span>
+    </div>
 
     <section class="chapter-cover" id="chapter-cover" aria-labelledby="cover-title">
       <header class="cover-brand"><span class="cover-brand-lockup"><img src="./studio/assets/ascend-logo.svg" alt="Ascend"><span>Work</span></span><i></i><span>DESIGN JOURNEY</span></header>
@@ -79,9 +82,13 @@
         </div>
       </div>
       <div class="note-controls" role="group" aria-label="设计点导航">
-        <button class="icon-button" id="note-prev" type="button" aria-label="上一个设计点" title="上一个设计点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
-        <button class="icon-button" id="note-next" type="button" aria-label="下一个设计点" title="下一个设计点"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span id="note-position"></span>
+        <span id="play-state" role="status"></span>
+        <button id="note-prev" type="button">上页</button>
+        <button id="note-play" type="button" aria-keyshortcuts="Space">暂停</button>
+        <button id="note-next" type="button">下一页 <span aria-hidden="true">→</span></button>
       </div>
+      <span id="guide-progress" aria-hidden="true"></span>
     </aside>
     <nav class="chapter-menu" id="chapter-menu" aria-label="章节与设计点" hidden>
       <div class="menu-heading"><strong>选择章节与设计点</strong><button class="icon-button" id="menu-close" type="button" aria-label="关闭章节目录">×</button></div>

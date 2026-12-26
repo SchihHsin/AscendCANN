@@ -1286,6 +1286,7 @@ prevBtn.onclick=prev; nextBtn.onclick=next;
 const editing='input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="slider"],[role="spinbutton"]';
 function deckKey(e){
   if(e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.isComposing || document.querySelector('dialog[open]'))return;
+  if(stage?.doc && routeDesignKey(e,stage))return;
   if(e.target.closest?.(editing))return;
   if(e.key===' '&&e.target.closest?.('button,[role="button"]'))return;
   if(document.body.classList.contains('overview')&&!['Escape','o','O'].includes(e.key))return;
@@ -1592,7 +1593,25 @@ function showStudioSlide(state,slide){
   const entry=state.doc?.querySelector('#menu-content '+selector);
   if(entry){entry.click();return;}
   const base=location.protocol==='file:'?'https://schihhsin.github.io/AscendCANN/ascstudio-pc/':'./ascstudio-pc/';
-  state.frame.src=base+'?chapter='+Math.min(+design,3)+route;
+  state.frame.src=base+'?rev=20261226-guided&chapter='+Math.min(+design,3)+(state.restoreHandoff?'&handoff=1':'')+route;
+}
+// Send each presentation key through one set of controls, even when focus
+// is in a nested workspace. Text editing retains ordinary arrows and Space.
+function routeDesignKey(e,state){
+  if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||!state.slide.dataset.point)return false;
+  const doc=state.doc;
+  if(!doc.getElementById('chapter-menu')?.hidden)return false;
+  const pageKey=['PageUp','PageDown'].includes(e.key);
+  if(!pageKey&&(e.target.closest?.(editing+', [role=menu],[role=listbox],[role=tree]')||
+      e.target.ownerDocument?.getSelection()?.isCollapsed===false))return false;
+  const action=['PageUp','ArrowLeft','ArrowUp'].includes(e.key)?'note-prev':
+    ['PageDown','ArrowRight','ArrowDown'].includes(e.key)?'note-next':
+    e.key===' '&&!e.target.closest?.('button,[role=button]')?'note-play':null;
+  if(!action)return false;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if(!e.repeat)doc.getElementById(action)?.click();
+  return true;
 }
 function bindStudio(state){
   const {layer,frame,abort}=state;
@@ -1605,19 +1624,15 @@ function bindStudio(state){
     state.reading=true;
     try{go(slides.indexOf(slide),true)}finally{state.reading=false}
   }
-  function restoreHandoff(){
-    if(!state.restoreHandoff)return;
-    const mini=state.doc?.getElementById('demo-frame')?.contentDocument;
-    const target=mini?.querySelector('#review-dots [data-review-jump="3"]');
-    if(!target)return;
-    state.restoreHandoff=false;
-    target.click();
-  }
   function readView(){
     const doc=state.doc;
     if(!doc||stage!==state)return;
     reflect(studioRoutes.get(doc.location.hash));
-    if(doc.getElementById('showcase').dataset.view==='stage')restoreHandoff();
+    if(state.slide.dataset.point==='mobile-short-read'){
+      const returning=new URL(doc.location.href).searchParams.has('handoff');
+      const hash='#'+(idx+1)+(returning?'-handoff':'');
+      if(location.hash!==hash)history.replaceState(null,'',hash);
+    }
     if(atEdge(1)&&state.slide.dataset.point){
       const btn=doc.querySelector('#note-next');
       btn.title='继续阅读 · '+slides[idx+1].dataset.title;
@@ -1633,16 +1648,11 @@ function bindStudio(state){
   }
   function onKey(e){
     if(e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
-    if(!state.doc.querySelector('#chapter-menu').hidden||e.target.closest?.(editing))return;
+    if(!state.doc.querySelector('#chapter-menu').hidden||routeDesignKey(e,state))return;
+    if(e.target.closest?.(editing+', [role=menu],[role=listbox],[role=tree]'))return;
     if(e.target.ownerDocument?.getSelection()?.isCollapsed===false)return;
-    if(e.target.closest?.('[role=menu],[role=listbox],[role=tree]'))return;
-    if(e.key==='ArrowLeft'&&atEdge(-1))return leave(e,-1);
-    if(e.key==='ArrowRight'&&atEdge(1))return leave(e,1);
-    // The showcase handles left/right, Enter, Escape and all ordinary interactions.
-    if(['ArrowLeft','ArrowRight','Enter','Escape'].includes(e.key))return;
-    if(e.target.ownerDocument?.querySelector('#review-toolbar')&&atEdge(1)&&e.key==='PageDown')return leave(e,1);
-    if(e.target.ownerDocument?.querySelector('#review-toolbar')&&
-       ['o','O','f','F','PageDown','PageUp','Home','End'].includes(e.key))return;
+    if(['Enter','Escape'].includes(e.key))return;
+    if(e.target.ownerDocument?.querySelector('#review-toolbar')&&['o','O','f','F','Home','End'].includes(e.key))return;
     deckKey(e);
   }
   function onPointer(e){
@@ -1682,8 +1692,7 @@ function bindStudio(state){
     const doc=state.doc=frame.contentDocument;
     const shell=doc?.getElementById('showcase');
     if(!shell)return;
-    // Reserve space for the original footer on short screens. The stage itself
-    // is always the full viewport, without any scaling or hidden controls.
+    // Reserve space for the original footer on short screens.
     const fit=doc.createElement('style');
     fit.textContent=`
       .chapter-cover,.closing-page{grid-template-rows:auto minmax(min-content,1fr) auto;overflow:auto}
@@ -1700,23 +1709,13 @@ function bindStudio(state){
     const observer=new MutationObserver(readView);
     observer.observe(shell,{attributes:true,attributeFilter:['data-view']});
     signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
-    // The embedded mini-app includes an extra handoff view inside short reading.
-    const mini=doc.getElementById('demo-frame');
+    // The showcase mirrors the phone chapter in its route. A wheel wrap
+    // from the final phone screen continues into the next report slide.
     frame.contentWindow.addEventListener('message',e=>{
-      if(e.origin!==location.origin||e.source!==mini.contentWindow||
-          e.data?.type!=='ascstudio-mini-review-step'||state.slide.dataset.design!=='3'||
-          !state.slide.dataset.point||shell.dataset.view!=='stage')return;
-      if(e.data.index===0&&state.slide.dataset.point==='discover'&&performance.now()-state.lastWheel<180){
-        go(idx+1,true);return;
-      }
-      const step=[1,2,3,3,4,5,6][e.data.index];
-      if(!step)return;
-      reflect(slides[designStart(3)-1+step]);
-      if(step===3){
-        const hash='#'+(idx+1)+(e.data.index===3?'-handoff':'');
-        if(location.hash!==hash)history.replaceState(null,'',hash);
-      }
-    },{signal});
+      if(e.origin!==location.origin||e.source!==doc.getElementById('demo-frame')?.contentWindow||
+          e.data?.type!=='ascstudio-mini-review-step'||state.slide.dataset.point!=='discover')return;
+      if(e.data.index===0&&performance.now()-state.lastWheel<180)go(idx+1,true);
+    },{signal,capture:true});
     doc.addEventListener('wheel',e=>{
       if(shell.dataset.view!=='cover'&&shell.dataset.view!=='closing')return;
       if(!doc.querySelector('#chapter-menu').hidden)return;

@@ -1,6 +1,8 @@
+import { walkthrough } from "./walkthrough.js?rev=20261226-guided";
+
 const APP_URL = "./studio/";
 const MINI_URL = "../ascstudio-mini/";
-const ROUTE_REV = "20261226-rule-attachments";
+const ROUTE_REV = "20261226-guided";
 const LEARNING_PATH_PROMPT = "我会 Python，也理解 HWC 到 CHW。每天只有 15 分钟，我想从理解概念转为能核对模型的图像输入。请把熟悉的部分改成快速回顾，增加预处理顺序判断和模型输入签名核对，并把 NCHW 检查放到练习之后。";
 const chapters = [
   {
@@ -27,7 +29,7 @@ const chapters = [
     ],
     points: [
       { id: "diagram", title: "打开图解看懂判断依据", note: "从关联图解看清排查线索与处理思路。", emphasis: "关联图解", description: "从关联图解看清排查线索与处理思路。", entry: "任务对话 · 定位尾块图解", task: "Add 算子精度差异排查", taskRoute: "AddCustom 精度异常", group: "CANN 自定义算子", stage: "diagram" },
-      { id: "edit", title: "在示例副本里动手修改", note: "在可编辑的示例副本中尝试修改，原始材料继续保留，方便对照和回看。", emphasis: "可编辑的示例副本", description: "在可编辑的示例副本中尝试修改，原始材料继续保留，方便对照和回看。", entry: "任务内容 · 全部内容画布", task: "Add 算子精度差异排查", taskRoute: "AddCustom 精度异常", group: "CANN 自定义算子", stage: "draft" },
+      { id: "edit", title: "在示例副本里动手修改", note: "在可编辑的示例副本中尝试修改，原始材料继续保留，方便对照和回看。", emphasis: "可编辑的示例副本", description: "在可编辑的示例副本中尝试修改，原始材料继续保留，方便对照和回看。", entry: "任务内容 · 示例工作副本", task: "Add 算子精度差异排查", taskRoute: "AddCustom 精度异常", group: "CANN 自定义算子", stage: "draft" },
       { id: "return", title: "处理完成后回流经验", note: "完成处理后出现经验整理入口，让只留在个人对话中的经验有机会回到社区。", emphasis: "回到社区", description: "完成处理后出现经验整理入口，让只留在个人对话中的经验有机会回到社区。", entry: "任务完成 · 社区经验邀请", task: "Add 算子精度差异排查", taskRoute: "AddCustom 精度异常", group: "CANN 自定义算子", stage: "invite" },
       { id: "community", title: "把处理过程整理成社区经验", note: "将问题、尝试和验证情况整理为草稿，补充后再决定是否提交。", emphasis: "整理为草稿", description: "将问题、尝试和验证情况整理为草稿，补充后再决定是否提交。", entry: "社区经验 · 草稿审阅", task: "Add 算子精度差异排查", taskRoute: "AddCustom 精度异常", group: "CANN 自定义算子", stage: "community" },
       { id: "channels", title: "把经验带到更多平台", note: "同一份经验可按不同平台的表达方式整理，并提供 GitCode、CSDN 和抖音等分享入口。", emphasis: "GitCode、CSDN 和抖音", description: "同一份经验可按不同平台的表达方式整理，并提供 GitCode、CSDN 和抖音等分享入口。", entry: "社区经验 · 多渠道预览", task: "Add 算子精度差异排查", taskRoute: "AddCustom 精度异常", group: "CANN 自定义算子", stage: "channels" },
@@ -50,11 +52,12 @@ const chapters = [
 ];
 
 const $ = selector => document.querySelector(selector);
-const showcase = $("#showcase"), frame = $("#demo-frame"), cover = $("#chapter-cover");
+const showcase = $("#showcase");
+let frame = $("#demo-frame");
 const params = new URLSearchParams(location.search);
 let currentChapter = Math.min(chapters.length - 1, Math.max(0, Number(params.get("chapter") || 1) - 1));
 let currentPoint = Math.min(chapters[currentChapter].points.length - 1, Math.max(0, Number(params.get("pointIndex") || 0)));
-let activePoint = null, menuOpen = false, loadingRevision = 0, loadedFrameHref = "", learningPrefillCleanup = null;
+let activePoint = null, menuOpen = false, loadingRevision = 0;
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -71,6 +74,8 @@ function updateAddress(view) {
   url.searchParams.set("rev", ROUTE_REV);
   url.searchParams.set("chapter", String(currentChapter + 1));
   url.searchParams.set("pointIndex", String(currentPoint));
+  if (view === "point" && handoff) url.searchParams.set("handoff", "1");
+  else url.searchParams.delete("handoff");
   url.hash = view === "closing" ? "closing" : view === "cover" ? `chapter-${currentChapter + 1}` : `chapter-${currentChapter + 1}-${chapters[currentChapter].points[currentPoint].id}`;
   history.replaceState(null, "", url);
 }
@@ -101,7 +106,9 @@ function buildCover() {
   $("#mobile-return").hidden = true;
   $("#design-note").hidden = true;
   $("#chapter-menu").hidden = !menuOpen;
+  $("#loading-state").hidden = true;
   updateAddress("cover");
+  prepare(chapter.points[0]);
 }
 
 function renderPointMenu() {
@@ -114,6 +121,8 @@ function renderPointMenu() {
 }
 
 function renderPointNote() {
+  $("#design-note").dataset.point = activePoint.id;
+  $("#note-position").textContent = handoff ? "3.3 · 接续" : "设计点 " + (currentChapter + 1) + "." + (currentPoint + 1);
   const noteText = $("#note-text");
   const emphasis = activePoint.emphasis || "";
   const emphasisStart = activePoint.note.indexOf(emphasis);
@@ -128,67 +137,25 @@ function renderPointNote() {
       document.createTextNode(activePoint.note.slice(emphasisEnd)),
     );
   }
-  const previousLabel = currentPoint === 0 ? "返回本章封面" : "上一个设计点";
+  const previousLabel = handoff ? "返回手机短读" : currentPoint === 0 ? "返回本章封面" : "上一个设计点";
   $("#note-prev").disabled = false;
   $("#note-prev").setAttribute("aria-label", previousLabel);
   $("#note-prev").title = previousLabel;
-  const nextLabel = currentPoint < chapters[currentChapter].points.length - 1 ? "下一个设计点" : currentChapter < chapters.length - 1 ? "进入下一章封面" : "回到第一章封面";
+  const nextLabel = activePoint.id === "mobile-short-read" && !handoff ? "查看电脑端理解状态" : currentPoint < chapters[currentChapter].points.length - 1 ? "下一个设计点" : currentChapter < chapters.length - 1 ? "进入下一章封面" : "整体体验反馈";
   $("#note-next").setAttribute("aria-label", nextLabel);
   $("#note-next").title = nextLabel;
 }
 
-function prefillLearningPrompt(doc, onlyIfBlank = true) {
-  const input = doc.querySelector('textarea[aria-label="继续提问"]');
-  if (!isVisible(input) || (onlyIfBlank && input.value.trim())) return false;
-  const fillButton = visibleButton(doc, "button", "填入共创演示需求");
-  if (fillButton) {
-    fillButton.click();
-    return true;
-  }
-  return false;
-}
-
-function installLearningDemoPrefill(doc, revision) {
-  learningPrefillCleanup?.();
-  if (currentChapter !== 0) return;
-  let timer = 0;
-  const tryPrefill = () => {
-    if (revision !== loadingRevision || currentPoint !== 0 || selectedTaskLabel(doc) !== "图像输入预处理路径共创") return;
-    prefillLearningPrompt(doc);
-  };
-  const schedulePrefill = () => {
-    clearTimeout(timer);
-    timer = setTimeout(tryPrefill, 160);
-  };
-  const handleClick = event => {
-    if (event.target.closest(".new-task-home__card-summary, .new-task-home__card-continue, .new-task-home__card-chat, .task-suggestion-actions button, .new-task-button")) schedulePrefill();
-  };
-  const handleFocus = event => {
-    if (event.target.matches('textarea[aria-label="继续提问"]')) tryPrefill();
-  };
-  const observer = new MutationObserver(schedulePrefill);
-  doc.addEventListener("click", handleClick, true);
-  doc.addEventListener("focusin", handleFocus, true);
-  if (doc.body) observer.observe(doc.body, { childList: true, subtree: true });
-  learningPrefillCleanup = () => {
-    clearTimeout(timer);
-    observer.disconnect();
-    doc.removeEventListener("click", handleClick, true);
-    doc.removeEventListener("focusin", handleFocus, true);
-    learningPrefillCleanup = null;
-  };
-  schedulePrefill();
-}
-
-function selectedTaskLabel(doc) {
-  return doc.querySelector(".task-title-button strong")?.textContent?.trim() || "";
-}
-
-function suppressDemoFocusHints(doc) {
-  if (!doc?.head || doc.getElementById("pc-demo-focus-hints")) return;
+function styleStage(doc) {
+  if (!doc?.head || doc.getElementById("pc-demo-stage")) return;
   const style = doc.createElement("style");
-  style.id = "pc-demo-focus-hints";
-  style.textContent = ":focus-visible { outline: none !important; }";
+  style.id = "pc-demo-stage";
+  style.textContent = `
+    ${activePoint.id === "resnet-path" ? ".app-frame .canvas-minimap.lh-minimap { top:66px; bottom:auto; width:104px; }" : ""}
+    .tw-stage .composer.tw-area-composer { width:min(420px,calc(100% - 24px)); margin:0; right:auto; box-shadow:0 5px 20px #23294114; }
+    .preview-foot .review-help { visibility:hidden; }
+    .preview-foot { padding-bottom:42px; }
+  `;
   doc.head.append(style);
 }
 
@@ -201,8 +168,12 @@ function visibleButton(doc, selector, text) {
 }
 
 function applyPcStage(point, doc) {
+  if (point.id === "related-exploration") return Boolean(visibleButton(doc, ".sky-node"));
+  if (point.id === "point-and-say" && !doc.querySelector(".is-conversation-floating")) {
+    visibleButton(doc, '[aria-label="对话显示为底部浮窗"]')?.click();
+    return false;
+  }
   if (!point.stage) return true;
-  const knowledgeCue = [...doc.querySelectorAll(".proactive-cue.is-knowledge")].find(isVisible);
   const draftPanel = doc.querySelector(".community-draft-panel");
   if (point.stage !== "community" && point.stage !== "channels" && isVisible(draftPanel)) {
     const close = visibleButton(doc, 'button[aria-label="关闭社区经验草稿"]');
@@ -219,8 +190,6 @@ function applyPcStage(point, doc) {
     if (allContents) { allContents.click(); return false; }
     const resolve = visibleButton(doc, "button", "标记为已解决");
     if (resolve) { resolve.click(); return false; }
-    const overview = visibleButton(doc, 'button[aria-label="查看本任务全部内容"]');
-    if (overview) { overview.click(); return false; }
     return false;
   };
 
@@ -232,19 +201,20 @@ function applyPcStage(point, doc) {
   if (point.stage === "path-prompt") {
     const input = doc.querySelector('textarea[aria-label="继续提问"]');
     if (!isVisible(input)) return false;
-    if (input.value.trim() === point.prefill) return true;
+    if (input.value.trim() === point.prefill) { input.blur(); return true; }
     const fillButton = visibleButton(doc, "button", "填入共创演示需求");
     if (fillButton) { fillButton.click(); return false; }
     return false;
   }
 
   if (point.stage === "resnet-entry") {
-    const firstStepNode = doc.querySelector('[data-learning-step="learning-official-step-image-classification"]');
-    if (firstStepNode?.getAttribute("aria-pressed") !== "true") {
+    const firstStepNode = visibleButton(doc, '[data-official-step="learning-official-step-image-classification"]');
+    if (!visibleButton(doc, ".og-score-output") && firstStepNode?.getAttribute("aria-pressed") !== "true") {
       const firstStep = visibleButton(doc, ".task-suggestion-actions button", "从图像推理链路开始");
       if (firstStep) { firstStep.click(); return false; }
       return false;
     }
+    if (!visibleButton(doc, ".og-score-output")) return false;
     const pointMode = doc.querySelector(".tw-point-mode");
     if (pointMode?.getAttribute("aria-pressed") === "true") {
       pointMode.click();
@@ -264,33 +234,20 @@ function applyPcStage(point, doc) {
     return false;
   }
 
-  if (point.stage === "knowledge") {
-    const expand = knowledgeCue?.querySelector(".proactive-cue-expand");
-    if (expand && isVisible(expand)) expand.click();
-    return Boolean(knowledgeCue);
-  }
-
   if (point.stage === "diagram") {
     const collapseWorkspace = visibleButton(doc, 'button[aria-label="收起任务内容工作区"]');
     if (collapseWorkspace) { collapseWorkspace.click(); return false; }
     return Boolean(isVisible(doc.querySelector(".conversation-panel")) && isVisible(doc.querySelector(".assistant-response")));
   }
 
-  if (point.stage === "draft") {
-    const canvas = doc.querySelector(".task-canvas.is-addcustom");
-    const returnToFocus = visibleButton(doc, 'button[aria-label="返回聚焦内容"]');
-    if (isVisible(canvas) && returnToFocus) return true;
-    // The workspace can still be mounted under a hidden panel after the diagram point.
-    // Select the full canvas before reopening that panel so no intermediate view flashes.
-    const allContents = doc.querySelector('button[aria-label="查看本任务全部内容"]');
-    if (allContents) { allContents.click(); return false; }
-    const reopen = visibleButton(doc, "button.reopen-content");
-    if (reopen) { reopen.click(); return false; }
-    return false;
-  }
+  if (point.stage === "draft") return Boolean(visibleButton(doc, ".cm-code-editor"));
 
   if (point.stage === "invite") {
-    return ensureInvite();
+    if (visibleButton(doc, ".cm-completion-trigger")) return true;
+    const allContents = doc.querySelector('button[aria-label="查看本任务全部内容"]');
+    if (allContents) allContents.click();
+    else visibleButton(doc, "button.reopen-content")?.click();
+    return false;
   }
 
   if (point.stage === "community") {
@@ -320,118 +277,197 @@ function applyPcStage(point, doc) {
   return true;
 }
 
-function applyPcStart(point, attempt = 0, revision = loadingRevision) {
-  if (revision !== loadingRevision) return;
-  let doc;
-  try { doc = frame.contentDocument; } catch { return; }
-  suppressDemoFocusHints(doc);
-  if (!doc || !doc.querySelector("#root") || attempt > 22) { if (attempt < 22) setTimeout(() => applyPcStart(point, attempt + 1, revision), 180); return; }
+const viewport = $("#demo-viewport");
+const progress = $("#guide-progress");
+let player, standby, guardTimer, handoff = false;
+const mobilePoints = [0, 1, 2, 2, 3, 4, 5];
 
-  if (point.startView === "new-task" && !isVisible(doc.querySelector(".new-task-home"))) {
-    const projectRail = visibleButton(doc, 'button[aria-label="项目与任务"]');
-    if (projectRail && projectRail.getAttribute("aria-expanded") !== "true") { projectRail.click(); return setTimeout(() => applyPcStart(point, attempt + 1, revision), 180); }
-    const newTaskButton = visibleButton(doc, ".new-task-button");
-    if (newTaskButton) { newTaskButton.click(); return setTimeout(() => applyPcStart(point, attempt + 1, revision), 180); }
-    if (attempt < 22) { setTimeout(() => applyPcStart(point, attempt + 1, revision), 180); return; }
-  }
+function sizeViewport() {
+  // Keep the desktop drag targets available even in a narrow presentation panel.
+  const scale = Math.min(1, innerWidth / 1180, innerHeight / 680);
+  viewport.style.width = innerWidth / scale + "px";
+  viewport.style.height = innerHeight / scale + "px";
+  viewport.style.transform = "scale(" + scale + ")";
+}
+window.addEventListener("resize", sizeViewport);
+sizeViewport();
 
-  if (point.home) {
-    const tab = doc.querySelector(`#home-tab-${point.home}`);
-    if (tab && tab.getAttribute("aria-selected") !== "true") tab.click();
-  }
-  if (point.task) {
-    if (selectedTaskLabel(doc) !== point.task) {
-      let row = [...doc.querySelectorAll(".task-row-label")].find(label => label.textContent.trim() === point.task);
-      if (!row && point.group) {
-        const group = [...doc.querySelectorAll(".project-heading")].find(button => button.textContent.includes(point.group));
-        if (group && group.getAttribute("aria-expanded") !== "true") group.click();
-        if (attempt < 22) { setTimeout(() => applyPcStart(point, attempt + 1, revision), 180); return; }
-      }
-      if (row) row.closest("button")?.click();
-      else if (attempt < 22) { setTimeout(() => applyPcStart(point, attempt + 1, revision), 180); return; }
-      if (row && attempt < 22) { setTimeout(() => applyPcStart(point, attempt + 1, revision), 180); return; }
-    }
-  }
-  if (!applyPcStage(point, doc) && attempt < 22) {
-    setTimeout(() => applyPcStart(point, attempt + 1, revision), 180);
-    return;
-  }
-  $("#loading-state").hidden = true;
-  if (currentChapter === 0) installLearningDemoPrefill(doc, revision);
+function playbackState(status) {
+  showcase.dataset.playback = status;
+  $("#play-state").textContent = ({
+    loading: "准备中", ready: "准备就绪", running: "演示中", paused: "已暂停",
+    manual: "自由操作", done: "演示结束", retry: "可重试",
+  })[status];
+  $("#note-play").disabled = status === "loading";
+  $("#note-play").title = status === "manual" ? "从本页开头重播" : "空格键控制演示";
+  $("#note-play").textContent = ({
+    loading: "播放", ready: "播放", running: "暂停", paused: "继续", retry: "重试",
+  })[status] || "重播";
 }
 
-function applyMobileStart(point, attempt = 0, revision = loadingRevision) {
-  if (revision !== loadingRevision) return;
-  let doc;
-  try { doc = frame.contentDocument; } catch { return; }
-  suppressDemoFocusHints(doc);
-  if (!doc || !doc.querySelector("#screen")) {
-    if (attempt < 22) setTimeout(() => applyMobileStart(point, attempt + 1, revision), 180);
-    return;
-  }
-  if (point.openSettings) {
-    const settingsButton = doc.querySelector('[data-action="open-weekly-settings"]');
-    if (!settingsButton) {
-      if (attempt < 22) setTimeout(() => applyMobileStart(point, attempt + 1, revision), 180);
-      return;
-    }
-    settingsButton.click();
-  }
-  $("#loading-state").hidden = true;
+function cancelPoint() {
+  clearTimeout(guardTimer);
+  player?.stop();
+  player = null;
+  progress.style.transform = "scaleX(0)";
+  loadingRevision++;
 }
 
-function loadPoint(chapterIndex = currentChapter, pointIndex = currentPoint) {
-  learningPrefillCleanup?.();
-  const revision = ++loadingRevision;
+function togglePlayback() {
+  if (["paused", "running", "ready"].includes(showcase.dataset.playback)) player?.toggle();
+  else loadPoint(currentChapter, currentPoint, handoff);
+}
+
+function demoUrl(point, returning = false) {
+  const url = new URL(point.mobile ? MINI_URL : APP_URL, location.href);
+  if (point.mobile) {
+    url.searchParams.set("guided", ROUTE_REV);
+    url.hash = returning ? "review-handoff/review" : point.route;
+  } else {
+    url.searchParams.set("showcaseRev", ROUTE_REV);
+    url.searchParams.set("showcasePoint", point.id);
+    if (point.task) url.searchParams.set("task", point.taskRoute || point.task);
+    else url.searchParams.set("home", point.home || "classic");
+  }
+  return url.href;
+}
+
+// Only one upcoming desktop page is prepared. It never plays, receives focus
+// or writes to the user's workspace while it waits.
+function prepare(point) {
+  standby?.remove();
+  standby = null;
+  if (!point || point.mobile || navigator.connection?.saveData) return;
+  if (document.readyState !== "complete") {
+    const revision = loadingRevision;
+    window.addEventListener("load", () => {
+      if (revision === loadingRevision) prepare(point);
+    }, { once: true });
+    return;
+  }
+  const next = document.createElement("iframe");
+  next.className = "demo-frame is-warming";
+  next.inert = true;
+  next.setAttribute("aria-hidden", "true");
+  next.tabIndex = -1;
+  next.src = demoUrl(point);
+  standby = next;
+  viewport.append(next);
+}
+
+function retry(revision) {
+  if (revision !== loadingRevision) return;
+  cancelPoint();
+  $("#loading-state").hidden = true;
+  showcase.dataset.view = "stage";
+  playbackState("retry");
+}
+
+function begin(point, revision) {
+  if (revision !== loadingRevision || player) return;
+  clearTimeout(guardTimer);
+  $("#loading-state").hidden = true;
+  showcase.dataset.view = "stage";
+  bindFrameKeyboard(frame.contentDocument);
+  const nested = frame.contentDocument.querySelector("#desktop-demo-frame");
+  if (nested) {
+    bindFrameKeyboard(nested.contentDocument);
+    nested.onload = () => bindFrameKeyboard(nested.contentDocument);
+  }
+  player = walkthrough({
+    frame, id: handoff ? "understanding-handoff" : point.id, cursor: $("#guide-cursor"), progress,
+    onState: playbackState,
+  });
+  if (menuOpen) player.pause();
+  prepare(chapters[currentChapter].points[currentPoint + 1]);
+}
+
+function stagePoint(point, revision, attempt = 0) {
+  if (revision !== loadingRevision) return;
+  const doc = frame.contentDocument;
+  if (!doc || attempt >= 65) return retry(revision);
+  if (!attempt) {
+    styleStage(doc);
+    bindFrameKeyboard(doc);
+  }
+  if (point.mobile ? doc.querySelector("#screen") : doc.querySelector(".app-frame") && applyPcStage(point, doc)) {
+    begin(point, revision);
+    return;
+  }
+  setTimeout(() => stagePoint(point, revision, attempt + 1), 85);
+}
+
+function loadPoint(chapterIndex = currentChapter, pointIndex = currentPoint, returning = false) {
+  cancelPoint();
+  const revision = loadingRevision;
   currentChapter = chapterIndex;
   currentPoint = pointIndex;
+  handoff = returning;
   activePoint = chapters[currentChapter].points[currentPoint];
   menuOpen = false;
   renderPointMenu();
   showcase.dataset.view = "loading";
   showcase.classList.toggle("is-mobile", Boolean(activePoint.mobile));
-  $("#design-note").hidden = Boolean(activePoint.mobile);
+  $("#design-note").hidden = false;
   $("#mobile-return").hidden = !activePoint.mobile;
   $("#loading-state").hidden = false;
+  playbackState("loading");
   renderPointNote();
   updateAddress("point");
-
-  const target = activePoint.mobile ? new URL(MINI_URL, location.href) : new URL(APP_URL, location.href);
-  if (activePoint.mobile) {
-    target.search = "";
-    target.hash = activePoint.route || "wechat";
-  } else {
-    target.searchParams.set("showcaseRev", ROUTE_REV);
-    if (activePoint.task) target.searchParams.set("task", activePoint.taskRoute || activePoint.task);
-    else target.searchParams.set("home", activePoint.home || "classic");
-    target.hash = "";
-  }
-  let currentDoc;
-  try { currentDoc = frame.contentDocument; } catch { currentDoc = null; }
-  const frameReady = activePoint.mobile ? currentDoc?.querySelector("#screen") : currentDoc?.querySelector("#root");
-  if (frame.src === target.href && loadedFrameHref === target.href && frameReady) {
-    showcase.dataset.view = "stage";
-    $("#loading-state").hidden = true;
-    bindFrameKeyboard();
-    if (!activePoint.mobile) setTimeout(() => applyPcStart(activePoint, 0, revision), 0);
-    else setTimeout(() => applyMobileStart(activePoint, 0, revision), 0);
-    return;
-  }
-  frame.onload = () => {
-    if (revision !== loadingRevision || frame.src !== target.href) return;
-    loadedFrameHref = target.href;
-    showcase.dataset.view = "stage";
-    bindFrameKeyboard();
-    if (!activePoint.mobile) setTimeout(() => applyPcStart(activePoint, 0, revision), 120);
-    else setTimeout(() => applyMobileStart(activePoint, 0, revision), 120);
+  const target = demoUrl(activePoint, returning);
+  const next = standby?.src === target ? standby : document.createElement("iframe");
+  const prepared = next === standby;
+  if (!prepared) standby?.remove();
+  standby = null;
+  const start = () => {
+    if (revision !== loadingRevision || next !== frame) return;
+    next.onload = null;
+    stagePoint(activePoint, revision);
   };
-  frame.onerror = () => { if (revision === loadingRevision) $("#loading-state").textContent = "演示页面暂时无法载入"; };
-  frame.src = target.href;
+  guardTimer = setTimeout(() => retry(revision), 9500);
+  next.id = "demo-frame";
+  next.className = "demo-frame";
+  next.title = frame.title;
+  next.allow = frame.allow;
+  next.inert = false;
+  next.removeAttribute("aria-hidden");
+  next.removeAttribute("tabindex");
+  const previous = frame;
+  frame = next;
+  next.onload = start;
+  next.onerror = () => retry(revision);
+  if (prepared) {
+    previous.remove();
+    if (next.contentDocument?.querySelector(".app-frame")) start();
+  } else {
+    next.src = target;
+    previous.replaceWith(next);
+  }
 }
 
+// The mini-app also has a wheel gesture, a thumbnail overview and its own
+// return-to-desktop step. Reflect a real change once, not every inner rerender.
+window.addEventListener("message", event => {
+  if (event.origin !== location.origin || event.source !== frame.contentWindow ||
+      event.data?.type !== "ascstudio-mini-review-step" || !activePoint?.mobile || showcase.dataset.view !== "stage") return;
+  const index = event.data.index;
+  const point = mobilePoints[index];
+  if (point == null || (point === currentPoint && handoff === (index === 3))) return;
+  cancelPoint();
+  currentPoint = point;
+  handoff = index === 3;
+  activePoint = chapters[currentChapter].points[currentPoint];
+  renderPointMenu();
+  renderPointNote();
+  updateAddress("point");
+  begin(activePoint, loadingRevision);
+});
+
 function showChapterCover(index) {
-  learningPrefillCleanup?.();
-  loadingRevision += 1;
+  cancelPoint();
+  standby?.remove();
+  standby = null;
+  activePoint = null;
   currentChapter = Math.max(0, Math.min(chapters.length - 1, index));
   currentPoint = 0;
   menuOpen = false;
@@ -439,8 +475,10 @@ function showChapterCover(index) {
 }
 
 function showClosingPage() {
-  learningPrefillCleanup?.();
-  loadingRevision += 1;
+  cancelPoint();
+  standby?.remove();
+  standby = null;
+  activePoint = null;
   currentChapter = chapters.length - 1;
   currentPoint = chapters[currentChapter].points.length - 1;
   menuOpen = false;
@@ -454,62 +492,54 @@ function showClosingPage() {
 }
 
 function nextPoint() {
+  if (activePoint?.id === "mobile-short-read" && !handoff) return loadPoint(currentChapter, currentPoint, true);
   if (currentPoint < chapters[currentChapter].points.length - 1) loadPoint(currentChapter, currentPoint + 1);
   else if (currentChapter < chapters.length - 1) showChapterCover(currentChapter + 1);
   else showClosingPage();
 }
 
 function previousPoint() {
+  if (handoff) return loadPoint(currentChapter, currentPoint);
+  if (activePoint?.id === "weekly-review") return loadPoint(currentChapter, currentPoint - 1, true);
   if (currentPoint > 0) loadPoint(currentChapter, currentPoint - 1);
   else showChapterCover(currentChapter);
 }
 
 function handleShowcaseKeydown(event) {
   if (event.key === "Escape" && menuOpen) { menuOpen = false; renderPointMenu(); return; }
-  if (menuOpen || event.defaultPrevented) return;
-  if (showcase.dataset.view === "closing") {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      loadPoint(chapters.length - 1, chapters[chapters.length - 1].points.length - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      showChapterCover(0);
-    }
+  if (menuOpen || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const pageKey = ["PageUp", "PageDown"].includes(event.key);
+  if (!pageKey && (event.target.closest?.("input,textarea,select,[contenteditable=true],[role=textbox],[role=slider],[role=spinbutton],[role=menu],[role=listbox],[role=tree]") ||
+      event.target.ownerDocument?.getSelection()?.isCollapsed === false)) return;
+  const view = showcase.dataset.view;
+  const stage = view === "stage" || view === "loading";
+  if (event.key === " " && stage && !event.target.closest?.("button,[role=button]")) {
+    event.preventDefault();
+    if (!event.repeat && player) togglePlayback();
     return;
   }
-  if (showcase.dataset.view === "cover") {
-    if (event.key === "Enter" || event.key === "ArrowRight") {
-      if (event.key === "ArrowRight") event.preventDefault();
-      loadPoint(currentChapter, 0);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      const previousChapterIndex = (currentChapter - 1 + chapters.length) % chapters.length;
-      const previousChapter = chapters[previousChapterIndex];
-      loadPoint(previousChapterIndex, previousChapter.points.length - 1);
-    }
-    return;
-  }
-  if (showcase.dataset.view !== "stage") return;
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-
-  const target = event.target;
-  if (target?.closest?.("input,textarea,select,[contenteditable='true'],[role='textbox'],[role='slider'],[role='spinbutton']")) return;
-  const selection = target?.ownerDocument?.getSelection?.();
-  if (selection && !selection.isCollapsed) return;
-
-  if (event.key === "ArrowRight") { event.preventDefault(); nextPoint(); }
-  else if (event.key === "ArrowLeft") { event.preventDefault(); previousPoint(); }
+  const forward = ["PageDown", "ArrowRight", "ArrowDown"].includes(event.key);
+  const backward = ["PageUp", "ArrowLeft", "ArrowUp"].includes(event.key);
+  if (!forward && !backward && !(view === "cover" && event.key === "Enter" && !event.target.closest?.("button"))) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (event.repeat) return;
+  if (stage) { $(forward ? "#note-next" : "#note-prev").click(); return; }
+  if (view === "closing") {
+    if (backward) $("#closing-back").click();
+    else showChapterCover(0);
+  } else if (backward) {
+    const previous = (currentChapter + chapters.length - 1) % chapters.length;
+    loadPoint(previous, chapters[previous].points.length - 1);
+  } else loadPoint(currentChapter, 0);
 }
 
-function bindFrameKeyboard() {
-  let doc;
-  try { doc = frame.contentDocument; } catch { return; }
-  if (!doc) return;
-  doc.removeEventListener("keydown", handleShowcaseKeydown);
-  doc.addEventListener("keydown", handleShowcaseKeydown);
+function bindFrameKeyboard(doc) {
+  doc?.addEventListener("keydown", handleShowcaseKeydown, true);
 }
 
 function openPointMenu() {
+  player?.pause();
   menuOpen = true;
   renderPointMenu();
 }
@@ -519,7 +549,7 @@ const noteCard = $("#note-card");
 let noteDrag = null;
 
 noteCard.addEventListener("pointerdown", event => {
-  if (event.button !== 0 || designNote.hidden || showcase.classList.contains("is-mobile")) return;
+  if (event.button !== 0 || designNote.hidden) return;
   const rect = designNote.getBoundingClientRect();
   noteDrag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top, moved: false, rect };
   noteCard.setPointerCapture(event.pointerId);
@@ -565,6 +595,7 @@ $("#cover-index").addEventListener("click", openPointMenu);
 $("#closing-back").addEventListener("click", () => loadPoint(chapters.length - 1, chapters[chapters.length - 1].points.length - 1));
 $("#closing-index").addEventListener("click", openPointMenu);
 $("#closing-home").addEventListener("click", () => showChapterCover(0));
+$("#note-play").addEventListener("click", togglePlayback);
 $("#note-next").addEventListener("click", nextPoint);
 $("#note-prev").addEventListener("click", previousPoint);
 $("#menu-close").addEventListener("click", () => { menuOpen = false; renderPointMenu(); });
@@ -589,6 +620,6 @@ else if (deepLink) {
   const pointId = deepLink[2] === "understanding-handoff" ? "weekly-review" : deepLink[2];
   const chapterIndex = chapters.findIndex(chapter => chapter.points.some(point => point.id === pointId));
   const pointIndex = chapterIndex >= 0 ? chapters[chapterIndex].points.findIndex(point => point.id === pointId) : -1;
-  if (pointIndex >= 0) loadPoint(chapterIndex, pointIndex);
+  if (pointIndex >= 0) loadPoint(chapterIndex, pointIndex, pointId === "mobile-short-read" && (params.has("handoff") || deepLink[2] === "understanding-handoff"));
   else buildCover();
 } else buildCover();

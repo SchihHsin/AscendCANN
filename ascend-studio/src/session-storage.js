@@ -1,3 +1,6 @@
+// A walkthrough is a fresh, disposable workspace. The normal app keeps its saved session.
+export const showcasePoint = typeof window !== "undefined" && window.parent !== window
+  ? new URLSearchParams(window.location.search).get("showcasePoint") : null;
 const PREFIX = "ascend-studio.session.v1";
 const VERSION = 1;
 const failedKeys = new Set();
@@ -9,6 +12,7 @@ function markSave(key, success) {
 }
 
 export function readSession(key, fallback) {
+  if (showcasePoint) return fallback;
   try {
     const raw = globalThis.localStorage?.getItem(`${PREFIX}:${key}`);
     if (!raw) return fallback;
@@ -20,6 +24,7 @@ export function readSession(key, fallback) {
 }
 
 export function writeSession(key, value) {
+  if (showcasePoint) return true;
   try {
     const storage = globalThis.localStorage;
     if (!storage || value === undefined) { markSave(key, false); return false; }

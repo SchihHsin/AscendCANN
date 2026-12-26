@@ -1,3 +1,7 @@
+// The embedded phone and its desktop frame share only this preview's in-memory examples.
+const previewPocket = typeof window !== "undefined" && window.frameElement?.id === "desktop-demo-frame"
+  ? window.parent.walkthroughPocket : null;
+
 export const KNOWLEDGE_POCKET_KEY = "ascstudio.knowledge-pocket.v1";
 
 const cleanItem = item => ({
@@ -19,7 +23,7 @@ const cleanItem = item => ({
 
 export function readKnowledgePocket() {
   try {
-    const saved = JSON.parse(globalThis.localStorage?.getItem(KNOWLEDGE_POCKET_KEY) || "null");
+    const saved = previewPocket || JSON.parse(globalThis.localStorage?.getItem(KNOWLEDGE_POCKET_KEY) || "null");
     return {
       items: Array.isArray(saved?.items) ? saved.items.map(cleanItem).filter(item => item.id) : [],
       lastNotificationId: typeof saved?.lastNotificationId === "string" ? saved.lastNotificationId : "",
@@ -35,7 +39,8 @@ export function writeKnowledgePocket(value) {
       items: Array.isArray(value?.items) ? value.items.map(cleanItem).filter(item => item.id).slice(-100) : [],
       lastNotificationId: typeof value?.lastNotificationId === "string" ? value.lastNotificationId : "",
     };
-    globalThis.localStorage?.setItem(KNOWLEDGE_POCKET_KEY, JSON.stringify({ version: 1, ...normalized }));
+    if (previewPocket) Object.assign(previewPocket, normalized);
+    else globalThis.localStorage?.setItem(KNOWLEDGE_POCKET_KEY, JSON.stringify({ version: 1, ...normalized }));
     return normalized;
   } catch {
     return null;

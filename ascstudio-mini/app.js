@@ -26,13 +26,19 @@ const paths = {
   profile: '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>',
 };
 const icon = (name, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.spark}</svg>`;
+const guided = window.parent !== window && new URLSearchParams(location.search).has("guided");
+if (guided) {
+  window.walkthroughPocket = { items: [], lastNotificationId: "" };
+  const desktop = $("#desktop-demo-frame");
+  desktop.dataset.src += "&showcasePoint=pocket";
+}
 const STORAGE = "ascstudio-mini:v1";
 const KNOWLEDGE_POCKET_KEY = "ascstudio.knowledge-pocket.v1";
 const WEEKLY_DAY_OPTIONS = ["周一", "周三", "周五"];
 const validId = id => Boolean(knowledgeById(id));
 function readDesktopPocket() {
   try {
-    const saved = JSON.parse(localStorage.getItem(KNOWLEDGE_POCKET_KEY) || "null") || {};
+    const saved = window.walkthroughPocket || JSON.parse(localStorage.getItem(KNOWLEDGE_POCKET_KEY) || "null") || {};
     const items = Array.isArray(saved.items) ? saved.items.filter(item => item && typeof item.id === "string" && item.id).slice(-100) : [];
     return { items, lastNotificationId: typeof saved.lastNotificationId === "string" ? saved.lastNotificationId : "" };
   } catch { return { items: [], lastNotificationId: "" }; }
@@ -47,7 +53,10 @@ function updateDesktopPocketItem(id, patch) {
   });
   if (!changed) return null;
   try {
-    localStorage.setItem(KNOWLEDGE_POCKET_KEY, JSON.stringify({ version: 1, ...saved, items }));
+    if (guided) {
+      window.walkthroughPocket.items = items;
+      $("#desktop-demo-frame").contentWindow?.dispatchEvent(new Event("ascstudio-knowledge-pocket-change"));
+    } else localStorage.setItem(KNOWLEDGE_POCKET_KEY, JSON.stringify({ version: 1, ...saved, items }));
     return items.find(item => item.id === id) || null;
   } catch { return null; }
 }
@@ -70,7 +79,7 @@ function currentReviewNotification() {
 }
 function load() {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE) || "null") || {};
+    const raw = guided ? {} : JSON.parse(localStorage.getItem(STORAGE) || "null") || {};
     const ids = value => [...new Set(Array.isArray(value) ? value.filter(validId) : [])];
     const topics = Array.isArray(raw.weeklyTopics) ? [...new Set(raw.weeklyTopics.filter(topic => WEEKLY_TOPICS.includes(topic)))] : [];
     return { saved: ids(raw.saved), learned: ids(raw.learned), interested: ids(raw.interested), unsure: ids(raw.unsure), answers: raw.answers && typeof raw.answers === "object" && !Array.isArray(raw.answers) ? raw.answers : {}, notes: Array.isArray(raw.notes) ? raw.notes.filter(n => n && TASKS.some(t => t.id === n.taskId) && typeof n.text === "string").slice(-100) : [], activeTask: TASKS.some(t => t.id === raw.activeTask) ? raw.activeTask : "training", weeklyTopics: topics.length ? topics : ["昇腾开发"], weeklyDay: WEEKLY_DAY_OPTIONS.includes(raw.weeklyDay) ? raw.weeklyDay : "周一", weeklyTime: ["09:00", "19:00"].includes(raw.weeklyTime) ? raw.weeklyTime : "09:00", weeklySubscribed: raw.weeklySubscribed === true, noticeRead: raw.noticeRead === true };
@@ -352,6 +361,7 @@ function toggleReviewFullscreen() {
   else document.exitFullscreen?.();
 }
 function persist() {
+  if (guided) return;
   try { localStorage.setItem(STORAGE, JSON.stringify(state)); } catch { toast("当前浏览器无法保存记录，本次仍可继续体验"); }
 }
 function toast(message) {
@@ -669,7 +679,8 @@ document.addEventListener("click", async event => {
     state.weeklySubscribed = true; state.noticeRead = false; persist();
     const pocket = readDesktopPocket();
     if (pocket.lastNotificationId && currentRoute !== "review-weekly-settings") {
-      try { localStorage.setItem(KNOWLEDGE_POCKET_KEY, JSON.stringify({ version: 1, ...pocket, lastNotificationId: "" })); } catch { /* Keep the local weekly notification visible. */ }
+      if (guided) window.walkthroughPocket.lastNotificationId = "";
+      else try { localStorage.setItem(KNOWLEDGE_POCKET_KEY, JSON.stringify({ version: 1, ...pocket, lastNotificationId: "" })); } catch { /* Keep the local weekly notification visible. */ }
     }
     closeOverlay(false);
     if (currentRoute === "review-weekly-settings") go("review-briefing");
@@ -763,7 +774,7 @@ document.addEventListener("fullscreenchange", syncReviewFullscreen);
 window.addEventListener("blur", hideReviewControls);
 window.addEventListener("hashchange", render);
 window.addEventListener("storage", event => {
-  if (event.key !== KNOWLEDGE_POCKET_KEY) return;
+  if (guided || event.key !== KNOWLEDGE_POCKET_KEY) return;
   if (["wechat", "wechat-notification", "pocket-message", "review-handoff", "review-pending", "review-instant", "briefing", "review-briefing", "review-weekly-settings", "mine"].includes(currentRoute.split("/")[0])) render();
 });
 window.addEventListener("message", event => {

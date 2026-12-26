@@ -302,7 +302,7 @@ export function TaskWorkspace({ taskId, workspace, isMainTask, isLearningTask = 
     const start = { ...pointInStage(event, bounds), pointerId: event.pointerId };
     pointerStart.current = start;
     setDragSelection({ left: start.x, top: start.y, width: 0, height: 0 });
-    event.currentTarget.setPointerCapture?.(event.pointerId);
+    if (event.isTrusted) event.currentTarget.setPointerCapture?.(event.pointerId);
   };
 
   const moveAreaSelection = (event) => {

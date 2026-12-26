@@ -1,8 +1,11 @@
 import { useCallback, useMemo, useState } from "react";
 
+import { showcasePoint } from "./session-storage";
+
 const STORAGE_KEY = "ascend-studio.home-recommendations.snoozed.v1";
 
 function readSnoozed() {
+  if (showcasePoint) return {};
   try {
     const value = JSON.parse(globalThis.localStorage?.getItem(STORAGE_KEY) || "{}");
     return value && typeof value === "object" ? value : {};
@@ -23,7 +26,7 @@ export function useHomeRecommendationState(items = []) {
     if (!item?.id) return;
     setSnoozed((current) => {
       const next = { ...current, [item.id]: item.revision };
-      try { globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* Storage may be unavailable. */ }
+      try { if (!showcasePoint) globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* Storage may be unavailable. */ }
       return next;
     });
   }, []);
