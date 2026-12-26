@@ -9,7 +9,7 @@ import CanvasLegacyDrawings from "./shared/canvas/CanvasLegacyDrawings.jsx";
 import { CanvasMiniMap, CanvasSurface, focusViewportForBounds } from "./shared/canvas/index.jsx";
 import { normalizeCanvasStatus } from "./shared/canvas/node-semantics.js";
 import { useCanvasDrawing } from "./shared/canvas/useCanvasDrawing.js";
-import { canvasCardContentHeight, canvasCardProfile } from "./shared/canvas/canvas-sizing.js";
+import { canvasCardProfile } from "./shared/canvas/canvas-sizing.js";
 import OfficialLearningVisuals from "./OfficialLearningVisuals";
 import { OfficialComprehensionCheck, OfficialLectureMaterial, OfficialLesson, OfficialPractice, OfficialVideoMaterial } from "./OfficialLearningActivities";
 import { canvasNodeKey, nodeConnector, positionTreeNodes, stageSpineConnectors, hierarchySpineConnectors } from "./canvas-node-position";
@@ -20,6 +20,7 @@ const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const icons = [IconRoute, IconDeviceDesktop, IconPhoto, IconCube, IconSearch];
 const STEP_NODE_MIN_HEIGHT = 47;
 const STEP_NODE_GAP = 8;
+const summaryHeight = canvasCardProfile({ nodeType: "step", contentType: "summary" }, "resnet50").height;
 function makeTree(layout, personalPlan, positions = {}, allExpanded = false, heights = {}, nodeHeights = {}) {
   let offset = 0;
   const horizontal = layout === "horizontal";
@@ -34,7 +35,7 @@ function makeTree(layout, personalPlan, positions = {}, allExpanded = false, hei
     let rowOffset = 0;
     const children = orderedChildren.map(child => {
       const nodeHeight = Math.max(STEP_NODE_MIN_HEIGHT, nodeHeights[child.id] || STEP_NODE_MIN_HEIGHT);
-      const cardHeight = canvasCardContentHeight({ id: child.id, nodeType: "step", contentType: "summary" }, heights[child.id], "resnet50");
+      const cardHeight = heights[child.id] ?? summaryHeight;
       const rect = horizontal ? { x: 32, y: offset + 82 + rowOffset, width: 226, height: nodeHeight } : { x: i * columnWidth + 20, y: 88 + rowOffset, width: 272, height: nodeHeight };
       rowOffset += allExpanded ? Math.max(nodeHeight, cardHeight) + 34 : nodeHeight + STEP_NODE_GAP;
       return { ...child, rect };
@@ -45,7 +46,7 @@ function makeTree(layout, personalPlan, positions = {}, allExpanded = false, hei
   const rowsHeight = Math.max(0, ...groups.map(group => {
     const last = group.children.at(-1);
     if (!last) return 0;
-    const cardHeight = canvasCardContentHeight({ id: last.id, nodeType: "step", contentType: "summary" }, heights[last.id], "resnet50");
+    const cardHeight = heights[last.id] ?? summaryHeight;
     return last.rect.y + (allExpanded ? Math.max(last.rect.height, cardHeight) + 34 : last.rect.height + STEP_NODE_GAP);
   }));
   return positionTreeNodes({ groups, width: horizontal ? 258 : groups.length * (allExpanded ? 1050 : 320) - 28, height: horizontal ? offset - 20 : allExpanded ? rowsHeight + 20 : 310 }, positions, "groups", "children");
@@ -139,7 +140,7 @@ export function OfficialLearningPathCanvas({ journey, view, canvasContent, visib
   const editingPersonalPlan = personalPlan?.status === "draft";
   const expandedHeights = useMemo(() => Object.fromEntries(OFFICIAL_LEARNING_STAGES.flatMap(stage => stage.children.map(child => {
     const id = `all:${child.id}`;
-    return [child.id, canvas.collapsed?.includes(id) ? 44 : canvasCardContentHeight({ id: child.id, nodeType: "step", contentType: "summary" }, heights[id], "resnet50")];
+    return [child.id, canvas.collapsed?.includes(id) ? 44 : heights[id] ?? summaryHeight];
   }))), [canvas.collapsed, heights]);
   const tree = useMemo(() => makeTree(canvas.layout, personalPlan, allExpanded ? {} : canvas.positions, allExpanded, expandedHeights, nodeHeights), [canvas.layout, personalPlan, canvas.positions, allExpanded, expandedHeights, nodeHeights]);
   const selected = getOfficialLearningNode(state.selectedNodeId);
@@ -172,7 +173,7 @@ export function OfficialLearningPathCanvas({ journey, view, canvasContent, visib
   const cardHeight = kind => {
     if (hidden(kind) || collapsed(keyFor(kind))) return 44;
     const contentType = ({ diagram: "diagram", lesson: "video", explanation: "lesson", practice: "interactive", check: "interactive" })[kind] || "summary";
-    return canvasCardContentHeight({ id: keyFor(kind), contentType }, heights[keyFor(kind)], "resnet50");
+    return heights[keyFor(kind)] ?? canvasCardProfile({ id: keyFor(kind), contentType }, "resnet50").height;
   };
   const materialRowHeight = Math.max(cardHeight("diagram"), cardHeight("lesson"), cardHeight("explanation"));
   const actionRowY = baseY + materialRowHeight + cardGap;
@@ -195,7 +196,7 @@ export function OfficialLearningPathCanvas({ journey, view, canvasContent, visib
   const clusterBottom = Math.max(...normalCards.map(card => card.point.y + card.height));
   const allCardWidth = canvasCardProfile({ id: "learning-official-step", nodeType: "step", contentType: "summary" }, "resnet50").width;
   const allCardPoint = (group, child) => canvas.positions[`all:${child.id}`] || (horizontal ? {x:treePoint.x + 308,y:treePoint.y + child.rect.y - 1} : {x:treePoint.x + group.rect.x + 310,y:treePoint.y + child.rect.y - 1});
-  const expandedCards = allExpanded ? tree.groups.flatMap(group => group.children.map(child => ({child,group,point:allCardPoint(group,child),height:collapsed(`all:${child.id}`) ? 44 : canvasCardContentHeight({ id: child.id, nodeType: "step", contentType: "summary" }, heights[`all:${child.id}`], "resnet50")}))) : [];
+  const expandedCards = allExpanded ? tree.groups.flatMap(group => group.children.map(child => ({child,group,point:allCardPoint(group,child),height:expandedHeights[child.id]}))) : [];
   const noteRight = userNotes.length ? Math.max(...userNotes.map(card => card.x + card.width)) : 0;
   const noteBottom = userNotes.length ? Math.max(...userNotes.map(card => card.y + card.height)) : 0;
   const drawingRight = drawingPoints.length ? Math.max(...drawingPoints.map(point => point.x)) : 0;
@@ -296,46 +297,29 @@ export function OfficialLearningPathCanvas({ journey, view, canvasContent, visib
     return()=>observer.disconnect();
   },[canvas.layout,personalPlan,allExpanded]);
   useEffect(()=>{if(!allExpanded||size.width<50)return;requestAnimationFrame(()=>requestAnimationFrame(fitPath));},[allExpanded,size.width,size.height]);
-  useEffect(()=>{
-    const cards=[...(host.current?.querySelectorAll(".lh-card") || [])];
-    if(!cards.length)return;
-    let frame=0;
-    const measure=()=>{
-      if(frame)cancelAnimationFrame(frame);
-      frame=requestAnimationFrame(()=>{
-        frame=0;
-        const measured=[];
-        for(const card of cards){
-          if(card.classList.contains("is-collapsed"))continue;
-          const header=card.querySelector(".lh-card-header");
-          const content=card.querySelector(".lh-card-content");
-          if(!header||!content||content.hidden)continue;
-          const required=header.offsetHeight+content.scrollHeight+2;
-          measured.push([card.dataset.objectId,canvasCardContentHeight({id:card.dataset.objectId,contentType:card.dataset.contentType},required,"resnet50")]);
+  // CSS sizes each card from its own content. Only the connectors, minimap and
+  // following rows need the measured size. Never feed it back to the card.
+  useLayoutEffect(() => {
+    const cards = host.current?.querySelectorAll(".lh-card:not(.is-collapsed)");
+    if (!visible || !cards?.length) return;
+    const measure = () => {
+      // offsetHeight includes the actual borders and ignores the canvas transform.
+      const sizes = Array.from(cards, card => [card.dataset.objectId, card.offsetHeight]);
+      setHeights(previous => {
+        let next = previous;
+        for (const [id, height] of sizes) {
+          if (!id || !height || previous[id] === height) continue;
+          if (next === previous) next = { ...previous };
+          next[id] = height;
         }
-        if(!measured.length)return;
-        setHeights(previous=>{
-          const next={...previous};let changed=false;
-          for(const [id,height] of measured){if(id&&Math.abs((previous[id]||0)-height)>.5){next[id]=height;changed=true;}}
-          return changed?next:previous;
-        });
+        return next;
       });
     };
-    const resizeObserver=new ResizeObserver(measure);
-    const mutationObserver=new MutationObserver(measure);
-    for(const card of cards){
-      const header=card.querySelector(".lh-card-header");
-      const content=card.querySelector(".lh-card-content");
-      if(header)resizeObserver.observe(header);
-      if(content){
-        resizeObserver.observe(content);
-        for(const child of content.children)resizeObserver.observe(child);
-        mutationObserver.observe(content,{subtree:true,childList:true,characterData:true,attributes:true});
-      }
-    }
+    const observer = new ResizeObserver(measure);
+    cards.forEach(card => observer.observe(card, { box: "border-box" }));
     measure();
-    return()=>{if(frame)cancelAnimationFrame(frame);resizeObserver.disconnect();mutationObserver.disconnect();};
-  },[node.id,canvas.hidden,canvas.expanded,canvas.collapsed,allExpanded]);
+    return () => observer.disconnect();
+  }, [visible, node.id, canvas.hidden, canvas.expanded, canvas.collapsed, allExpanded]);
   useEffect(()=>{
     if(!visible||size.width<50)return;
     if(!canvas.initialized||previousNode.current!==node.id||!canvas.canvasSize||Math.abs(size.width-canvas.canvasSize.width)>40||Math.abs(size.height-canvas.canvasSize.height)>80){
@@ -417,8 +401,8 @@ export function OfficialLearningPathCanvas({ journey, view, canvasContent, visib
     if(!event){canvasActions.moveObject(id,point);return;}
     if(event.button!==0)return;event.preventDefault();event.stopPropagation();gesture.current={id,startX:event.clientX,startY:event.clientY,original:point};host.current.setPointerCapture(event.pointerId);
   };
-  const cardProps=kind=>({id:keyFor(kind),point:position(kind),width:{diagram:diagramWidth,lesson:lessonWidth,explanation:explanationWidth,practice:practiceWidth,check:checkWidth}[kind],height:cardHeight(kind),pinned:canvas.pinned.includes(keyFor(kind)),collapsed:collapsed(keyFor(kind)),summary:node.summary,nodeType:["practice","check"].includes(kind)?"action":"material",contentType:kind==="diagram"?"diagram":kind==="lesson"?"video":kind==="explanation"?"lesson":["practice","check"].includes(kind)?"interactive":"lesson",status:state.statuses[node.id],statusLabel:officialStatusLabel(state.statuses[node.id]),domain:"resnet50",onDrag:positionEditing&&!canvas.pinned.includes(keyFor(kind))?beginObjectDrag:undefined,onFocus:focusObject,onOpenContent:()=>onOpenContent?.(node.id,keyFor(kind)),onTogglePin:id=>{if(!canvas.pinned.includes(id))canvasActions.moveObject(id,position(kind));canvasActions.togglePin(id);},onCollapse:()=>canvasActions.toggleCollapsed(keyFor(kind))});
-  const allCardProps=(group,child)=>({id:`all:${child.id}`,point:allCardPoint(group,child),width:allCardWidth,height:expandedHeights[child.id],pinned:canvas.pinned.includes(`all:${child.id}`),collapsed:collapsed(`all:${child.id}`),summary:child.summary,nodeType:"step",contentType:"summary",status:state.statuses[child.id],statusLabel:officialStatusLabel(state.statuses[child.id]),domain:"resnet50",onDrag:positionEditing&&!canvas.pinned.includes(`all:${child.id}`)?beginObjectDrag:undefined,onFocus:focusObject,onOpenContent:()=>onOpenContent?.(child.id,`all:${child.id}`),onTogglePin:id=>{if(!canvas.pinned.includes(id))canvasActions.moveObject(id,allCardPoint(group,child));canvasActions.togglePin(id);},onCollapse:()=>canvasActions.toggleCollapsed(`all:${child.id}`)});
+  const cardProps=kind=>({id:keyFor(kind),point:position(kind),width:{diagram:diagramWidth,lesson:lessonWidth,explanation:explanationWidth,practice:practiceWidth,check:checkWidth}[kind],pinned:canvas.pinned.includes(keyFor(kind)),collapsed:collapsed(keyFor(kind)),summary:node.summary,nodeType:["practice","check"].includes(kind)?"action":"material",contentType:kind==="diagram"?"diagram":kind==="lesson"?"video":kind==="explanation"?"lesson":["practice","check"].includes(kind)?"interactive":"lesson",status:state.statuses[node.id],statusLabel:officialStatusLabel(state.statuses[node.id]),domain:"resnet50",onDrag:positionEditing&&!canvas.pinned.includes(keyFor(kind))?beginObjectDrag:undefined,onFocus:focusObject,onOpenContent:()=>onOpenContent?.(node.id,keyFor(kind)),onTogglePin:id=>{if(!canvas.pinned.includes(id))canvasActions.moveObject(id,position(kind));canvasActions.togglePin(id);},onCollapse:()=>canvasActions.toggleCollapsed(keyFor(kind))});
+  const allCardProps=(group,child)=>({id:`all:${child.id}`,point:allCardPoint(group,child),width:allCardWidth,pinned:canvas.pinned.includes(`all:${child.id}`),collapsed:collapsed(`all:${child.id}`),summary:child.summary,nodeType:"step",contentType:"summary",status:state.statuses[child.id],statusLabel:officialStatusLabel(state.statuses[child.id]),domain:"resnet50",onDrag:positionEditing&&!canvas.pinned.includes(`all:${child.id}`)?beginObjectDrag:undefined,onFocus:focusObject,onOpenContent:()=>onOpenContent?.(child.id,`all:${child.id}`),onTogglePin:id=>{if(!canvas.pinned.includes(id))canvasActions.moveObject(id,allCardPoint(group,child));canvasActions.togglePin(id);},onCollapse:()=>canvasActions.toggleCollapsed(`all:${child.id}`)});
   const minimapCards = allExpanded
     ? expandedCards.map(card => ({ id: `all:${card.child.id}`, nodeId: card.child.id, point: card.point, width: allCardWidth, height: card.height }))
     : expanded ? normalCards.filter(card=>!hidden(card.kind))

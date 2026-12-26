@@ -14,6 +14,7 @@ import {
 
 export function getCommunityDraftTopic(draft) {
   if (draft?.taskId === LOG_DIAGNOSTIC_TASK) return LOG_DIAGNOSTIC_TASK;
+  if (draft?.taskId === "AddCustom 精度异常") return draft.taskId;
   const problem = String(draft?.problem || "");
   if (/AddCustom|precision mismatch/i.test(problem)) return "AddCustom 精度异常";
   if (/图像|NCHW|NHWC|HWC|CHW/i.test(problem)) return "图像输入形状";

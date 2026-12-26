@@ -18,7 +18,7 @@ export function CommunityPublishedArticle({ draft, onBack, embedded = false }) {
   const environment = String(draft.environment || "").split("\n").filter(Boolean);
   const topic = getCommunityDraftTopic(draft);
   const isAddCustom = topic === "AddCustom 精度异常";
-  const title = isAddCustom ? "AddCustom 精度异常排查：从现象到证据核对" : topic === "图像输入形状" ? "图像推理输入布局排查：从 HWC 到 NCHW" : "开发任务经验：从现象到验证";
+  const title = draft.title || (isAddCustom ? "AddCustom 精度异常排查：从现象到证据核对" : topic === "图像输入形状" ? "图像推理输入布局排查：从 HWC 到 NCHW" : "开发任务经验：从现象到验证");
 
   return <section className={`community-published-panel${embedded ? " is-embedded" : ""}`} aria-label="昇腾社区文章发布后预览">
     {!embedded && <div className="community-published-demo-bar">

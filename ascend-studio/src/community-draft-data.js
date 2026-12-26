@@ -1,10 +1,8 @@
-const UNKNOWN_ENVIRONMENT = [
-  "操作系统版本：未提供",
-  "CANN 版本：未提供",
-  "Python 版本：未提供",
-  "设备型号与固件版本：未提供",
-  "其他相关依赖信息：未提供",
-].join("\n");
+export const ENVIRONMENT_FIELDS = [
+  "操作系统版本", "CANN 版本", "Python 版本", "设备型号与固件版本", "其他相关依赖信息",
+];
+const UNKNOWN_ENVIRONMENT = ENVIRONMENT_FIELDS.map(field => field + "：未提供").join("\n");
+
 const LOG_DIAGNOSTIC_TASK = "Add 算子异常：从日志到验证";
 
 export function createCommunityDraft({ taskId, task, session, completion }) {
@@ -30,10 +28,10 @@ export function createCommunityDraft({ taskId, task, session, completion }) {
   } else if (taskId === "AddCustom 精度异常" && completion?.kind === "addcustom-precision-resolution") {
     const precision = completion.precision || {};
     const count = Number.isFinite(precision.count) ? precision.count : "未记录";
-    problem = "AddCustom 算子在输入 [16,32] 时通过、[17,33] 时出现 precision mismatch，错误位置为 custom_op.cpp:128。具体复现条件应结合实际项目版本补全。";
+    problem = "AddCustom 在输入 [16,32] 时通过，切换到 [17,33] 后出现 precision mismatch。报错位置为 custom_op.cpp:128。";
     if (completion.demoFixture) {
-      approach = "演示草稿预置了“按尾块有效元素数访问”的修正步骤，用来展示从问题线索到知识回流的写作结构。它没有关联真实代码 Diff 或项目修改，不可直接作为已验证解决方案发布。";
-      verification = "此演示草稿中的逐元素容差结果和目标环境复测回执均为预设内容，并非真实运行数据。CANN、芯片、驱动、固件和 NPU 均未接入；提交前请替换为本次任务的实际记录。";
+      approach = "修改编译参数后，报错位置没有变化。在示例中按尾块的有效元素数限制访问范围后，范围检查通过。还需对照实际代码和逐元素误差，才能确认根因。";
+      verification = "目前只有示例记录，尚未在目标 NPU 上复测。提交前请补充实际代码改动、逐元素误差和容差标准。";
     } else {
       approach = `开发者确认问题已在目标环境解决并复测通过。本次提交的逐元素对照包含 ${count} 项，${precision.failed ?? 0} 项超出所设容差（atol ${precision.atol ?? "未记录"}，rtol ${precision.rtol ?? "未记录"}）。当前对话与工作区没有记录实际修改点或根因，草稿不会推断修复方法；请在发布前从代码变更或任务记录中补全。`;
       verification = `开发者确认目标环境复测通过；本次逐元素数据 ${count} 项、${precision.failed ?? 0} 项超差。容差：atol ${precision.atol ?? "未记录"}，rtol ${precision.rtol ?? "未记录"}。Demo 未独立连接 NPU，也未核验数据来源；CANN、芯片、驱动与固件版本尚未提供。`;
@@ -65,6 +63,8 @@ export function createCommunityDraft({ taskId, task, session, completion }) {
     taskId,
     ...(completion?.id ? { completionId: completion.id } : {}),
     status: "review",
+    // A user-confirmed retest and an interactive example have different evidence.
+    retested: completion?.kind === "addcustom-precision-resolution" && !completion.demoFixture,
     open: true,
     generatedAt: Date.now(),
     problem,

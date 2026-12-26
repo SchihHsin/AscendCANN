@@ -2339,3 +2339,9 @@ AddCustom 初始答复要优先给针对错误的具体处理动作和复测方�
 
 - 用户指出 ascstudio-pc 第一章「框选内容，直接指着说」里的学习画布初始高度正常，停留后动态拉长。本轮只排查原因，未修改 Demo。Firefox 独立测试配置模拟高分屏浏览器 90% 的像素比例，画布固定为 68%，图解实际内容持续 304px，外框从 380px 每次增加 1px，最终到 760px。相同画布缩放在 DPR 2 下稳定于 380px。
 - 根因在 ascend-studio/src/OfficialLearningPathCanvas.jsx 的测高与 ResizeObserver、learning-hierarchy-canvas.css 的 .lh-card-content 弹性填充。空白进入 scrollHeight，固定补 2px 与实际上下边框合计约 1.1px 不符，每次写回再次触发测量。临时仅在测试页关闭正文区 flex-grow 后同条件稳定，视频仍可独立扩高。不是同行等高或画布缩放动画。尺寸下限和 760px 上限见 shared/canvas/canvas-sizing.js。
+
+### 2026-12-26 · Ascend Work 经验草稿分步核对、渠道单稿精读与画布高度修复
+
+- 用户纠正了误选，正式采用草稿 B「分步核对」和总览 B「单稿精读」。后续多页选型分开问，直接标注各页名称与方案，避免组合选项易混。审阅使用暖杏至淡紫蓝的背景、半透明叠页、问题与排查、复现环境、验证状态。示例中对比两组输入，尾块图解按需展开。保留标题和正文编辑、环境补充与未实测提示。总览点击平台名只切换当前阅读的稿件，圆形勾选独立决定模拟发布范围。窄屏显示草稿时给 PC 演示讲解卡留出位置。
+- 源码见 ascend-studio/src/CommunityDraftPanel.jsx、CommunityReview.jsx、community-review.css 等。保留四个渠道的详情、返回、放大、重新整理与发布预览。演示使用本地数据，不对外投稿。两份构建同步至 ascstudio/ 与 ascstudio-pc/studio/，入口为第二章 community、channels。Chrome 390、1080、1280、1440 和 1920 宽度检查与 4 项 Sites 测试通过。
+- 第一章 point-and-say 的 ResNet50 画布不再给内容卡写回高度。OfficialLearningPathCanvas.jsx 使用卡片自然高度，仅测量实际外框用于布局、连线和小地图。保留收起 44px 与长内容上限 760px、卡内滚动。Firefox 在画布缩放 68%、设备像素比约 1.82 和 2 下分别观察 28 秒，图解卡高度稳定为 352 和 353px。Chrome 测试添加及移除 95px 内容只改变当前卡片，长内容、折叠、恢复与全部展开布局均已检查。
