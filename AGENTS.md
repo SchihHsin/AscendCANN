@@ -11920,3 +11920,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户纠正了误选，正式采用草稿 B「分步核对」和总览 B「单稿精读」。后续多页选型分开问，直接标注各页名称与方案，避免组合选项易混。审阅使用暖杏至淡紫蓝的背景、半透明叠页、问题与排查、复现环境、验证状态。示例中对比两组输入，尾块图解按需展开。保留标题和正文编辑、环境补充与未实测提示。总览点击平台名只切换当前阅读的稿件，圆形勾选独立决定模拟发布范围。窄屏显示草稿时给 PC 演示讲解卡留出位置。
 - 源码见 ascend-studio/src/CommunityDraftPanel.jsx、CommunityReview.jsx、community-review.css 等。保留四个渠道的详情、返回、放大、重新整理与发布预览。演示使用本地数据，不对外投稿。两份构建同步至 ascstudio/ 与 ascstudio-pc/studio/，入口为第二章 community、channels。Chrome 390、1080、1280、1440 和 1920 宽度检查与 4 项 Sites 测试通过。
 - 第一章 point-and-say 的 ResNet50 画布不再给内容卡写回高度。OfficialLearningPathCanvas.jsx 使用卡片自然高度，仅测量实际外框用于布局、连线和小地图。保留收起 44px 与长内容上限 760px、卡内滚动。Firefox 在画布缩放 68%、设备像素比约 1.82 和 2 下分别观察 28 秒，图解卡高度稳定为 352 和 353px。Chrome 测试添加及移除 95px 内容只改变当前卡片，长内容、折叠、恢复与全部展开布局均已检查。
+
+### 2026-12-26 · 学习穿插版第 15 页卡片标题
+
+- 按用户指定，仅将 `developer-learning.html` #15 第一张卡片标题「用好 AI」改为「AI能完成」。保留访谈原声及其余内容。已核对 1440、1280、390 宽度下标题单行显示。
