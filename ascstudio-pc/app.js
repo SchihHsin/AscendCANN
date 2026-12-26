@@ -2,7 +2,7 @@ import { walkthrough } from "./walkthrough.js?rev=20261226-progress-ring";
 
 const APP_URL = "./studio/";
 const MINI_URL = "../ascstudio-mini/";
-const ROUTE_REV = "20261226-play-end";
+const ROUTE_REV = "20261227-demo-pager";
 const LEARNING_PATH_PROMPT = "我会 Python，也理解 HWC 到 CHW。每天只有 15 分钟，我想从理解概念转为能核对模型的图像输入。请把熟悉的部分改成快速回顾，增加预处理顺序判断和模型输入签名核对，并把 NCHW 检查放到练习之后。";
 const chapters = [
   {
@@ -55,6 +55,9 @@ const $ = selector => document.querySelector(selector);
 const showcase = $("#showcase");
 let frame = $("#demo-frame");
 const params = new URLSearchParams(location.search);
+const standalone = window.parent === window;
+const pager = $("#point-pager");
+pager.hidden = !standalone;
 const inReport = window.parent !== window && params.get("report") === "1";
 let currentChapter = Math.min(chapters.length - 1, Math.max(0, Number(params.get("chapter") || 1) - 1));
 let currentPoint = Math.min(chapters[currentChapter].points.length - 1, Math.max(0, Number(params.get("pointIndex") || 0)));
@@ -120,6 +123,7 @@ function renderPointMenu() {
     </section>`).join("") + `<button class="menu-point menu-closing-item ${showcase.dataset.view === "closing" ? "is-current" : ""}" type="button" data-closing><span>✦</span><span>整体体验反馈</span></button>`;
   $("#chapter-menu").hidden = !menuOpen;
   $("#note-position").setAttribute("aria-expanded", String(menuOpen));
+  $("#point-overview").setAttribute("aria-expanded", String(menuOpen));
 }
 
 function renderPointNote() {
@@ -154,6 +158,9 @@ function renderPointNote() {
     );
   }
   foldNote(false);
+  const points = chapters.flatMap(chapter => chapter.points);
+  const page = points.indexOf(activePoint) + 1;
+  $("#point-counter").textContent = String(page).padStart(2, "0") + " / " + points.length;
   const previousLabel = handoff ? "返回手机短读" : currentPoint === 0 ? "返回本章封面" : "上一个设计点";
   $("#note-prev").disabled = false;
   $("#note-prev").setAttribute("aria-label", previousLabel);
@@ -171,6 +178,7 @@ function styleStage(doc) {
     .tw-stage .composer.tw-area-composer { width:min(420px,calc(100% - 24px)); margin:0; right:auto; box-shadow:0 5px 20px #23294114; }
     .preview-foot .review-help { visibility:hidden; }
     .preview-foot { padding-bottom:42px; }
+    .rv .rv-foot { margin-bottom:var(--deck-footer, 56px); }
   `;
   if (activePoint.id === "resnet-path") {
     style.textContent += `
@@ -178,11 +186,12 @@ function styleStage(doc) {
       .app-frame .lh-minimap .canvas-minimap-svg { height:42px; padding:2px; }
     `;
   }
-  if (activePoint.id === "composer-layout" && !inReport) {
+  if (standalone && !activePoint.mobile) {
     style.textContent += `
       .workspace-grid.is-task-workspace.is-conversation-floating > .conversation-panel.is-composer-only {
-        margin-bottom: 56px;
+        margin-bottom: var(--deck-footer);
       }
+      .aw-universe .sky-footer,.lh-draft-controls { bottom:var(--deck-footer); }
     `;
   }
   if (designNote.dataset.chapter === "development") {
@@ -344,6 +353,9 @@ function sizeViewport() {
   viewport.style.width = innerWidth / scale + "px";
   viewport.style.height = innerHeight / scale + "px";
   viewport.style.transform = "scale(" + scale + ")";
+  if (standalone && activePoint && !activePoint.mobile && frame.contentDocument) {
+    frame.contentDocument.documentElement.style.setProperty("--deck-footer", Math.ceil((matchMedia("(hover:none), (pointer:coarse), (max-width:640px)").matches ? 70 : 56) / scale) + "px");
+  }
   if (activePoint && designNote.dataset.chapter === "development" && frame.contentDocument) fitNoteSpace(frame.contentDocument);
 }
 window.addEventListener("resize", sizeViewport);
@@ -352,6 +364,7 @@ sizeViewport();
 function playbackState(status) {
   cancelAutoFold();
   showcase.dataset.playback = status;
+  if (status === "loading" || status === "running") pager.classList.remove("show");
   $("#play-state").textContent = ({
     loading: "准备中", ready: "准备就绪", running: "演示中", paused: "已暂停",
     manual: "自由操作", done: "演示结束", retry: "可重试",
@@ -364,7 +377,7 @@ function playbackState(status) {
   play.title = label + "（空格键）";
   play.setAttribute("aria-label", label);
   play.querySelector("path").setAttribute("d", status === "running" ? "M7 4v12M13 4v12"
-    : ["loading", "ready", "paused", "done"].includes(status) ? "M6 4 16 10 6 16Z"
+    : ["loading", "ready", "paused", "done", "manual"].includes(status) ? "M6 4 16 10 6 16Z"
     : "M3.4 4v4.7h4.7M4 8a6.4 6.4 0 1 1 .5 5.2");
   if (status === "retry" || (status === "paused" && !menuOpen)) foldNote(false);
   if (status === "done" || status === "manual") {
@@ -390,7 +403,8 @@ function demoUrl(point, returning = false) {
   const url = new URL(point.mobile ? MINI_URL : APP_URL, location.href);
   if (point.mobile) {
     url.searchParams.set("guided", ROUTE_REV);
-    if (inReport) url.searchParams.set("report", "1");
+    // The outer showcase or report owns paging, including the phone handoff.
+    if (inReport || standalone) url.searchParams.set("report", "1");
     url.hash = returning ? "review-handoff/review" : point.route;
   } else {
     url.searchParams.set("showcaseRev", ROUTE_REV);
@@ -457,6 +471,7 @@ function stagePoint(point, revision, attempt = 0) {
   const doc = frame.contentDocument;
   if (!doc || attempt >= 65) return retry(revision);
   if (!attempt) {
+    sizeViewport();
     styleStage(doc);
     bindFrameKeyboard(doc);
   }
@@ -612,7 +627,21 @@ function handleShowcaseKeydown(event) {
   } else loadPoint(currentChapter, 0);
 }
 
+// Pointer coordinates can originate in the scaled workspace or its nested phone demo.
+function revealPager(event) {
+  if (!event.isTrusted || event.pointerType !== "mouse" || event.buttons) return;
+  let y = event.clientY, view = event.view;
+  while (view && view !== window) {
+    const rect = view.frameElement?.getBoundingClientRect();
+    if (!rect || !view.innerHeight) return;
+    y = rect.top + y * rect.height / view.innerHeight;
+    view = view.parent;
+  }
+  pager.classList.toggle("show", y >= innerHeight - 96 && !designNote.contains(event.target));
+}
+
 function bindFrameKeyboard(doc) {
+  if (standalone) doc?.addEventListener("pointermove", revealPager, true);
   doc?.addEventListener("keydown", handleShowcaseKeydown, true);
 }
 
@@ -669,7 +698,7 @@ function keepNoteInView() {
 
 function foldNote(folded) {
   cancelAutoFold();
-  const restoreFocus = document.activeElement === $(folded ? "#note-play" : "#note-position");
+  const restoreFocus = !folded && document.activeElement === $("#note-position");
   designNote.classList.toggle("is-folded", folded);
   noteCard.setAttribute("aria-expanded", String(!folded));
   const action = folded ? "展开讲解" : "收起讲解";
@@ -738,6 +767,12 @@ $("#cover-index").addEventListener("click", openPointMenu);
 $("#closing-back").addEventListener("click", () => loadPoint(chapters.length - 1, chapters[chapters.length - 1].points.length - 1));
 $("#closing-index").addEventListener("click", openPointMenu);
 $("#closing-home").addEventListener("click", () => showChapterCover(0));
+if (standalone) {
+  document.addEventListener("pointermove", revealPager, true);
+  document.addEventListener("pointerleave", () => pager.classList.remove("show"));
+  $("#point-overview").addEventListener("click", event => menuOpen ? closePointMenu() : openPointMenu(event));
+  $("#point-fullscreen").addEventListener("click", () => $("#fullscreen-button").click());
+}
 $("#note-play").addEventListener("click", togglePlayback);
 $("#note-next").addEventListener("click", nextPoint);
 $("#note-prev").addEventListener("click", previousPoint);

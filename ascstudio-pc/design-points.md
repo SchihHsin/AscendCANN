@@ -4,9 +4,9 @@
 
 在线材料：[打开 Ascend Work PC 设计材料](https://schihhsin.github.io/AscendCANN/ascstudio-pc/)
 
-> 每个设计点自动示范一次，结束后讲解卡收成横条，保留编号、关键词和翻页箭头。点正文收起，点关键词展开，点编号打开设计点目录。拖动文字可以移动讲解卡。
+> 每个设计点自动示范一次，结束后讲解卡收成横条，保留编号、关键词和重播键。点正文收起，点关键词展开，点编号打开设计点目录。拖动文字可以移动讲解卡。
 >
-> 播放按钮外圈显示本页讲解的预计进度。暂停时进度环停在原处，继续播放时接着走。讲解结束后，点击中间的三角形播放按钮可从头观看本页讲解。点击画布或滚动即可接管。用箭头或 Page Up / Page Down 翻页，编辑文字时方向键仍可移动光标。
+> 播放按钮外圈显示本页讲解的预计进度。暂停时进度环停在原处，继续播放时接着走。讲解结束后，点击讲解卡右侧的三角形播放按钮可从头观看本页讲解。点击画布或滚动即可接管。用底部胶囊、方向键或 Page Up / Page Down 翻页，编辑文字时方向键仍可移动光标。播放时鼠标移到底部可唤出胶囊，暂停或结束后自动显示，触屏上始终显示。
 
 ## 第一章｜让学习贴合当前需要与现有基础
 
@@ -18,7 +18,7 @@
 
 ![1.1 基于当前进度推荐下一步](./evidence/01-01-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=0#chapter-1-recommend)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=1&pointIndex=0#chapter-1-recommend)
 
 ### 1.2 围绕关注主题，探索相关问题与路径
 
@@ -28,7 +28,7 @@
 
 ![1.2 从模型训练连到设计并行策略和数据并行，自动生成学习 Prompt](./evidence/01-02-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-star-prompt&chapter=1&pointIndex=1#chapter-1-related-exploration)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=1&pointIndex=1#chapter-1-related-exploration)
 
 ### 1.3 和 AI 一起调整学习路径
 
@@ -38,7 +38,7 @@
 
 ![1.3 发出学习需求后，采纳新增的「核对模型输入签名」节点](./evidence/01-03-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-path-send&chapter=1&pointIndex=2#chapter-1-co-create)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=1&pointIndex=2#chapter-1-co-create)
 
 ### 1.4 共创路径连接理解与实践
 
@@ -48,7 +48,7 @@
 
 ![1.4 共创路径连接理解与实践](./evidence/01-04-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=3#chapter-1-resnet-path)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=1&pointIndex=3#chapter-1-resnet-path)
 
 ### 1.5 拖动输入框，调整对话位置
 
@@ -58,7 +58,7 @@
 
 ![1.5 把 AI 对话移至底部浮窗，展开学习画布](./evidence/01-05-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-immersive-learning&chapter=1&pointIndex=4#chapter-1-composer-layout)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=1&pointIndex=4#chapter-1-composer-layout)
 
 ### 1.6 框选内容，直接指着说
 
@@ -68,7 +68,7 @@
 
 ![1.6 框选内容，直接指着说](./evidence/01-06-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=1&pointIndex=5#chapter-1-point-and-say)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=1&pointIndex=5#chapter-1-point-and-say)
 
 
 ## 第二章｜在开发过程中掌握知识
@@ -81,7 +81,7 @@
 
 ![2.1 打开图解看懂判断依据](./evidence/02-01-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=0#chapter-2-diagram)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=2&pointIndex=0#chapter-2-diagram)
 
 ### 2.2 在示例副本里动手修改
 
@@ -91,7 +91,7 @@
 
 ![2.2 在示例副本里动手修改](./evidence/02-02-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=1#chapter-2-edit)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=2&pointIndex=1#chapter-2-edit)
 
 ### 2.3 处理完成后回流经验
 
@@ -101,7 +101,7 @@
 
 ![2.3 处理完成后回流经验](./evidence/02-03-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=2#chapter-2-return)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=2&pointIndex=2#chapter-2-return)
 
 ### 2.4 把处理过程整理成社区经验
 
@@ -111,7 +111,7 @@
 
 ![2.4 把处理过程整理成社区经验](./evidence/02-04-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=3#chapter-2-community)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=2&pointIndex=3#chapter-2-community)
 
 ### 2.5 把经验带到更多平台
 
@@ -121,7 +121,7 @@
 
 ![2.5 把经验带到更多平台](./evidence/02-05-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=2&pointIndex=4#chapter-2-channels)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=2&pointIndex=4#chapter-2-channels)
 
 
 ## 第三章｜让学习随时继续
@@ -134,7 +134,7 @@
 
 ![3.1 从电脑端的一条回答，接上手机里的下一步](./evidence/03-01-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=0#chapter-3-desktop-handoff)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=3&pointIndex=0#chapter-3-desktop-handoff)
 
 ### 3.2 电脑端选「现在看」，微信列表收到同一条知识
 
@@ -144,7 +144,7 @@
 
 ![3.2 电脑端选「现在看」，微信列表收到同一条知识](./evidence/03-02-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=1#chapter-3-instant-delivery)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=3&pointIndex=1#chapter-3-instant-delivery)
 
 ### 3.3 手机短读卡，把一个知识点拆成几分钟
 
@@ -154,7 +154,7 @@
 
 ![3.3 手机短读卡，把一个知识点拆成几分钟](./evidence/03-03-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=2#chapter-3-mobile-short-read)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=3&pointIndex=2#chapter-3-mobile-short-read)
 
 ### 3.4 把关注或存疑的内容，放进每周回访
 
@@ -164,7 +164,7 @@
 
 ![3.4 把关注或存疑的内容，放进每周回访](./evidence/03-04-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=3#chapter-3-weekly-review)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=3&pointIndex=3#chapter-3-weekly-review)
 
 ### 3.5 每周一条重点资讯，再补两张个性化卡片
 
@@ -174,7 +174,7 @@
 
 ![3.5 每周一条重点资讯，再补两张个性化卡片](./evidence/03-05-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=4#chapter-3-weekly-briefing)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=3&pointIndex=4#chapter-3-weekly-briefing)
 
 ### 3.6 没有当前任务，也能主动发现下一点新知
 
@@ -184,4 +184,4 @@
 
 ![3.6 没有当前任务，也能主动发现下一点新知](./evidence/03-06-diagonal-note.jpg)
 
-[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261226-guided&chapter=3&pointIndex=5#chapter-3-discover)
+[打开此设计点 Demo](https://schihhsin.github.io/AscendCANN/ascstudio-pc/?rev=20261227-demo-pager&chapter=3&pointIndex=5#chapter-3-discover)

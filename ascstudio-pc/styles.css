@@ -84,8 +84,8 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
 /* The left edge flows into the top rim. A softer reflection sits below the controls. */
 .design-note {
   --note-inset: max(22px, env(safe-area-inset-left));
-  --note-width: 352px;
-  --note-button: 24px;
+  --note-width: 304px;
+  --note-button: 38px;
   position: absolute;
   z-index: 4;
   left: var(--note-inset);
@@ -96,8 +96,8 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
   width: var(--note-width);
   min-height: 58px;
   max-width: calc(100vw - var(--note-inset) - 10px);
-  gap: 2px;
-  padding: 4px 2px 4px 18px;
+  gap: 4px;
+  padding: 4px 7px 4px 18px;
   overflow: hidden;
   border-radius: 14px;
   background: linear-gradient(112deg, #282a36f7, #191a24fa 66%, #201f2cf7);
@@ -200,16 +200,16 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
 }
 .showcase:not([data-playback="running"],[data-playback="paused"]) #guide-progress { display: none; }
 
-/* A single pair of navigation buttons stays active in both sizes. */
+/* Playback stays accessible in both sizes. */
 .design-note:not(.is-folded) :is(#note-position, #note-key),
-.is-folded :is(#note-play, #note-text) { display: none; }
+.is-folded #note-text { display: none; }
 .design-note.is-folded {
   width: max-content;
-  min-width: min(224px, 100vw - 24px);
+  min-width: 0;
   min-height: 38px;
-  gap: 6px;
+  gap: 7px;
   border-radius: 13px;
-  padding: 0 5px 0 0;
+  padding: 0 4px 0 0;
 }
 #note-position {
   flex: none;
@@ -225,9 +225,34 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
 #note-position:is(:hover, :focus-visible) { color: white; text-decoration: underline; text-underline-offset: 3px; }
 #note-key { display: block; color: #fff; font-weight: 530; text-wrap: balance; }
 .note-card:hover #note-key { color: #d3ddff; }
-.is-folded .note-controls { --note-button: 27px; grid-template-rows: 28px; gap: 1px; }
-.is-folded #note-next:not(:hover) { background: #ffffff1f; color: white; }
+.is-folded .note-controls { --note-button: 34px; grid-template-rows: 34px; }
 .is-folded .note-controls svg { width: 17px; height: 17px; }
+
+/* The embedded report supplies its own bottom controls. */
+#point-pager {
+  position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  z-index:5; display:flex; gap:3px; align-items:center; background:rgba(33,35,47,.75);
+  padding:3px 7px; border-radius:999px; color:white; backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px #ffffff24,0 5px 16px -6px #161b3638; transition:opacity .22s;
+}
+#point-pager button { display:grid; place-items:center; width:26px; height:26px; border:0; background:none; border-radius:50%; cursor:pointer; padding:0; }
+#point-pager button:is(:hover,:focus-visible) { background:#ffffff30; }
+#point-pager svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+#point-counter { font-size:11px; font-variant-numeric:tabular-nums; padding:0 4px; white-space:nowrap; }
+#note-next { margin-right:6px; }
+#point-overview::before { content:""; position:absolute; width:1px; height:14px; margin-right:38px; background:#ffffff45; }
+.showcase:not([data-view="stage"]) #point-pager,
+.showcase[data-view="stage"] .fullscreen-button { display:none; }
+@media (hover:hover) and (pointer:fine) and (min-width:641px) {
+  [data-playback="running"] #point-pager:not(.show):not(:has(:focus-visible)) { opacity:0; pointer-events:none; }
+}
+@media (hover:none), (pointer:coarse), (max-width:640px) {
+  #point-pager { padding:1px 5px; }
+  #point-pager button { width:44px; height:44px; }
+  #point-pager svg { width:16px; height:16px; }
+  #point-overview::before { margin-right:56px; }
+}
+@media (prefers-reduced-motion:reduce) { #point-pager { transition:none; } }
 
 /* Leave room for chat, the star-map prompt and the report's bottom pager. */
 .design-note[data-point="related-exploration"] { bottom: 136px; }
@@ -235,14 +260,15 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
 .design-note[data-point="co-create"] {
   left: min(36.5vw, max(436px, 29vw));
   bottom: clamp(112px, 17vh, 156px);
-  --note-width: clamp(276px, 26vw, 352px);
+  --note-width: clamp(276px, 26vw, 304px);
 }
 .design-note[data-point="co-create"] #note-text strong { display: inline-block; }
 .design-note:is([data-point="composer-layout"],[data-point="resnet-path"]) {
   left: 5vw;
   bottom: clamp(112px, 19vh, 180px);
-  --note-width: 352px;
 }
+/* Give longer explanations enough room without enlarging the other cards. */
+.design-note:is([data-point="composer-layout"],[data-point="return"],[data-point="community"],[data-point="channels"]) { --note-width: 352px; }
 .design-note[data-point="point-and-say"] { left: 29.7vw; bottom: max(60px, 7vh); }
 @media (min-width: 960px) and (min-height: 855px) {
   [data-playback="done"] .design-note[data-point="composer-layout"] {
@@ -277,11 +303,12 @@ button:focus-visible, [role="button"]:focus-visible { outline: none; }
     font-size: 13px;
     line-height: 19px;
   }
-  .design-note[data-point] { --note-width: 352px; }
   #note-text strong { white-space: normal; }
   .design-note:not(.is-folded) { padding-left: 15px; }
 }
-@media (pointer: coarse) {
+@media (hover:none), (pointer:coarse), (max-width:640px) {
+  .design-note { bottom:max(70px, calc(58px + env(safe-area-inset-bottom))); }
+  .design-note[data-chapter="development"] { --note-footer: 70px; }
   .design-note, .design-note.is-folded .note-controls { --note-button: 44px; }
   #note-text strong { white-space: normal; }
   .is-folded .note-controls { grid-template-rows: 44px; }

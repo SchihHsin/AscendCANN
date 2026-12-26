@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(new URL("../../tools/cann-reader/package.json", import.meta.url))("playwright");
 const base = process.argv[2] || "http://127.0.0.1:5501/";
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: "chrome" });
 const errors = [];
 const open = async (url, options) => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, ...options });
@@ -12,6 +12,7 @@ const open = async (url, options) => {
   page.setDefaultTimeout(35000);
   const target = new URL(url, base);
   if (process.argv[3]) target.searchParams.set("v", process.argv[3]);
+  if (target.hostname === "127.0.0.1") await page.route("https://**/*", route => route.abort());
   await page.goto(target.href, { waitUntil: "domcontentloaded" });
   return page;
 };
@@ -95,18 +96,15 @@ async function chapter(number, positions) {
         el.clientHeight / parseFloat(getComputedStyle(el).lineHeight));
       assert.equal(lines, 2, label);
     }
-    const controls = await page.locator(".note-controls button").evaluateAll(buttons =>
-      buttons.map(el => ({ id: el.id, rect: el.getBoundingClientRect().toJSON() })));
-    assert.deepEqual(controls.map(button => button.id), ["note-prev", "note-play", "note-next"]);
-    for (let i = 1; i < controls.length; i++) {
-      assert.equal(controls[i].rect.top, controls[0].rect.top, label);
-      assert.ok(controls[i - 1].rect.right <= controls[i].rect.left, label);
-    }
+    assert.deepEqual(await page.locator(".note-controls button").evaluateAll(items => items.map(el => el.id)), ["note-play"]);
+    assert.equal(await page.locator("#point-pager button").count(), 4);
+    assert.equal(await page.locator("#point-pager").evaluate(el => getComputedStyle(el).pointerEvents), "auto");
     await page.locator("#note-text").click();
     await page.locator("#note-card[aria-expanded=false]").waitFor();
     assert.equal(await page.locator("#note-text").isVisible(), false);
     assert.ok(await page.locator("#note-key").isVisible());
-    assert.ok(await page.locator("#note-prev").isVisible() && await page.locator("#note-next").isVisible());
+    assert.ok(await page.locator("#note-play").isVisible());
+    assert.ok(await page.locator("#point-pager #note-prev").isVisible() && await page.locator("#point-pager #note-next").isVisible());
     assert.ok((await page.locator("#design-note").boundingBox()).height <= 40, label);
     if (label === "设计点 1.1") assert.ok(await app.locator(".new-task-home__field textarea").inputValue());
     if (label === "设计点 1.2") {
@@ -153,8 +151,12 @@ async function controls() {
   const ring = play.locator("#guide-progress");
   const fraction = () => ring.evaluate(el => Number(el.style.getPropertyValue("--progress")));
   await shell.locator("#guide-cursor.pressed").waitFor();
+  const pagerActive = () => page.locator("#controls").evaluate(el => getComputedStyle(el).pointerEvents === "auto");
+  assert.equal(await pagerActive(), false);
+  assert.equal(await shell.locator("#point-pager").isVisible(), false);
   await play.click();
   await status("paused");
+  assert.ok(await pagerActive());
   const playIcon = await play.locator("path").getAttribute("d");
   assert.ok(await ring.isVisible());
   const pausedAt = await fraction();
@@ -178,7 +180,8 @@ async function controls() {
   await status("done");
   assert.equal(await fraction(), 1);
   assert.equal(await ring.isVisible(), false);
-  // The demonstration's synthetic drag must not reveal the presentation UI.
+  // The automatic reveal at the end is independent of mouse proximity.
+  assert.ok(await pagerActive());
   assert.equal(await page.locator("#controls.show").count(), 0);
   await page.mouse.move(512, 670);
   await page.locator("#controls.show").waitFor();
@@ -210,7 +213,9 @@ async function controls() {
   await page.mouse.move(512, 670);
   await page.locator("#nextBtn").click();
   await page.waitForURL("**#15", { waitUntil: "commit" });
-  await shell.locator("#note-next").click();
+  await status("running");
+  await page.mouse.move(512, 652);
+  await page.locator("#nextBtn").click();
   await page.waitForURL("**#16");
   await page.locator("#studio-layer").waitFor({ state: "detached" });
   await page.close();
@@ -235,10 +240,12 @@ async function handoffControls() {
   const bar = await page.locator("#controls").boundingBox();
   assert.ok(note.y + note.height < bar.y);
   for (const [button, hash] of [["next", "33-handoff"], ["next", "34"], ["prev", "33-handoff"], ["prev", "33"]]) {
+    await page.mouse.move(475, 612);
     await page.locator("#" + button + "Btn").click();
     await page.waitForURL("**#" + hash, { waitUntil: "commit" });
     assert.equal(await page.locator("#counter").textContent(), hash.slice(0, 2) + " / 39");
   }
+  await page.mouse.move(490, 628);
   await page.locator("#ovBtn").click();
   await page.locator("body.overview .slide[data-point=edit]").click();
   await page.waitForURL("**#23");
@@ -283,8 +290,8 @@ async function overviewScope() {
     hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 },
   });
   await touch.frameLocator("#studio-layer iframe").locator("#showcase[data-view=stage]").waitFor();
-  await touch.touchscreen.tap(195, 834);
-  await touch.locator("#controls.show #ovBtn").tap();
+  assert.equal(await touch.locator("#controls").evaluate(el => getComputedStyle(el).pointerEvents), "auto");
+  await touch.locator("#ovBtn").tap();
   await touch.locator("body.overview .slide[data-point=recommend]").tap();
   await touch.waitForURL("**#10");
   await touch.close();
@@ -292,7 +299,8 @@ async function overviewScope() {
   const demo = await open("ascstudio-pc/#chapter-3-mobile-short-read");
   await demo.locator("#showcase[data-view=stage]").waitFor();
   await demo.mouse.move(640, 700);
-  await demo.frameLocator("#demo-frame").locator("#review-overview-toggle").click();
+  assert.equal(await demo.frameLocator("#demo-frame").locator("#review-toolbar").isVisible(), false);
+  await demo.locator("#point-overview").click();
   await demo.locator("#chapter-menu").waitFor();
   assert.equal(await demo.locator("#chapter-menu [data-point]").count(), 17);
   await demo.locator('#chapter-menu [data-point="0:0"]').click();

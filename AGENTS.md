@@ -12097,3 +12097,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 用户明确更正了推送限制的范围。历史记录中将单个远端的限制扩展到所有项目的说法已失效。AscendCANN 继续在每轮正式修改检查后自动提交并推送至 origin/main。
 - 本轮仅更新 AGENTS.md 的这条说明，按上述约定单独提交推送。用 git diff --cached --check 检查差异，用 git ls-remote 核对 main。页面、演示顺序和 API / Host / Application 边界均未变更，无待处理的页面发布事项。
+
+### 2026-12-27 · 设计点播放与翻页分离
+
+- 用户选定 A。ascstudio-pc 的讲解卡只留播放键，沿用播完 1.6 秒后收起为编号、关键词和重播。底部胶囊负责翻页、总览和全屏，播放中移到底部出现，结束后显示，触屏常驻。
+- developer-learning.html 嵌入时只用外层胶囊。同步 ascstudio-pc 的 HTML、JS、CSS、design-points.md 与 17 张总览图，更新 ascend-studio 下的演示验收与说明。未调整 39 页顺序、3.3 接续或 API、Host、Application 边界。
+- H，依据用户选择和实际浏览器交互。node --check、git diff --check、ascend-studio/scripts/verify-walkthrough.mjs 覆盖 17 点、手机接续与键盘、触控、重播、总览。随本轮提交推送至 origin/main，发布后核对线上文件。无新增未定设计项。
