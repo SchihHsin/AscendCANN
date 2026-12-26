@@ -251,8 +251,7 @@ body .app-frame {
     0 0 0 6px #afb8ef33,
     0 14px 38px -9px #272b4624 !important;
 }
-.app-frame .new-task-home__quick-menu,
-.app-frame .new-task-home__picker {
+.app-frame .new-task-home__quick-menu {
   border-radius: 14px;
   background: #ffffffed;
   box-shadow:

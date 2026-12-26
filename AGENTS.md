@@ -12012,3 +12012,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-26 · 开发者学习汇报封面采用 B 版标题
 
 - 用户以截图选定「面向下一代开发者的 AI-Native 学习体验探索」。更新穿插版 `developer-learning.html` #1 两行主标题、浏览器标题及 #5、#16、#27 章节封面页脚的报告名。保留封面背景与两处入口、39 页结构和研究正文。检查 8 个窗口尺寸和两个封面入口。
+
+### 2026-12-26 · Ascend Work 项目规则文件选择采用访达列表
+
+- 用户希望「补充项目规则」的弹窗更接近 macOS 访达，选择 A 列表视图。ascend-studio/src/ProjectRulesPicker.jsx 与 project-rules-picker.css 采用侧栏、文件夹切换、搜索、按名称 / 修改日期 / 大小 / 种类排序的列表、底部路径及取消和打开按钮。默认列表，桌面端也可切换分栏查看原文。窄屏收起侧栏并放大列表行。
+- NewTaskHome.jsx 保留示例项目的 AGENTS.md、CLAUDE.md 及各自规则内容。窗口中展示的目录和文件信息为演示数据，不读本机目录。单击选中、双击或回车或点「打开」确认，取消和 Esc 保留原目标、附件和已有选择。首页上传本地文件的入口不变。直接体验链接使用 ascstudio/?home=classic&picker=project-rules，参数一次生效。
+- 同步独立版和 PC 内嵌版。56 项源码测试、4 项站点测试通过。Chrome 检查 12 种视口及 PC 章节和汇报内嵌页，覆盖前进后退、搜索排序、预览、键盘、取消、附件保留与选用两份规则后进入路径共创。

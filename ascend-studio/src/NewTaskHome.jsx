@@ -11,10 +11,10 @@ import {
   IconPlus,
   IconSend,
   IconX,
-  IconFolder,
   IconChevronDown,
 } from "@tabler/icons-react";
 import { HomeComputeBackdrop } from "./HomeComputeBackdrop";
+import { ProjectRulesPicker } from "./ProjectRulesPicker";
 import { FolderCardSurface } from "./FolderCardSurface";
 import { buildHomeSuggestions } from "./home-recommendations";
 import { buildProjectRulesPlan } from "./project-rules-learning";
@@ -32,14 +32,14 @@ const sampleProjectRuleFiles = [
   {
     name: "AGENTS.md",
     folder: "ascend-inference-demo",
-    size: "2.4 KB",
+    size: "2.4 KB", modified: "11/12 15:32",
     content: "# Project instructions\n\n## Environment\nUse CANN 8.0.RC3 and Ascend 910B for this project. Check the installed toolkit version before building.\n\n## Model input\nDocument input shape, layout, dtype, normalization, and resize policy before changing inference code. Keep preprocessing consistent with the model export settings.\n\n## Validation\nRun the provided sample and compare output shape and numerical tolerance with the reference before considering the change complete.",
     rules: ["先核对 CANN 版本与目标环境", "明确输入 shape、layout、dtype 和预处理", "用样例及数值容差验证输出"],
   },
   {
     name: "CLAUDE.md",
     folder: "ascend-inference-demo",
-    size: "1.8 KB",
+    size: "1.8 KB", modified: "11/11 16:08",
     content: "# Claude project guide\n\n## Inference workflow\nStart by locating the model export configuration and its expected input contract. Explain every preprocessing step with its source.\n\n## Ascend compatibility\nCheck operator support and CANN version compatibility before suggesting code changes. Prefer the smallest reproducible example.\n\n## Verification\nShow the expected tensor shape and dtype at each boundary, then validate the final output against a known reference.",
     rules: ["从模型导出配置确认输入约定", "检查算子支持与 CANN 兼容性", "逐个边界核对张量 shape 和 dtype"],
   },
@@ -116,7 +116,7 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
   const [error, setError] = useState("");
   const [attachments, setAttachments] = useState([]);
   const [projectRulesIntent, setProjectRulesIntent] = useState(false);
-  const [projectRulesPickerOpen, setProjectRulesPickerOpen] = useState(false);
+  const pickerTrigger = useRef(null);
   const [projectRulesQuestion, setProjectRulesQuestion] = useState(null);
   const [projectRulesDetailsOpen, setProjectRulesDetailsOpen] = useState(false);
   const [quickMenuOpen, setQuickMenuOpen] = useState(false);
@@ -133,6 +133,16 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
     reason: item.reason || "根据该任务的现有记录，建议继续核对下一步。",
   }));
   const { suggestions, snooze } = useHomeRecommendationState(candidates);
+  const [pickerQuestion, setPickerQuestion] = useState(() =>
+    new URLSearchParams(window.location.search).get("picker") === "project-rules"
+      ? candidates.find(item => item.type === "question-trail") : null);
+  useEffect(() => {
+    // This demo link opens the sheet once, without reopening it after returning from a task.
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("picker") !== "project-rules") return;
+    url.searchParams.delete("picker");
+    window.history.replaceState(window.history.state, "", url);
+  }, []);
 
   const addFiles = async (fileList, forcedType) => {
     const incomingFiles = Array.from(fileList || []);
@@ -186,22 +196,22 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
     onRecommendationAction?.(item);
   };
 
-  const addProjectRulesToQuestionTrail = (item) => {
+  const addProjectRulesToQuestionTrail = (item, button) => {
+    pickerTrigger.current = button.closest("article")?.querySelector(".new-task-home__card-toggle");
     setExpandedCardId(null);
-    setProjectRulesQuestion(item);
-    setError("");
-    setProjectRulesPickerOpen(true);
+    setPickerQuestion(item);
   };
 
   const selectSampleProjectRule = (sample) => {
-    const question = projectRulesQuestion;
+    const question = pickerQuestion;
+    setProjectRulesQuestion(question);
     const learningGoal = question?.prompt || `请围绕“${question?.title || "昇腾开发"}”整理学习路径。`;
     const attachment = { id: `sample-rule-${sample.name}`, name: sample.name, type: "file", size: sample.size, content: sample.content, sampleRules: sample.rules, sampleFolder: sample.folder };
     setProjectRulesIntent(true);
     setProjectRulesDetailsOpen(false);
     setGoal(learningGoal);
     setAttachments((items) => [...items.filter((file) => !file.sampleFolder), attachment]);
-    setProjectRulesPickerOpen(false);
+    setPickerQuestion(null);
     setError("");
     requestAnimationFrame(() => goalRef.current?.focus());
   };
@@ -294,7 +304,7 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
                 onToggle={() => setExpandedCardId(expanded ? null : item.id)}
               >
                 {questionTrail ? <>
-                  <button className="new-task-home__trail-rules" type="button" onClick={() => addProjectRulesToQuestionTrail(item)}><IconFileText size={ICON_SIZE.inline} aria-hidden="true" />补充项目规则</button>
+                  <button className="new-task-home__trail-rules" type="button" aria-haspopup="dialog" onClick={event => addProjectRulesToQuestionTrail(item, event.currentTarget)}><IconFileText size={ICON_SIZE.inline} aria-hidden="true" />补充项目规则</button>
                   <button className="new-task-home__trail-start" type="button" onClick={() => openRecommendation(item)}><IconBook size={ICON_SIZE.inline} aria-hidden="true" />{item.actionLabel}</button>
                 </> : <>
                   {!["project-rules-upload", "continue-task"].includes(item.action?.type) && <button className="new-task-home__card-chat" type="button" onClick={() => onRecommendationChat?.(item)}>先聊聊</button>}
@@ -377,18 +387,11 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
        </svg>
        <span>进入探索</span><IconArrowRight size={15} stroke={1.6}/>
       </button>
-      {projectRulesPickerOpen && <div className="new-task-home__picker-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setProjectRulesPickerOpen(false); }}>
-        <section className="new-task-home__picker" role="dialog" aria-modal="true" aria-labelledby="new-task-home-picker-title">
-          <header className="new-task-home__picker-heading"><div><span className="new-task-home__picker-icon"><IconFolder size={ICON_SIZE.feature} /></span><div><h2 id="new-task-home-picker-title">选择项目规则</h2><p>选择一个文件，看看它会怎样影响学习内容</p></div></div><button type="button" onClick={() => setProjectRulesPickerOpen(false)} aria-label="关闭"><IconX size={ICON_SIZE.feature} /></button></header>
-          <div className="new-task-home__picker-location"><IconFolder size={ICON_SIZE.inline} />示例项目 <span>/</span> ascend-inference-demo</div>
-          <div className="new-task-home__picker-list" role="listbox" aria-label="项目规则文件">
-            {sampleProjectRuleFiles.map((sample) => <button className="new-task-home__picker-file" type="button" role="option" aria-selected="false" key={sample.name} onClick={() => selectSampleProjectRule(sample)}>
-              <span className="new-task-home__picker-file-icon"><IconFileText size={ICON_SIZE.feature} /></span><span className="new-task-home__picker-file-copy"><strong>{sample.name}</strong><small>Markdown 项目指引 · {sample.size}</small></span><IconArrowRight className="new-task-home__picker-file-arrow" size={ICON_SIZE.inline} />
-            </button>)}
-          </div>
-          <footer>示例文件 · 选择后会先展示提取到的规则，再由你确认生成</footer>
-        </section>
-      </div>}
+      {pickerQuestion && <ProjectRulesPicker samples={sampleProjectRuleFiles} onOpen={selectSampleProjectRule}
+        onCancel={() => {
+          setPickerQuestion(null);
+          requestAnimationFrame(() => pickerTrigger.current?.focus({ preventScroll: true }));
+        }} />}
     </section>
   );
 }
