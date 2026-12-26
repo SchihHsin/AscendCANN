@@ -67,7 +67,7 @@ function highlightHomeCode(line) {
   return fragments.length ? fragments : line;
 }
 
-function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任务", tasks = [], onRecommendationAction, onRecommendationChat, onOpenCapabilities }) {
+function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "当前任务", tasks = [], onRecommendationAction, onRecommendationChat, onOpenCapabilities }) {
   const [goal, setGoal] = useState("");
   const [error, setError] = useState("");
   const [attachments, setAttachments] = useState([]);
@@ -78,7 +78,6 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
   const [quickMenuOpen, setQuickMenuOpen] = useState(false);
   const [expandedCardId, setExpandedCardId] = useState(null);
   const fileInputRef = useRef(null);
-  const goalRef = useRef(null);
   const cardHoverTimer = useRef(null);
   useEffect(() => () => clearTimeout(cardHoverTimer.current), []);
   const candidates = buildHomeSuggestions({ tasks, currentTaskName, mode: "learning" }).map((item, index) => ({
@@ -180,14 +179,14 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
   return (
     <section
       className="new-task-home"
-      aria-label="新建任务"
+      aria-label="学习首页"
     >
       <HomeComputeBackdrop />
       <div className="new-task-home__hero">
-        <h1>开始一个新任务</h1>
+        <h1>接下来想学什么？</h1>
       </div>
 
-      <div className={`new-task-home__suggestions${suggestions.length === 0 ? " is-empty" : ` is-count-${suggestions.length}`}`} aria-label="任务起点">
+      <div className={`new-task-home__suggestions${suggestions.length === 0 ? " is-empty" : ` is-count-${suggestions.length}`}`} aria-label="学习起点">
         {suggestions.length === 0 && <p className="new-task-home__empty" role="status">目前没有需要优先处理的建议。你可以直接描述新的学习目标。</p>}
         {suggestions.map((item, index) => {
           const errorLearning = item.type.startsWith("error-learning-");
@@ -359,7 +358,7 @@ function ClassicTaskHome({ goExplore, onCreateTask, currentTaskName = "当前任
             onKeyDown={event => {
               if (!event.nativeEvent.isComposing && (event.metaKey || event.ctrlKey) && event.key === "Enter") submit(event);
             }}
-            placeholder="描述你的学习目标、遇到的问题或想掌握的主题…"
+            placeholder="写下想学的主题，或说说最近遇到的问题…"
             maxLength={2000}
             rows={2}
             aria-label="学习目标"
@@ -437,7 +436,7 @@ export function NewTaskHome(props) {
     switchView("classic");
     requestAnimationFrame(() => document.querySelector(".aw-star-door")?.focus({ preventScroll: true }));
   };
-  return <section className="home-variants" aria-label="新建任务首页">
+  return <section className="home-variants" aria-label="学习与探索">
     <div className="home-variants__panel" id="home-panel-classic"><ClassicTaskHome {...props} goExplore={enter} /></div>
     <CombinationTaskHome onCreateTask={props.onCreateTask} visible={view === "combine"} {...homeDraft} onClose={close} />
   </section>;

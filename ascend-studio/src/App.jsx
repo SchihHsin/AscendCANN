@@ -161,6 +161,43 @@ const routes = [
   },
 ];
 
+function NewTaskActions({ expanded, setMenu, menuRef, onLearn, onDevelop }) {
+  const trigger = useRef(null);
+  const handleKey = (event) => {
+    if (expanded && event.key === "Escape") {
+      event.preventDefault();
+      setMenu(null);
+      trigger.current.focus();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!expanded) {
+        setMenu({ name: "create" });
+        return;
+      }
+      const options = Array.from(menuRef.current.children);
+      const index = options.indexOf(event.target);
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      options[index < 0 ? 0 : (index + step + options.length) % options.length].focus();
+    }
+  };
+  return <div className="new-task-actions" onKeyDown={handleKey} onBlur={event => {
+    if (expanded && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(null);
+  }}>
+    <button className="new-task-button" type="button" onClick={onLearn}>
+      <IconPlus size={ICON_SIZE.control} /><span>开始学习</span>
+    </button>
+    <button ref={trigger} className="new-task-toggle" type="button" aria-label="更多新建选项" data-menu-trigger
+      aria-expanded={expanded} aria-controls={expanded ? "new-task-options" : undefined}
+      onClick={() => setMenu(expanded ? null : { name: "create" })}>
+      <IconChevronDown size={ICON_SIZE.inline} />
+    </button>
+    {expanded && <div ref={menuRef} id="new-task-options" className="workbench-menu workbench-menu-create" role="group" aria-label="新建选项">
+      <button type="button" autoFocus onClick={onLearn}><IconBook size={ICON_SIZE.control} />开始学习</button>
+      <button type="button" onClick={() => { trigger.current.focus(); onDevelop(); }}><IconCode size={ICON_SIZE.control} />新建开发任务</button>
+    </div>}
+  </div>;
+}
+
 function ProjectSection({ group, opened, query, selectedTask, onToggle, onSelect, statusForTask }) {
   const normalizedQuery = query.trim().toLowerCase();
   const matchesProject = normalizedQuery && group.name.toLowerCase().includes(normalizedQuery);
@@ -272,6 +309,7 @@ function App() {
     };
   }, []);
   const [projectPanelOpen, setProjectPanelOpen] = useState(() => readSession("project-panel-open", false) === true);
+  const learningGoalRef = useRef(null);
   useEffect(() => { writeSession("project-panel-open", projectPanelOpen); }, [projectPanelOpen]);
   const initialConversationLayout = readSession("conversation-layout", "sidebar") === "floating" ? "floating" : "sidebar";
   const [conversationLayout, setConversationLayout] = useState(initialConversationLayout);
@@ -1581,6 +1619,17 @@ function App() {
     setMainView(view);
     setProjectPanelOpen(false);
   };
+  const startLearning = () => {
+    wb.setMenu(null);
+    setMainView("home");
+    if (window.matchMedia("(max-width: 980px)").matches) setProjectPanelOpen(false);
+    requestAnimationFrame(() => learningGoalRef.current?.focus());
+  };
+  const createDevelopmentTask = (details) => {
+    const created = wb.createTask(details);
+    if (created) navigateMainView("task");
+    return created;
+  };
   useEffect(() => {
     if (window.parent === window) return undefined;
     const handlePreviewMessage = event => {
@@ -1670,7 +1719,7 @@ function App() {
         </div>
         <div className="topbar-divider" />
         <nav className="breadcrumbs" aria-label="当前位置">
-          {showNewTaskHome ? <strong>新建任务</strong> : showLearningDiscovery ? <strong>学习发现</strong> : showAutomations ? <strong>自动化任务</strong> : showCapabilities ? <strong>能力库</strong> : showKnowledgePocket ? <strong>知识口袋</strong> : <>
+          {showNewTaskHome ? <strong>学习首页</strong> : showLearningDiscovery ? <strong>学习发现</strong> : showAutomations ? <strong>自动化任务</strong> : showCapabilities ? <strong>能力库</strong> : showKnowledgePocket ? <strong>知识口袋</strong> : <>
           <span className="breadcrumb-project">{currentGroup?.name}</span><IconChevronRight className="breadcrumb-project" size={ICON_SIZE.inline} /><button className="task-title-button" type="button" title={displayTaskName(selectedTask)} aria-label="当前任务与对话操作" data-menu-trigger aria-expanded={wb.menu?.name === "chat"} onClick={event => openMenu("chat", event)}><strong>{displayTaskName(selectedTask)}</strong><IconChevronDown size={ICON_SIZE.inline} /></button>
           </>}
         </nav>
@@ -1705,9 +1754,8 @@ function App() {
         <aside id="project-sidebar" className="sidebar" aria-label="项目与任务" hidden={!projectPanelOpen}>
           <div className="project-list-header">
             <h1>项目</h1>
-            <button className="new-task-button" type="button" onClick={() => { wb.setMenu(null); setMainView("home"); }}>
-              <IconPlus size={ICON_SIZE.control} /><span>新建任务</span>
-            </button>
+            <NewTaskActions expanded={wb.menu?.name === "create"} setMenu={wb.setMenu} menuRef={wb.menuRef}
+              onLearn={startLearning} onDevelop={() => openDialog("newTask")} />
           </div>
           <div className="project-search">
             <label className="search-box">
@@ -1743,7 +1791,7 @@ function App() {
         </aside>
         {projectPanelOpen && <div className="workspace-divider workspace-divider--projects" role="separator" tabIndex={0} aria-label="调整项目栏宽度" title="拖动调整项目栏宽度；双击恢复默认布局" {...layout.separatorProps("projects")} />}
 
-        {showNewTaskHome ? <NewTaskHome onOpenCapabilities={() => navigateMainView("capabilities")} currentTaskName={selectedTask} tasks={recommendationTasks} onRecommendationAction={selectRecommendationAction} onRecommendationChat={chatAboutRecommendation} onCreateTask={({ goal, kind, attachments, fieldIds, compositionPlan: rules }) => {
+        {showNewTaskHome ? <NewTaskHome goalRef={learningGoalRef} onOpenCapabilities={() => navigateMainView("capabilities")} currentTaskName={selectedTask} tasks={recommendationTasks} onRecommendationAction={selectRecommendationAction} onRecommendationChat={chatAboutRecommendation} onCreateTask={({ goal, kind, attachments, fieldIds, compositionPlan: rules }) => {
           const compositionPlan = buildHomeLearningPlan({ prompt: goal, fieldIds, rules });
           const groupId = wb.groups.some(group => group.id === compositionPlan.groupId) ? compositionPlan.groupId : "other";
           let taskName = compositionPlan.title;
@@ -1929,7 +1977,7 @@ function App() {
         {showTaskWorkspace && conversationDockPreview && <div className="conversation-dock-preview" aria-hidden="true" />}
         {showTaskWorkspace && conversationFloatPreview && <div className="conversation-float-preview" aria-hidden="true" />}
       </div>
-      {wb.menu && <div className={"workbench-menu workbench-menu-" + wb.menu.name} ref={wb.menuRef} style={{ left: wb.menu.left, ...(wb.menu.bottom !== null ? { bottom: wb.menu.bottom } : { top: wb.menu.top }) }}>
+      {wb.menu && wb.menu.name !== "create" && <div className={"workbench-menu workbench-menu-" + wb.menu.name} ref={wb.menuRef} style={{ left: wb.menu.left, ...(wb.menu.bottom !== null ? { bottom: wb.menu.bottom } : { top: wb.menu.top }) }}>
         {wb.menu.name === "filter" && <><div className="menu-label">显示项目</div>{[{ id: "all", label: "全部项目" }, { id: "current", label: "当前项目" }].map((item) => <button key={item.id} type="button" className={wb.filterScope === item.id ? "is-active" : ""} onClick={() => closeMenuAnd(() => wb.setFilterScope(item.id))}>{item.label}{wb.filterScope === item.id && <IconCircleCheck size={ICON_SIZE.control} />}</button>)}<div className="menu-divider" /><button type="button" onClick={() => closeMenuAnd(() => wb.setOpenedGroups(wb.groups.map((group) => group.id)))}>展开所有项目</button><button type="button" onClick={() => closeMenuAnd(() => wb.setOpenedGroups([]))}>收起所有项目</button></>}
         {wb.menu.name === "chat" && <><div className="menu-label">当前任务对话</div><button type="button" onClick={() => closeMenuAnd(wb.startConversation)}>新对话<IconPlus size={ICON_SIZE.control} /></button><button type="button" onClick={() => openDialog("history")}>对话历史<span>{session.history.length}</span></button><button type="button" onClick={() => closeMenuAnd(() => wb.copyText(wb.conversationText()))}>复制当前对话<IconCopy size={ICON_SIZE.control} /></button><button type="button" onClick={wb.exportTask}>导出任务记录<IconFileText size={ICON_SIZE.control} /></button><div className="menu-divider" /><button type="button" onClick={resetCurrentTask}>恢复本题初始状态</button></>}
         {wb.menu.name === "input" && <><div className="menu-label">添加输入</div><button type="button" onClick={() => closeMenuAnd(() => wb.fileRef.current?.click())}>上传文件<IconPaperclip size={ICON_SIZE.control} /></button><button type="button" onClick={() => closeMenuAnd(() => navigateMainView("capabilities"))}>使用能力<IconBooks size={ICON_SIZE.control} /></button></>}
@@ -1940,7 +1988,7 @@ function App() {
         {wb.menu.name === "profile" && <><div className="menu-profile"><strong>开发者</strong><span>Ascend Work · 本地设计预览</span></div><div className="menu-label">界面主题</div><div className="theme-options" role="group" aria-label="界面主题">{[{ id: "neutral-gray", label: "中性灰" }, { id: "cool-gray", label: "冷灰" }].map(item => <button key={item.id} type="button" aria-pressed={visualTheme === item.id} className={visualTheme === item.id ? "is-active" : ""} onClick={() => setVisualTheme(item.id)}><span className={`theme-swatch theme-swatch--${item.id}`} aria-hidden="true" />{item.label}{visualTheme === item.id && <IconCircleCheck size={ICON_SIZE.control} />}</button>)}</div><button type="button" onClick={wb.exportTask}>导出当前任务</button><p className="menu-empty">{saveAvailable ? "任务参数、草案、对话与历史自动保存在此浏览器。原始附件需要重新选择。" : "此浏览器暂时无法保存新改动；请先导出当前任务记录。"}</p></>}
       </div>}
 
-      <WorkbenchDialogs dialog={wb.dialog} onClose={wb.closeDialog} groups={wb.groups} taskName={selectedTask} taskGoal={task.goal} onCreateTask={wb.createTask} onAttachCode={wb.attachCode} history={session.history} onRestoreConversation={wb.restoreConversation} modelOptions={modelOptions} selectedModel={wb.selectedModel} onSelectModel={wb.chooseModel} attempts={wb.attempts} onAddAttempt={(entry) => wb.addRecord({ ...entry, kind: "attempt", isDemo: false })} evidenceDetail={wb.dialogData} copyText={wb.dialogData.text || ""} />
+      <WorkbenchDialogs dialog={wb.dialog} onClose={wb.closeDialog} groups={wb.groups} initialGroupId={currentGroup?.id} taskName={selectedTask} taskGoal={task.goal} onCreateTask={createDevelopmentTask} onAttachCode={wb.attachCode} history={session.history} onRestoreConversation={wb.restoreConversation} modelOptions={modelOptions} selectedModel={wb.selectedModel} onSelectModel={wb.chooseModel} attempts={wb.attempts} onAddAttempt={(entry) => wb.addRecord({ ...entry, kind: "attempt", isDemo: false })} evidenceDetail={wb.dialogData} copyText={wb.dialogData.text || ""} />
       {toast && <div className="toast-message" role="status">{toast}</div>}
     </main>
   );

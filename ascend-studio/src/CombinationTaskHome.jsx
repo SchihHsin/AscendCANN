@@ -524,7 +524,7 @@ export function CombinationTaskHome({ onCreateTask, visible, homeText, attachmen
       <header className="sky-nav">
         <button type="button" className="sky-back" ref={back} onClick={leave}>
           <IconArrowLeft size={18} />
-          返回新建任务
+          返回学习首页
         </button>
         {trail.length > 0 && (
           <nav aria-label="探索路径">
