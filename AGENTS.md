@@ -12035,3 +12035,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户选定 A，要求访达可多选项目规则。ascend-studio/src/ProjectRulesPicker.jsx 和 project-rules-picker.css 在列表与分栏视图中支持单击或轻触逐项勾选和取消、Shift 连选、⌘ / Ctrl + A 全选可见规则、空格切换、回车或「打开」确认。底部显示数量。切换目录、筛选、排序时保留勾选，再打开时带回已附加的规则，取消不改原附件。
 - NewTaskHome.jsx、RuleAttachment.jsx、rule-attachment.css、new-task-home.css 与 project-rule-samples.js 采用紧凑双行卡。示例 AGENTS.md 与 CLAUDE.md 显示项目名，本地同名上传文件标记为本地文件。卡片并排、窄屏换行，逐份预览和移除。已编辑的学习目标、其他文件与剩余规则保留。项目规则弹窗仍使用示例项目，本地文件通过「＋」上传。
 - project-rules-learning.js 的六阶段草案优先给各规则文件留位置，home-learning-path.test.js 验证两份文件来源、仅保留一份以及同时附加较长材料。同步独立版和 PC 演示。58 项源码测试、4 项站点测试通过。Chrome 检查 15 种窗口尺寸、7 种多附件布局及 PC 和汇报嵌入页，覆盖多选、搜索、预览、移除、返回重选、保留草稿与生成路径。
+
+### 2026-12-26 · Ascend Work 设计点自动演示节奏讨论
+
+- 用户反馈进入设计点后仍需手动操作，部分页面翻页有卡顿感。本地复核 developer-learning.html 内嵌 ascstudio-pc 时，焦点在输入框内会影响方向键翻页，部分任务切换需等待工作台加载。第 14、15 页都定位到 resnet-entry，初始画面几乎相同，左下批注还会挡住要拖动的输入框。
+- 本地讨论稿 ascend-work-guided-demo.html 在 ResNet50 画布演示 1.5 拖动输入框、1.6 框选分类结果后输入问题，停在发送前。A 逐页示范后由讲解人翻页，B 本章连播。建议讲解时默认 A，保留暂停、重播、随时翻页与手动接管。尚未选定，正式汇报、PC 演示和独立工作台均未修改。
