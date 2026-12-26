@@ -5,6 +5,17 @@
   --folder-height: 290px;
 }
 .new-task-home__card { isolation: isolate; }
+/* Include the illustrated tabs that protrude above the frosted cover. */
+@media (any-hover: hover) {
+  .new-task-home__card::before {
+    content: "";
+    position: absolute;
+    top: -36px;
+    right: 10px;
+    width: 116px;
+    height: 36px;
+  }
+}
 .new-task-home__card-summary {
   z-index: 2;
   transition: opacity .16s ease .23s, transform .26s var(--folder-ease) .17s;

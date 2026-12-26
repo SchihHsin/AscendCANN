@@ -228,7 +228,7 @@ function positionFolder(card) {
   home.style.setProperty("--folder-space", Math.max(0, Math.min(40, (home.clientWidth - row.offsetWidth) / 2 - 13)) + "px");
 }
 
-export function FolderCardSurface({ artwork, title, label, caption, pages, expanded, onToggle, children }) {
+export function FolderCardSurface({ artwork, title, label, caption, pages, expanded, preview, onToggle, children }) {
   const id = useId();
   const trigger = useRef(null);
   const closeButton = useRef(null);
@@ -252,23 +252,15 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
     nextPage.current = 0;
     setPage(0);
     paper.current.querySelector(".folder-body").scrollTop = 0;
-    closeButton.current.focus({ preventScroll: true });
-    if (home.scrollTop > 0) home.scrollTop = 0;
+    if (!preview) {
+      closeButton.current.focus({ preventScroll: true });
+      if (home.scrollTop > 0) home.scrollTop = 0;
+    }
     return () => {
       observer.disconnect();
       flip.current?.cancel();
     };
-  }, [expanded]);
-
-  useEffect(() => {
-    if (!expanded) return;
-    const card = trigger.current.closest("article");
-    const dismiss = event => {
-      if (!card.contains(event.target) && !event.target.closest(".new-task-home__card-toggle")) onToggle();
-    };
-    document.addEventListener("click", dismiss, true);
-    return () => document.removeEventListener("click", dismiss, true);
-  }, [expanded, onToggle]);
+  }, [expanded, preview]);
 
   const close = () => {
     onToggle();
@@ -308,6 +300,25 @@ export function FolderCardSurface({ artwork, title, label, caption, pages, expan
     event.preventDefault();
     event.stopPropagation();
   };
+  useEffect(() => {
+    if (!expanded) return;
+    const card = trigger.current.closest("article");
+    const dismiss = event => {
+      if (!card.contains(event.target) && !event.target.closest(".new-task-home__card-toggle")) onToggle();
+    };
+    // Hover leaves focus where it was. Don't intercept cursor movement in the composer.
+    const handlePreviewKey = event => {
+      if (event.defaultPrevented || event.isComposing || card.contains(event.target)) return;
+      if (event.key === "Escape") onToggle();
+      else if (event.target === document.body) handleKey(event);
+    };
+    document.addEventListener("click", dismiss, true);
+    if (preview) document.addEventListener("keydown", handlePreviewKey, true);
+    return () => {
+      document.removeEventListener("click", dismiss, true);
+      document.removeEventListener("keydown", handlePreviewKey, true);
+    };
+  }, [expanded, preview, onToggle, handleKey]);
   const swipe = event => {
     const start = touch.current;
     touch.current = null;

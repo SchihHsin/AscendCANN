@@ -120,7 +120,9 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
   const [projectRulesQuestion, setProjectRulesQuestion] = useState(null);
   const [projectRulesDetailsOpen, setProjectRulesDetailsOpen] = useState(false);
   const [quickMenuOpen, setQuickMenuOpen] = useState(false);
-  const [expandedCardId, setExpandedCardId] = useState(null);
+  const [folder, setFolder] = useState(null);
+  const hoverTimer = useRef(null);
+  const hoveredId = useRef(null);
   const fileInputRef = useRef(null);
   const candidates = buildHomeSuggestions({ tasks, currentTaskName, mode: "learning" }).map((item, index) => ({
     ...item,
@@ -136,6 +138,29 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
   const [pickerQuestion, setPickerQuestion] = useState(() =>
     new URLSearchParams(window.location.search).get("picker") === "project-rules"
       ? candidates.find(item => item.type === "question-trail") : null);
+
+  // Share a timer across the row so moving to a neighbour swaps the open
+  // folder in one step. A short pass over a card shouldn't open it.
+  const cancelHover = () => clearTimeout(hoverTimer.current);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  const selectFolder = id => {
+    cancelHover();
+    setFolder(id ? { id, preview: false } : null);
+  };
+  const hoverFolder = (event, id) => {
+    // Wait for actual pointer movement. Closing a dialog over a stationary
+    // pointer also fires pointerenter, but shouldn't reopen the folder.
+    if (event.pointerType !== "mouse" || hoveredId.current === id) return;
+    hoveredId.current = id;
+    cancelHover();
+    if (id) {
+      if (pickerQuestion || event.buttons || folder?.id === id) return;
+      hoverTimer.current = setTimeout(() => setFolder({ id, preview: true }), 200);
+    } else if (folder?.preview) {
+      hoverTimer.current = setTimeout(() => setFolder(null), 230);
+    }
+  };
+
   useEffect(() => {
     // This demo link opens the sheet once, without reopening it after returning from a task.
     const url = new URL(window.location.href);
@@ -180,7 +205,7 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
   };
 
   const openRecommendation = (item) => {
-    setExpandedCardId(null);
+    selectFolder(null);
     if (item.action?.type === "fill-learning-goal" || item.action?.preparePath || item.action?.type === "task-create") {
       setGoal(item.action?.goal || item.prompt);
       setError("");
@@ -198,7 +223,7 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
 
   const addProjectRulesToQuestionTrail = (item, button) => {
     pickerTrigger.current = button.closest("article")?.querySelector(".new-task-home__card-toggle");
-    setExpandedCardId(null);
+    selectFolder(null);
     setPickerQuestion(item);
   };
 
@@ -245,11 +270,14 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
             : item.type.endsWith("-new-task") ? "draft" : item.type.endsWith("-context") ? "flow"
             : item.type.endsWith("-preflight") ? "checks" : ["code", "draft", "flow", "checks"][index] || "draft";
           const cardTone = { code:"lavender", questions:"sand", path:"blue", draft:"sand", flow:"blue", checks:"mint" }[artwork];
-          const expanded = expandedCardId === item.id;
+          const expanded = folder?.id === item.id;
           const label = questionTrail ? "提问记录" : errorLearning ? "出错记录" : learningProgress ? "学习进度" : "查看详情";
           return (
             <article
               key={item.id}
+              onPointerMove={event => hoverFolder(event, item.id)}
+              onPointerLeave={event => hoverFolder(event, null)}
+              onPointerDown={cancelHover}
               className={`new-task-home__card new-task-home__card--${cardTone}${errorLearning ? " is-error-learning" : ""}${questionTrail ? " is-question-trail" : ""}${learningProgress ? " is-learning-progress" : ""}${expanded ? " is-expanded" : ""}`}
             >
               <button
@@ -301,14 +329,15 @@ function ClassicTaskHome({ goalRef, goExplore, onCreateTask, currentTaskName = "
                 caption={questionTrail ? item.questionTrail.length + " 条相关提问" : errorLearning ? "出错记录 · 示例代码" : label}
                 pages={folderPages(item)}
                 expanded={expanded}
-                onToggle={() => setExpandedCardId(expanded ? null : item.id)}
+                preview={expanded && folder.preview}
+                onToggle={() => selectFolder(expanded ? null : item.id)}
               >
                 {questionTrail ? <>
                   <button className="new-task-home__trail-rules" type="button" aria-haspopup="dialog" onClick={event => addProjectRulesToQuestionTrail(item, event.currentTarget)}><IconFileText size={ICON_SIZE.inline} aria-hidden="true" />补充项目规则</button>
                   <button className="new-task-home__trail-start" type="button" onClick={() => openRecommendation(item)}><IconBook size={ICON_SIZE.inline} aria-hidden="true" />{item.actionLabel}</button>
                 </> : <>
                   {!["project-rules-upload", "continue-task"].includes(item.action?.type) && <button className="new-task-home__card-chat" type="button" onClick={() => onRecommendationChat?.(item)}>先聊聊</button>}
-                  <button className="new-task-home__card-snooze" type="button" onClick={() => { snooze(item); setExpandedCardId(null); }}>暂不处理</button>
+                  <button className="new-task-home__card-snooze" type="button" onClick={() => { snooze(item); selectFolder(null); }}>暂不处理</button>
                   <button className="new-task-home__card-continue" type="button" onClick={() => openRecommendation(item)}>{item.actionLabel || "查看建议"}</button>
                 </>}
               </FolderCardSurface>
