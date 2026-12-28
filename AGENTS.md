@@ -12142,3 +12142,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 依 Hugging Face 官方配置 b968826d 与 Transformers v4.51.0 源码（H），生成 qwen3-8b/model.json 和离线查看页 qwen3-8b/index.html。覆盖 36 层、GQA、独立 KV、双残差、SwiGLU 与 logits。附件缺少外部 Atlas 引擎与样式，页面采用独立查看器，原版交互仍需完整依赖。
 - 核对 36 个层链接、张量引用、数据依赖、内嵌脚本语法与提交差异。本轮仅新增独立入口，原汇报页序和 Agent 分层不变。发布结果见本轮交付。
+
+### 2026-12-28 · Qwen3-8B Atlas 整网
+
+- 使用新附件的离线渲染器新增 `qwen3-8b-atlas/index.html` 与 `model.json`。依据 Hugging Face 官方配置 b968826d、Transformers v4.51.3 源码（H），用 127 个历史 token 加 1 个当前 token 展开 36 层单步解码。修正渲染副本中 GQA 的 KV 标签、稠密 FFN 分段和缺省计算量文字。
+- 验证 renderer 自测、compileModel 依赖检查与 Chrome 离线三视角。原汇报页序、API / Host / Application 分层不变，发布核验见交付消息。

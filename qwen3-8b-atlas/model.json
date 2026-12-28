@@ -1,0 +1,1210 @@
+{
+  "model": {
+    "name": "Qwen3-8B · 单步解码",
+    "source": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/config.json",
+    "implementation": "https://github.com/huggingface/transformers/blob/v4.51.3/src/transformers/models/qwen3/modeling_qwen3.py",
+    "dimensions": {
+      "B": 1,
+      "N": 1,
+      "P": 127,
+      "S": 128,
+      "C": 40960,
+      "H": 4096,
+      "I": 12288,
+      "Q": 32,
+      "K": 8,
+      "D": 128,
+      "Voc": 151936,
+      "R": 1,
+      "KD": 1024
+    },
+    "inputs": [
+      "tokens",
+      "position"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "parameters": [
+      "embedding_table",
+      "vocab_weight",
+      "final_norm_weight"
+    ]
+  },
+  "tensors": {
+    "tokens": {
+      "label": "当前 token ID",
+      "shape": [
+        "B",
+        "N"
+      ],
+      "dtype": "I64"
+    },
+    "position": {
+      "label": "当前位置 127",
+      "shape": [
+        "B",
+        "N"
+      ],
+      "dtype": "I64"
+    },
+    "x": {
+      "label": "x",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "embedded": {
+      "label": "embedded",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "pre": {
+      "label": "pre",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "attnProj": {
+      "label": "attnProj",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "residual": {
+      "label": "residual",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "post": {
+      "label": "post",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "down": {
+      "label": "down",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "out": {
+      "label": "out",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "final": {
+      "label": "final",
+      "shape": [
+        "B",
+        "N",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "q": {
+      "label": "q",
+      "shape": [
+        "B",
+        "Q",
+        "N",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "qn": {
+      "label": "qn",
+      "shape": [
+        "B",
+        "Q",
+        "N",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "qr": {
+      "label": "qr",
+      "shape": [
+        "B",
+        "Q",
+        "N",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "ctx": {
+      "label": "ctx",
+      "shape": [
+        "B",
+        "Q",
+        "N",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "k": {
+      "label": "k",
+      "shape": [
+        "B",
+        "K",
+        "N",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "kn": {
+      "label": "kn",
+      "shape": [
+        "B",
+        "K",
+        "N",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "kr": {
+      "label": "kr",
+      "shape": [
+        "B",
+        "K",
+        "N",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "v": {
+      "label": "v",
+      "shape": [
+        "B",
+        "K",
+        "N",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "pastK": {
+      "label": "pastK",
+      "shape": [
+        "B",
+        "K",
+        "P",
+        "D"
+      ],
+      "dtype": "BF16",
+      "supplied": true
+    },
+    "pastV": {
+      "label": "pastV",
+      "shape": [
+        "B",
+        "K",
+        "P",
+        "D"
+      ],
+      "dtype": "BF16",
+      "supplied": true
+    },
+    "keys": {
+      "label": "keys",
+      "shape": [
+        "B",
+        "K",
+        "S",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "values": {
+      "label": "values",
+      "shape": [
+        "B",
+        "K",
+        "S",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "scores": {
+      "label": "scores",
+      "shape": [
+        "B",
+        "Q",
+        "N",
+        "S"
+      ],
+      "dtype": "BF16"
+    },
+    "prob": {
+      "label": "prob",
+      "shape": [
+        "B",
+        "Q",
+        "N",
+        "S"
+      ],
+      "dtype": "BF16"
+    },
+    "gate": {
+      "label": "gate",
+      "shape": [
+        "B",
+        "N",
+        "I"
+      ],
+      "dtype": "BF16"
+    },
+    "up": {
+      "label": "up",
+      "shape": [
+        "B",
+        "N",
+        "I"
+      ],
+      "dtype": "BF16"
+    },
+    "activated": {
+      "label": "activated",
+      "shape": [
+        "B",
+        "N",
+        "I"
+      ],
+      "dtype": "BF16"
+    },
+    "logits": {
+      "label": "logits",
+      "shape": [
+        "B",
+        "N",
+        "Voc"
+      ],
+      "dtype": "BF16"
+    },
+    "embedding_table": {
+      "label": "embedding_table",
+      "shape": [
+        "Voc",
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "vocab_weight": {
+      "label": "vocab_weight",
+      "shape": [
+        "Voc",
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "final_norm_weight": {
+      "label": "final_norm_weight",
+      "shape": [
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "na": {
+      "label": "na",
+      "shape": [
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "nf": {
+      "label": "nf",
+      "shape": [
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "wq": {
+      "label": "wq",
+      "shape": [
+        "H",
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "wk": {
+      "label": "wk",
+      "shape": [
+        "KD",
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "wv": {
+      "label": "wv",
+      "shape": [
+        "KD",
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "wo": {
+      "label": "wo",
+      "shape": [
+        "H",
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "nq": {
+      "label": "nq",
+      "shape": [
+        "D"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "nk": {
+      "label": "nk",
+      "shape": [
+        "D"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "wg": {
+      "label": "wg",
+      "shape": [
+        "I",
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "wu": {
+      "label": "wu",
+      "shape": [
+        "I",
+        "H"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    },
+    "wd": {
+      "label": "wd",
+      "shape": [
+        "H",
+        "I"
+      ],
+      "dtype": "BF16",
+      "kind": "parameter"
+    }
+  },
+  "operators": {
+    "embed": {
+      "name": "Token Embedding",
+      "summary": "按 token ID 读取词嵌入行",
+      "inputs": [
+        "tokens",
+        "embedding_table"
+      ],
+      "outputs": [
+        "embedded"
+      ],
+      "steps": [
+        {
+          "name": "按 token ID 读取词嵌入行",
+          "inputs": [
+            "tokens",
+            "embedding_table"
+          ],
+          "outputs": [
+            "embedded"
+          ]
+        }
+      ]
+    },
+    "pre_norm": {
+      "name": "Attention RMSNorm",
+      "summary": "x × rsqrt(mean(x²) + 1e-6) × γ",
+      "inputs": [
+        "x",
+        "na"
+      ],
+      "outputs": [
+        "pre"
+      ],
+      "steps": [
+        {
+          "name": "x × rsqrt(mean(x²) + 1e-6) × γ",
+          "inputs": [
+            "x",
+            "na"
+          ],
+          "outputs": [
+            "pre"
+          ]
+        }
+      ]
+    },
+    "project": {
+      "name": "Q / K / V 投影",
+      "summary": "三个独立投影并分头：Q 32 头，K/V 各 8 头",
+      "inputs": [
+        "pre",
+        "wq",
+        "wk",
+        "wv"
+      ],
+      "outputs": [
+        "q",
+        "k",
+        "v"
+      ],
+      "steps": [
+        {
+          "name": "三个独立投影并分头：Q 32 头，K/V 各 8 头",
+          "inputs": [
+            "pre",
+            "wq",
+            "wk",
+            "wv"
+          ],
+          "outputs": [
+            "q",
+            "k",
+            "v"
+          ]
+        }
+      ]
+    },
+    "qk_norm": {
+      "name": "QK RMSNorm",
+      "summary": "沿每头的 128 维独立归一化 Q 和 K",
+      "inputs": [
+        "q",
+        "k",
+        "nq",
+        "nk"
+      ],
+      "outputs": [
+        "qn",
+        "kn"
+      ],
+      "steps": [
+        {
+          "name": "沿每头的 128 维独立归一化 Q 和 K",
+          "inputs": [
+            "q",
+            "k",
+            "nq",
+            "nk"
+          ],
+          "outputs": [
+            "qn",
+            "kn"
+          ]
+        }
+      ]
+    },
+    "rope": {
+      "name": "RoPE",
+      "summary": "按位置旋转 Q 和 K，θ = 1,000,000",
+      "inputs": [
+        "qn",
+        "kn",
+        "position"
+      ],
+      "outputs": [
+        "qr",
+        "kr"
+      ],
+      "steps": [
+        {
+          "name": "按位置旋转 Q 和 K，θ = 1,000,000",
+          "inputs": [
+            "qn",
+            "kn",
+            "position"
+          ],
+          "outputs": [
+            "qr",
+            "kr"
+          ]
+        }
+      ]
+    },
+    "cache": {
+      "name": "更新本层 KV Cache",
+      "summary": "沿序列轴追加旋转后的 K 和原始 V：127 → 128",
+      "inputs": [
+        "pastK",
+        "pastV",
+        "kr",
+        "v"
+      ],
+      "outputs": [
+        "keys",
+        "values"
+      ],
+      "steps": [
+        {
+          "name": "沿序列轴追加旋转后的 K 和原始 V：127 → 128",
+          "inputs": [
+            "pastK",
+            "pastV",
+            "kr",
+            "v"
+          ],
+          "outputs": [
+            "keys",
+            "values"
+          ]
+        }
+      ]
+    },
+    "scores_op": {
+      "name": "分组查询 · QKᵀ",
+      "summary": "查询头 h 使用 KV 头 floor(h/4)，分数除以 √128",
+      "inputs": [
+        "qr",
+        "keys"
+      ],
+      "outputs": [
+        "scores"
+      ],
+      "steps": [
+        {
+          "name": "查询头 h 使用 KV 头 floor(h/4)，分数除以 √128",
+          "inputs": [
+            "qr",
+            "keys"
+          ],
+          "outputs": [
+            "scores"
+          ]
+        }
+      ]
+    },
+    "softmax": {
+      "name": "Causal Softmax",
+      "summary": "本步可见位置 0…127，沿历史轴取 FP32 softmax 并转回 BF16",
+      "inputs": [
+        "scores"
+      ],
+      "outputs": [
+        "prob"
+      ],
+      "steps": [
+        {
+          "name": "本步可见位置 0…127，沿历史轴取 FP32 softmax 并转回 BF16",
+          "inputs": [
+            "scores"
+          ],
+          "outputs": [
+            "prob"
+          ]
+        }
+      ]
+    },
+    "weighted": {
+      "name": "注意力加权求和",
+      "summary": "每个查询头按概率加权其分组对应的 V",
+      "inputs": [
+        "prob",
+        "values"
+      ],
+      "outputs": [
+        "ctx"
+      ],
+      "steps": [
+        {
+          "name": "每个查询头按概率加权其分组对应的 V",
+          "inputs": [
+            "prob",
+            "values"
+          ],
+          "outputs": [
+            "ctx"
+          ]
+        }
+      ]
+    },
+    "output_proj": {
+      "name": "注意力输出投影",
+      "summary": "拼接 32 个头，乘 Wₒᵀ",
+      "inputs": [
+        "ctx",
+        "wo"
+      ],
+      "outputs": [
+        "attnProj"
+      ],
+      "steps": [
+        {
+          "name": "拼接 32 个头，乘 Wₒᵀ",
+          "inputs": [
+            "ctx",
+            "wo"
+          ],
+          "outputs": [
+            "attnProj"
+          ]
+        }
+      ]
+    },
+    "add1": {
+      "name": "Attention 残差相加",
+      "summary": "r = x + Attention(RMSNorm(x))",
+      "inputs": [
+        "x",
+        "attnProj"
+      ],
+      "outputs": [
+        "residual"
+      ],
+      "steps": [
+        {
+          "name": "r = x + Attention(RMSNorm(x))",
+          "inputs": [
+            "x",
+            "attnProj"
+          ],
+          "outputs": [
+            "residual"
+          ]
+        }
+      ]
+    },
+    "post_norm": {
+      "name": "FFN RMSNorm",
+      "summary": "沿隐藏维归一化 r，ε = 1e-6",
+      "inputs": [
+        "residual",
+        "nf"
+      ],
+      "outputs": [
+        "post"
+      ],
+      "steps": [
+        {
+          "name": "沿隐藏维归一化 r，ε = 1e-6",
+          "inputs": [
+            "residual",
+            "nf"
+          ],
+          "outputs": [
+            "post"
+          ]
+        }
+      ]
+    },
+    "expand": {
+      "name": "Gate / Up 投影",
+      "summary": "两组独立权重分别投影到 12288 维",
+      "inputs": [
+        "post",
+        "wg",
+        "wu"
+      ],
+      "outputs": [
+        "gate",
+        "up"
+      ],
+      "steps": [
+        {
+          "name": "两组独立权重分别投影到 12288 维",
+          "inputs": [
+            "post",
+            "wg",
+            "wu"
+          ],
+          "outputs": [
+            "gate",
+            "up"
+          ]
+        }
+      ]
+    },
+    "swiglu": {
+      "name": "SwiGLU",
+      "summary": "SiLU(gate) ⊙ up",
+      "inputs": [
+        "gate",
+        "up"
+      ],
+      "outputs": [
+        "activated"
+      ],
+      "steps": [
+        {
+          "name": "SiLU(gate) ⊙ up",
+          "inputs": [
+            "gate",
+            "up"
+          ],
+          "outputs": [
+            "activated"
+          ]
+        }
+      ]
+    },
+    "contract": {
+      "name": "Down 投影",
+      "summary": "12288 → 4096",
+      "inputs": [
+        "activated",
+        "wd"
+      ],
+      "outputs": [
+        "down"
+      ],
+      "steps": [
+        {
+          "name": "12288 → 4096",
+          "inputs": [
+            "activated",
+            "wd"
+          ],
+          "outputs": [
+            "down"
+          ]
+        }
+      ]
+    },
+    "add2": {
+      "name": "FFN 残差相加",
+      "summary": "本层输出 = r + down",
+      "inputs": [
+        "residual",
+        "down"
+      ],
+      "outputs": [
+        "out"
+      ],
+      "steps": [
+        {
+          "name": "本层输出 = r + down",
+          "inputs": [
+            "residual",
+            "down"
+          ],
+          "outputs": [
+            "out"
+          ]
+        }
+      ]
+    },
+    "final_norm": {
+      "name": "Final RMSNorm",
+      "summary": "归一化最后一层隐藏状态",
+      "inputs": [
+        "x",
+        "final_norm_weight"
+      ],
+      "outputs": [
+        "final"
+      ],
+      "steps": [
+        {
+          "name": "归一化最后一层隐藏状态",
+          "inputs": [
+            "x",
+            "final_norm_weight"
+          ],
+          "outputs": [
+            "final"
+          ]
+        }
+      ]
+    },
+    "head": {
+      "name": "LM Head",
+      "summary": "独立输出矩阵：4096 → 151936 个词表 logits",
+      "inputs": [
+        "final",
+        "vocab_weight"
+      ],
+      "outputs": [
+        "logits"
+      ],
+      "steps": [
+        {
+          "name": "独立输出矩阵：4096 → 151936 个词表 logits",
+          "inputs": [
+            "final",
+            "vocab_weight"
+          ],
+          "outputs": [
+            "logits"
+          ]
+        }
+      ]
+    }
+  },
+  "families": {
+    "Input": {
+      "title": "词嵌入",
+      "operators": [
+        "embed"
+      ]
+    },
+    "GQA": {
+      "title": "Qwen3 稠密解码层",
+      "operators": [
+        "pre_norm",
+        "project",
+        "qk_norm",
+        "rope",
+        "cache",
+        "scores_op",
+        "softmax",
+        "weighted",
+        "output_proj",
+        "add1",
+        "post_norm",
+        "expand",
+        "swiglu",
+        "contract",
+        "add2"
+      ]
+    },
+    "Output": {
+      "title": "输出头",
+      "operators": [
+        "final_norm",
+        "head"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "Embedding",
+      "family": "Input"
+    },
+    {
+      "id": "L0",
+      "label": "L0",
+      "family": "GQA",
+      "bindings": {
+        "x": "Embedding.embedded"
+      }
+    },
+    {
+      "id": "L1",
+      "label": "L1",
+      "family": "GQA",
+      "bindings": {
+        "x": "L0.out"
+      }
+    },
+    {
+      "id": "L2",
+      "label": "L2",
+      "family": "GQA",
+      "bindings": {
+        "x": "L1.out"
+      }
+    },
+    {
+      "id": "L3",
+      "label": "L3",
+      "family": "GQA",
+      "bindings": {
+        "x": "L2.out"
+      }
+    },
+    {
+      "id": "L4",
+      "label": "L4",
+      "family": "GQA",
+      "bindings": {
+        "x": "L3.out"
+      }
+    },
+    {
+      "id": "L5",
+      "label": "L5",
+      "family": "GQA",
+      "bindings": {
+        "x": "L4.out"
+      }
+    },
+    {
+      "id": "L6",
+      "label": "L6",
+      "family": "GQA",
+      "bindings": {
+        "x": "L5.out"
+      }
+    },
+    {
+      "id": "L7",
+      "label": "L7",
+      "family": "GQA",
+      "bindings": {
+        "x": "L6.out"
+      }
+    },
+    {
+      "id": "L8",
+      "label": "L8",
+      "family": "GQA",
+      "bindings": {
+        "x": "L7.out"
+      }
+    },
+    {
+      "id": "L9",
+      "label": "L9",
+      "family": "GQA",
+      "bindings": {
+        "x": "L8.out"
+      }
+    },
+    {
+      "id": "L10",
+      "label": "L10",
+      "family": "GQA",
+      "bindings": {
+        "x": "L9.out"
+      }
+    },
+    {
+      "id": "L11",
+      "label": "L11",
+      "family": "GQA",
+      "bindings": {
+        "x": "L10.out"
+      }
+    },
+    {
+      "id": "L12",
+      "label": "L12",
+      "family": "GQA",
+      "bindings": {
+        "x": "L11.out"
+      }
+    },
+    {
+      "id": "L13",
+      "label": "L13",
+      "family": "GQA",
+      "bindings": {
+        "x": "L12.out"
+      }
+    },
+    {
+      "id": "L14",
+      "label": "L14",
+      "family": "GQA",
+      "bindings": {
+        "x": "L13.out"
+      }
+    },
+    {
+      "id": "L15",
+      "label": "L15",
+      "family": "GQA",
+      "bindings": {
+        "x": "L14.out"
+      }
+    },
+    {
+      "id": "L16",
+      "label": "L16",
+      "family": "GQA",
+      "bindings": {
+        "x": "L15.out"
+      }
+    },
+    {
+      "id": "L17",
+      "label": "L17",
+      "family": "GQA",
+      "bindings": {
+        "x": "L16.out"
+      }
+    },
+    {
+      "id": "L18",
+      "label": "L18",
+      "family": "GQA",
+      "bindings": {
+        "x": "L17.out"
+      }
+    },
+    {
+      "id": "L19",
+      "label": "L19",
+      "family": "GQA",
+      "bindings": {
+        "x": "L18.out"
+      }
+    },
+    {
+      "id": "L20",
+      "label": "L20",
+      "family": "GQA",
+      "bindings": {
+        "x": "L19.out"
+      }
+    },
+    {
+      "id": "L21",
+      "label": "L21",
+      "family": "GQA",
+      "bindings": {
+        "x": "L20.out"
+      }
+    },
+    {
+      "id": "L22",
+      "label": "L22",
+      "family": "GQA",
+      "bindings": {
+        "x": "L21.out"
+      }
+    },
+    {
+      "id": "L23",
+      "label": "L23",
+      "family": "GQA",
+      "bindings": {
+        "x": "L22.out"
+      }
+    },
+    {
+      "id": "L24",
+      "label": "L24",
+      "family": "GQA",
+      "bindings": {
+        "x": "L23.out"
+      }
+    },
+    {
+      "id": "L25",
+      "label": "L25",
+      "family": "GQA",
+      "bindings": {
+        "x": "L24.out"
+      }
+    },
+    {
+      "id": "L26",
+      "label": "L26",
+      "family": "GQA",
+      "bindings": {
+        "x": "L25.out"
+      }
+    },
+    {
+      "id": "L27",
+      "label": "L27",
+      "family": "GQA",
+      "bindings": {
+        "x": "L26.out"
+      }
+    },
+    {
+      "id": "L28",
+      "label": "L28",
+      "family": "GQA",
+      "bindings": {
+        "x": "L27.out"
+      }
+    },
+    {
+      "id": "L29",
+      "label": "L29",
+      "family": "GQA",
+      "bindings": {
+        "x": "L28.out"
+      }
+    },
+    {
+      "id": "L30",
+      "label": "L30",
+      "family": "GQA",
+      "bindings": {
+        "x": "L29.out"
+      }
+    },
+    {
+      "id": "L31",
+      "label": "L31",
+      "family": "GQA",
+      "bindings": {
+        "x": "L30.out"
+      }
+    },
+    {
+      "id": "L32",
+      "label": "L32",
+      "family": "GQA",
+      "bindings": {
+        "x": "L31.out"
+      }
+    },
+    {
+      "id": "L33",
+      "label": "L33",
+      "family": "GQA",
+      "bindings": {
+        "x": "L32.out"
+      }
+    },
+    {
+      "id": "L34",
+      "label": "L34",
+      "family": "GQA",
+      "bindings": {
+        "x": "L33.out"
+      }
+    },
+    {
+      "id": "L35",
+      "label": "L35",
+      "family": "GQA",
+      "bindings": {
+        "x": "L34.out"
+      }
+    },
+    {
+      "id": "Head",
+      "family": "Output",
+      "bindings": {
+        "x": "L35.out"
+      }
+    }
+  ]
+}
