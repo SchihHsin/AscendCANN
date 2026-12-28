@@ -12163,3 +12163,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户选择保留两页，更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx`。第 1 页保留协同流程，第 2 页用三列首页对照，搜索示例压入各站图注。网页可放大并用左右键切换版本，PowerPoint 保留可编辑文字和六张独立原图。其他汇报页序与 API、Host、Application 边界不变。
 - H 级图源为 Learning Hub 的 2026-11-26 GitCode 仓库快照、Docs 原版工程、三站可运行设计版和用户确认的 Ascend C 业务集成版。未找到 Ascend C 改造前首页存档，第三列明确对照设计交付版与业务集成版。搜索示例以设计版为准。
 - 已通过 node --check、浏览器九种窗口与六组放大切换检查、双格式逐图比对、LibreOffice 两页渲染复核及 git diff --check。仅提交本次汇报与本条记录，推送 origin/main，远端提交和 GitHub Pages 核验结果见交付消息。
+
+### 2026-12-28 · 从视觉稿到跨站复用的具体操作
+
+- 更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 1 页。沿用两页结构和传统交付对照，按工作过程说明先看 Pixso 稿、何时补无字切图、截图反馈、由定稿提炼 Skill、在 Ascend C 调用和业务团队接手。网页版四张图可点开，PowerPoint 补充演讲者备注。第 2 页原有三站对照不变，不改站点、个人 Skill 或 API、Host、Application 分层。
+- H 级依据为 Learning Hub 的 README 与 `css/hub.css`、无字底图、个人 cann-gitcode-skill 文件结构、Ascend C 的 `home.css` 及用户确认的集成截图。两站浏览器视口从 1919 切到 1920 CSS px 时均实测主标题从 18 切换至 24 px。指令按操作整理为示例，业务侧展示集成步骤，不推断内部操作日志。
+- 使用 node --check、git diff --check、浏览器九种窗口、触屏模拟、四个实例及六张首页对照检查，LibreOffice 渲染两页并比对第 2 页图像一致。只提交汇报与此条记录，推送 origin/main 后核对远端和 Pages，结果见本轮交付消息。
