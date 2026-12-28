@@ -1,6 +1,6 @@
 import React, {useState, useCallback, useMemo, useEffect, useRef} from 'react'
 import {
-  IconAdjustmentsHorizontal, IconArrowDown, IconArrowUp, IconArrowUpRight, IconArrowsSort, IconCheck,
+  IconArrowDown, IconArrowUp, IconArrowUpRight, IconArrowsSort, IconCheck,
   IconChevronDown, IconChevronRight, IconCircleCheckFilled, IconDownload, IconHelpCircle, IconLink, IconChartLine,
   IconMoon, IconRefresh, IconSun, IconTable, IconX, IconCircleDashed, IconArrowBarToUp
 } from '@tabler/icons-react'
@@ -34,10 +34,10 @@ function hash(state){
   for(const key in base) if(String(state[key])!==String(base[key])) q.set(key,state[key]===true?'1':String(state[key]))
   return '#serving'+(q.size?'&'+q:'')
 }
-function Select({label,value,items,set,disabled,inline=false,format,locked=false}) {
+function Select({label,value,items,set,disabled,inline=false,format,locked=false,hint}) {
   const brand=item=>items===models?(item.startsWith('Kimi')?'kimi':'deepseek'):undefined
   return <label className={inline?'select inline':'select'}>
-    <span>{label}</span>
+    <span>{label}{hint&&<small className="field-hint">{hint}</small>}</span>
     <span className="select-box" data-brand={brand(value)}><select aria-label={label} disabled={locked} value={value} onChange={e=>set(e.target.value)}>
       {items.map(item=><option key={item} data-brand={brand(item)} value={item} disabled={disabled===item}>{format ? format(item) : item}</option>)}
     </select><IconChevronDown size={15}/>
@@ -59,38 +59,30 @@ function Heading({dark,setDark,help}) {
     </div></div></header>
 }
 function Filters({s,set}) {
-  const [open,toggle]=useState(false)
-  const box=useRef(null)
-  useEffect(()=>{
-    const close=e=>{if(!box.current?.contains(e.target)||e.key==='Escape') toggle(false)}
-    document.addEventListener('pointerdown',close)
-    document.addEventListener('keydown',close)
-    return ()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close)}
-  },[])
   const isB300=s.platform==='B300'
-  const envCount=Number(!isB300&&s.soc!==base.soc)+Number(s.platform!==base.platform)+Number(s.version!==base.version)
+  const changed=s.platform!==base.platform || s.version!==base.version || s.soc!==base.soc
   return <div className="panel filters">
-    <Select label="模型" items={models} value={s.model} set={model=>set({model})}/>
-    <div className="precision"><span>精度</span><div className="picks">{precisions.map(p=>{
-      const picked=s.precision.includes(p)
-      return <button key={p} aria-pressed={picked} disabled={picked&&s.precision.length===1}
-        onClick={()=>set({precision:picked?s.precision.filter(a=>a!==p):precisions,hide:[]})}>
-        {picked?<IconCheck size={14}/>:null}{p}</button>
-    })}</div></div>
-    <div className="filter-gap"/>
-    <Select label="X 轴指标" items={xKeys} format={title} disabled={s.y} value={s.x} set={x=>set({x})}/>
-    <Select label="Y 轴指标" items={yKeys} format={title} disabled={s.x} value={s.y} set={y=>set({y})}/>
-    <div className="env" ref={box}>
-      <button className={'outline'+(envCount?' changed':'')} aria-expanded={open} onClick={()=>toggle(!open)}>
-        <IconAdjustmentsHorizontal/>运行环境{envCount?' ('+envCount+')':''}<IconChevronDown size={14}/></button>
-      {open&&<div className="popover">
-        <div className="row"><strong>运行环境</strong><button className="quiet" onClick={()=>set({platform:base.platform,soc:base.soc,version:base.version,hide:[]})}>重置</button></div>
-        <Select label="型号" items={platforms} value={s.platform} set={platform=>set({platform,hide:[]})}/>
-        <Select label="发布版本" items={versions} value={s.version} set={version=>set({version})}/>
-        <Select label="SoC 版本" items={isB300?['不适用']:socs} locked={isB300} value={isB300?'不适用':s.soc} set={soc=>set({soc})}/>
-        {s.platform==='全部'&&<small className="soc-note">仅筛选 950DT 版本，保留 B300 对照。</small>}
-        <button className="primary" onClick={()=>toggle(false)}>完成</button>
-      </div>}
+    <div className="filter-set model-fields" role="group" aria-label="基准测试配置">
+      <Select label="模型" items={models} value={s.model} set={model=>set({model})}/>
+      <div className="precision"><span>精度</span><div className="picks">{precisions.map(p=>{
+        const picked=s.precision.includes(p)
+        return <button key={p} aria-pressed={picked} disabled={picked&&s.precision.length===1}
+          onClick={()=>set({precision:picked?s.precision.filter(a=>a!==p):precisions,hide:[]})}>
+          {picked?<IconCheck size={14}/>:null}{p}</button>
+      })}</div></div>
+    </div>
+    <div className="filter-set axis-fields" role="group" aria-label="图表配置">
+      <Select label="X 轴指标" items={xKeys} format={title} disabled={s.y} value={s.x} set={x=>set({x})}/>
+      <Select label="Y 轴指标" items={yKeys} format={title} disabled={s.x} value={s.y} set={y=>set({y})}/>
+    </div>
+    <div className="filter-set environment" role="group" aria-label="运行环境">
+      <Select label="型号" items={platforms} value={s.platform} set={platform=>set({platform,hide:[]})}/>
+      <Select label="发布版本" items={versions} value={s.version} set={version=>set({version})}/>
+      <Select label="SoC 版本" items={isB300?['不适用']:socs} locked={isB300} value={isB300?'不适用':s.soc}
+        hint={s.platform==='全部'?'仅 950DT':null} set={soc=>set({soc})}/>
+      {changed&&<button className="text reset-env" aria-label="重置运行环境" onClick={()=>set({
+        platform:base.platform,soc:base.soc,version:base.version
+      })}>重置环境</button>}
     </div>
   </div>
 }

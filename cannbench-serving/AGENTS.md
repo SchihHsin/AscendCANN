@@ -16,3 +16,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - npm run dev 本地预览，npm run pages 生成 GitHub Pages 入口及资源，npm test 执行检查。仅提交源码和该命令生成的页面资源。不要提交 node_modules 或 dist。
 - 2026-12-28 用户补充下拉截图。模型、X 轴、Y 轴和 SoC 版本选项的名称、顺序、单位以 src/metrics.js 和 tests/metrics.test.mjs 为准。默认 Ascend950DT 9591，选择其他 SoC 时保留 B300 作为对照，型号选 A5 可单看昇腾。示例数据的中位数和 P99 与时序使用同一批合成请求。
 - 用户选定直接在线旁标注配置名称、自动避让，保留右侧显隐开关。多个 SoC 版本并列时标出版本号，1/3 辅助线独立标注，隐藏的线不保留标签。
+- 2026-12-28 用户选定运行环境 B 方案。型号、发布版本和 SoC 版本常驻顶部，窄屏换行，选择后即时生效。重置环境仅恢复三个字段，保留模型、坐标和曲线显隐。B300 的 SoC 显示不适用。

@@ -57,15 +57,21 @@ nav a:hover {color:var(--accent)}
 .demo {background:var(--paper);border:1px solid var(--stroke);color:var(--muted);padding:2px 8px;border-radius:5px;font-size:12px}
 .title-row .tools {gap:5px}
 .panel {background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);margin-bottom:18px}
-.filters {display:grid;grid-template-columns:minmax(150px,1.13fr) auto 1px minmax(140px,1fr) minmax(140px,1fr) auto;align-items:end;
-  padding:18px var(--panel-x) 20px;gap:clamp(12px,1.55vw,27px)}
+.filters {--field-gap:clamp(12px,1.05vw,20px);display:grid;grid-template-columns:minmax(352px,2fr) minmax(300px,2.06fr) minmax(392px,2.22fr);
+  padding:18px var(--panel-x) 20px;gap:16px calc(2 * var(--field-gap))}
+.filter-set {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--field-gap);align-items:end;position:relative;min-width:0}
+.model-fields {grid-template-columns:minmax(0,1fr) auto}
+.environment {grid-template-columns:1fr 1fr minmax(181px,1.9fr)}
+.filter-set+.filter-set::before {content:"";position:absolute;left:calc(-1 * var(--field-gap));top:6px;bottom:2px;border-left:1px solid var(--line)}
+.field-hint {margin-left:7px;font-size:11px}
+.reset-env {position:absolute;right:0;top:0;height:20px;font-size:12px}
 .select,.precision {display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:13px;min-width:0}
 .select-box {position:relative;display:block}
 .select-box select {appearance:none;outline-offset:0;font-size:14px;width:100%;height:38px;color:var(--ink);border-radius:7px;
   text-overflow:ellipsis;white-space:nowrap;padding:0 32px 0 12px;font-weight:500}
 .select-box>svg {position:absolute;pointer-events:none;top:50%;right:11px;transform:translateY(-50%);color:var(--muted)}
 .select-box select:disabled {background:var(--tone);color:var(--muted);cursor:default}
-.filters>.select {container-type:inline-size}
+.filter-set>.select {container-type:inline-size}
 .axis-short {display:none}
 @container (max-width:205px) {
   .select-box .axis-short {display:flex;position:absolute;inset:2px 23px 2px 2px;align-items:center;padding-left:8px;
@@ -78,7 +84,6 @@ nav a:hover {color:var(--accent)}
 [data-brand=kimi]::before {background:white url('@lobehub/icons-static-svg/icons/kimi.svg') center/14px no-repeat;filter:invert(1);border-radius:4px}
 [data-brand=deepseek]::before {background:url('@lobehub/icons-static-svg/icons/deepseek-color.svg') center/contain no-repeat}
 .select-box[data-brand]::before {position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:1}
-.soc-note {margin-top:-8px}
 @supports (appearance:base-select) {
   .filters select,.filters select::picker(select) {appearance:base-select}
   .filters select {align-items:center;min-width:0}
@@ -96,13 +101,6 @@ nav a:hover {color:var(--accent)}
 .picks button {height:100%;font-size:14px;color:var(--muted);border:1px solid var(--stroke);min-width:64px;padding:0 9px;}
 .picks button[aria-pressed=true] {background:var(--wash);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
 .picks button:enabled:hover {border-color:var(--accent)}
-.env {position:relative}
-.env .outline {height:38px;font-size:14px;width:100%}
-.env .changed,.env button[aria-expanded=true] {background:var(--wash);color:var(--accent);border-color:var(--accent)}
-.filter-gap {height:44px;align-self:center;background:var(--line)}
-.popover {position:absolute;top:calc(100% + 10px);right:0;z-index:5;background:var(--paper);padding:18px 20px 20px;display:grid;gap:14px;
-  width:280px;box-shadow:0 8px 35px #10234120;border:1px solid var(--line);border-radius:12px}
-.popover .quiet {height:24px;padding:2px;color:var(--accent);font-size:13px}
 .comparison,.detail {padding:0 var(--panel-x) 22px}
 .compare-head,.run-head {min-height:72px;gap:12px}
 .compare-head .flex {gap:12px}
@@ -206,25 +204,28 @@ dialog::backdrop {background:#0d142c66;backdrop-filter:blur(2px)}
   .pick .primary {height:35px}
   aside {min-height:360px}
 }
+@media(min-width:1210px) and (max-width:1399px){
+  .filters .select-box select {font-size:13px;padding-right:25px}
+  .filters .select-box>svg {right:7px}
+  .picks button {min-width:56px;font-size:13px;padding:0 7px}
+}
+@media(max-width:1209px) {
+  .filters {grid-template-columns:minmax(352px,1fr) 1.15fr;row-gap:12px}
+  .filters .environment {grid-column:1/-1;grid-template-columns:1fr 1fr 1.15fr}
+  .filters .environment::before {display:none}
+}
 @media(max-width:1170px) {
   .header-in,main {width:96%}
-  .filters {gap:12px}
-  .select-box select,.env .outline {font-size:13px}
-  .env .outline {padding:0 10px}
+  .select-box select {font-size:13px}
   .columns {grid-template-columns:minmax(0,1fr) 260px}
-  .filters {grid-template-columns:minmax(214px,1.12fr) auto 1px minmax(135px,1fr) minmax(135px,1fr) auto}
 }
 @media(max-width:960px){
   .header-in {height:58px;gap:22px}
   .header-in nav {gap:15px}
   nav a {font-size:14px}
   .brand img {width:146px}
-  .filters {grid-template-columns:1fr 1fr auto;align-items:end;gap:12px 16px}
-  .filter-gap {display:none}
-  .precision {grid-column:2}
-  .filters .select:nth-child(4) {grid-row:2;grid-column:1}
-  .filters .select:nth-child(5) {grid-row:2;grid-column:2}
-  .env {grid-row:2;grid-column:3}
+  .filters {grid-template-columns:minmax(352px,1fr) 1fr}
+  .picks button {min-width:56px;font-size:13px;padding:0 7px}
   .page-title {gap:10px}
   .title-row {min-height:75px;padding:13px 0}
   .columns {grid-template-columns:1fr;gap:16px}
@@ -251,10 +252,10 @@ dialog::backdrop {background:#0d142c66;backdrop-filter:blur(2px)}
   .title-row .tools button {width:34px;padding:0}
   .title-row .tools button span {display:none}
   .panel {border-radius:12px;margin-bottom:14px}
-  .filters {grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-  .env {grid-row:3;grid-column:1/-1}
-  .env .outline {height:32px}
-  .popover {width:min(310px,100%)}
+  .filters {grid-template-columns:1fr;gap:12px;padding:15px}
+  .filter-set+.filter-set::before {display:none}
+  .model-fields {grid-template-columns:1fr 1fr}
+  .filters .environment {grid-template-columns:1fr 1fr minmax(181px,1.3fr)}
   .picks button {flex:1;min-width:0;padding:0 5px;gap:3px}
   .select-box select {padding:0 22px 0 9px}
   .select-box>svg {right:6px}
@@ -292,14 +293,15 @@ dialog::backdrop {background:#0d142c66;backdrop-filter:blur(2px)}
 }
 @media(max-width:520px) {
   .plot-content:has(.many-curves) {height:410px}
-  .filters>.select .select-box select {font-size:12px;padding:0 20px 0 7px}
-  .filters>.select .select-box[data-brand] select {padding-left:27px}
+  .filters .select-box select {font-size:12px;padding:0 20px 0 7px}
+  .filters .select-box[data-brand] select {padding-left:27px}
   .select-box[data-brand]::before {left:6px;width:15px;height:15px}
-  .filters>.select:first-child {grid-column:1/-1}
-  .filters .precision {grid-area:2/1/3/3;flex-direction:row;align-items:center;gap:16px}
+  .model-fields {grid-template-columns:1fr}
+  .filters .precision {flex-direction:row;align-items:center;gap:16px}
   .filters .picks {flex:1;height:32px}
-  .filters .select:nth-child(4),.filters .select:nth-child(5) {grid-row:3}
-  .filters .env {grid-row:4}
+  .filters .environment {grid-template-columns:1fr 1fr}
+  .environment .select:last-of-type {grid-column:1/-1}
+  .reset-env {top:auto;bottom:45px}
   .compare-head .muted {display:none}
   .plot-content {height:266px}
   .compare-head .tools {gap:6px}
@@ -307,7 +309,6 @@ dialog::backdrop {background:#0d142c66;backdrop-filter:blur(2px)}
   .brand img {width:135px}
   .header-in {gap:8px}
   .panel {--panel-x:13px}
-  .env .outline {font-size:12px}
 }
 @media(max-width:380px){
   .header-in,main {width:calc(100% - 16px)}

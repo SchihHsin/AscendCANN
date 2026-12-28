@@ -12121,3 +12121,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - H，按用户补充的两张下拉截图，在 `cannbench-serving/src/` 对齐模型 3 项、X 轴 4 项、Y 轴 8 项、SoC 全部类型和 5 个版本，单位、分位数联动图表、表格和导出。用户选定在线旁直接标名称，自动避让并保留右侧显隐。多版本标出编号，辅助线单独标注。页面顺序与 API / Host / Application 边界不变。
 - L，示例默认 9591，SoC 只筛 950DT，B300 保留对照。每卡总吞吐按输入加输出再除卡数，分位数来自同组模拟请求。硬件口径需业务复核。未提交原始照片。
 - 上版 46621d10 已推送并通过 Pages 核验。本版更新源码、依赖、页面产物、子目录规范及测试。npm run pages、npm test（22 项）、node --check、git diff --cached --check 及桌面和手机视口检查，按约定随本轮正式提交推送 origin/main 并核对 Pages。
+
+### 2026-12-28 · Serving Bench 运行环境全部展开
+
+- H，按用户选定的 B 方案修改 `cannbench-serving/src/App.jsx`、`src/styles.css`、页面产物、子目录规范及验证记录。型号、发布版本、SoC 版本常驻，选择即生效，重置环境保留其他筛选和曲线显隐。未改变入口、页面序列、API / Host / Application 分层或示例数据。
+- 上版 3c78c76a 已推送并核验 Pages。本次 npm run pages、npm test（22 项）、node --check、git diff --cached --check、桌面和手机布局及筛选恢复检查，正式修改按约定提交推送 origin/main 并核对 Pages。品牌图标与站内入口另议。
