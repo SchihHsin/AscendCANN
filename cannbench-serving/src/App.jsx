@@ -6,35 +6,13 @@ import {
 } from '@tabler/icons-react'
 import {SweepPlot, TimelinePlot, timeOptions} from './Plots.jsx'
 import {marks} from './brandIcons.js'
-import {variantId, variantKeys, isHidden, stroke, models, series, versions, socVersions, allSoc, precisions, makeRuns, axes, xKeys, yKeys, title, fmt, val, scheme, runLabel, frontier, csv} from './metrics.js'
+import {OperatorBoard,OperatorHeading,RankTabs} from './OperatorBoard.jsx'
+import {operatorBase,operatorFromHash,operatorHash} from './operatorFilters.js'
+import {QuickFilters} from './QuickFilters.jsx'
+import {isServing,base,fromHash,hash,platforms,socs,hasEnvironment,matchesQuick,quickBase} from './servingState.js'
+import {variantId, isHidden, stroke, models, series, versions, allSoc, precisions, makeRuns, axes, xKeys, yKeys, title, fmt, val, scheme, runLabel, frontier, csv} from './metrics.js'
 
 const product='https://cannbench.com'
-const base={model:models[0],version:versions[0],x:'speed',y:'rate',precision:precisions,hide:[],platform:'全部',soc:socVersions[0],best:false,view:'chart',run:'asc-128',mode:'dispersed',ref:false,sort:'rate',order:'desc'}
-function fromHash(){
-  const q=new URLSearchParams(location.hash.slice(1)), state={...base}
-  if(q.get('model')==='DeepSeek V4.1 Flash') q.set('model',models[1])
-  if(q.get('soc')==='B300') q.set('platform','B300')
-  if(q.get('soc')==='Ascend950DT') q.set('platform','A5')
-  for(const [key,opts] of Object.entries({sort:Object.keys(axes),order:['asc','desc'],model:models,version:versions,x:xKeys,y:yKeys,view:['chart','table'],mode:timeOptions.map(i=>i[0]),platform:platforms,soc:socs})) {
-    if(opts.includes(q.get(key))) state[key]=q.get(key)
-  }
-  if(state.x===state.y) state.y='rate'
-  if(q.has('precision')){
-    const list=precisions.filter(p=>q.get('precision').split(',').includes(p))
-    if(list.length) state.precision=list
-  }
-  if(q.has('hide')) state.hide=[...series.map(s=>s.key),...variantKeys].filter(k=>q.get('hide').split(',').includes(k))
-  if(q.has('run')) state.run=q.get('run')
-  for(const key of ['best','ref']) state[key]=q.get(key)==='1'
-  return state
-}
-const platforms=['全部',...new Set(series.map(s=>s.platform))]
-const socs=[allSoc,...socVersions]
-function hash(state){
-  const q=new URLSearchParams()
-  for(const key in base) if(String(state[key])!==String(base[key])) q.set(key,state[key]===true?'1':String(state[key]))
-  return '#serving'+(q.size?'&'+q:'')
-}
 function Select({label,value,items,set,disabled,inline=false,format,locked=false,hint}) {
   const brand=item=>items===models?(item.startsWith('Kimi')?'kimi':'deepseek'):undefined
   return <label className={inline?'select inline':'select'}>
@@ -48,15 +26,15 @@ function Select({label,value,items,set,disabled,inline=false,format,locked=false
 function Toggle({checked,change,children}) {
   return <label className="toggle"><input type="checkbox" checked={checked} onChange={e=>change(e.target.checked)}/>{children}</label>
 }
-function Heading({dark,setDark,help}) {
+function Heading({dark,setDark,help,rankHref}) {
   return <header><div className="header-in">
     <a href={product} className="brand" target="_blank" rel="noreferrer"><img src="./cannbench.svg" alt="CANNBench"/></a>
     <nav>{[['概览','/'],['评测集','/benchmarks'],['排行榜','/leaderboard'],['提交','/submit'],['文档','/docs'],['动态','/updates']].map(([name,url])=>
-      <a key={name} href={product+url} target="_blank" rel="noreferrer">{name}</a>)}</nav>
+      url==='/leaderboard'?<a key={name} href={rankHref} aria-current="page">{name}</a>:<a key={name} href={product+url} target="_blank" rel="noreferrer">{name}</a>)}</nav>
     <div className="header-end">
       <button className="icon" aria-label={dark?'切换浅色模式':'切换深色模式'} onClick={()=>setDark(!dark)}>{dark?<IconSun/>:<IconMoon/>}</button>
       <span className="split"/>
-      <button className="quiet" onClick={help}><IconHelpCircle/>指标说明</button>
+      <button className="quiet" aria-label="指标说明" onClick={help}><IconHelpCircle/><span>指标说明</span></button>
     </div></div></header>
 }
 function Filters({s,set}) {
@@ -111,7 +89,10 @@ function Sidebar({s,set,visible,run,detail,allowRef,runs,dark,focus,highlight}) 
   const unique=[...new Set(counts)]
   const keys=[...new Set([s.y,s.x,'concurrency','ttft','success','latency'])].slice(0,5)
   return <aside>
-    <div className="row"><h3>芯片配置</h3><button className="text" onClick={()=>set({hide:[],precision:precisions,platform:base.platform})}>全部显示</button></div>
+    <div className="sidebar-top"><h3>芯片配置</h3>
+      <QuickFilters s={s} set={set}/>
+      <button className="text" onClick={()=>set({...quickBase,hide:[],precision:precisions,platform:base.platform})}>全部显示</button>
+    </div>
     <div className="chips">{series.map(c=>{
       const versions=[...new Map(visible.filter(r=>r.key===c.key).map(r=>[variantId(r),r])).values()]
       const eligible=counts.includes(c.key), shown=versions.some(r=>!isHidden(r,s.hide,s.soc))
@@ -195,18 +176,22 @@ function RunView({run,runs,dark,s,set,select,back,section}) {
     </div></div>
   </section>
 }
-function Help({dialog}){
+function Help({dialog,serving}){
   return <dialog ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
     <div className="guide">
       <div className="row"><h2>指标说明</h2><button className="icon" aria-label="关闭" onClick={()=>dialog.current.close()}><IconX/></button></div>
+      {!serving?<><p>榜单仅包含示例方案和团队，数值用于演示筛选、排序和评测类型切换。</p>
+      <h3>总分与平均分</h3><p>示例以算子平均分乘以提交算子数量计算总分。选择表头可改变排序，展开方案可查看评测集、算子和版本。</p>
+      <h3>加速比与通过率</h3><p>相对 AI 基线加速比为基线耗时与方案耗时之比，超过 1 表示更快。理论加速比以理论耗时为参照。统计卡取筛选后各方案的加速比中位数、用例通过率平均值和最高提交数。</p></>:<>
       <p>页面使用模拟数据展示推理服务的多轮对比与单次运行。芯片名称用于区分示例配置，数值不代表硬件实测性能。</p>
       <h3>P90 交互性</h3><p>用每个请求生成一个 Token 的耗时估算单用户生成速度。示例取 1,000 除以 P90 TPOT（毫秒/Token）。数值越大，生成越快。首 Token 等待时间单独统计。</p>
       <h3>每卡吞吐</h3><p>输入、输出吞吐分别除以参与推理的物理卡数，两项相加为总吞吐/卡。辅助线只将 B300 · vLLM 的输出吞吐/卡缩至三分之一，不参与选优和导出。</p>
+      <h3>测点与快捷筛选</h3><p>悬停查看当次运行的两轴读数。构成条表示输入和输出分别占每卡总吞吐的比例。示例的输入与输出长度固定，所以不同点的占比接近。点击测点可选中该次运行。快捷筛选可同时指定厂商、框架和多个并发档位，表格与 CSV 跟随筛选结果。</p>
       <h3>时延与分位数</h3><p>TTFT 是首 Token 等待时间，TPOT 是首 Token 之后每个输出 Token 的平均生成耗时，E2E 是从发起请求到完成的总时长。中位数表示一半请求的耗时不超过该值，P99 对应 99%。对比图以秒为单位，单次运行中的 TPOT 以毫秒/Token 展示。</p>
       <h3>仅看最优</h3><p>如果另一组运行在两个指标上都不差，且至少一项更好，就隐藏当前点。时延与 TPOT 越低越好，吞吐、交互性与成功率越高越好。横轴为并发数时，在每档并发下分别选优。</p>
       <h3>单次运行</h3><p>每个点对应一个并发档位下的一次模拟运行。时序用合成请求组演示两种统计方法。分散吞吐按生成区间分摊，60 秒吞吐按完成时间归桶。两者均为整组吞吐。</p>
       <div className="links"><a target="_blank" rel="noreferrer" href="https://gitcode.com/cann/cann-bench/merge_requests/731">ServingBench PR <IconArrowUpRight/></a>
-        <a target="_blank" rel="noreferrer" href="https://docs.nvidia.com/aiperf/tutorials/metrics-analysis/visualization-and-plotting-with-ai-perf#dispersed-throughput">AIPerf 指南 <IconArrowUpRight/></a></div>
+        <a target="_blank" rel="noreferrer" href="https://docs.nvidia.com/aiperf/tutorials/metrics-analysis/visualization-and-plotting-with-ai-perf#dispersed-throughput">AIPerf 指南 <IconArrowUpRight/></a></div></>}
     </div>
   </dialog>
 }
@@ -218,19 +203,29 @@ function save(filename,text,type='text/csv;charset=utf-8'){
 }
 
 export function App(){
-  const [s,update]=useState(fromHash)
+  const [serving,setServing]=useState(()=>isServing(location.hash))
+  const [op,updateOp]=useState(()=>operatorFromHash(location.hash))
+  const setOp=patch=>updateOp(prev=>({...prev,page:1,...patch}))
+  const [s,update]=useState(()=>fromHash(location.hash))
   const [dark,setDark]=useState(false)
   const [focus,highlight]=useState(null)
   const sort={key:s.sort,dir:s.order==='asc'?1:-1}
   const onSort=({key,dir})=>set({sort:key,order:dir===1?'asc':'desc'})
   const [notice,notify]=useState('')
   const help=useRef(null),section=useRef(null)
-  const set=useCallback(patch=>update(prev=>({...prev,...patch})),[])
+  const set=useCallback(patch=>update(prev=>{
+    const next={...prev,...patch}
+    if(patch.platform||patch.precision) {
+      const candidates=series.filter(r=>hasEnvironment(r,next))
+      if(!candidates.some(r=>!next.vendor||r.vendor===next.vendor)) next.vendor=''
+      if(!candidates.some(r=>(!next.vendor||r.vendor===next.vendor)&&r.engine===next.engine)) next.engine=''
+    }
+    return next
+  }),[])
   const select=useCallback(run=>set({run}),[set])
-  const all=useMemo(()=>makeRuns(s.model,s.version,s.soc),[s.model,s.version,s.soc])
-  const eligible=useMemo(()=>all.filter(a=>s.precision.includes(a.precision)
-    &&(s.platform==='全部'||a.platform===s.platform)),
-  [all,s.precision,s.platform])
+  const all=useMemo(()=>serving?makeRuns(s.model,s.version,s.soc):[],[serving,s.model,s.version,s.soc])
+  const eligible=useMemo(()=>all.filter(a=>hasEnvironment(a,s)&&matchesQuick(a,s)),
+    [all,s.precision,s.platform,s.vendor,s.engine,s.loads])
   const runs=useMemo(()=>{
     const subset=eligible.filter(r=>!isHidden(r,s.hide,s.soc))
     return s.best?frontier(subset,s.x,s.y):subset
@@ -251,14 +246,25 @@ export function App(){
   const scrollTo=ref=>ref.current?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   const detail=()=>requestAnimationFrame(()=>scrollTo(section))
   useEffect(()=>{
-    const change=()=>update(fromHash())
+    const change=()=>{
+      const target=isServing(location.hash)
+      setServing(target)
+      if(target) update(fromHash(location.hash))
+      else updateOp(operatorFromHash(location.hash))
+      notify('')
+      help.current?.close()
+    }
     window.addEventListener('hashchange',change)
     return ()=>window.removeEventListener('hashchange',change)
   },[])
   useEffect(()=>{
-    const target=hash(s)
+    const target=serving?hash(s):operatorHash(op)
     if(location.hash!==target) history.replaceState(null,'',target)
-  },[s])
+  },[serving,s,op])
+  useEffect(()=>{
+    document.title=(serving?'推理服务评测 · Serving Bench':'算子评测')+' · 排行榜 | CANNBench'
+  },[serving])
+  const visit=target=>{if(target!==serving) location.hash=target?hash(s):operatorHash(op)}
   useEffect(()=>{
     if(!notice) return
     const timer=setTimeout(()=>notify(''),2600)
@@ -269,15 +275,25 @@ export function App(){
     try{await navigator.clipboard.writeText(location.href);notify('当前视图链接已复制')}
     catch{window.prompt('复制当前视图链接',location.href)}
   }
-  function reset(){update({...base});notify('已恢复默认视图')}
+  function reset(){if(serving) update({...base});else updateOp(operatorBase);notify('已恢复默认视图')}
   return <>
-    <Heading dark={dark} setDark={setDark} help={()=>help.current.showModal()}/>
+    <Heading dark={dark} setDark={setDark} rankHref={operatorHash(op)} help={()=>help.current.showModal()}/>
+    <div className="rank-background" aria-hidden="true"/>
     <main>
-      <div className="title-row row">
-        <div className="page-title"><h1>Serving Bench</h1><span className="subtitle">推理服务评测</span><span className="demo">示例数据</span></div>
-        <div className="tools"><button className="quiet" onClick={reset} aria-label="重置视图"><IconRefresh/><span>重置</span></button>
-          <button className="outline" onClick={share} aria-label="分享当前视图"><IconLink/><span>分享</span></button></div>
+      <div className="rank-heading">
+        <div className="page-title"><h1>排行榜</h1><span className="demo">示例数据</span></div>
+        <RankTabs serving={serving} visit={visit}/>
+        <div className="tools rank-actions">
+          {!serving&&<OperatorHeading s={op} set={setOp}/>}
+          <button className="quiet" onClick={reset} aria-label="重置视图" title="重置视图"><IconRefresh/><span>重置</span></button>
+          <button className="outline" onClick={share} aria-label="分享当前视图" title="分享当前视图"><IconLink/><span>分享</span></button>
+        </div>
       </div>
+      <div role="tabpanel" id="leaderboard-panel" aria-labelledby="leaderboard-tab" hidden={serving}>
+        {!serving&&<OperatorBoard s={op} set={setOp}/>}
+      </div>
+      <div role="tabpanel" id="serving-panel" aria-labelledby="serving-tab" hidden={!serving}>
+      {serving&&<>
       <Filters s={s} set={set}/>
       <section className="panel comparison">
         <div className="row compare-head">
@@ -300,9 +316,11 @@ export function App(){
         </div>
       </section>
       {active&&<RunView run={active} runs={runs} dark={dark} s={s} set={set} select={select} back={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} section={section}/>}
-      <footer><span>CANNBench &nbsp; / &nbsp; Serving Bench</span><a href="https://gitcode.com/cann/cann-bench" target="_blank" rel="noreferrer">开源仓库<IconArrowUpRight/></a></footer>
+      </>}
+      </div>
+      <footer><span>CANNBench &nbsp; / &nbsp; 排行榜 &nbsp; / &nbsp; {serving?'推理服务评测':'算子评测'}</span><a href="https://gitcode.com/cann/cann-bench" target="_blank" rel="noreferrer">开源仓库<IconArrowUpRight/></a></footer>
     </main>
-    <Help dialog={help}/>
+    <Help dialog={help} serving={serving}/>
     {notice&&<div role="status" className="toast"><IconCheck/>{notice}</div>}
   </>
 }

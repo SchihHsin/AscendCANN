@@ -1,7 +1,8 @@
-import React, {useEffect, useRef, useMemo} from 'react'
+import React, {useEffect, useRef, useMemo, useState} from 'react'
 import {Chart, Interaction, LineController, LinearScale, LineElement, PointElement, Tooltip, Filler} from 'chart.js'
 import {marks,chartMark} from './brandIcons.js'
 import {axes, fmt, runLabel, title, val, variantId, stroke} from './metrics.js'
+import {RunTip} from './RunTip.jsx'
 import {layoutLabels} from './labels.js'
 import {makeTimeline} from './timeline.js'
 
@@ -33,11 +34,35 @@ const tooltip={
   displayColors:false,backgroundColor:'#141d2fef',padding:13,cornerRadius:9,caretPadding:10,
   titleFont:{size:13,weight:600},bodyFont:{size:13},titleMarginBottom:9,bodySpacing:6,
 }
-function focusPoint(id) {
+function focusPoint(id,preview) {
   return {
     id:'focusedRun',
+    afterEvent(chart,{event}){
+      const hit=chart.getActiveElements()[0]
+      if(!hit||event.type==='mouseout'||!chart.isPointInArea(event)) {preview(null);return}
+      const ds=chart.data.datasets[hit.datasetIndex],run=ds.data[hit.index].run
+      const {x,y}=hit.element
+      preview(old=>old?.run===run&&old.x===x&&old.y===y?old:
+        {x,y,run,reference:ds.reference,color:ds.borderColor})
+    },
+    resize(){preview(null)},
     afterDatasetsDraw(chart) {
       const {ctx,chartArea}=chart
+      const hover=chart.getActiveElements()[0]
+      if(hover) {
+        const {x,y}=hover.element
+        ctx.save()
+        ctx.strokeStyle=chart.data.datasets[hover.datasetIndex].borderColor+'bd'
+        ctx.setLineDash([4,4])
+        ctx.beginPath()
+        ctx.moveTo(chartArea.left,y)
+        ctx.lineTo(chartArea.right,y)
+        ctx.moveTo(x,chartArea.top)
+        ctx.lineTo(x,chartArea.bottom)
+        ctx.stroke()
+        ctx.restore()
+        return
+      }
       for (const [index,dataset] of chart.data.datasets.entries()) {
         if(muted(chart,dataset)) continue
         const pos=dataset.data.findIndex(d=>d.run?.id===id && !dataset.reference)
@@ -177,6 +202,7 @@ function curveLabels(dark,highlight,multi){
 
 export function SweepPlot({runs,active,x,y,onPick,dark,reference,focus,highlight,multi}) {
   const ref=useRef(null)
+  const [point,preview]=useState(null)
   useEffect(()=>{
     const t=theme(dark)
     // Never connect different SoC versions into one series when “全部类型” is selected.
@@ -206,7 +232,7 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference,focus,highlight
     })
     const axis=scales(t,title(x),title(y))
     const chart=new Chart(ref.current,{
-      type:'line',data:{datasets},plugins:[focusPoint(active.id),curveLabels(dark,highlight,multi)],
+      type:'line',data:{datasets},plugins:[focusPoint(active.id,preview),curveLabels(dark,highlight,multi)],
       options:{
         responsive:true,maintainAspectRatio:false,animation:false,clip:false,
         layout:{padding:{top:12,right:18,bottom:0}},scales:axis,
@@ -217,14 +243,7 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference,focus,highlight
           const {datasetIndex,index}=els[0]
           if(!datasets[datasetIndex].reference) onPick(datasets[datasetIndex].data[index].run.id)
         },
-        plugins:{tooltip:{...tooltip,callbacks:{
-          title:items=>items[0].dataset.label+'  ·  '+items[0].raw.run.precision,
-          label:ctx=>{
-            const {run}=ctx.raw
-            if(ctx.dataset.reference) return ['辅助线 · 输出吞吐按 1/3 折算',fmt(ctx.raw.y,1)+' tok/s/卡']
-            return [...new Set([x,y,'concurrency','ttft'])].map(k=>axes[k].label+'    '+val(run,k)+' '+axes[k].unit)
-          }
-        }}}
+        plugins:{tooltip:{enabled:false}}
       }
     })
     return ()=>chart.destroy()
@@ -240,7 +259,10 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference,focus,highlight
   },[focus,runs,active,x,y,dark,reference])
   const curves=[...new Set(runs.map(runLabel))]
   if(reference) curves.push('1/3 B300 · vLLM')
-  return <div className={'sweep-plot'+(curves.length>4?' many-curves':'')}><canvas ref={ref} role="img" aria-label={title(y)+'与'+title(x)+'对比，'+curves.join('、')+'。切换表格可逐行查看与选择运行'} /></div>
+  return <div className={'sweep-plot'+(curves.length>4?' many-curves':'')} onPointerLeave={e=>{if(e.pointerType==='mouse')preview(null)}}>
+    <canvas ref={ref} role="img" aria-label={title(y)+'与'+title(x)+'对比，'+curves.join('、')+'。切换表格可逐行查看与选择运行'} />
+    {point&&runs.includes(point.run)&&(!point.reference||reference)&&<RunTip point={point} x={x} y={y} selected={point.run.id===active.id}/>}
+  </div>
 }
 
 export const timeOptions=[

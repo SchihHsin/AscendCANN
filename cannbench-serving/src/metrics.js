@@ -76,6 +76,7 @@ export function normalize(m,cards) {
     success:m.success_rate==null?null:m.success_rate*100,
   }
 }
+export const loads = [16,32,64,96,128,192,256,384]
 export function makeRuns(model,version,soc=socVersions[0]) {
   const cards=16, duration=300
   const modelFactor=[1,1.21,1.09][models.indexOf(model)]??1
@@ -89,7 +90,7 @@ export function makeRuns(model,version,soc=socVersions[0]) {
     :[{...c,s,socFactor:1}])
   return variants.flatMap(({speed,rate,s,socFactor,...config})=>speed.map((v,i)=>{
     const factor=modelFactor*(version===versions[0]?1:0.91)*socFactor
-    const concurrency=[16,32,64,96,128,192,256,384][i]
+    const concurrency=loads[i]
     const suffix=config.key==='asc'&&config.soc!==socVersions[0]?'-'+config.soc.slice(-4):''
     const id=config.key+'-'+concurrency+suffix
     const tpot=1000/(v*factor)

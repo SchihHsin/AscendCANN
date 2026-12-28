@@ -12131,3 +12131,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - H，用户要求考虑同品牌多条配置。更新 `cannbench-serving/src/`、页面产物、指标测试和子目录规范。昇腾红、NVIDIA 绿，结合点形、线型、编号、悬停和逐版本显隐。图表、配置、表格使用根 Ascendlogo.svg 的昇腾图形和已安装 LobeHub 的 NVIDIA、vLLM 标识。样例仍为合成数据，未新增框架和测量。导航及 API / Host / Application 边界不变。
 - 上次 efb4f50d 已推送并核对 Pages。npm run pages、npm test（23 项）、node --check、git diff --cached --check 及桌面、手机与深色模式检查。本轮按约定提交推送 origin/main 并核对 Pages。原型验证最多五个同品牌版本，更多配置的密集布局仍待实际数据复核。
+
+### 2026-12-28 · CANNBench 排行榜入口与推理测点筛选
+
+- H，用户批注确认排行榜二级标签 A，并从 InferenceX 截图选定悬浮卡及快捷筛选 A。更新 `cannbench-serving/src/`、`scripts/pages.mjs`、`tests/`、子目录交接与 Pages 产物。默认 #leaderboard 算子评测，排行榜标题下切到 #serving 推理服务评测，两者保留各自条件。沿用官网 /leaderboard 的背景星形和四张统计图标。原型仅模拟站内入口，未改生产官网、提交链路或 API / Host / Application 分层。
+- 右侧增加厂商、框架与多个并发档位的交集筛选。悬停显示十字线和输入输出吞吐构成，数值由示例运行计算，固定输入输出长度使比例接近，未添加未采集的 KV 缓存指标。算子榜为本地合成样例，微评测集和审核状态未接入。正式接入仍需真实数据核对。
+- 上版 7da7e5a3 已推送并核验 Pages。本轮 npm run pages、npm test（32 项）、node --check、git diff --cached --check，浏览器复核 1280 和 390 宽、原有多版本链接、56→16→8→1→2 条组合筛选与悬浮卡。仅提交本轮正式变更至 origin/main，远端及 Pages 核验结果随交付说明。
