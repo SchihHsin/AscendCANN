@@ -1,6 +1,61 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {models,versions,makeRuns,normalize,frontier,axes,xKeys,yKeys,csv} from '../src/metrics.js'
+import {models,versions,socVersions,allSoc,makeRuns,normalize,frontier,axes,xKeys,yKeys,csv,title} from '../src/metrics.js'
+import {makeTimeline} from '../src/timeline.js'
+
+test('dropdown options follow the reference order and units',()=>{
+  assert.deepEqual(models,['Kimi K3.1 Pro','DeepSeek-V4.1-Flash','Kimi K3'])
+  assert.deepEqual([allSoc,...socVersions],['全部类型','Ascend950DT 9591','Ascend950DT 9582','Ascend950DT 9584','Ascend950DT 9572','Ascend950DT 9574'])
+  assert.deepEqual(xKeys.map(title),['P90 交互性 (tok/s/用户)','中位 TTFT (s)','P99 TTFT (s)','并发数'])
+  assert.deepEqual(yKeys.map(title),['输出吞吐/卡 (tok/s/卡)','总吞吐/卡 (tok/s/卡)','输入吞吐/卡 (tok/s/卡)',
+    '中位 TTFT (s)','P99 TTFT (s)','中位 TPOT (s)','P99 TPOT (s)','中位 E2E 延迟 (s)'])
+})
+
+test('per-card input plus output equals total and unknown values stay unknown',()=>{
+  const m={input_token_throughput:2400,output_token_throughput:800}
+  const r=normalize(m,8)
+  assert.equal(r.inputRate,300)
+  assert.equal(r.totalRate,400)
+  assert.equal(r.inputRate+r.rate,r.totalRate)
+  assert.equal(normalize(m,0).totalRate,null)
+  assert.equal(normalize({output_token_throughput:800},8).totalRate,null)
+  assert.equal(normalize({input_token_throughput:0,output_token_throughput:800},8).totalRate,100)
+  assert.equal(normalize({tpot_ms_per_token:{p90:40}}).tpot99,null)
+})
+
+test('version sweeps keep comparisons fixed and export the selected SoC and measurements',()=>{
+  const all=makeRuns(models[2],versions[0],allSoc)
+  assert.equal(all.length,56)
+  assert.equal(new Set(all.map(r=>r.id)).size,56)
+  const comparison=all.filter(r=>r.chip==='B300')
+  assert.equal(comparison.length,16)
+  for(const soc of socVersions){
+    const selected=makeRuns(models[2],versions[0],soc)
+    const asc=selected.filter(r=>r.key==='asc')
+    assert.equal(asc.length,8)
+    assert.deepEqual(selected.filter(r=>r.chip==='B300'),comparison)
+    assert.deepEqual(asc.map(r=>r.id),all.filter(r=>r.soc===soc).map(r=>r.id))
+    const exported=csv(asc)
+    assert.ok(exported.includes(title('tpot99')) && exported.includes(title('totalRate')))
+    assert.ok(exported.split('\r\n').slice(1).every(row=>row.includes(soc)))
+  }
+})
+
+test('P50 and P99 latency in seconds match the inspected run samples',()=>{
+  const run=makeRuns(models[1],versions[0],socVersions[2])[4]
+  const samples=makeTimeline(run)
+  const check=(values,median,tail)=>{
+    const sorted=values.sort((a,b)=>a-b)
+    const mid=sorted.length/2
+    assert.ok(Math.abs((sorted[mid-1]+sorted[mid])/2-median)<1e-9)
+    if(tail!==undefined) assert.ok(Math.abs(sorted[Math.ceil(sorted.length*0.99)-1]-tail)<1e-9)
+  }
+  check(samples.ttft.map(p=>p.y),run.ttft50,run.ttft99)
+  check(samples.tpot.map(p=>p.y/1000),run.tpot50,run.tpot99)
+  check(samples.events.map(e=>e.end-e.start),run.latency50)
+  assert.ok(run.ttft50<run.ttft && run.ttft<run.ttft99)
+  assert.ok(run.tpot50<run.tpot/1000 && run.tpot/1000<run.tpot99)
+})
 test('derived metrics never use missing measurements or unknown device counts',()=>{
   assert.equal(normalize({tpot_ms_per_token:{p90:0}}).speed,null)
   assert.equal(normalize({output_token_throughput:800}).rate,null)

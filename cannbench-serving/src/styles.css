@@ -64,6 +64,34 @@ nav a:hover {color:var(--accent)}
 .select-box select {appearance:none;outline-offset:0;font-size:14px;width:100%;height:38px;color:var(--ink);border-radius:7px;
   text-overflow:ellipsis;white-space:nowrap;padding:0 32px 0 12px;font-weight:500}
 .select-box>svg {position:absolute;pointer-events:none;top:50%;right:11px;transform:translateY(-50%);color:var(--muted)}
+.select-box select:disabled {background:var(--tone);color:var(--muted);cursor:default}
+.filters>.select {container-type:inline-size}
+.axis-short {display:none}
+@container (max-width:205px) {
+  .select-box .axis-short {display:flex;position:absolute;inset:2px 23px 2px 2px;align-items:center;padding-left:8px;
+    pointer-events:none;background:var(--paper);color:var(--ink);border-radius:6px;font-size:13px;font-weight:500}
+  .select-box:has(.axis-short) select {color:transparent}
+  .select-box option {color:var(--ink)}
+}
+.select-box[data-brand] select {padding-left:36px}
+[data-brand]::before {content:"";width:17px;height:17px;display:inline-block;flex:none;pointer-events:none}
+[data-brand=kimi]::before {background:white url('@lobehub/icons-static-svg/icons/kimi.svg') center/14px no-repeat;filter:invert(1);border-radius:4px}
+[data-brand=deepseek]::before {background:url('@lobehub/icons-static-svg/icons/deepseek-color.svg') center/contain no-repeat}
+.select-box[data-brand]::before {position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:1}
+.soc-note {margin-top:-8px}
+@supports (appearance:base-select) {
+  .filters select,.filters select::picker(select) {appearance:base-select}
+  .filters select {align-items:center;min-width:0}
+  .filters select::picker-icon,.filters option::checkmark {display:none}
+  .filters select:open {border-color:var(--accent);box-shadow:0 0 0 2px var(--wash)}
+  .filters select:open+svg {transform:translateY(-50%) rotate(180deg)}
+  .filters select::picker(select) {margin-block:5px;padding:5px;background:var(--paper);color:var(--ink);
+    border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 22px #172d521c;min-width:anchor-size(width);max-height:min(380px,60vh)}
+  .filters option {display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:5px;font-size:14px;white-space:nowrap;cursor:pointer}
+  .filters option:checked {background:var(--selected);color:var(--ink);font-weight:600}
+  .filters option:hover:not(:disabled),.filters option:focus-visible {background:var(--hover)}
+  .filters option:disabled {opacity:.45;cursor:default}
+}
 .picks {height:38px;display:flex;gap:7px}
 .picks button {height:100%;font-size:14px;color:var(--muted);border:1px solid var(--stroke);min-width:64px;padding:0 9px;}
 .picks button[aria-pressed=true] {background:var(--wash);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
@@ -184,7 +212,7 @@ dialog::backdrop {background:#0d142c66;backdrop-filter:blur(2px)}
   .select-box select,.env .outline {font-size:13px}
   .env .outline {padding:0 10px}
   .columns {grid-template-columns:minmax(0,1fr) 260px}
-  .filters {grid-template-columns:minmax(160px,1.12fr) auto 1px minmax(135px,1fr) minmax(135px,1fr) auto}
+  .filters {grid-template-columns:minmax(214px,1.12fr) auto 1px minmax(135px,1fr) minmax(135px,1fr) auto}
 }
 @media(max-width:960px){
   .header-in {height:58px;gap:22px}
@@ -263,6 +291,15 @@ dialog::backdrop {background:#0d142c66;backdrop-filter:blur(2px)}
   td,th {padding:8px}
 }
 @media(max-width:520px) {
+  .plot-content:has(.many-curves) {height:410px}
+  .filters>.select .select-box select {font-size:12px;padding:0 20px 0 7px}
+  .filters>.select .select-box[data-brand] select {padding-left:27px}
+  .select-box[data-brand]::before {left:6px;width:15px;height:15px}
+  .filters>.select:first-child {grid-column:1/-1}
+  .filters .precision {grid-area:2/1/3/3;flex-direction:row;align-items:center;gap:16px}
+  .filters .picks {flex:1;height:32px}
+  .filters .select:nth-child(4),.filters .select:nth-child(5) {grid-row:3}
+  .filters .env {grid-row:4}
   .compare-head .muted {display:none}
   .plot-content {height:266px}
   .compare-head .tools {gap:6px}

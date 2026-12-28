@@ -5,12 +5,15 @@ import {
   IconMoon, IconRefresh, IconSun, IconTable, IconX, IconCircleDashed, IconArrowBarToUp
 } from '@tabler/icons-react'
 import {SweepPlot, TimelinePlot, timeOptions} from './Plots.jsx'
-import {models, series, versions, precisions, makeRuns, axes, xKeys, yKeys, fmt, val, scheme, frontier, csv} from './metrics.js'
+import {models, series, versions, socVersions, allSoc, precisions, makeRuns, axes, xKeys, yKeys, title, fmt, val, scheme, runLabel, frontier, csv} from './metrics.js'
 
 const product='https://cannbench.com'
-const base={model:models[0],version:versions[0],x:'speed',y:'rate',precision:precisions,hide:[],platform:'全部',soc:'全部',best:false,view:'chart',run:'asc-128',mode:'dispersed',ref:false,sort:'rate',order:'desc'}
+const base={model:models[0],version:versions[0],x:'speed',y:'rate',precision:precisions,hide:[],platform:'全部',soc:socVersions[0],best:false,view:'chart',run:'asc-128',mode:'dispersed',ref:false,sort:'rate',order:'desc'}
 function fromHash(){
   const q=new URLSearchParams(location.hash.slice(1)), state={...base}
+  if(q.get('model')==='DeepSeek V4.1 Flash') q.set('model',models[1])
+  if(q.get('soc')==='B300') q.set('platform','B300')
+  if(q.get('soc')==='Ascend950DT') q.set('platform','A5')
   for(const [key,opts] of Object.entries({sort:Object.keys(axes),order:['asc','desc'],model:models,version:versions,x:xKeys,y:yKeys,view:['chart','table'],mode:timeOptions.map(i=>i[0]),platform:platforms,soc:socs})) {
     if(opts.includes(q.get(key))) state[key]=q.get(key)
   }
@@ -25,18 +28,20 @@ function fromHash(){
   return state
 }
 const platforms=['全部',...new Set(series.map(s=>s.platform))]
-const socs=['全部',...new Set(series.map(s=>s.soc))]
+const socs=[allSoc,...socVersions]
 function hash(state){
   const q=new URLSearchParams()
   for(const key in base) if(String(state[key])!==String(base[key])) q.set(key,state[key]===true?'1':String(state[key]))
   return '#serving'+(q.size?'&'+q:'')
 }
-function Select({label,value,items,set,disabled,inline=false,format}) {
+function Select({label,value,items,set,disabled,inline=false,format,locked=false}) {
+  const brand=item=>items===models?(item.startsWith('Kimi')?'kimi':'deepseek'):undefined
   return <label className={inline?'select inline':'select'}>
     <span>{label}</span>
-    <span className="select-box"><select aria-label={label} value={value} onChange={e=>set(e.target.value)}>
-      {items.map(item=><option key={item} value={item} disabled={disabled===item}>{format ? format(item) : (axes[item]?.label||item)}</option>)}
-    </select><IconChevronDown size={15}/></span>
+    <span className="select-box" data-brand={brand(value)}><select aria-label={label} disabled={locked} value={value} onChange={e=>set(e.target.value)}>
+      {items.map(item=><option key={item} data-brand={brand(item)} value={item} disabled={disabled===item}>{format ? format(item) : item}</option>)}
+    </select><IconChevronDown size={15}/>
+    {format===title&&<span className="axis-short" aria-hidden="true">{axes[value].label}</span>}</span>
   </label>
 }
 function Toggle({checked,change,children}) {
@@ -62,7 +67,8 @@ function Filters({s,set}) {
     document.addEventListener('keydown',close)
     return ()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close)}
   },[])
-  const envCount=Number(s.soc!=='全部')+Number(s.platform!=='全部')+Number(s.version!==base.version)
+  const isB300=s.platform==='B300'
+  const envCount=Number(!isB300&&s.soc!==base.soc)+Number(s.platform!==base.platform)+Number(s.version!==base.version)
   return <div className="panel filters">
     <Select label="模型" items={models} value={s.model} set={model=>set({model})}/>
     <div className="precision"><span>精度</span><div className="picks">{precisions.map(p=>{
@@ -72,16 +78,17 @@ function Filters({s,set}) {
         {picked?<IconCheck size={14}/>:null}{p}</button>
     })}</div></div>
     <div className="filter-gap"/>
-    <Select label="X 轴指标" items={xKeys} disabled={s.y} value={s.x} set={x=>set({x})}/>
-    <Select label="Y 轴指标" items={yKeys} disabled={s.x} value={s.y} set={y=>set({y})}/>
+    <Select label="X 轴指标" items={xKeys} format={title} disabled={s.y} value={s.x} set={x=>set({x})}/>
+    <Select label="Y 轴指标" items={yKeys} format={title} disabled={s.x} value={s.y} set={y=>set({y})}/>
     <div className="env" ref={box}>
       <button className={'outline'+(envCount?' changed':'')} aria-expanded={open} onClick={()=>toggle(!open)}>
         <IconAdjustmentsHorizontal/>运行环境{envCount?' ('+envCount+')':''}<IconChevronDown size={14}/></button>
       {open&&<div className="popover">
-        <div className="row"><strong>运行环境</strong><button className="quiet" onClick={()=>set({platform:'全部',soc:'全部',version:base.version,hide:[]})}>重置</button></div>
-        <Select label="型号" items={platforms} value={s.platform} set={platform=>set({platform,soc:'全部',hide:[]})}/>
+        <div className="row"><strong>运行环境</strong><button className="quiet" onClick={()=>set({platform:base.platform,soc:base.soc,version:base.version,hide:[]})}>重置</button></div>
+        <Select label="型号" items={platforms} value={s.platform} set={platform=>set({platform,hide:[]})}/>
         <Select label="发布版本" items={versions} value={s.version} set={version=>set({version})}/>
-        <Select label="SoC 版本" items={socs.filter(v=>v==='全部'||s.platform==='全部'||series.some(c=>c.platform===s.platform&&c.soc===v))} value={s.soc} set={soc=>set({soc,hide:[]})}/>
+        <Select label="SoC 版本" items={isB300?['不适用']:socs} locked={isB300} value={isB300?'不适用':s.soc} set={soc=>set({soc})}/>
+        {s.platform==='全部'&&<small className="soc-note">仅筛选 950DT 版本，保留 B300 对照。</small>}
         <button className="primary" onClick={()=>toggle(false)}>完成</button>
       </div>}
     </div>
@@ -95,7 +102,7 @@ function Sidebar({s,set,visible,run,detail,allowRef,runs}) {
   const unique=[...new Set(counts)]
   const keys=[...new Set([s.y,s.x,'concurrency','ttft','success','latency'])].slice(0,5)
   return <aside>
-    <div className="row"><h3>芯片配置</h3><button className="text" onClick={()=>set({hide:[],precision:precisions,platform:'全部',soc:'全部'})}>全部显示</button></div>
+    <div className="row"><h3>芯片配置</h3><button className="text" onClick={()=>set({hide:[],precision:precisions,platform:base.platform})}>全部显示</button></div>
     <div className="chips">{series.map(c=>{
       const eligible=counts.includes(c.key), shown=eligible&&!s.hide.includes(c.key)
       return <button key={c.key} className="chip" disabled={!eligible} aria-pressed={shown}
@@ -105,7 +112,7 @@ function Sidebar({s,set,visible,run,detail,allowRef,runs}) {
     })}</div>
     {allowRef&&<label className="refcheck"><input type="checkbox" checked={s.ref} onChange={e=>set({ref:e.target.checked})}/>1/3 B300 · vLLM 辅助线</label>}
     {run?<div className="pick">
-      <div className="pick-head"><span className="dot" style={{background:run.color}}/>{scheme(run)}<small>{run.precision}</small></div>
+      <div className="pick-head"><span className="dot" style={{background:run.color}}/>{runLabel(run)}<small>{run.precision}</small></div>
       <Specs run={run} keys={keys}/>
       <button className="primary" onClick={detail}>查看单次运行<IconChevronRight/></button>
     </div>:<p className="muted">{unique.length?'请至少显示一项配置。':'当前条件没有匹配的配置。'}</p>}
@@ -121,13 +128,13 @@ function Table({runs,active,select,detail,sort,onSort,x,y}){
       box.scrollTop+=y-box.clientHeight/2+row.offsetHeight/2
     }
   },[active?.id])
-  const cols=[...new Set(['concurrency',x,y,'speed','rate','ttft','tpot','latency','req','success','throughput','input'])]
+  const cols=[...new Set(['concurrency',x,y,...Object.keys(axes)])]
   return <div ref={list} className="data-scroll"><table>
     <thead><tr><th>芯片配置</th><th>精度</th>{cols.map(k=><th key={k} aria-sort={sort.key===k?(sort.dir===1?'ascending':'descending'):'none'}>
       <button onClick={()=>onSort({key:k,dir:sort.key===k?-sort.dir:axes[k].low?1:-1})}>{axes[k].label}
         {sort.key===k?(sort.dir===1?<IconArrowUp/>:<IconArrowDown/>):<IconArrowsSort/>}</button><small>{axes[k].unit}</small></th>)}<th>操作</th></tr></thead>
     <tbody>{runs.map(r=><tr key={r.id} className={r.id===active?.id?'chosen':''} onClick={()=>select(r.id)}>
-      <td><button onClick={()=>select(r.id)}><span className="dot" style={{background:r.color}}/>{scheme(r)}</button></td>
+      <td><button onClick={()=>select(r.id)}><span className="dot" style={{background:r.color}}/>{runLabel(r)}</button></td>
       <td>{r.precision}</td>{cols.map(k=><td key={k}>{val(r,k)}</td>)}
       <td><button className="text" onClick={e=>{e.stopPropagation();select(r.id);detail()}}>分析<IconArrowUpRight/></button></td>
     </tr>)}</tbody>
@@ -140,7 +147,7 @@ function RunView({run,runs,dark,s,set,select,back,section}) {
     concurrency:run.concurrency,soc_version:run.soc,version:run.version,duration_s:run.duration}
   return <section ref={section} className="panel detail" id="analysis">
     <div className="row run-head"><div className="flex"><h2>单次运行分析</h2>
-      <Select label="运行" inline items={runs.map(r=>r.id)} format={id=>{const r=runs.find(v=>v.id===id);return scheme(r)+" · "+r.concurrency+" 并发"}} value={run.id} set={select}/></div>
+      <Select label="运行" inline items={runs.map(r=>r.id)} format={id=>{const r=runs.find(v=>v.id===id);return runLabel(r)+" · "+r.concurrency+" 并发"}} value={run.id} set={select}/></div>
       <button className="quiet" onClick={back}><IconArrowBarToUp/>返回对比</button></div>
     <div className="columns"><div className="timeline">
       <div className="modes">{timeOptions.map(([k,label])=><button key={k} aria-pressed={s.mode===k} onClick={()=>set({mode:k})}>{label}</button>)}</div>
@@ -164,7 +171,8 @@ function Help({dialog}){
       <div className="row"><h2>指标说明</h2><button className="icon" aria-label="关闭" onClick={()=>dialog.current.close()}><IconX/></button></div>
       <p>页面使用模拟数据展示推理服务的多轮对比与单次运行。芯片名称用于区分示例配置，数值不代表硬件实测性能。</p>
       <h3>P90 交互性</h3><p>用每个请求生成一个 Token 的耗时估算单用户生成速度。示例取 1,000 除以 P90 TPOT（毫秒/Token）。数值越大，生成越快。首 Token 等待时间单独统计。</p>
-      <h3>输出吞吐/卡</h3><p>用整组输出吞吐除以全部参与推理的物理卡数。辅助线只将 B300 · vLLM 的纵轴值缩至三分之一，不用于排名和导出。</p>
+      <h3>每卡吞吐</h3><p>输入、输出吞吐分别除以参与推理的物理卡数，两项相加为总吞吐/卡。辅助线只将 B300 · vLLM 的输出吞吐/卡缩至三分之一，不参与选优和导出。</p>
+      <h3>时延与分位数</h3><p>TTFT 是首 Token 等待时间，TPOT 是首 Token 之后每个输出 Token 的平均生成耗时，E2E 是从发起请求到完成的总时长。中位数表示一半请求的耗时不超过该值，P99 对应 99%。对比图以秒为单位，单次运行中的 TPOT 以毫秒/Token 展示。</p>
       <h3>仅看最优</h3><p>如果另一组运行在两个指标上都不差，且至少一项更好，就隐藏当前点。时延与 TPOT 越低越好，吞吐、交互性与成功率越高越好。横轴为并发数时，在每档并发下分别选优。</p>
       <h3>单次运行</h3><p>每个点对应一个并发档位下的一次模拟运行。时序用合成请求组演示两种统计方法。分散吞吐按生成区间分摊，60 秒吞吐按完成时间归桶。两者均为整组吞吐。</p>
       <div className="links"><a target="_blank" rel="noreferrer" href="https://gitcode.com/cann/cann-bench/merge_requests/731">ServingBench PR <IconArrowUpRight/></a>
@@ -188,10 +196,10 @@ export function App(){
   const help=useRef(null),section=useRef(null)
   const set=useCallback(patch=>update(prev=>({...prev,...patch})),[])
   const select=useCallback(run=>set({run}),[set])
-  const all=useMemo(()=>makeRuns(s.model,s.version),[s.model,s.version])
+  const all=useMemo(()=>makeRuns(s.model,s.version,s.soc),[s.model,s.version,s.soc])
   const eligible=useMemo(()=>all.filter(a=>s.precision.includes(a.precision)
-    &&(s.platform==='全部'||a.platform===s.platform)&&(s.soc==='全部'||a.soc===s.soc)),
-  [all,s.precision,s.platform,s.soc])
+    &&(s.platform==='全部'||a.platform===s.platform)),
+  [all,s.precision,s.platform])
   const runs=useMemo(()=>{
     const subset=eligible.filter(r=>!s.hide.includes(r.key))
     return s.best?frontier(subset,s.x,s.y):subset
@@ -200,7 +208,13 @@ export function App(){
     if(a[s.sort]==null || b[s.sort]==null) return Number(a[s.sort]==null)-Number(b[s.sort]==null)
     return (a[s.sort]-b[s.sort])*(s.order==='asc'?1:-1)
   }),[runs,s.sort,s.order])
-  const active=runs.find(r=>r.id===s.run)||runs.find(r=>r.concurrency===128)||runs[0]
+  const [seriesKey,load]=s.run.split('-')
+  const active=runs.find(r=>r.id===s.run)||runs.find(r=>r.key===seriesKey&&r.concurrency===Number(load))
+    ||runs.find(r=>r.concurrency===128)||runs[0]
+  // Keep the selected concurrency when changing versions, then retain that run in “全部类型”.
+  useEffect(()=>{
+    if(active && active.id!==s.run) select(active.id)
+  },[active,s.run,select])
   const allowRef=s.y==='rate'&&!s.best&&runs.some(r=>r.key==='nv')&&s.view==='chart'
   const scrollTo=ref=>ref.current?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   const detail=()=>requestAnimationFrame(()=>scrollTo(section))

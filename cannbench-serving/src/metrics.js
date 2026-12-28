@@ -1,7 +1,11 @@
+import {latencyStats} from './timeline.js'
+
 // Example runs only. These curves are illustrative and never represent device measurements.
-export const models = ['Kimi K3.1 Pro', 'DeepSeek V4.1 Flash']
+export const models = ['Kimi K3.1 Pro', 'DeepSeek-V4.1-Flash', 'Kimi K3']
+export const socVersions = ['9591','9582','9584','9572','9574'].map(id=>'Ascend950DT '+id)
+export const allSoc = '全部类型'
 export const series = [
-  {key:'asc', chip:'950DT', engine:'vLLM', precision:'C8', platform:'A5', soc:'Ascend950DT', color:'#2864ec', symbol:'circle',
+  {key:'asc', chip:'950DT', engine:'vLLM', precision:'C8', platform:'A5', soc:socVersions[0], color:'#2864ec', symbol:'circle',
     speed:[328,288,231,167,118,83,58,41], rate:[204,349,550,741,888,990,1050,1011]},
   {key:'nv', chip:'B300', engine:'vLLM', precision:'FP4', platform:'B300', soc:'B300', color:'#029e83', symbol:'rectRounded',
     speed:[384,340,271,207,154,107,78,50], rate:[148,219,337,488,625,733,813,774]},
@@ -13,7 +17,14 @@ export const versions = ['C2.0','C1.9']
 export const axes = {
   speed: {label:'P90 交互性',unit:'tok/s/用户', digits:1},
   rate: {label:'输出吞吐/卡',unit:'tok/s/卡', digits:0},
+  totalRate: {label:'总吞吐/卡',unit:'tok/s/卡',digits:0},
+  inputRate: {label:'输入吞吐/卡',unit:'tok/s/卡',digits:0},
   concurrency:{label:'并发数',unit:'',digits:0},
+  ttft50:{label:'中位 TTFT',unit:'s',digits:3,low:true},
+  ttft99:{label:'P99 TTFT',unit:'s',digits:3,low:true},
+  tpot50:{label:'中位 TPOT',unit:'s',digits:5,low:true},
+  tpot99:{label:'P99 TPOT',unit:'s',digits:5,low:true},
+  latency50:{label:'中位 E2E 延迟',unit:'s',digits:3,low:true},
   ttft: {label:'P90 首 Token 延迟',unit:'s',digits:2, low:true},
   latency: {label:'P90 端到端延迟',unit:'s',digits:2,low:true},
   tpot:{label:'P90 TPOT',unit:'ms/token',digits:2,low:true},
@@ -22,12 +33,13 @@ export const axes = {
   input: {label:'输入吞吐',unit:'tok/s',digits:0},
   success: {label:'请求成功率',unit:'%',digits:2},
 }
-export const xKeys=['speed','concurrency','ttft','latency','tpot','req']
-export const yKeys=['rate','throughput','input','req','ttft','latency','tpot','success','speed']
+export const xKeys=['speed','ttft50','ttft99','concurrency']
+export const yKeys=['rate','totalRate','inputRate','ttft50','ttft99','tpot50','tpot99','latency50']
 export const fmt=(n,digits=0)=>n==null?'—':n.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits})
 export const val=(run,k)=>fmt(run[k],axes[k].digits)
 export const title=k=>axes[k].label + (axes[k].unit?' (' + axes[k].unit + ')':'')
 export const scheme=r=>r.chip+' · '+r.engine
+export const runLabel=r=>scheme(r)+(r.key==='asc'?' · '+r.soc.slice(-4):'')
 export const round=(n,d=2)=>Number(n.toFixed(d))
 
 // Mirrors the normalized aggregate fields of the public ServingBench proposal.
@@ -35,20 +47,37 @@ export const round=(n,d=2)=>Number(n.toFixed(d))
 export function normalize(m,cards) {
   const tpot=m.tpot_ms_per_token?.p90
   const throughput=m.output_token_throughput
+  const input=m.input_token_throughput
+  const perCard=value=>cards>0 && value!=null ? value/cards : null
+  const seconds=ms=>ms==null ? null : ms/1000
   return {
     tpot, speed:tpot>0 ? 1000/tpot : null, throughput,
-    rate:cards>0 && throughput!=null ? throughput/cards : null,
-    ttft:m.ttft_ms?.p90!=null ? m.ttft_ms.p90/1000 : null,
-    latency:m.request_latency_ms?.p90!=null ? m.request_latency_ms.p90/1000 : null,
-    req:m.request_throughput, input:m.input_token_throughput,
+    rate:perCard(throughput),inputRate:perCard(input),
+    totalRate:input==null || throughput==null ? null : perCard(throughput+input),
+    ttft50:seconds(m.ttft_ms?.p50),ttft99:seconds(m.ttft_ms?.p99),
+    tpot50:seconds(m.tpot_ms_per_token?.p50),tpot99:seconds(m.tpot_ms_per_token?.p99),
+    latency50:seconds(m.request_latency_ms?.p50),
+    ttft:seconds(m.ttft_ms?.p90),latency:seconds(m.request_latency_ms?.p90),
+    req:m.request_throughput, input,
     success:m.success_rate==null?null:m.success_rate*100,
   }
 }
-export function makeRuns(model,version) {
+export function makeRuns(model,version,soc=socVersions[0]) {
   const cards=16, duration=300
-  const factor=(model===models[0]?1:1.21)*(version===versions[0]?1:0.91)
-  return series.flatMap(({speed,rate,...config},s)=>speed.map((v,i)=>{
+  const modelFactor=[1,1.21,1.09][models.indexOf(model)]??1
+  const selected=soc===allSoc?socVersions:[socVersions.includes(soc)?soc:socVersions[0]]
+  const variants=series.flatMap((c,s)=>c.key==='asc'
+    ?selected.map(v=>{
+      const index=socVersions.indexOf(v)
+      const color=soc===allSoc?[c.color,'#5095d9','#416eb2','#7d83ce','#728dc3'][index]:c.color
+      return {...c,s,soc:v,color,socFactor:[1,0.88,0.94,0.76,0.82][index]}
+    })
+    :[{...c,s,socFactor:1}])
+  return variants.flatMap(({speed,rate,s,socFactor,...config})=>speed.map((v,i)=>{
+    const factor=modelFactor*(version===versions[0]?1:0.91)*socFactor
     const concurrency=[16,32,64,96,128,192,256,384][i]
+    const suffix=config.key==='asc'&&config.soc!==socVersions[0]?'-'+config.soc.slice(-4):''
+    const id=config.key+'-'+concurrency+suffix
     const tpot=1000/(v*factor)
     const ttft=round(([0.27,0.43,0.64,0.95,1.32,1.98,3.3,5.6][i]*[1,1.16,0.94][s])/factor,3)
     const throughput=Math.round(rate[i]*factor*(1+s*(factor-1)*0.15))*cards
@@ -56,13 +85,12 @@ export function makeRuns(model,version) {
     const errors=Math.round(completed*(i<4?0:(i-3)**2*0.0004)*(1+s*0.18))
     const ok=completed-errors
     const metrics={
-      tpot_ms_per_token:{p90:tpot},ttft_ms:{p90:Math.round(ttft*1000)},
-      request_latency_ms:{p90:Math.round(ttft*1000+tpot*(488+11*i))},
+      ...latencyStats({id,ttft,tpot,throughput,duration}),
       output_token_throughput:throughput,input_token_throughput:Math.round(ok*8192/duration),
       request_throughput:ok/duration,success_rate:ok/completed,
       successful_requests:ok,completed_requests:completed,error_requests:errors,measured_duration:duration,
     }
-    return {...config,id:config.key+'-'+concurrency,model,version,cards,concurrency,duration,metrics,...normalize(metrics,cards)}
+    return {...config,id,model,version,cards,concurrency,duration,metrics,...normalize(metrics,cards)}
   }))
 }
 

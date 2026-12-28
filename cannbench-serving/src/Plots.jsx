@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useMemo} from 'react'
 import {Chart, Interaction, LineController, LinearScale, LineElement, PointElement, Tooltip, Filler} from 'chart.js'
-import {axes, fmt, scheme, series, title, val} from './metrics.js'
+import {axes, fmt, runLabel, scheme, title, val} from './metrics.js'
+import {layoutLabels} from './labels.js'
 import {makeTimeline} from './timeline.js'
 
 Chart.register(LineController, LinearScale, LineElement, PointElement, Tooltip, Filler)
@@ -58,19 +59,87 @@ function focusPoint(id) {
   }
 }
 
+function curveLabels(dark){
+  let cachedSize,labels
+  return {
+    id:'curveLabels',
+    afterDatasetsDraw(chart){
+      const {ctx,chartArea:area,data}=chart
+      const small=area.width<465
+      const font='600 '+(small?'10.5':'12')+'px '+Chart.defaults.font.family
+      const size=[area.left,area.right,area.top,area.bottom].join()
+      ctx.save()
+      ctx.font=font
+      if(cachedSize!==size){
+        // Each chart instance has fixed datasets. Hover redraws reuse the layout.
+        const multi=data.datasets.filter(d=>d.data[0].run.key==='asc').length>1
+        const items=data.datasets.map((ds,index)=>{
+          const run=ds.data[0].run
+          let text=ds.reference?ds.label:scheme(run)
+          if(multi && run.key==='asc') text=small?'950DT · '+run.soc.slice(-4):runLabel(run)
+          const points=chart.getDatasetMeta(index).data.map(({x,y})=>({x,y}))
+          const width=Math.min(area.width-6,Math.ceil(ctx.measureText(text).width)+(small?10:15))
+          return {text,points,width,height:small?18:22,color:ds.borderColor,reference:ds.reference}
+        })
+        const positions=layoutLabels(items,{left:area.left+3,right:area.right-3,top:area.top+2,bottom:area.bottom-2})
+        labels=positions.map((box,i)=>({...items[i],...box}))
+        cachedSize=size
+      }
+      ctx.lineWidth=1.15
+      for(const {anchor,end,distance,color,reference} of labels){
+        // Leave the marker itself exposed for hover and selection.
+        const offset=Math.min(8/distance,1)
+        ctx.strokeStyle=color+'bb'
+        ctx.setLineDash(reference?[3,2]:[])
+        ctx.beginPath()
+        ctx.moveTo(anchor.x+(end.x-anchor.x)*offset,anchor.y+(end.y-anchor.y)*offset)
+        ctx.lineTo(end.x,end.y)
+        ctx.stroke()
+      }
+      ctx.setLineDash([])
+      ctx.textAlign='center'
+      ctx.textBaseline='middle'
+      ctx.lineWidth=1
+      for(const {x,y,width,height,text,color} of labels){
+        ctx.beginPath()
+        ctx.roundRect(x,y,width,height,5)
+        ctx.fillStyle=dark?'#1a2230':'#fff'
+        ctx.fill()
+        ctx.fillStyle=color+(dark?'22':'0d')
+        ctx.fill()
+        ctx.strokeStyle=color+(dark?'a0':'68')
+        ctx.stroke()
+        ctx.fillStyle=dark?'#edf3ff':'#14213a'
+        ctx.fillText(text,x+width/2,y+height/2+0.5,width-7)
+        ctx.fillStyle=color+(dark?'52':'77')
+        ctx.fillText(text,x+width/2,y+height/2+0.5,width-7)
+      }
+      ctx.restore()
+    }
+  }
+}
+
 export function SweepPlot({runs,active,x,y,onPick,dark,reference}) {
   const ref=useRef(null)
   useEffect(()=>{
     const t=theme(dark)
-    const datasets=series.flatMap(config=>{
-      const data=runs.filter(r=>r.key===config.key)
+    // Never connect different SoC versions into one series when “全部类型” is selected.
+    const groups=new Map()
+    for(const r of runs){
+      const key=r.key+'-'+r.soc
+      if(!groups.has(key)) groups.set(key,[])
+      groups.get(key).push(r)
+    }
+    const datasets=[...groups.values()].flatMap(group=>{
+      const config=group[0]
+      const data=group
         .map(run=>({x:run[x],y:run[y],run})).sort((a,b)=>a.x-b.x)
-      if(!data.length) return []
+      const secondary=config.key==='asc'&&groups.size>3&&config.soc!==active.soc
       const line={
-        label:scheme(config),data,borderColor:config.color,backgroundColor:config.color,
+        label:runLabel(config),data,borderColor:config.color,backgroundColor:config.color,
         pointStyle:config.symbol,pointBorderColor:t.bg,pointBorderWidth:1.8,pointHitRadius:8,
-        pointRadius:data.map(d=>d.run.id===active.id?8:5.3),pointHoverRadius:8,pointHoverBorderWidth:2,
-        borderWidth:2.6,cubicInterpolationMode:'monotone',tension:0.25,
+        pointRadius:data.map(d=>d.run.id===active.id?8:secondary?4:5.3),pointHoverRadius:8,pointHoverBorderWidth:2,
+        borderWidth:secondary?1.6:2.6,cubicInterpolationMode:'monotone',tension:0.25,
       }
       if(config.key!=='nv' || !reference) return [line]
       return [line,{...line,reference:true,label:'1/3 B300 · vLLM',borderDash:[5,5],borderWidth:2,
@@ -78,9 +147,8 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference}) {
         data:data.map(d=>({...d,y:d.y/3}))}]
     })
     const axis=scales(t,title(x),title(y))
-    if(y==='success') {axis.y.beginAtZero=false; axis.y.max=100;axis.y.suggestedMin=99}
     const chart=new Chart(ref.current,{
-      type:'line',data:{datasets},plugins:[focusPoint(active.id)],
+      type:'line',data:{datasets},plugins:[focusPoint(active.id),curveLabels(dark)],
       options:{
         responsive:true,maintainAspectRatio:false,animation:false,clip:false,
         layout:{padding:{top:12,right:18,bottom:0}},scales:axis,
@@ -103,7 +171,9 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference}) {
     })
     return ()=>chart.destroy()
   },[runs,active,x,y,dark,reference,onPick])
-  return <div className="sweep-plot"><canvas ref={ref} role="img" aria-label={title(y)+'与'+title(x)+'对比，切换表格可逐行查看与选择运行'} /></div>
+  const curves=[...new Set(runs.map(runLabel))]
+  if(reference) curves.push('1/3 B300 · vLLM')
+  return <div className={'sweep-plot'+(curves.length>4?' many-curves':'')}><canvas ref={ref} role="img" aria-label={title(y)+'与'+title(x)+'对比，'+curves.join('、')+'。切换表格可逐行查看与选择运行'} /></div>
 }
 
 export const timeOptions=[

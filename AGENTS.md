@@ -12115,3 +12115,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 新增 `cannbench-serving/` 独立演示。按首期范围先做服务评测可视化，保留官网风格。默认 P90 交互性 × 输出吞吐/卡，可切换指标、配置、环境、最优点与数据表，选中运行后查看时序。Model Bench、提交与站内入口另定。既有页面序列与 API / Host / Application 分层未改。
 - H，参考 CANNBench 官网、InferenceX、NVIDIA AIPerf 的 Dispersed Throughput 说明及 GitCode cann/cann-bench !731 的公开字段。L，演示数据为合成。交互性暂按 1,000 / P90 TPOT（毫秒），单卡吞吐暂按总输出吞吐 / 物理卡数。1/3 辅助线仅作视图折算，实际接入需复核。未声明硬件实测或 PR 已合入。
 - 入口 `cannbench-serving/index.html#serving`。源码和验证在子目录 src、tests 与 design-qa.md。npm run pages、npm test、node --check、git diff --cached --check 和桌面、窄屏浏览器检查。正式演示随本轮提交推送 origin/main 并核对 GitHub Pages，讨论稿与参考截图留在本地。
+
+### 2026-12-28 · Serving Bench 下拉选项和曲线名称
+
+- H，按用户补充的两张下拉截图，在 `cannbench-serving/src/` 对齐模型 3 项、X 轴 4 项、Y 轴 8 项、SoC 全部类型和 5 个版本，单位、分位数联动图表、表格和导出。用户选定在线旁直接标名称，自动避让并保留右侧显隐。多版本标出编号，辅助线单独标注。页面顺序与 API / Host / Application 边界不变。
+- L，示例默认 9591，SoC 只筛 950DT，B300 保留对照。每卡总吞吐按输入加输出再除卡数，分位数来自同组模拟请求。硬件口径需业务复核。未提交原始照片。
+- 上版 46621d10 已推送并通过 Pages 核验。本版更新源码、依赖、页面产物、子目录规范及测试。npm run pages、npm test（22 项）、node --check、git diff --cached --check 及桌面和手机视口检查，按约定随本轮正式提交推送 origin/main 并核对 Pages。
