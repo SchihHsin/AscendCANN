@@ -1,0 +1,16 @@
+# Prototype Instructions
+
+Run the local server yourself and open the preview in the browser available to this environment. Do not give the user server-start instructions when you can run it.
+
+Before making substantial visual changes, use the Product Design plugin's `get-context` skill when the visual source is unclear or no longer matches the current goal. When the user gives durable prototype-specific design feedback, preferences, or decisions, record them in `AGENTS.md`.
+
+When implementing from a selected generated mock, treat that image as the source of truth for layout, component anatomy, density, spacing, color, typography, visible content, and hierarchy.
+
+Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
+
+## Serving Bench
+
+- 首期只展示推理服务结果。独立页面沿用 CANNBench 现有风格，暂不新增官网导航、模型任务或提交向导。
+- 默认横轴为 P90 交互性，纵轴为输出吞吐/卡。比较视图、数据表与单次运行共用同一选中记录。模型、精度、型号、版本与 SoC 可筛选。
+- 使用示例数据。真实接入要确认并发单位、卡数分母、P90 定义与辅助线含义。完成窗口与生成区间是两种独立统计方法。
+- npm run dev 本地预览，npm run pages 生成 GitHub Pages 入口及资源，npm test 执行检查。仅提交源码和该命令生成的页面资源。不要提交 node_modules 或 dist。

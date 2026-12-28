@@ -1,0 +1,262 @@
+import React, {useState, useCallback, useMemo, useEffect, useRef} from 'react'
+import {
+  IconAdjustmentsHorizontal, IconArrowDown, IconArrowUp, IconArrowUpRight, IconArrowsSort, IconCheck,
+  IconChevronDown, IconChevronRight, IconCircleCheckFilled, IconDownload, IconHelpCircle, IconLink, IconChartLine,
+  IconMoon, IconRefresh, IconSun, IconTable, IconX, IconCircleDashed, IconArrowBarToUp
+} from '@tabler/icons-react'
+import {SweepPlot, TimelinePlot, timeOptions} from './Plots.jsx'
+import {models, series, versions, precisions, makeRuns, axes, xKeys, yKeys, fmt, val, scheme, frontier, csv} from './metrics.js'
+
+const product='https://cannbench.com'
+const base={model:models[0],version:versions[0],x:'speed',y:'rate',precision:precisions,hide:[],platform:'全部',soc:'全部',best:false,view:'chart',run:'asc-128',mode:'dispersed',ref:false,sort:'rate',order:'desc'}
+function fromHash(){
+  const q=new URLSearchParams(location.hash.slice(1)), state={...base}
+  for(const [key,opts] of Object.entries({sort:Object.keys(axes),order:['asc','desc'],model:models,version:versions,x:xKeys,y:yKeys,view:['chart','table'],mode:timeOptions.map(i=>i[0]),platform:platforms,soc:socs})) {
+    if(opts.includes(q.get(key))) state[key]=q.get(key)
+  }
+  if(state.x===state.y) state.y='rate'
+  if(q.has('precision')){
+    const list=precisions.filter(p=>q.get('precision').split(',').includes(p))
+    if(list.length) state.precision=list
+  }
+  if(q.has('hide')) state.hide=series.map(s=>s.key).filter(k=>q.get('hide').split(',').includes(k))
+  if(q.has('run')) state.run=q.get('run')
+  for(const key of ['best','ref']) state[key]=q.get(key)==='1'
+  return state
+}
+const platforms=['全部',...new Set(series.map(s=>s.platform))]
+const socs=['全部',...new Set(series.map(s=>s.soc))]
+function hash(state){
+  const q=new URLSearchParams()
+  for(const key in base) if(String(state[key])!==String(base[key])) q.set(key,state[key]===true?'1':String(state[key]))
+  return '#serving'+(q.size?'&'+q:'')
+}
+function Select({label,value,items,set,disabled,inline=false,format}) {
+  return <label className={inline?'select inline':'select'}>
+    <span>{label}</span>
+    <span className="select-box"><select aria-label={label} value={value} onChange={e=>set(e.target.value)}>
+      {items.map(item=><option key={item} value={item} disabled={disabled===item}>{format ? format(item) : (axes[item]?.label||item)}</option>)}
+    </select><IconChevronDown size={15}/></span>
+  </label>
+}
+function Toggle({checked,change,children}) {
+  return <label className="toggle"><input type="checkbox" checked={checked} onChange={e=>change(e.target.checked)}/>{children}</label>
+}
+function Heading({dark,setDark,help}) {
+  return <header><div className="header-in">
+    <a href={product} className="brand" target="_blank" rel="noreferrer"><img src="./cannbench.svg" alt="CANNBench"/></a>
+    <nav>{[['概览','/'],['评测集','/benchmarks'],['排行榜','/leaderboard'],['提交','/submit'],['文档','/docs'],['动态','/updates']].map(([name,url])=>
+      <a key={name} href={product+url} target="_blank" rel="noreferrer">{name}</a>)}</nav>
+    <div className="header-end">
+      <button className="icon" aria-label={dark?'切换浅色模式':'切换深色模式'} onClick={()=>setDark(!dark)}>{dark?<IconSun/>:<IconMoon/>}</button>
+      <span className="split"/>
+      <button className="quiet" onClick={help}><IconHelpCircle/>指标说明</button>
+    </div></div></header>
+}
+function Filters({s,set}) {
+  const [open,toggle]=useState(false)
+  const box=useRef(null)
+  useEffect(()=>{
+    const close=e=>{if(!box.current?.contains(e.target)||e.key==='Escape') toggle(false)}
+    document.addEventListener('pointerdown',close)
+    document.addEventListener('keydown',close)
+    return ()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close)}
+  },[])
+  const envCount=Number(s.soc!=='全部')+Number(s.platform!=='全部')+Number(s.version!==base.version)
+  return <div className="panel filters">
+    <Select label="模型" items={models} value={s.model} set={model=>set({model})}/>
+    <div className="precision"><span>精度</span><div className="picks">{precisions.map(p=>{
+      const picked=s.precision.includes(p)
+      return <button key={p} aria-pressed={picked} disabled={picked&&s.precision.length===1}
+        onClick={()=>set({precision:picked?s.precision.filter(a=>a!==p):precisions,hide:[]})}>
+        {picked?<IconCheck size={14}/>:null}{p}</button>
+    })}</div></div>
+    <div className="filter-gap"/>
+    <Select label="X 轴指标" items={xKeys} disabled={s.y} value={s.x} set={x=>set({x})}/>
+    <Select label="Y 轴指标" items={yKeys} disabled={s.x} value={s.y} set={y=>set({y})}/>
+    <div className="env" ref={box}>
+      <button className={'outline'+(envCount?' changed':'')} aria-expanded={open} onClick={()=>toggle(!open)}>
+        <IconAdjustmentsHorizontal/>运行环境{envCount?' ('+envCount+')':''}<IconChevronDown size={14}/></button>
+      {open&&<div className="popover">
+        <div className="row"><strong>运行环境</strong><button className="quiet" onClick={()=>set({platform:'全部',soc:'全部',version:base.version,hide:[]})}>重置</button></div>
+        <Select label="型号" items={platforms} value={s.platform} set={platform=>set({platform,soc:'全部',hide:[]})}/>
+        <Select label="发布版本" items={versions} value={s.version} set={version=>set({version})}/>
+        <Select label="SoC 版本" items={socs.filter(v=>v==='全部'||s.platform==='全部'||series.some(c=>c.platform===s.platform&&c.soc===v))} value={s.soc} set={soc=>set({soc,hide:[]})}/>
+        <button className="primary" onClick={()=>toggle(false)}>完成</button>
+      </div>}
+    </div>
+  </div>
+}
+function Specs({run,keys}){
+  return <dl>{keys.map(k=><div key={k}><dt>{axes[k].label}</dt><dd>{val(run,k)} {axes[k].unit&&<small>{axes[k].unit}</small>}</dd></div>)}</dl>
+}
+function Sidebar({s,set,visible,run,detail,allowRef,runs}) {
+  const counts=visible.map(a=>a.key)
+  const unique=[...new Set(counts)]
+  const keys=[...new Set([s.y,s.x,'concurrency','ttft','success','latency'])].slice(0,5)
+  return <aside>
+    <div className="row"><h3>芯片配置</h3><button className="text" onClick={()=>set({hide:[],precision:precisions,platform:'全部',soc:'全部'})}>全部显示</button></div>
+    <div className="chips">{series.map(c=>{
+      const eligible=counts.includes(c.key), shown=eligible&&!s.hide.includes(c.key)
+      return <button key={c.key} className="chip" disabled={!eligible} aria-pressed={shown}
+        style={{'--series':c.color}} title={!eligible?'当前筛选下无此配置':shown?'隐藏此配置':'显示此配置'}
+        onClick={()=>set({hide:shown?[...s.hide,c.key]:s.hide.filter(k=>k!==c.key)})}>
+        {shown?<IconCircleCheckFilled size={17}/>:<IconCircleDashed size={17}/>}<span>{scheme(c)}</span><small>{s.best&&shown?runs.filter(r=>r.key===c.key).length+' 点':c.precision}</small></button>
+    })}</div>
+    {allowRef&&<label className="refcheck"><input type="checkbox" checked={s.ref} onChange={e=>set({ref:e.target.checked})}/>1/3 B300 · vLLM 辅助线</label>}
+    {run?<div className="pick">
+      <div className="pick-head"><span className="dot" style={{background:run.color}}/>{scheme(run)}<small>{run.precision}</small></div>
+      <Specs run={run} keys={keys}/>
+      <button className="primary" onClick={detail}>查看单次运行<IconChevronRight/></button>
+    </div>:<p className="muted">{unique.length?'请至少显示一项配置。':'当前条件没有匹配的配置。'}</p>}
+  </aside>
+}
+function Table({runs,active,select,detail,sort,onSort,x,y}){
+  const list=useRef(null)
+  useEffect(()=>{
+    const box=list.current, row=box?.querySelector('tr.chosen')
+    if(!row) return
+    const y=row.getBoundingClientRect().top-box.getBoundingClientRect().top
+    if(y<box.querySelector('thead').offsetHeight || y+row.offsetHeight>box.clientHeight) {
+      box.scrollTop+=y-box.clientHeight/2+row.offsetHeight/2
+    }
+  },[active?.id])
+  const cols=[...new Set(['concurrency',x,y,'speed','rate','ttft','tpot','latency','req','success','throughput','input'])]
+  return <div ref={list} className="data-scroll"><table>
+    <thead><tr><th>芯片配置</th><th>精度</th>{cols.map(k=><th key={k} aria-sort={sort.key===k?(sort.dir===1?'ascending':'descending'):'none'}>
+      <button onClick={()=>onSort({key:k,dir:sort.key===k?-sort.dir:axes[k].low?1:-1})}>{axes[k].label}
+        {sort.key===k?(sort.dir===1?<IconArrowUp/>:<IconArrowDown/>):<IconArrowsSort/>}</button><small>{axes[k].unit}</small></th>)}<th>操作</th></tr></thead>
+    <tbody>{runs.map(r=><tr key={r.id} className={r.id===active?.id?'chosen':''} onClick={()=>select(r.id)}>
+      <td><button onClick={()=>select(r.id)}><span className="dot" style={{background:r.color}}/>{scheme(r)}</button></td>
+      <td>{r.precision}</td>{cols.map(k=><td key={k}>{val(r,k)}</td>)}
+      <td><button className="text" onClick={e=>{e.stopPropagation();select(r.id);detail()}}>分析<IconArrowUpRight/></button></td>
+    </tr>)}</tbody>
+  </table></div>
+}
+function RunView({run,runs,dark,s,set,select,back,section}) {
+  const [copy,copied]=useState(false)
+  useEffect(()=>copied(false),[run])
+  const config={example:true,model:run.model,chip:run.chip,engine:run.engine,precision:run.precision,cards:run.cards,
+    concurrency:run.concurrency,soc_version:run.soc,version:run.version,duration_s:run.duration}
+  return <section ref={section} className="panel detail" id="analysis">
+    <div className="row run-head"><div className="flex"><h2>单次运行分析</h2>
+      <Select label="运行" inline items={runs.map(r=>r.id)} format={id=>{const r=runs.find(v=>v.id===id);return scheme(r)+" · "+r.concurrency+" 并发"}} value={run.id} set={select}/></div>
+      <button className="quiet" onClick={back}><IconArrowBarToUp/>返回对比</button></div>
+    <div className="columns"><div className="timeline">
+      <div className="modes">{timeOptions.map(([k,label])=><button key={k} aria-pressed={s.mode===k} onClick={()=>set({mode:k})}>{label}</button>)}</div>
+      <TimelinePlot run={run} mode={s.mode} dark={dark}/>
+      <p className="note">{timeOptions.find(a=>a[0]===s.mode)[3]}</p>
+    </div>
+    <div className="config"><div className="row"><h3>运行信息</h3>
+      <button className="text" onClick={async()=>{
+        try{await navigator.clipboard.writeText(JSON.stringify(config,null,2));copied(true);setTimeout(()=>copied(false),1600)}
+        catch{save('运行配置-示例.json',JSON.stringify(config,null,2),'application/json')}
+      }}>{copy?'已复制':'复制配置'}</button></div>
+      <dl>{[['模型',run.model],['芯片配置',scheme(run)],['精度 / 卡数',run.precision+' / '+run.cards+' 卡'],['型号 / 发布版本',run.platform+' / '+run.version],
+        ['SoC 版本',run.soc],['并发数',run.concurrency],['压测时长',run.duration+' s'],['成功 / 已完成',fmt(run.metrics.successful_requests)+' / '+fmt(run.metrics.completed_requests)],
+        ['错误请求',fmt(run.metrics.error_requests)]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div></div>
+  </section>
+}
+function Help({dialog}){
+  return <dialog ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+    <div className="guide">
+      <div className="row"><h2>指标说明</h2><button className="icon" aria-label="关闭" onClick={()=>dialog.current.close()}><IconX/></button></div>
+      <p>页面使用模拟数据展示推理服务的多轮对比与单次运行。芯片名称用于区分示例配置，数值不代表硬件实测性能。</p>
+      <h3>P90 交互性</h3><p>用每个请求生成一个 Token 的耗时估算单用户生成速度。示例取 1,000 除以 P90 TPOT（毫秒/Token）。数值越大，生成越快。首 Token 等待时间单独统计。</p>
+      <h3>输出吞吐/卡</h3><p>用整组输出吞吐除以全部参与推理的物理卡数。辅助线只将 B300 · vLLM 的纵轴值缩至三分之一，不用于排名和导出。</p>
+      <h3>仅看最优</h3><p>如果另一组运行在两个指标上都不差，且至少一项更好，就隐藏当前点。时延与 TPOT 越低越好，吞吐、交互性与成功率越高越好。横轴为并发数时，在每档并发下分别选优。</p>
+      <h3>单次运行</h3><p>每个点对应一个并发档位下的一次模拟运行。时序用合成请求组演示两种统计方法。分散吞吐按生成区间分摊，60 秒吞吐按完成时间归桶。两者均为整组吞吐。</p>
+      <div className="links"><a target="_blank" rel="noreferrer" href="https://gitcode.com/cann/cann-bench/merge_requests/731">ServingBench PR <IconArrowUpRight/></a>
+        <a target="_blank" rel="noreferrer" href="https://docs.nvidia.com/aiperf/tutorials/metrics-analysis/visualization-and-plotting-with-ai-perf#dispersed-throughput">AIPerf 指南 <IconArrowUpRight/></a></div>
+    </div>
+  </dialog>
+}
+function save(filename,text,type='text/csv;charset=utf-8'){
+  const url=URL.createObjectURL(new Blob([text],{type}))
+  const link=document.createElement('a')
+  link.href=url;link.download=filename;link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+
+export function App(){
+  const [s,update]=useState(fromHash)
+  const [dark,setDark]=useState(false)
+  const sort={key:s.sort,dir:s.order==='asc'?1:-1}
+  const onSort=({key,dir})=>set({sort:key,order:dir===1?'asc':'desc'})
+  const [notice,notify]=useState('')
+  const help=useRef(null),section=useRef(null)
+  const set=useCallback(patch=>update(prev=>({...prev,...patch})),[])
+  const select=useCallback(run=>set({run}),[set])
+  const all=useMemo(()=>makeRuns(s.model,s.version),[s.model,s.version])
+  const eligible=useMemo(()=>all.filter(a=>s.precision.includes(a.precision)
+    &&(s.platform==='全部'||a.platform===s.platform)&&(s.soc==='全部'||a.soc===s.soc)),
+  [all,s.precision,s.platform,s.soc])
+  const runs=useMemo(()=>{
+    const subset=eligible.filter(r=>!s.hide.includes(r.key))
+    return s.best?frontier(subset,s.x,s.y):subset
+  },[eligible,s.hide,s.x,s.y,s.best])
+  const ordered=useMemo(()=>[...runs].sort((a,b)=>{
+    if(a[s.sort]==null || b[s.sort]==null) return Number(a[s.sort]==null)-Number(b[s.sort]==null)
+    return (a[s.sort]-b[s.sort])*(s.order==='asc'?1:-1)
+  }),[runs,s.sort,s.order])
+  const active=runs.find(r=>r.id===s.run)||runs.find(r=>r.concurrency===128)||runs[0]
+  const allowRef=s.y==='rate'&&!s.best&&runs.some(r=>r.key==='nv')&&s.view==='chart'
+  const scrollTo=ref=>ref.current?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  const detail=()=>requestAnimationFrame(()=>scrollTo(section))
+  useEffect(()=>{
+    const change=()=>update(fromHash())
+    window.addEventListener('hashchange',change)
+    return ()=>window.removeEventListener('hashchange',change)
+  },[])
+  useEffect(()=>{
+    const target=hash(s)
+    if(location.hash!==target) history.replaceState(null,'',target)
+  },[s])
+  useEffect(()=>{
+    if(!notice) return
+    const timer=setTimeout(()=>notify(''),2600)
+    return ()=>clearTimeout(timer)
+  },[notice])
+  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark])
+  async function share(){
+    try{await navigator.clipboard.writeText(location.href);notify('当前视图链接已复制')}
+    catch{window.prompt('复制当前视图链接',location.href)}
+  }
+  function reset(){update({...base});notify('已恢复默认视图')}
+  return <>
+    <Heading dark={dark} setDark={setDark} help={()=>help.current.showModal()}/>
+    <main>
+      <div className="title-row row">
+        <div className="page-title"><h1>Serving Bench</h1><span className="subtitle">推理服务评测</span><span className="demo">示例数据</span></div>
+        <div className="tools"><button className="quiet" onClick={reset} aria-label="重置视图"><IconRefresh/><span>重置</span></button>
+          <button className="outline" onClick={share} aria-label="分享当前视图"><IconLink/><span>分享</span></button></div>
+      </div>
+      <Filters s={s} set={set}/>
+      <section className="panel comparison">
+        <div className="row compare-head">
+          <div className="flex"><h2>性能对比</h2><span className="muted">{runs.length} 次运行</span></div>
+          <div className="tools">
+            <Toggle checked={s.best} change={best=>set({best})}>仅看最优</Toggle>
+            <div className="segmented">{[['chart',IconChartLine,'图表'],['table',IconTable,'表格']].map(([view,Icon,text])=>
+              <button key={view} aria-pressed={s.view===view} onClick={()=>set({view})}><Icon/>{text}</button>)}</div>
+            <button className="icon download" disabled={!runs.length} title="下载当前结果 CSV" aria-label="下载当前结果 CSV"
+              onClick={()=>{save('ServingBench-'+s.model+'-示例.csv',csv(ordered));notify('已导出 '+ordered.length+' 条示例数据')}}><IconDownload/></button>
+          </div>
+        </div>
+        <div className="columns">
+          <div className="plot-content">
+            {!active?<div className="empty"><IconChartLine size={38}/><strong>没有可对比的运行</strong><button className="outline" onClick={reset}>重置筛选</button></div>
+              :s.view==='table'?<Table runs={ordered} active={active} select={select} detail={detail} sort={sort} onSort={onSort} x={s.x} y={s.y}/>
+              :<SweepPlot runs={runs} active={active} x={s.x} y={s.y} onPick={select} dark={dark} reference={allowRef&&s.ref}/>}
+          </div>
+          <Sidebar s={s} set={set} visible={eligible} runs={runs} run={active} detail={detail} allowRef={allowRef}/>
+        </div>
+      </section>
+      {active&&<RunView run={active} runs={runs} dark={dark} s={s} set={set} select={select} back={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} section={section}/>}
+      <footer><span>CANNBench &nbsp; / &nbsp; Serving Bench</span><a href="https://gitcode.com/cann/cann-bench" target="_blank" rel="noreferrer">开源仓库<IconArrowUpRight/></a></footer>
+    </main>
+    <Help dialog={help}/>
+    {notice&&<div role="status" className="toast"><IconCheck/>{notice}</div>}
+  </>
+}

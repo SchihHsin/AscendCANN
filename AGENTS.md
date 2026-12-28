@@ -12109,3 +12109,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户明确取消播完自动收起。ascstudio-pc 的 app.js、styles.css 移除结束时的折叠和第 14 页的位置切换，保留手动收起、重播和底部胶囊。更新 index.html、design-points.md、developer-learning.html 和 17 张总览图。
 - H，依据用户要求和浏览器实测。更新 ascend-studio/AGENTS.md 与 scripts/verify-walkthrough.mjs。node --check、git diff --check 和 17 个设计点、3.3 接续、总览及触控测试通过。1440 × 900 逐页比较，播完两秒后尺寸与位置保持不变。
 - 39 页页序与 API、Host、Application 边界不变。正式页面随本轮提交推送 origin/main 并核对 Pages。Report PPT Skill 已单独同步至私有库，本地对比稿留在本机。无新增待定项。
+
+### 2026-12-28 · Serving Bench 推理服务结果页
+
+- 新增 `cannbench-serving/` 独立演示。按首期范围先做服务评测可视化，保留官网风格。默认 P90 交互性 × 输出吞吐/卡，可切换指标、配置、环境、最优点与数据表，选中运行后查看时序。Model Bench、提交与站内入口另定。既有页面序列与 API / Host / Application 分层未改。
+- H，参考 CANNBench 官网、InferenceX、NVIDIA AIPerf 的 Dispersed Throughput 说明及 GitCode cann/cann-bench !731 的公开字段。L，演示数据为合成。交互性暂按 1,000 / P90 TPOT（毫秒），单卡吞吐暂按总输出吞吐 / 物理卡数。1/3 辅助线仅作视图折算，实际接入需复核。未声明硬件实测或 PR 已合入。
+- 入口 `cannbench-serving/index.html#serving`。源码和验证在子目录 src、tests 与 design-qa.md。npm run pages、npm test、node --check、git diff --cached --check 和桌面、窄屏浏览器检查。正式演示随本轮提交推送 origin/main 并核对 GitHub Pages，讨论稿与参考截图留在本地。
