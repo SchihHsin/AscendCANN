@@ -12157,3 +12157,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户指定 Report PPT Skill，两页合并流程对照与三站实证。新增独立的 cann-design-collaboration.html 与 cann-design-collaboration.pptx。第一页以可运行页面与组件源码串联评审、工程适配和验收示例。第二页展示 Learning Hub 路线直达、Docs 文档阅读、Ascend C 同名接口辨识。未改变原汇报页序和 API、Host、Application 边界。
 - H，协作方式来自用户确认。截图为三个项目本地实测，检索词为算子开发、DataCopy 和 Add。cmp 核实两仓搜索脚本与样式一致。未推断生产上线进度或量化收益。
 - 运行 node --check、git diff --cached --check，浏览器核验九种窗口、章节跳转、全屏、总览、截图放大、刷新定位。PowerPoint 使用独立图层与可编辑文本，LibreOffice 两页渲染复核。仅本次交付物和本条交接提交推送至 origin/main，发布后核验 Pages。无新增未决事项。
+
+### 2026-12-28 · 三站首页改造与业务集成对照
+
+- 按用户选择保留两页，更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx`。第 1 页保留协同流程，第 2 页用三列首页对照，搜索示例压入各站图注。网页可放大并用左右键切换版本，PowerPoint 保留可编辑文字和六张独立原图。其他汇报页序与 API、Host、Application 边界不变。
+- H 级图源为 Learning Hub 的 2026-11-26 GitCode 仓库快照、Docs 原版工程、三站可运行设计版和用户确认的 Ascend C 业务集成版。未找到 Ascend C 改造前首页存档，第三列明确对照设计交付版与业务集成版。搜索示例以设计版为准。
+- 已通过 node --check、浏览器九种窗口与六组放大切换检查、双格式逐图比对、LibreOffice 两页渲染复核及 git diff --check。仅提交本次汇报与本条记录，推送 origin/main，远端提交和 GitHub Pages 核验结果见交付消息。
