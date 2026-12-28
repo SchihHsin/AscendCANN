@@ -1,0 +1,844 @@
+{
+  "model": {
+    "name": "Qwen3-8B",
+    "source": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/config.json",
+    "implementation": "https://github.com/huggingface/transformers/blob/v4.51.0/src/transformers/models/qwen3/modeling_qwen3.py",
+    "dimensions": {
+      "H": 4096,
+      "I": 12288,
+      "Q": 32,
+      "KV": 8,
+      "D": 128,
+      "Voc": 151936,
+      "C": 40960
+    },
+    "inputs": [
+      "tokens",
+      "position_ids"
+    ],
+    "outputs": [
+      "logits"
+    ],
+    "parameters": [
+      "embedding_table",
+      "final_norm_weight",
+      "vocab_weight"
+    ],
+    "sequence": "B 为批量，T 为本次输入长度，P 为已缓存长度，S = P + T。示例采用无填充序列与逻辑动态缓存。",
+    "entry": [
+      {
+        "id": "embed",
+        "name": "词嵌入",
+        "inputs": [
+          "tokens",
+          "embedding_table"
+        ],
+        "outputs": [
+          "x"
+        ],
+        "formula": "x₀ = embedding_table[tokens]"
+      },
+      {
+        "id": "positions",
+        "name": "构造 RoPE 系数",
+        "inputs": [
+          "position_ids"
+        ],
+        "outputs": [
+          "cos",
+          "sin"
+        ],
+        "formula": "按 position_ids 计算 cos、sin，供全部解码层使用"
+      }
+    ],
+    "exit": [
+      {
+        "id": "finalnorm",
+        "name": "最终 RMSNorm",
+        "inputs": [
+          "y",
+          "final_norm_weight"
+        ],
+        "outputs": [
+          "final"
+        ],
+        "formula": "final = RMSNorm(y₃₅)"
+      },
+      {
+        "id": "head",
+        "name": "独立语言模型头",
+        "inputs": [
+          "final",
+          "vocab_weight"
+        ],
+        "outputs": [
+          "logits"
+        ],
+        "formula": "logits = final Wlmᵀ；Wlm 与输入词嵌入分别训练"
+      }
+    ],
+    "layerBinding": "x[L0] = embedding；x[Li] = y[L(i−1)]；每层独立参数与 KV；最后一层 y 接最终 RMSNorm。"
+  },
+  "tensors": {
+    "tokens": {
+      "label": "tokens",
+      "shape": [
+        "B",
+        "T"
+      ],
+      "dtype": "int64"
+    },
+    "position_ids": {
+      "label": "position_ids",
+      "shape": [
+        "B",
+        "T"
+      ],
+      "dtype": "int64"
+    },
+    "x": {
+      "label": "x",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "n": {
+      "label": "n",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "a": {
+      "label": "a",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "joined": {
+      "label": "joined",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "r": {
+      "label": "r",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "m": {
+      "label": "m",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "f": {
+      "label": "f",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "y": {
+      "label": "y",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "final": {
+      "label": "final",
+      "shape": [
+        "B",
+        "T",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "q": {
+      "label": "q",
+      "shape": [
+        "B",
+        "Q",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "qn": {
+      "label": "qn",
+      "shape": [
+        "B",
+        "Q",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "qr": {
+      "label": "qr",
+      "shape": [
+        "B",
+        "Q",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "ctx": {
+      "label": "ctx",
+      "shape": [
+        "B",
+        "Q",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "k": {
+      "label": "k",
+      "shape": [
+        "B",
+        "KV",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "kn": {
+      "label": "kn",
+      "shape": [
+        "B",
+        "KV",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "kr": {
+      "label": "kr",
+      "shape": [
+        "B",
+        "KV",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "v": {
+      "label": "v",
+      "shape": [
+        "B",
+        "KV",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "kp": {
+      "label": "kp",
+      "shape": [
+        "B",
+        "KV",
+        "P",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "vp": {
+      "label": "vp",
+      "shape": [
+        "B",
+        "KV",
+        "P",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "kc": {
+      "label": "kc",
+      "shape": [
+        "B",
+        "KV",
+        "S",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "vc": {
+      "label": "vc",
+      "shape": [
+        "B",
+        "KV",
+        "S",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "cos": {
+      "label": "cos",
+      "shape": [
+        "B",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "sin": {
+      "label": "sin",
+      "shape": [
+        "B",
+        "T",
+        "D"
+      ],
+      "dtype": "BF16"
+    },
+    "scores": {
+      "label": "scores",
+      "shape": [
+        "B",
+        "Q",
+        "T",
+        "S"
+      ],
+      "dtype": "logical"
+    },
+    "prob": {
+      "label": "prob",
+      "shape": [
+        "B",
+        "Q",
+        "T",
+        "S"
+      ],
+      "dtype": "logical"
+    },
+    "gate": {
+      "label": "gate",
+      "shape": [
+        "B",
+        "T",
+        "I"
+      ],
+      "dtype": "BF16"
+    },
+    "up": {
+      "label": "up",
+      "shape": [
+        "B",
+        "T",
+        "I"
+      ],
+      "dtype": "BF16"
+    },
+    "activated": {
+      "label": "activated",
+      "shape": [
+        "B",
+        "T",
+        "I"
+      ],
+      "dtype": "BF16"
+    },
+    "gated": {
+      "label": "gated",
+      "shape": [
+        "B",
+        "T",
+        "I"
+      ],
+      "dtype": "BF16"
+    },
+    "logits": {
+      "label": "logits",
+      "shape": [
+        "B",
+        "T",
+        "Voc"
+      ],
+      "dtype": "BF16"
+    },
+    "embedding_table": {
+      "label": "embedding_table",
+      "shape": [
+        "Voc",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "vocab_weight": {
+      "label": "vocab_weight",
+      "shape": [
+        "Voc",
+        "H"
+      ],
+      "dtype": "BF16"
+    },
+    "final_norm_weight": {
+      "label": "final_norm_weight",
+      "shape": [
+        "H"
+      ],
+      "dtype": "BF16"
+    }
+  },
+  "families": {
+    "GQA": {
+      "title": "全因果分组查询注意力",
+      "operators": [
+        {
+          "id": "attnin",
+          "name": "注意力前归一化",
+          "summary": "注意力前归一化",
+          "inputs": [
+            "x"
+          ],
+          "outputs": [
+            "n"
+          ],
+          "steps": [
+            {
+              "id": "pre",
+              "name": "RMSNorm",
+              "inputs": [
+                "x"
+              ],
+              "outputs": [
+                "n"
+              ],
+              "formula": "n = RMSNorm(x, ε = 10⁻⁶)"
+            }
+          ]
+        },
+        {
+          "id": "qkv",
+          "name": "查询、键、值与位置编码",
+          "summary": "查询、键、值与位置编码",
+          "inputs": [
+            "n",
+            "cos",
+            "sin"
+          ],
+          "outputs": [
+            "v",
+            "qr",
+            "kr"
+          ],
+          "steps": [
+            {
+              "id": "project",
+              "name": "三路独立投影并分头",
+              "inputs": [
+                "n"
+              ],
+              "outputs": [
+                "q",
+                "k",
+                "v"
+              ],
+              "formula": "Q → 32 × 128；K、V → 8 × 128"
+            },
+            {
+              "id": "qknorm",
+              "name": "逐头 RMSNorm",
+              "inputs": [
+                "q",
+                "k"
+              ],
+              "outputs": [
+                "qn",
+                "kn"
+              ],
+              "formula": "沿每个头的 128 维分别归一化 Q、K"
+            },
+            {
+              "id": "rope",
+              "name": "旋转位置编码",
+              "inputs": [
+                "qn",
+                "kn",
+                "cos",
+                "sin"
+              ],
+              "outputs": [
+                "qr",
+                "kr"
+              ],
+              "formula": "对 Q、K 应用由 position_ids 确定的 RoPE；θ = 10⁶"
+            }
+          ]
+        },
+        {
+          "id": "attn",
+          "name": "KV 缓存与分组查询注意力",
+          "summary": "KV 缓存与分组查询注意力",
+          "inputs": [
+            "kp",
+            "vp",
+            "kr",
+            "v",
+            "qr"
+          ],
+          "outputs": [
+            "kc",
+            "vc",
+            "ctx"
+          ],
+          "steps": [
+            {
+              "id": "cache",
+              "name": "追加本层 KV",
+              "inputs": [
+                "kp",
+                "vp",
+                "kr",
+                "v"
+              ],
+              "outputs": [
+                "kc",
+                "vc"
+              ],
+              "formula": "K = concat(Kpast, Krot)；V = concat(Vpast, V)，S = P + T"
+            },
+            {
+              "id": "score",
+              "name": "缩放点积与因果遮罩",
+              "inputs": [
+                "qr",
+                "kc"
+              ],
+              "outputs": [
+                "scores"
+              ],
+              "formula": "score[h,i,j] = Q[h,i] · K[⌊h/4⌋,j] / √128；j > P+i 时屏蔽（从 0 计）"
+            },
+            {
+              "id": "softmax",
+              "name": "按可见位置归一化",
+              "inputs": [
+                "scores"
+              ],
+              "outputs": [
+                "prob"
+              ],
+              "formula": "A = softmax(score, dim = −1)"
+            },
+            {
+              "id": "weighted",
+              "name": "按注意力权重汇聚",
+              "inputs": [
+                "prob",
+                "vc"
+              ],
+              "outputs": [
+                "ctx"
+              ],
+              "formula": "ctx[h] = A[h] V[⌊h/4⌋]"
+            }
+          ]
+        },
+        {
+          "id": "res1",
+          "name": "输出投影与第一次残差相加",
+          "summary": "输出投影与第一次残差相加",
+          "inputs": [
+            "ctx",
+            "x"
+          ],
+          "outputs": [
+            "r"
+          ],
+          "steps": [
+            {
+              "id": "merge",
+              "name": "拼接查询头并投影",
+              "inputs": [
+                "ctx"
+              ],
+              "outputs": [
+                "a"
+              ],
+              "formula": "a = concat_heads(ctx) Wₒᵀ"
+            },
+            {
+              "id": "add1",
+              "name": "接回层输入",
+              "inputs": [
+                "x",
+                "a"
+              ],
+              "outputs": [
+                "r"
+              ],
+              "formula": "r = x + a"
+            }
+          ]
+        },
+        {
+          "id": "ffn",
+          "name": "前馈归一化与 SwiGLU",
+          "summary": "前馈归一化与 SwiGLU",
+          "inputs": [
+            "r"
+          ],
+          "outputs": [
+            "f"
+          ],
+          "steps": [
+            {
+              "id": "norm2",
+              "name": "第二次 RMSNorm",
+              "inputs": [
+                "r"
+              ],
+              "outputs": [
+                "m"
+              ],
+              "formula": "m = RMSNorm(r)"
+            },
+            {
+              "id": "expand",
+              "name": "门控与上投影",
+              "inputs": [
+                "m"
+              ],
+              "outputs": [
+                "gate",
+                "up"
+              ],
+              "formula": "gate = m Wgᵀ；up = m Wuᵀ"
+            },
+            {
+              "id": "silu",
+              "name": "SiLU 激活",
+              "inputs": [
+                "gate"
+              ],
+              "outputs": [
+                "activated"
+              ],
+              "formula": "SiLU(g) = g · sigmoid(g)"
+            },
+            {
+              "id": "multiply",
+              "name": "逐元素门控",
+              "inputs": [
+                "activated",
+                "up"
+              ],
+              "outputs": [
+                "gated"
+              ],
+              "formula": "gated = SiLU(gate) ⊙ up"
+            },
+            {
+              "id": "down",
+              "name": "下投影",
+              "inputs": [
+                "gated"
+              ],
+              "outputs": [
+                "f"
+              ],
+              "formula": "f = gated Wdᵀ；12288 → 4096"
+            }
+          ]
+        },
+        {
+          "id": "res2",
+          "name": "第二次残差相加",
+          "summary": "第二次残差相加",
+          "inputs": [
+            "r",
+            "f"
+          ],
+          "outputs": [
+            "y"
+          ],
+          "steps": [
+            {
+              "id": "add2",
+              "name": "输出至下一层",
+              "inputs": [
+                "r",
+                "f"
+              ],
+              "outputs": [
+                "y"
+              ],
+              "formula": "y = r + f"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "L0",
+      "family": "GQA"
+    },
+    {
+      "id": "L1",
+      "family": "GQA"
+    },
+    {
+      "id": "L2",
+      "family": "GQA"
+    },
+    {
+      "id": "L3",
+      "family": "GQA"
+    },
+    {
+      "id": "L4",
+      "family": "GQA"
+    },
+    {
+      "id": "L5",
+      "family": "GQA"
+    },
+    {
+      "id": "L6",
+      "family": "GQA"
+    },
+    {
+      "id": "L7",
+      "family": "GQA"
+    },
+    {
+      "id": "L8",
+      "family": "GQA"
+    },
+    {
+      "id": "L9",
+      "family": "GQA"
+    },
+    {
+      "id": "L10",
+      "family": "GQA"
+    },
+    {
+      "id": "L11",
+      "family": "GQA"
+    },
+    {
+      "id": "L12",
+      "family": "GQA"
+    },
+    {
+      "id": "L13",
+      "family": "GQA"
+    },
+    {
+      "id": "L14",
+      "family": "GQA"
+    },
+    {
+      "id": "L15",
+      "family": "GQA"
+    },
+    {
+      "id": "L16",
+      "family": "GQA"
+    },
+    {
+      "id": "L17",
+      "family": "GQA"
+    },
+    {
+      "id": "L18",
+      "family": "GQA"
+    },
+    {
+      "id": "L19",
+      "family": "GQA"
+    },
+    {
+      "id": "L20",
+      "family": "GQA"
+    },
+    {
+      "id": "L21",
+      "family": "GQA"
+    },
+    {
+      "id": "L22",
+      "family": "GQA"
+    },
+    {
+      "id": "L23",
+      "family": "GQA"
+    },
+    {
+      "id": "L24",
+      "family": "GQA"
+    },
+    {
+      "id": "L25",
+      "family": "GQA"
+    },
+    {
+      "id": "L26",
+      "family": "GQA"
+    },
+    {
+      "id": "L27",
+      "family": "GQA"
+    },
+    {
+      "id": "L28",
+      "family": "GQA"
+    },
+    {
+      "id": "L29",
+      "family": "GQA"
+    },
+    {
+      "id": "L30",
+      "family": "GQA"
+    },
+    {
+      "id": "L31",
+      "family": "GQA"
+    },
+    {
+      "id": "L32",
+      "family": "GQA"
+    },
+    {
+      "id": "L33",
+      "family": "GQA"
+    },
+    {
+      "id": "L34",
+      "family": "GQA"
+    },
+    {
+      "id": "L35",
+      "family": "GQA"
+    }
+  ]
+}

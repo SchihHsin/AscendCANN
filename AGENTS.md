@@ -12137,3 +12137,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - H，用户批注确认排行榜二级标签 A，并从 InferenceX 截图选定悬浮卡及快捷筛选 A。更新 `cannbench-serving/src/`、`scripts/pages.mjs`、`tests/`、子目录交接与 Pages 产物。默认 #leaderboard 算子评测，排行榜标题下切到 #serving 推理服务评测，两者保留各自条件。沿用官网 /leaderboard 的背景星形和四张统计图标。原型仅模拟站内入口，未改生产官网、提交链路或 API / Host / Application 分层。
 - 右侧增加厂商、框架与多个并发档位的交集筛选。悬停显示十字线和输入输出吞吐构成，数值由示例运行计算，固定输入输出长度使比例接近，未添加未采集的 KV 缓存指标。算子榜为本地合成样例，微评测集和审核状态未接入。正式接入仍需真实数据核对。
 - 上版 7da7e5a3 已推送并核验 Pages。本轮 npm run pages、npm test（32 项）、node --check、git diff --cached --check，浏览器复核 1280 和 390 宽、原有多版本链接、56→16→8→1→2 条组合筛选与悬浮卡。仅提交本轮正式变更至 origin/main，远端及 Pages 核验结果随交付说明。
+
+### 2026-12-28 · Qwen3-8B 整网计算图
+
+- 依 Hugging Face 官方配置 b968826d 与 Transformers v4.51.0 源码（H），生成 qwen3-8b/model.json 和离线查看页 qwen3-8b/index.html。覆盖 36 层、GQA、独立 KV、双残差、SwiGLU 与 logits。附件缺少外部 Atlas 引擎与样式，页面采用独立查看器，原版交互仍需完整依赖。
+- 核对 36 个层链接、张量引用、数据依赖、内嵌脚本语法与提交差异。本轮仅新增独立入口，原汇报页序和 Agent 分层不变。发布结果见本轮交付。
