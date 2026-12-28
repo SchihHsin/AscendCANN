@@ -12147,3 +12147,7 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 使用新附件的离线渲染器新增 `qwen3-8b-atlas/index.html` 与 `model.json`。依据 Hugging Face 官方配置 b968826d、Transformers v4.51.3 源码（H），用 127 个历史 token 加 1 个当前 token 展开 36 层单步解码。修正渲染副本中 GQA 的 KV 标签、稠密 FFN 分段和缺省计算量文字。
 - 验证 renderer 自测、compileModel 依赖检查与 Chrome 离线三视角。原汇报页序、API / Host / Application 分层不变，发布核验见交付消息。
+
+### 2026-12-28 · Atlas Skill 改进清单
+
+- 新增 `qwen3-8b-atlas/skill-improvements.md`。依据附件原始 schema、渲染源码、自测及本次 Qwen3 生成记录，列出七项按优先级排序的复现与验收条件。待办集中于 Skill 维护，业务页序和 Agent 分层保持原状。核验原包关键代码、文档链接和 git diff --check；交付提交与推送结果见会话。
