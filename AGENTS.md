@@ -12126,3 +12126,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - H，按用户选定的 B 方案修改 `cannbench-serving/src/App.jsx`、`src/styles.css`、页面产物、子目录规范及验证记录。型号、发布版本、SoC 版本常驻，选择即生效，重置环境保留其他筛选和曲线显隐。未改变入口、页面序列、API / Host / Application 分层或示例数据。
 - 上版 3c78c76a 已推送并核验 Pages。本次 npm run pages、npm test（22 项）、node --check、git diff --cached --check、桌面和手机布局及筛选恢复检查，正式修改按约定提交推送 origin/main 并核对 Pages。品牌图标与站内入口另议。
+
+### 2026-12-28 · Serving Bench 多配置品牌标识
+
+- H，用户要求考虑同品牌多条配置。更新 `cannbench-serving/src/`、页面产物、指标测试和子目录规范。昇腾红、NVIDIA 绿，结合点形、线型、编号、悬停和逐版本显隐。图表、配置、表格使用根 Ascendlogo.svg 的昇腾图形和已安装 LobeHub 的 NVIDIA、vLLM 标识。样例仍为合成数据，未新增框架和测量。导航及 API / Host / Application 边界不变。
+- 上次 efb4f50d 已推送并核对 Pages。npm run pages、npm test（23 项）、node --check、git diff --cached --check 及桌面、手机与深色模式检查。本轮按约定提交推送 origin/main 并核对 Pages。原型验证最多五个同品牌版本，更多配置的密集布局仍待实际数据复核。

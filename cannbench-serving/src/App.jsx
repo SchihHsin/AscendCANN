@@ -5,7 +5,8 @@ import {
   IconMoon, IconRefresh, IconSun, IconTable, IconX, IconCircleDashed, IconArrowBarToUp
 } from '@tabler/icons-react'
 import {SweepPlot, TimelinePlot, timeOptions} from './Plots.jsx'
-import {models, series, versions, socVersions, allSoc, precisions, makeRuns, axes, xKeys, yKeys, title, fmt, val, scheme, runLabel, frontier, csv} from './metrics.js'
+import {marks} from './brandIcons.js'
+import {variantId, variantKeys, isHidden, stroke, models, series, versions, socVersions, allSoc, precisions, makeRuns, axes, xKeys, yKeys, title, fmt, val, scheme, runLabel, frontier, csv} from './metrics.js'
 
 const product='https://cannbench.com'
 const base={model:models[0],version:versions[0],x:'speed',y:'rate',precision:precisions,hide:[],platform:'全部',soc:socVersions[0],best:false,view:'chart',run:'asc-128',mode:'dispersed',ref:false,sort:'rate',order:'desc'}
@@ -22,7 +23,7 @@ function fromHash(){
     const list=precisions.filter(p=>q.get('precision').split(',').includes(p))
     if(list.length) state.precision=list
   }
-  if(q.has('hide')) state.hide=series.map(s=>s.key).filter(k=>q.get('hide').split(',').includes(k))
+  if(q.has('hide')) state.hide=[...series.map(s=>s.key),...variantKeys].filter(k=>q.get('hide').split(',').includes(k))
   if(q.has('run')) state.run=q.get('run')
   for(const key of ['best','ref']) state[key]=q.get(key)==='1'
   return state
@@ -89,22 +90,59 @@ function Filters({s,set}) {
 function Specs({run,keys}){
   return <dl>{keys.map(k=><div key={k}><dt>{axes[k].label}</dt><dd>{val(run,k)} {axes[k].unit&&<small>{axes[k].unit}</small>}</dd></div>)}</dl>
 }
-function Sidebar({s,set,visible,run,detail,allowRef,runs}) {
+function ConfigLabel({config,version=false}) {
+  const [vendor,framework]=marks(config)
+  return <span className="config-label">
+    {vendor&&<img src={vendor} className="vendor-mark" alt="" aria-hidden="true"/>}
+    <span>{config.chip}</span><span className="separator">·</span>
+    {framework&&<img src={framework} className="engine-mark" alt="" aria-hidden="true"/>}
+    <span>{config.engine}</span>
+    {version&&config.key==='asc'&&<span className="version-code">{config.soc.split(' ').at(-1)}</span>}
+  </span>
+}
+function Sidebar({s,set,visible,run,detail,allowRef,runs,dark,focus,highlight}) {
+  const preview=key=>({
+    onPointerEnter:e=>{if(e.pointerType==='mouse') highlight(key)},
+    onPointerLeave:()=>highlight(null),
+    onFocus:e=>{if(e.target.matches(':focus-visible')) highlight(key)},
+    onBlur:()=>highlight(null),
+  })
   const counts=visible.map(a=>a.key)
   const unique=[...new Set(counts)]
   const keys=[...new Set([s.y,s.x,'concurrency','ttft','success','latency'])].slice(0,5)
   return <aside>
     <div className="row"><h3>芯片配置</h3><button className="text" onClick={()=>set({hide:[],precision:precisions,platform:base.platform})}>全部显示</button></div>
     <div className="chips">{series.map(c=>{
-      const eligible=counts.includes(c.key), shown=eligible&&!s.hide.includes(c.key)
-      return <button key={c.key} className="chip" disabled={!eligible} aria-pressed={shown}
-        style={{'--series':c.color}} title={!eligible?'当前筛选下无此配置':shown?'隐藏此配置':'显示此配置'}
-        onClick={()=>set({hide:shown?[...s.hide,c.key]:s.hide.filter(k=>k!==c.key)})}>
-        {shown?<IconCircleCheckFilled size={17}/>:<IconCircleDashed size={17}/>}<span>{scheme(c)}</span><small>{s.best&&shown?runs.filter(r=>r.key===c.key).length+' 点':c.precision}</small></button>
+      const versions=[...new Map(visible.filter(r=>r.key===c.key).map(r=>[variantId(r),r])).values()]
+      const eligible=counts.includes(c.key), shown=versions.some(r=>!isHidden(r,s.hide,s.soc))
+      const withoutGroup=s.hide.filter(k=>k!==c.key&&!k.startsWith(c.key+'-'))
+      const focused=focus===c.key||versions.some(r=>variantId(r)===focus)
+      return <div key={c.key} className="chip-group" style={{'--series':stroke(c,dark)}}>
+        <button className={'chip'+(focused?' focused':'')} disabled={!eligible} aria-pressed={shown}
+          aria-label={scheme(c)} title={!eligible?'当前筛选下无此配置':shown?'隐藏此配置':'显示此配置'}
+          {...preview(shown?c.key:null)}
+          onClick={()=>set({hide:shown?[...withoutGroup,c.key]:withoutGroup})}>
+          {shown?<IconCircleCheckFilled size={17}/>:<IconCircleDashed size={17}/>}
+          <ConfigLabel config={c}/><small>{s.best&&shown?runs.filter(r=>r.key===c.key).length+' 点':c.precision}</small>
+        </button>
+        {versions.length>1&&<div className="version-list" role="group" aria-label={c.chip+' 版本'}>
+          {versions.map(r=>{
+            const key=variantId(r),on=!isHidden(r,s.hide,s.soc)
+            const hidden=s.hide.includes(c.key)?[...withoutGroup,...versions.map(variantId)]:s.hide
+            return <button key={key} aria-pressed={on} aria-label={r.soc}
+              title={(on?'隐藏 ':'显示 ')+r.soc} className={focus===key?'focused':''}
+              style={{'--series':stroke(r,dark)}} {...preview(on?key:null)}
+              onClick={()=>set({hide:on?[...hidden,key]:hidden.filter(k=>k!==key)})}>
+              <span aria-hidden="true">{{circle:'●',rectRot:'◆',triangle:'▲',rect:'■',star:'✳'}[r.symbol]}</span>
+              {r.soc.split(' ').at(-1)}
+            </button>
+          })}
+        </div>}
+      </div>
     })}</div>
     {allowRef&&<label className="refcheck"><input type="checkbox" checked={s.ref} onChange={e=>set({ref:e.target.checked})}/>1/3 B300 · vLLM 辅助线</label>}
     {run?<div className="pick">
-      <div className="pick-head"><span className="dot" style={{background:run.color}}/>{runLabel(run)}<small>{run.precision}</small></div>
+      <div className="pick-head"><ConfigLabel config={run} version/><small>{run.precision}</small></div>
       <Specs run={run} keys={keys}/>
       <button className="primary" onClick={detail}>查看单次运行<IconChevronRight/></button>
     </div>:<p className="muted">{unique.length?'请至少显示一项配置。':'当前条件没有匹配的配置。'}</p>}
@@ -126,7 +164,7 @@ function Table({runs,active,select,detail,sort,onSort,x,y}){
       <button onClick={()=>onSort({key:k,dir:sort.key===k?-sort.dir:axes[k].low?1:-1})}>{axes[k].label}
         {sort.key===k?(sort.dir===1?<IconArrowUp/>:<IconArrowDown/>):<IconArrowsSort/>}</button><small>{axes[k].unit}</small></th>)}<th>操作</th></tr></thead>
     <tbody>{runs.map(r=><tr key={r.id} className={r.id===active?.id?'chosen':''} onClick={()=>select(r.id)}>
-      <td><button onClick={()=>select(r.id)}><span className="dot" style={{background:r.color}}/>{runLabel(r)}</button></td>
+      <td><button onClick={()=>select(r.id)}><ConfigLabel config={r} version/></button></td>
       <td>{r.precision}</td>{cols.map(k=><td key={k}>{val(r,k)}</td>)}
       <td><button className="text" onClick={e=>{e.stopPropagation();select(r.id);detail()}}>分析<IconArrowUpRight/></button></td>
     </tr>)}</tbody>
@@ -151,7 +189,7 @@ function RunView({run,runs,dark,s,set,select,back,section}) {
         try{await navigator.clipboard.writeText(JSON.stringify(config,null,2));copied(true);setTimeout(()=>copied(false),1600)}
         catch{save('运行配置-示例.json',JSON.stringify(config,null,2),'application/json')}
       }}>{copy?'已复制':'复制配置'}</button></div>
-      <dl>{[['模型',run.model],['芯片配置',scheme(run)],['精度 / 卡数',run.precision+' / '+run.cards+' 卡'],['型号 / 发布版本',run.platform+' / '+run.version],
+      <dl>{[['模型',run.model],['芯片配置',<ConfigLabel config={run}/>],['精度 / 卡数',run.precision+' / '+run.cards+' 卡'],['型号 / 发布版本',run.platform+' / '+run.version],
         ['SoC 版本',run.soc],['并发数',run.concurrency],['压测时长',run.duration+' s'],['成功 / 已完成',fmt(run.metrics.successful_requests)+' / '+fmt(run.metrics.completed_requests)],
         ['错误请求',fmt(run.metrics.error_requests)]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div></div>
@@ -182,6 +220,7 @@ function save(filename,text,type='text/csv;charset=utf-8'){
 export function App(){
   const [s,update]=useState(fromHash)
   const [dark,setDark]=useState(false)
+  const [focus,highlight]=useState(null)
   const sort={key:s.sort,dir:s.order==='asc'?1:-1}
   const onSort=({key,dir})=>set({sort:key,order:dir===1?'asc':'desc'})
   const [notice,notify]=useState('')
@@ -193,9 +232,10 @@ export function App(){
     &&(s.platform==='全部'||a.platform===s.platform)),
   [all,s.precision,s.platform])
   const runs=useMemo(()=>{
-    const subset=eligible.filter(r=>!s.hide.includes(r.key))
+    const subset=eligible.filter(r=>!isHidden(r,s.hide,s.soc))
     return s.best?frontier(subset,s.x,s.y):subset
-  },[eligible,s.hide,s.x,s.y,s.best])
+  },[eligible,s.hide,s.soc,s.x,s.y,s.best])
+  useEffect(()=>highlight(null),[runs,s.view,s.ref])
   const ordered=useMemo(()=>[...runs].sort((a,b)=>{
     if(a[s.sort]==null || b[s.sort]==null) return Number(a[s.sort]==null)-Number(b[s.sort]==null)
     return (a[s.sort]-b[s.sort])*(s.order==='asc'?1:-1)
@@ -254,9 +294,9 @@ export function App(){
           <div className="plot-content">
             {!active?<div className="empty"><IconChartLine size={38}/><strong>没有可对比的运行</strong><button className="outline" onClick={reset}>重置筛选</button></div>
               :s.view==='table'?<Table runs={ordered} active={active} select={select} detail={detail} sort={sort} onSort={onSort} x={s.x} y={s.y}/>
-              :<SweepPlot runs={runs} active={active} x={s.x} y={s.y} onPick={select} dark={dark} reference={allowRef&&s.ref}/>}
+              :<SweepPlot multi={s.soc===allSoc} focus={focus} highlight={highlight} runs={runs} active={active} x={s.x} y={s.y} onPick={select} dark={dark} reference={allowRef&&s.ref}/>}
           </div>
-          <Sidebar s={s} set={set} visible={eligible} runs={runs} run={active} detail={detail} allowRef={allowRef}/>
+          <Sidebar dark={dark} focus={focus} highlight={highlight} s={s} set={set} visible={eligible} runs={runs} run={active} detail={detail} allowRef={allowRef}/>
         </div>
       </section>
       {active&&<RunView run={active} runs={runs} dark={dark} s={s} set={set} select={select} back={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} section={section}/>}

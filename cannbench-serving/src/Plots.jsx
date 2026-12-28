@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useMemo} from 'react'
 import {Chart, Interaction, LineController, LinearScale, LineElement, PointElement, Tooltip, Filler} from 'chart.js'
-import {axes, fmt, runLabel, scheme, title, val} from './metrics.js'
+import {marks,chartMark} from './brandIcons.js'
+import {axes, fmt, runLabel, title, val, variantId, stroke} from './metrics.js'
 import {layoutLabels} from './labels.js'
 import {makeTimeline} from './timeline.js'
 
@@ -38,6 +39,7 @@ function focusPoint(id) {
     afterDatasetsDraw(chart) {
       const {ctx,chartArea}=chart
       for (const [index,dataset] of chart.data.datasets.entries()) {
+        if(muted(chart,dataset)) continue
         const pos=dataset.data.findIndex(d=>d.run?.id===id && !dataset.reference)
         if(pos<0) continue
         const {x,y}=chart.getDatasetMeta(index).data[pos]
@@ -59,10 +61,41 @@ function focusPoint(id) {
   }
 }
 
-function curveLabels(dark){
+function muted(chart,ds){
+  const focus=chart.$configFocus
+  return focus && focus!==ds.variant && focus!==ds.family
+}
+
+function curveLabels(dark,highlight,multi){
+  function nearest(chart,event){
+    const {x,y}=event
+    if(event.type!=='mousemove'||!chart.isPointInArea(event)) return null
+    const label=labels?.find(b=>x>=b.x&&x<=b.x+b.width&&y>=b.y&&y<=b.y+b.height)
+    if(label) return label.ds.variant
+    const hit=chart.getActiveElements()[0]
+    if(hit) return chart.data.datasets[hit.datasetIndex].variant
+    let key=null,closest=8
+    chart.data.datasets.forEach((ds,index)=>{
+      const line=chart.getDatasetMeta(index).dataset
+      const point=line.interpolate({x},'x')
+      for(const p of [point].flat()){
+        if(p && Math.abs(p.y-y)<closest){closest=Math.abs(p.y-y);key=ds.variant}
+      }
+    })
+    return key
+  }
   let cachedSize,labels
   return {
     id:'curveLabels',
+    afterEvent(chart,{event}){
+      if(event.type==='mouseout') highlight(null)
+      if(event.type==='mousemove') highlight(nearest(chart,event))
+    },
+    beforeDatasetDraw(chart,{index}){
+      chart.ctx.save()
+      if(muted(chart,chart.data.datasets[index])) chart.ctx.globalAlpha=0.17
+    },
+    afterDatasetDraw(chart){chart.ctx.restore()},
     afterDatasetsDraw(chart){
       const {ctx,chartArea:area,data}=chart
       const small=area.width<465
@@ -72,21 +105,29 @@ function curveLabels(dark){
       ctx.font=font
       if(cachedSize!==size){
         // Each chart instance has fixed datasets. Hover redraws reuse the layout.
-        const multi=data.datasets.filter(d=>d.data[0].run.key==='asc').length>1
         const items=data.datasets.map((ds,index)=>{
           const run=ds.data[0].run
-          let text=ds.reference?ds.label:scheme(run)
-          if(multi && run.key==='asc') text=small?'950DT · '+run.soc.slice(-4):runLabel(run)
+          const [vendor,engine]=marks(run).map(chartMark)
+          const hasVersion=multi&&run.key==='asc'
+          const chip=(ds.reference?'1/3 ':'')+run.chip+(hasVersion?' · '+run.soc.split(' ').at(-1):'')
+          const icon=small?12:15
+          const parts=[vendor,chip,'·',engine,small&&hasVersion?'':run.engine].filter(Boolean)
+          const gap=small?3:4
+          const measures=parts.map(p=>typeof p==='string'?ctx.measureText(p).width:icon)
+          const contentWidth=measures.reduce((a,b)=>a+b,0)+gap*(parts.length-1)
           const points=chart.getDatasetMeta(index).data.map(({x,y})=>({x,y}))
-          const width=Math.min(area.width-6,Math.ceil(ctx.measureText(text).width)+(small?10:15))
-          return {text,points,width,height:small?18:22,color:ds.borderColor,reference:ds.reference}
+          const width=Math.min(area.width-6,Math.ceil(contentWidth)+(small?10:15))
+          return {ds,parts,measures,contentWidth,gap,points,width,height:small?20:24,color:ds.borderColor,reference:ds.reference}
         })
         const positions=layoutLabels(items,{left:area.left+3,right:area.right-3,top:area.top+2,bottom:area.bottom-2})
         labels=positions.map((box,i)=>({...items[i],...box}))
+        const pending=[...new Set(items.flatMap(i=>i.parts).filter(p=>typeof p!=='string'&&!p.complete))]
+        if(pending.length) Promise.allSettled(pending.map(img=>img.decode())).then(()=>{if(chart.canvas) chart.draw()})
         cachedSize=size
       }
       ctx.lineWidth=1.15
-      for(const {anchor,end,distance,color,reference} of labels){
+      for(const {anchor,end,distance,color,reference,ds} of labels){
+        ctx.globalAlpha=muted(chart,ds)?0.22:1
         // Leave the marker itself exposed for hover and selection.
         const offset=Math.min(8/distance,1)
         ctx.strokeStyle=color+'bb'
@@ -97,10 +138,12 @@ function curveLabels(dark){
         ctx.stroke()
       }
       ctx.setLineDash([])
-      ctx.textAlign='center'
+      ctx.textAlign='left'
       ctx.textBaseline='middle'
       ctx.lineWidth=1
-      for(const {x,y,width,height,text,color} of labels){
+      for(const {x,y,width,height,parts,measures,contentWidth,gap,color,ds} of labels){
+        ctx.globalAlpha=muted(chart,ds)?0.38:1
+        ctx.lineWidth=chart.$configFocus&&!muted(chart,ds)?1.75:1
         ctx.beginPath()
         ctx.roundRect(x,y,width,height,5)
         ctx.fillStyle=dark?'#1a2230':'#fff'
@@ -109,24 +152,37 @@ function curveLabels(dark){
         ctx.fill()
         ctx.strokeStyle=color+(dark?'a0':'68')
         ctx.stroke()
-        ctx.fillStyle=dark?'#edf3ff':'#14213a'
-        ctx.fillText(text,x+width/2,y+height/2+0.5,width-7)
-        ctx.fillStyle=color+(dark?'52':'77')
-        ctx.fillText(text,x+width/2,y+height/2+0.5,width-7)
+        ctx.save()
+        ctx.translate(x+width/2,y+height/2)
+        const scale=Math.min(1,(width-6)/contentWidth)
+        ctx.scale(scale,scale)
+        let cursor=-contentWidth/2
+        ctx.fillStyle=dark?'#edf3ff':'#263247'
+        parts.forEach((part,i)=>{
+          const w=measures[i]
+          if(typeof part==='string') ctx.fillText(part,cursor,0.5)
+          else if(part.complete&&part.naturalWidth){
+            const h=w*part.naturalHeight/part.naturalWidth
+            const fit=Math.min(w/h,1)
+            ctx.drawImage(part,cursor+(w-w*fit)/2,-h*fit/2,w*fit,h*fit)
+          }
+          cursor+=w+gap
+        })
+        ctx.restore()
       }
       ctx.restore()
     }
   }
 }
 
-export function SweepPlot({runs,active,x,y,onPick,dark,reference}) {
+export function SweepPlot({runs,active,x,y,onPick,dark,reference,focus,highlight,multi}) {
   const ref=useRef(null)
   useEffect(()=>{
     const t=theme(dark)
     // Never connect different SoC versions into one series when “全部类型” is selected.
     const groups=new Map()
     for(const r of runs){
-      const key=r.key+'-'+r.soc
+      const key=variantId(r)
       if(!groups.has(key)) groups.set(key,[])
       groups.get(key).push(r)
     }
@@ -135,20 +191,22 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference}) {
       const data=group
         .map(run=>({x:run[x],y:run[y],run})).sort((a,b)=>a.x-b.x)
       const secondary=config.key==='asc'&&groups.size>3&&config.soc!==active.soc
+      const color=stroke(config,dark)
       const line={
-        label:runLabel(config),data,borderColor:config.color,backgroundColor:config.color,
-        pointStyle:config.symbol,pointBorderColor:t.bg,pointBorderWidth:1.8,pointHitRadius:8,
-        pointRadius:data.map(d=>d.run.id===active.id?8:secondary?4:5.3),pointHoverRadius:8,pointHoverBorderWidth:2,
+        variant:variantId(config),family:config.key,borderDash:config.dash||[],
+        label:runLabel(config),data,borderColor:color,backgroundColor:color,
+        pointStyle:config.symbol,pointBorderColor:config.symbol==='star'?color:t.bg,pointBorderWidth:secondary?1.35:1.8,pointHitRadius:8,
+        pointRadius:data.map(d=>d.run.id===active.id?8:secondary?4.6:5.3),pointHoverRadius:8,pointHoverBorderWidth:2,
         borderWidth:secondary?1.6:2.6,cubicInterpolationMode:'monotone',tension:0.25,
       }
       if(config.key!=='nv' || !reference) return [line]
-      return [line,{...line,reference:true,label:'1/3 B300 · vLLM',borderDash:[5,5],borderWidth:2,
+      return [line,{...line,variant:'reference',family:'reference',reference:true,label:'1/3 B300 · vLLM',borderDash:[5,5],borderWidth:2,
         borderColor:'#8992aa',backgroundColor:'#8992aa',pointRadius:3,pointStyle:'rectRot',
         data:data.map(d=>({...d,y:d.y/3}))}]
     })
     const axis=scales(t,title(x),title(y))
     const chart=new Chart(ref.current,{
-      type:'line',data:{datasets},plugins:[focusPoint(active.id),curveLabels(dark)],
+      type:'line',data:{datasets},plugins:[focusPoint(active.id),curveLabels(dark,highlight,multi)],
       options:{
         responsive:true,maintainAspectRatio:false,animation:false,clip:false,
         layout:{padding:{top:12,right:18,bottom:0}},scales:axis,
@@ -170,7 +228,16 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference}) {
       }
     })
     return ()=>chart.destroy()
-  },[runs,active,x,y,dark,reference,onPick])
+  },[runs,active,x,y,dark,reference,onPick,highlight,multi])
+  useEffect(()=>{
+    const chart=Chart.getChart(ref.current)
+    if(!chart) return
+    const target=chart.data.datasets.some(ds=>ds.variant===focus||ds.family===focus)?focus:null
+    if(chart.$configFocus!==target){
+      chart.$configFocus=target
+      chart.draw()
+    }
+  },[focus,runs,active,x,y,dark,reference])
   const curves=[...new Set(runs.map(runLabel))]
   if(reference) curves.push('1/3 B300 · vLLM')
   return <div className={'sweep-plot'+(curves.length>4?' many-curves':'')}><canvas ref={ref} role="img" aria-label={title(y)+'与'+title(x)+'对比，'+curves.join('、')+'。切换表格可逐行查看与选择运行'} /></div>
@@ -200,8 +267,8 @@ export function TimelinePlot({run,mode,dark}){
     const chart=new Chart(ref.current,{
       type:'line',
       data:{datasets:[{
-        label,data,pointRadius:isRate?0:1.9,borderColor:run.color,pointBackgroundColor:run.color,
-        pointHoverRadius:4,fill:isRate,backgroundColor:run.color+'13',borderWidth:isRate?1.8:1.1,
+        label,data,pointRadius:isRate?0:1.9,borderColor:stroke(run,dark),pointBackgroundColor:stroke(run,dark),
+        pointHoverRadius:4,fill:isRate,backgroundColor:stroke(run,dark)+'13',borderWidth:isRate?1.8:1.1,
         stepped:isRate?'before':false,
       }]},
       options:{animation:false,responsive:true,maintainAspectRatio:false,scales:axis,

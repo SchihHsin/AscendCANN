@@ -4,12 +4,26 @@ import {latencyStats} from './timeline.js'
 export const models = ['Kimi K3.1 Pro', 'DeepSeek-V4.1-Flash', 'Kimi K3']
 export const socVersions = ['9591','9582','9584','9572','9574'].map(id=>'Ascend950DT '+id)
 export const allSoc = '全部类型'
+// Brand hue stays fixed. Marker and label carry identity when hues are close.
+const vendors={
+  ascend:{color:'#c7000b',darkColor:'#ff626b'},
+  nvidia:{color:'#669c00',darkColor:'#93cd36'},
+}
+const versionMarks=[
+  ['circle','#c7000b','#ff626b'],['rectRot','#a52b37','#ffa4aa'],
+  ['triangle','#df4b49','#ff8270'],['rect','#8e1021','#e68a9c'],['star','#d33954','#ff718f'],
+]
+export const stroke=(config,dark)=>dark?config.darkColor:config.color
+export const variantId=r=>r.key+'-'+r.soc.split(' ').at(-1)
+export const variantKeys=socVersions.map(soc=>variantId({key:'asc',soc}))
+export const isHidden=(r,hide,soc)=>hide.includes(r.key) || (soc===allSoc&&hide.includes(variantId(r)))
 export const series = [
-  {key:'asc', chip:'950DT', engine:'vLLM', precision:'C8', platform:'A5', soc:socVersions[0], color:'#2864ec', symbol:'circle',
+  {key:'asc',vendor:'ascend',chip:'950DT',engine:'vLLM',precision:'C8',platform:'A5',soc:socVersions[0],...vendors.ascend,symbol:'circle',
     speed:[328,288,231,167,118,83,58,41], rate:[204,349,550,741,888,990,1050,1011]},
-  {key:'nv', chip:'B300', engine:'vLLM', precision:'FP4', platform:'B300', soc:'B300', color:'#029e83', symbol:'rectRounded',
+  {key:'nv',vendor:'nvidia',chip:'B300',engine:'vLLM',precision:'FP4',platform:'B300',soc:'B300',...vendors.nvidia,symbol:'rectRounded',
     speed:[384,340,271,207,154,107,78,50], rate:[148,219,337,488,625,733,813,774]},
-  {key:'dyn', chip:'B300', engine:'Dynamo-vLLM', precision:'FP4', platform:'B300', soc:'B300', color:'#e58024', symbol:'triangle',
+  {key:'dyn',vendor:'nvidia',chip:'B300',engine:'Dynamo-vLLM',precision:'FP4',platform:'B300',soc:'B300',...vendors.nvidia,
+    color:'#497d08',darkColor:'#b2e65f',symbol:'triangle',dash:[9,4],
     speed:[361,306,252,195,148,109,78,53], rate:[225,371,591,742,861,966,1095,1081]},
 ]
 export const precisions = ['C8','FP4']
@@ -69,8 +83,8 @@ export function makeRuns(model,version,soc=socVersions[0]) {
   const variants=series.flatMap((c,s)=>c.key==='asc'
     ?selected.map(v=>{
       const index=socVersions.indexOf(v)
-      const color=soc===allSoc?[c.color,'#5095d9','#416eb2','#7d83ce','#728dc3'][index]:c.color
-      return {...c,s,soc:v,color,socFactor:[1,0.88,0.94,0.76,0.82][index]}
+      const [symbol,color,darkColor]=versionMarks[index%versionMarks.length]
+      return {...c,s,soc:v,symbol,color,darkColor,socFactor:[1,0.88,0.94,0.76,0.82][index]??1}
     })
     :[{...c,s,socFactor:1}])
   return variants.flatMap(({speed,rate,s,socFactor,...config})=>speed.map((v,i)=>{

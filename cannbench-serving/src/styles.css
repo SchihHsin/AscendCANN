@@ -126,7 +126,21 @@ input {margin:0;accent-color:var(--accent)}
 aside,.config {border-left:1px solid var(--line);padding-left:var(--panel-x)}
 aside {display:flex;flex-direction:column;min-height:clamp(395px,44vh,570px)}
 .chips {display:grid;gap:5px;margin:12px 0 10px}
-.chip {height:34px;gap:9px;padding:0 10px;color:var(--text);border:1px solid var(--line);justify-content:flex-start}
+.chip {height:34px;gap:7px;width:100%;padding:0 8px;color:var(--text);border:1px solid var(--line);justify-content:flex-start;font-size:13px}
+.config-label {display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:middle}
+.config-label img {width:14px;height:14px;object-fit:contain}
+.config-label .vendor-mark {width:17px;height:16px}
+.config-label .engine-mark {width:12px;height:12px}
+.config-label .separator,.version-code {color:var(--muted)}
+.version-code {margin-left:2px;font-size:12px}
+.chip[aria-pressed=false] img {opacity:.6;filter:grayscale(1)}
+.chip.focused {border-color:var(--series)}
+.version-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:3px;margin:4px 0 3px}
+.version-list button {gap:3px;font-size:11px;border-radius:5px;min-height:24px;border:1px solid var(--line);color:var(--text)}
+.version-list span {color:var(--series);font-size:10px}
+.version-list button[aria-pressed=false] {color:var(--muted);text-decoration:line-through;opacity:.65}
+.version-list button[aria-pressed=false] span {color:var(--rail)}
+.version-list button.focused,.version-list button:hover {border-color:var(--series);background:color-mix(in srgb,var(--series) 8%,var(--paper))}
 .chip svg {color:var(--series)}
 .chip small,.pick-head small {margin-left:auto}
 .chip[aria-pressed=true] {background:color-mix(in srgb,var(--series) 5%,var(--paper));border-color:color-mix(in srgb,var(--series) 16%,transparent)}
@@ -137,8 +151,7 @@ aside {display:flex;flex-direction:column;min-height:clamp(395px,44vh,570px)}
 .refcheck {color:var(--muted);font-size:12px;margin:2px 0 2px 3px}
 .refcheck input {height:14px;width:14px}
 .pick {border-top:1px solid var(--line);margin-top:13px;padding-top:15px;display:flex;flex-direction:column;flex:1}
-.pick-head {gap:8px;font-size:15px;font-weight:600}
-.dot {width:9px;height:9px;border-radius:100%;display:inline-block;flex-shrink:0}
+.pick-head {gap:6px;font-size:14px;font-weight:600}
 dl {display:grid;gap:9px;margin:14px 0 18px}
 dl div {display:flex;align-items:baseline;justify-content:space-between;gap:9px}
 dt {font-size:13px;color:var(--muted)}
@@ -231,7 +244,7 @@ dialog::backdrop {background:#0d142c66;backdrop-filter:blur(2px)}
   .columns {grid-template-columns:1fr;gap:16px}
   aside,.config {border:0;padding:14px 0 0;border-top:1px solid var(--line)}
   aside {min-height:0}
-  .chips {grid-template-columns:repeat(3,1fr);gap:9px}
+  .chips {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start}
   .chip {font-size:13px;padding:0 8px;gap:5px}
   .pick {display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
   .pick dl {grid-area:2/1/3/3;display:flex;gap:12px;justify-content:space-between;margin:0;flex-wrap:wrap}
@@ -273,6 +286,8 @@ dialog::backdrop {background:#0d142c66;backdrop-filter:blur(2px)}
   .plot-content {height:300px}
   h2 {font-size:17px}
   .chips {display:flex;flex-wrap:wrap;gap:7px}
+  .chip-group:has(.version-list) {width:100%}
+  .version-list button {min-height:32px;font-size:12px}
   .chip {height:33px}
   .chip small {display:none}
   .config dl {grid-template-columns:1fr}

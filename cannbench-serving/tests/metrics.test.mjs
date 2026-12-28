@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {models,versions,socVersions,allSoc,makeRuns,normalize,frontier,axes,xKeys,yKeys,csv,title} from '../src/metrics.js'
+import {variantId,variantKeys,stroke,isHidden,models,versions,socVersions,allSoc,makeRuns,normalize,frontier,axes,xKeys,yKeys,csv,title} from '../src/metrics.js'
 import {makeTimeline} from '../src/timeline.js'
 
 test('dropdown options follow the reference order and units',()=>{
@@ -83,4 +83,26 @@ test('all example sweeps are comparable and CSV rows track the selected results'
 test('lower latency wins and ties survive',()=>{
   const a={ttft:1,rate:7},b={ttft:2,rate:6},c={ttft:3,rate:10}
   assert.deepEqual(frontier([a,b,c,{...a}],'ttft','rate'),[a,c,a])
+})
+
+test('same-brand configurations keep their identity and can be filtered individually',()=>{
+  const all=makeRuns(models[0],versions[0],allSoc)
+  const variants=[...new Map(all.map(r=>[variantId(r),r])).values()]
+  assert.equal(variants.length,7)
+  const ascend=variants.filter(r=>r.vendor==='ascend')
+  assert.deepEqual(ascend.map(variantId),variantKeys)
+  assert.equal(new Set(ascend.map(r=>r.symbol)).size,5)
+  for(const r of ascend){
+    const single=makeRuns(models[0],versions[0],r.soc)[0]
+    assert.equal(single.symbol,r.symbol)
+    for(const dark of [true,false]) assert.equal(stroke(single,dark),stroke(r,dark))
+    assert.equal(all.filter(a=>!isHidden(a,[variantId(r)],allSoc)).length,48)
+    assert.ok(!isHidden(single,[variantId(r)],r.soc))
+  }
+  assert.equal(all.filter(r=>!isHidden(r,['asc'],allSoc)).length,16)
+  assert.equal(all.filter(r=>!isHidden(r,variantKeys.slice(1),allSoc)).length,24)
+  const nv=variants.filter(r=>r.vendor==='nvidia')
+  assert.equal(nv.length,2)
+  assert.notEqual(nv[0].symbol,nv[1].symbol)
+  assert.notDeepEqual(nv[0].dash,nv[1].dash)
 })
