@@ -12151,3 +12151,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 ### 2026-12-28 · Atlas Skill 改进清单
 
 - 新增 `qwen3-8b-atlas/skill-improvements.md`。依据附件原始 schema、渲染源码、自测及本次 Qwen3 生成记录，列出七项按优先级排序的复现与验收条件。待办集中于 Skill 维护，业务页序和 Agent 分层保持原状。核验原包关键代码、文档链接和 git diff --check；交付提交与推送结果见会话。
+
+### 2026-12-28 · AI 驱动的设计与业务协同新模式
+
+- 用户指定 Report PPT Skill，两页合并流程对照与三站实证。新增独立的 cann-design-collaboration.html 与 cann-design-collaboration.pptx。第一页以可运行页面与组件源码串联评审、工程适配和验收示例。第二页展示 Learning Hub 路线直达、Docs 文档阅读、Ascend C 同名接口辨识。未改变原汇报页序和 API、Host、Application 边界。
+- H，协作方式来自用户确认。截图为三个项目本地实测，检索词为算子开发、DataCopy 和 Add。cmp 核实两仓搜索脚本与样式一致。未推断生产上线进度或量化收益。
+- 运行 node --check、git diff --cached --check，浏览器核验九种窗口、章节跳转、全屏、总览、截图放大、刷新定位。PowerPoint 使用独立图层与可编辑文本，LibreOffice 两页渲染复核。仅本次交付物和本条交接提交推送至 origin/main，发布后核验 Pages。无新增未决事项。
