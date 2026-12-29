@@ -12223,3 +12223,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页第二列。按已选五列流程，将三张线框示意替换为视觉改版前的首页。网页节点可切换到旧版 SIMD API 目录、旧版学习路径和原版开发者文档区。PowerPoint 内嵌三张独立原图，备注记录来源。保留两页顺序和第二页的原站对照，不修改实际站点或 API / Host / Application 分层。
 - H 级来源为可复现的历史页面和用户明确提供的原站截图。Docs 按 ascend-doc 的 `0fa6428` 运行，为 12 月 10 日首页重做前一版。Learning Hub 按 12 月 3 日的 `0eaa6789` 运行，首页与 `index-legacy.html` 的 Git 对象一致。Ascend C 使用用户提供的改版前首页。只确认页面版本，不将截图认定为当时蓝区交接的原始文件。
 - 已在历史页面实际打开 SIMD API 目录并从「浏览全部路径」找到第一课。通过 node --check、git diff --check、九种窗口和 15 个节点的桌面及触屏检查、PPTX 原图逐字节比对与 LibreOffice 渲染检查，第二页 HTML 和渲染图均同上版。仅提交两份汇报与本条记录，推送 origin/main，远端及 GitHub Pages 的核验结果见交付说明。
+
+### 2026-12-29 · 更正外发环节
+
+- 依用户红框更正（H），将 `cann-design-collaboration.html`、`cann-design-collaboration.pptx` 第一页 Docs 和 Learning Hub 的「外发」从最后一条箭头移至「视觉设计 → AI 生成页面」，同步更正讲者备注。此条取代上文关于外发位置的记录。Ascend C、第二页、页面顺序及 API / Host / Application 分层未变。
+- node --check、git diff --check、九种窗口下的标注与箭头对齐、网页交互、PPTX 结构和 LibreOffice 渲染核对通过。第二页渲染图与上版相同。仅提交本轮汇报及本条记录，推送 origin/main，远端与 Pages 核验结果见交付消息。
