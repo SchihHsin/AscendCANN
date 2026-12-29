@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-26T07:20:11+00:00",
+    "generatedAt": "2026-12-29T08:23:54+00:00",
     "source": {
       "name": "cann/cann-learning-hub",
       "url": "https://gitcode.com/cann/cann-learning-hub",
       "branch": "master",
-      "commit": "4f3784a1ec2f",
-      "commitTitle": "docs(hccl): 补充第三章 HCCL-VM Estimate 性能仿真实验",
-      "commitDate": "2026-12-25T16:03:58+08:00",
+      "commit": "3c4c163a74ea",
+      "commitTitle": "feat: 更新北林数据结构课程 9 个实验的讲解、实操及在线体验目录",
+      "commitDate": "2026-12-28T19:08:32+08:00",
       "display": "cann/cann-learning-hub",
       "readme": "https://gitcode.com/cann/cann-learning-hub/blob/master/README.md"
     },
