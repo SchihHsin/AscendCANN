@@ -12263,3 +12263,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户确认的 A 版，更新 `cann-design-collaboration.html` 与 `cann-design-collaboration.pptx` 第 2 页。保持两页及三站卡片。Docs 的 Before 和 After 均在左上展示首页，右下展示 Add 接口原文，四张图同时可见。网页支持分别放大和键盘对比，PPT 保留独立图片。改写 Docs 图注和讲者备注，说明阅读时目录自动定位到当前接口。
 - H 级图源为 `ascend-doc` 原版存档 `original-full/.vitepress/dist-static` 和主题版 `a9f8a07` 的同一篇基础算术 Add。原版直开深层链接缺少预渲染内容，临时预览加载该存档自带的完整正文模块。已对比两版内容文件与标题、表格和章节，均按 1440 × 900 截取。未改 Docs 仓库、第一页、页面顺序或 API / Host / Application 分层。
 - 已通过 node --check、git diff --check、九种视口、八张截图和放大交互、键盘触屏、PPTX 图片与 LibreOffice 幻灯片及备注渲染检查。第一页渲染与上版相同。仅提交两份汇报和本条记录，推送 origin/main，远端与 GitHub Pages 核验结果见交付说明。
+
+### 2026-12-29 · Learning Hub 改版前展示 README 选课体验
+
+- 根据用户纠正，更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 2 页。Before 采用 GitCode 项目页向下滚动后实际渲染的 README.md 课表，对照新版首页的第一课入口。同步更新图注、讲者备注和第 1 页项目输入弹窗的「README 原文」。两页顺序、其他站点和 API / Host / Application 分层不变。
+- H 级依据为本次从 https://gitcode.com/cann/cann-learning-hub 截取的「CANN 基础（第一课）」及改版前存档 `cann-learning-hub/reference/gitcode-production-2026-11-26/README.repo.md`。已对照五节课的名称与顺序。通过 node --check、git diff --check、九种视口、放大与键盘触屏操作、PPTX 原图及 LibreOffice 渲染检查。两版第 1 页渲染均未变，第 2 页画面差异仅限 Learning Hub 的 Before。仅提交两份汇报和本条记录，推送 origin/main，远端与 GitHub Pages 核验结果见交付消息。
