@@ -12205,3 +12205,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户选择的 B 版，更新 `cann-design-collaboration.html` 与 `cann-design-collaboration.pptx` 首页。保留时间轴，三行按项目输入、低保真设计、视觉设计、AI 生成页面、验证与交付五列对齐，每行五个可展示的节点。外网（蓝区）与内网（绿区）间标注交接。紫线只表达视觉规则的提炼和复用。网页弹层、同行前后浏览与 PowerPoint 备注同步。第二页、页面顺序和 API / Host / Application 分层未变。
 - H 级流程依据为用户澄清。Docs 和 Learning Hub 在蓝区跑通低保真流程，交给绿区做视觉设计。Ascend C 的输入是业务方提供的低保真稿，直接沿用入口并复用 Skill。未取得可确认为交接原稿的低保真文件，第二列按文档查阅、课程选择、AI 和文档入口绘制示意，图内及页脚注明。前两站高保真沿用上版真实设计稿。
 - 通过 node --check、git diff --check、九组窗口对齐检查、15 个图节点的桌面与触屏操作、PowerPoint 结构检查与 LibreOffice 渲染核对。已调整窄屏箭头间距，第二页 HTML 与渲染图同上版。按约仅提交本轮两份汇报和这条记录，推送 origin/main，远端与 Pages 核验结果见交付说明。
+
+### 2026-12-29 · 标注两处外发与 Ascend C 的低保真来稿
+
+- 依用户截图修改 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 的第一页。仅在 CANN Docs 与 Learning Hub 的「AI 生成页面」至「验证与交付」箭头上方标记「外发」。移除 Ascend C 输入配图，从项目名直接连到低保真示意，保留箭头上的「业务方提供低保真稿」和网页点击详情。PowerPoint 的文字和箭头可编辑。
+- H 级依据为用户对现有流程图的红框标注。仍保留三站五列、前两站的高保真稿、Skill 汇合线和第二页业务集成对照。低保真图继续注明为示意。未变更实际站点及 API / Host / Application 分层。
+- 已用浏览器验证九种窗口的文字与连线位置、15 个详情入口、触屏及翻页。node --check、git diff --check、PPTX 结构与 LibreOffice 渲染核对通过，第二页网页内容和渲染图均同上版。仅提交本次两份汇报及此条，推送 origin/main，远端与 Pages 校验结果见交付消息。
