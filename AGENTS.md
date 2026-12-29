@@ -12199,3 +12199,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户反馈横排后配置和读数分散，看过右栏精简与完整两版后确认方案 C。更新 `cannbench-serving/src/App.jsx`、`QuickFilters.jsx`、`legend.js`、样式及 `tests/legend.test.mjs`，同步子项目约定、验收记录与 Pages 资源。桌面恢复左图右栏，芯片配置旁显示并发，双列突出 Y、X 读数，保留首 Token 延迟、成功率与单次运行入口。并发已在横轴时去重并列出端到端延迟。移除本地方案切换器，手机读数跟随图表。
 - H 级依据为用户给出的五项读数截图、确认的布局与浏览器核验。保留排行榜二级标签、测点链接与 API / Host / Application 边界。数据均为示例，未接入生产官网。未决事项仍为真实评测口径和数据接入。
 - 验证 npm run pages、npm test（45 项）、npm run test:sites、node --check、git diff --check，检查 1280 × 720 多版本、并发双档、1024 宽深色及手机布局。仅提交本轮正式改动和本条，保留本地对照稿，推送 origin/main 及 Pages 核验结果随本轮交付说明。
+
+### 2026-12-29 · 补充低保真设计与蓝区、绿区的交接
+
+- 按用户选择的 B 版，更新 `cann-design-collaboration.html` 与 `cann-design-collaboration.pptx` 首页。保留时间轴，三行按项目输入、低保真设计、视觉设计、AI 生成页面、验证与交付五列对齐，每行五个可展示的节点。外网（蓝区）与内网（绿区）间标注交接。紫线只表达视觉规则的提炼和复用。网页弹层、同行前后浏览与 PowerPoint 备注同步。第二页、页面顺序和 API / Host / Application 分层未变。
+- H 级流程依据为用户澄清。Docs 和 Learning Hub 在蓝区跑通低保真流程，交给绿区做视觉设计。Ascend C 的输入是业务方提供的低保真稿，直接沿用入口并复用 Skill。未取得可确认为交接原稿的低保真文件，第二列按文档查阅、课程选择、AI 和文档入口绘制示意，图内及页脚注明。前两站高保真沿用上版真实设计稿。
+- 通过 node --check、git diff --check、九组窗口对齐检查、15 个图节点的桌面与触屏操作、PowerPoint 结构检查与 LibreOffice 渲染核对。已调整窄屏箭头间距，第二页 HTML 与渲染图同上版。按约仅提交本轮两份汇报和这条记录，推送 origin/main，远端与 Pages 核验结果见交付说明。
