@@ -583,21 +583,18 @@ body:not(.overview) .collab,body.overview .collab .slide-inner{
 .stages{position:relative;color:#343e53;align-items:center;font-size:var(--fs-h3);font-weight:700}
 .method .stages:after{content:"";position:absolute;left:calc(36*var(--u));right:0;bottom:0;height:1px;background:#8e98af59}
 
-.stage,.stage-pair,.exchange{position:relative;text-align:center;line-height:1.35;white-space:nowrap}
+.stage,.stage-pair{position:relative;text-align:center;line-height:1.35;white-space:nowrap}
 .stage-axis{height:100%}
 .stage-axis>*{grid-row:1}
 .stage-pair{display:flex;gap:calc(9*var(--u));align-items:center;justify-content:center;justify-self:center}
 .stage-axis>:nth-child(1){grid-column:1}
 .stage-axis>:nth-child(2){grid-column:3}
-.stage-axis>:nth-child(4){grid-column:5;justify-self:center}
+.stage-axis>:nth-child(3){grid-column:5;justify-self:center}
 .zone{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:min(calc(13*var(--u)),calc(14*var(--y)));font-weight:650;line-height:1.3;min-width:3.25em;height:1.6em;border-radius:.43em;background:#d3e4fd;color:#1959a8}
 .zone[data-area="green"]{background:#c3ecde;color:#076753}
 .act>.zone{position:absolute;right:5.5%;bottom:calc(100% - 5.4*var(--y))}
-.stage-axis>:nth-child(5){grid-column:7}
-.stage-axis>:nth-child(6){grid-column:9}
-.exchange{grid-column:4;display:flex;flex-direction:column;align-items:center;gap:calc(1*var(--y));color:#425c77}
-.transfer{font-size:var(--fs-sm);font-weight:550;line-height:1.3}
-.exchange svg{width:86%;height:auto;display:block;overflow:visible}
+.stage-axis>:nth-child(4){grid-column:7}
+.stage-axis>:nth-child(5){grid-column:9}
 .project-head{padding-left:calc(37*var(--u));line-height:1.35}
 .method .stage-axis{align-items:center}
 .method .report-main{isolation:isolate}
@@ -771,7 +768,6 @@ sizeReport();addEventListener('resize',sizeReport);
  <div class="stages"><span class="project-head">项目时间轴</span><div class="stage-axis">
   <span class="stage-pair"><span class="stage">项目输入</span><span class="zone" data-area="blue" title="外网（蓝区）">蓝区</span></span>
   <span class="stage-pair"><span class="stage">低保真设计</span><span class="zone" data-area="blue" title="外网（蓝区）">蓝区</span></span>
-  <span class="exchange"><span class="transfer">交接</span><svg aria-hidden="true" viewBox="0 0 45 13" fill="none"><path d="M2 6.5H42m-7-5 7 5-7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <span class="stage">视觉设计</span>
   <span class="stage-pair"><span class="stage">AI 生成页面</span><span class="zone" data-area="blue" title="外网（蓝区）">蓝区</span></span><span class="stage-pair"><span class="stage">验证与交付</span><span class="zone" data-area="blue" title="外网（蓝区）">蓝区</span></span>
  </div></div>

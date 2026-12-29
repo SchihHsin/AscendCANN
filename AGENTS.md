@@ -12246,3 +12246,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户红框和确认的 A 版（H），调整 `cann-design-collaboration.html`、`cann-design-collaboration.pptx` 第一页。去掉整列底色，项目输入、低保真设计、AI 生成页面、验证与交付在列标题标蓝区。视觉设计仅 Docs 与 Learning Hub 的高保真稿标绿区，Ascend C 提炼 Skill 标蓝区。两处外发仍在高保真稿与 AI 生成页面之间。
 - Ascend C 的低保真阶段改为「基于现网的低保真方案进行迭代」，同步更新页首、详情、指令示例与讲者备注。保留两张深色 Markdown 文件窗、业务方来稿长箭头和 Skill 复用连线。未改变第二页、页序或 API / Host / Application 分层。
 - 已通过 node --check、git diff --check、九种视口、15 个节点的键盘与触屏操作、PPTX 结构和 LibreOffice 渲染核对。7 个分区标签均可编辑，14 张节点图与上版一致，第二页的 HTML 与渲染图均未变。仅提交本轮两份汇报和本条记录，按约推送 origin/main 并核验 GitHub Pages，结果见交付消息。
+
+### 2026-12-29 · 删除协同流程图表头的交接提示
+
+- 根据用户截图红框与明确指令（H），在 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页移除「低保真设计」与「视觉设计」表头间的「交接」及箭头。保留蓝绿区标注、流程中的 12 条连线、两处外发与 Skill 复用箭头。未改变备注、页序或 API / Host / Application 分层。
+- 已通过 node --check、git diff --check、九种视口与键盘触屏测试、PPTX 结构和 LibreOffice 渲染核验。与上版逐像素比对，网页版和 PPT 的第一页仅红框处变化，第二页无差异。仅提交本轮两份汇报及本条记录，推送 origin/main，远端与 GitHub Pages 核验结果见交付消息。
