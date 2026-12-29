@@ -12251,3 +12251,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 根据用户截图红框与明确指令（H），在 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页移除「低保真设计」与「视觉设计」表头间的「交接」及箭头。保留蓝绿区标注、流程中的 12 条连线、两处外发与 Skill 复用箭头。未改变备注、页序或 API / Host / Application 分层。
 - 已通过 node --check、git diff --check、九种视口与键盘触屏测试、PPTX 结构和 LibreOffice 渲染核验。与上版逐像素比对，网页版和 PPT 的第一页仅红框处变化，第二页无差异。仅提交本轮两份汇报及本条记录，推送 origin/main，远端与 GitHub Pages 核验结果见交付消息。
+
+### 2026-12-29 · 用用户能完成的任务说明三站首页改进
+
+- 根据用户对第 2 页的反馈，更新 `cann-design-collaboration.html` 与 `cann-design-collaboration.pptx` 的 After 图注、摘要、搜索案例及讲者备注。Learning Hub 说明新手可直接开始第一课，Docs 说明如何按领域找到开发指南与 API，Ascend C 说明图示帮助理解 AI Agent 和算子开发工具的关系。去掉「五个模块置灰」等状态描述，保留设计版与业务集成版的标识。
+- H 级依据为用户确认的改版前后截图和现有搜索示例，含 `asc-gitcode/assets/docs-index.js` 中的两类 Add 接口。文案描述设计提供的能力，不推断实测效率。未改版式、截图、页序或 API / Host / Application 分层。
+- 已通过 node --check、git diff --check、九种视口、键盘和触屏交互、PPTX 结构及 LibreOffice 幻灯片和备注渲染检查。第一页渲染和六张截图与上版一致。仅提交本轮两份汇报及本条记录，推送 origin/main，远端和 GitHub Pages 核验结果见交付消息。
