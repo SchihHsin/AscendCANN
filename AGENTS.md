@@ -12228,3 +12228,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 依用户红框更正（H），将 `cann-design-collaboration.html`、`cann-design-collaboration.pptx` 第一页 Docs 和 Learning Hub 的「外发」从最后一条箭头移至「视觉设计 → AI 生成页面」，同步更正讲者备注。此条取代上文关于外发位置的记录。Ascend C、第二页、页面顺序及 API / Host / Application 分层未变。
 - node --check、git diff --check、九种窗口下的标注与箭头对齐、网页交互、PPTX 结构和 LibreOffice 渲染核对通过。第二页渲染图与上版相同。仅提交本轮汇报及本条记录，推送 origin/main，远端与 Pages 核验结果见交付消息。
+
+### 2026-12-29 · 按工作阶段说明三站的设计和业务交付
+
+- 依用户反馈和选定的 A 版，更新 `cann-design-collaboration.html`、`cann-design-collaboration.pptx` 第一页与讲者备注。主图说明每个阶段的工作和产出。Docs 展示从检索到阅读的设计与原工程改造，Learning Hub 展示选课流程和自动更新的学习中心，Ascend C 展示如何复用前两站的设计 Skill 并交给业务团队集成。保留蓝区到绿区的交接及视觉设计后的两处外发。
+- H 级依据为用户澄清、站点实页、Docs 的配置与检索代码、Learning Hub 的课程数据与同步脚本。第四列改用首页和内页实图，第五列按两站工程中的实际文件绘制源码交付示意，网页可查看主要文件的用途。验证细节与指令示例保留在节点详情和讲者备注，文件举例不代表完整的业务交接清单。第二页、页序和 API / Host / Application 分层未变。
+- 通过 node --check、git diff --check、九种窗口的对齐与溢出检查、15 个入口及键盘触屏操作、10 个交付文件核对、PPTX 结构与 LibreOffice 幻灯片和备注页渲染检查。第二页 HTML 和渲染图与上版一致。按约只提交本轮两份汇报与本条记录，推送 origin/main，远端与 Pages 核验结果见交付说明。
