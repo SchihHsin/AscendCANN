@@ -12181,3 +12181,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 更新 `cannbench-serving/src/` 中的 App、Plots、QuickFilters、样式、选择状态与并发刻度，补充测试、原型约定、design-qa.md 并重建 Pages 资源。用户选定图下测点摘要，并要求综合考虑右栏在筛选前拥挤、筛选后留空的问题。图表和表格使用全宽，筛选集中在顶部，X、Y 轴靠近标题，图例横排并支持独立显隐。手机图例置于图和摘要之后。
 - H 级依据为用户两次截图和原型浏览器检查。NVIDIA 的 64、128 并发按实际线性间距展开，图表、表格与单次分析联动。未选时不显示摘要，所选点被过滤后清除选择。保留排行榜二级标签、旧链接和 API / Host / Application 分层。使用示例数据，真实指标接入仍待核对。
 - 运行 npm run pages、npm test（45 项）、npm run test:sites、node --check 与 git diff --check。桌面和手机复核 4、24、56 次运行及隐藏恢复。仅提交本轮原型和此条记录，推送 origin/main 后核对远端及 GitHub Pages，结果见本轮交付消息。
+
+### 2026-12-29 · 三站各四步的配图流程图
+
+- 用户选择每站四步。更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页，保留左侧时间轴，移除整行文字卡片。用 12 个独立图节点、9 根箭头和短动作图注表达不同的设计路径。网页点图展开操作、指令及对照，可在同行中前后切换。PPTX 使用独立图片、文本与原生箭头，讲解写入备注。第二页、站点和 API / Host / Application 分层均未改动。
+- H 级依据为 Docs 原版、分类导航与 DataCopy 简介实测，Learning Hub 的 Pixso 总览首屏、课程仓库和无字背景，Ascend C 首次双版提交 3238942e、设计定稿和已确认的业务集成截图。分组、文件夹、视觉样本与规则文件结构用示意图解释。日期沿用首次提交日期。指令为操作示例。
+- 浏览器验证九组尺寸、节点和箭头对齐、12 个弹层、全部切换选项与触屏操作。LibreOffice 渲染两页，核对第二页与上版相同。node --check、git diff --check 及 PPTX 文件结构验证通过。仅提交本轮汇报及此条，推送 origin/main，发布核对结果随交付说明。
