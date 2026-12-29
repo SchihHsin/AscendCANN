@@ -12187,3 +12187,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 用户选择每站四步。更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页，保留左侧时间轴，移除整行文字卡片。用 12 个独立图节点、9 根箭头和短动作图注表达不同的设计路径。网页点图展开操作、指令及对照，可在同行中前后切换。PPTX 使用独立图片、文本与原生箭头，讲解写入备注。第二页、站点和 API / Host / Application 分层均未改动。
 - H 级依据为 Docs 原版、分类导航与 DataCopy 简介实测，Learning Hub 的 Pixso 总览首屏、课程仓库和无字背景，Ascend C 首次双版提交 3238942e、设计定稿和已确认的业务集成截图。分组、文件夹、视觉样本与规则文件结构用示意图解释。日期沿用首次提交日期。指令为操作示例。
 - 浏览器验证九组尺寸、节点和箭头对齐、12 个弹层、全部切换选项与触屏操作。LibreOffice 渲染两页，核对第二页与上版相同。node --check、git diff --check 及 PPTX 文件结构验证通过。仅提交本轮汇报及此条，推送 origin/main，发布核对结果随交付说明。
+
+### 2026-12-29 · 按相同阶段对照三站做法和视觉规则复用
+
+- 更新 `cann-design-collaboration.html` 与 `cann-design-collaboration.pptx` 第一页。保留左侧时间轴和每站四个配图节点，按项目输入、视觉设计、AI 生成页面、验证与交付逐列对齐。紫色连线从两份高保真稿汇入 Ascend C 的 Skill。网页可从 Skill 回看原稿、样式和特例，PPTX 用独立可编辑的阶段标题和组合连线。第二页、页面总数及 API / Host / Application 边界保持原状。
+- H 级依据为用户确认的设计过程、开源文档1210 的 CANN 开源文档稿、Learning Hub 的 Pixso 总览稿、cann-gitcode-skill 样式、Ascend C 两版页面和已确认的业务集成截图。左侧日期沿用项目首次提交时间。网址输入和规则文件为示意，操作指令为整理的示例。
+- 通过九组视口对齐与箭头检查、12 个节点及移动端操作、node --check、LibreOffice 两页渲染、PPTX 结构与 git diff --check。第二页 HTML 及渲染图均与上版一致。仅提交汇报与本条记录至 origin/main，远端及 GitHub Pages 核验结果见交付消息。
