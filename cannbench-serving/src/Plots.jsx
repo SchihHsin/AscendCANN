@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useMemo, useState} from 'react'
 import {Chart, Interaction, LineController, LinearScale, LineElement, PointElement, Tooltip, Filler} from 'chart.js'
 import {marks,chartMark} from './brandIcons.js'
 import {axes, fmt, runLabel, title, val, variantId, stroke} from './metrics.js'
+import {concurrencyAxis} from './concurrencyAxis.js'
 import {RunTip} from './RunTip.jsx'
 import {layoutLabels} from './labels.js'
 import {makeTimeline} from './timeline.js'
@@ -216,13 +217,13 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference,focus,highlight
       const config=group[0]
       const data=group
         .map(run=>({x:run[x],y:run[y],run})).sort((a,b)=>a.x-b.x)
-      const secondary=config.key==='asc'&&groups.size>3&&config.soc!==active.soc
+      const secondary=config.key==='asc'&&groups.size>3&&config.soc!==(active?.soc??runs[0].soc)
       const color=stroke(config,dark)
       const line={
         variant:variantId(config),family:config.key,borderDash:config.dash||[],
         label:runLabel(config),data,borderColor:color,backgroundColor:color,
         pointStyle:config.symbol,pointBorderColor:config.symbol==='star'?color:t.bg,pointBorderWidth:secondary?1.35:1.8,pointHitRadius:8,
-        pointRadius:data.map(d=>d.run.id===active.id?8:secondary?4.6:5.3),pointHoverRadius:8,pointHoverBorderWidth:2,
+        pointRadius:data.map(d=>d.run.id===active?.id?8:secondary?4.6:5.3),pointHoverRadius:8,pointHoverBorderWidth:2,
         borderWidth:secondary?1.6:2.6,cubicInterpolationMode:'monotone',tension:0.25,
       }
       if(config.key!=='nv' || !reference) return [line]
@@ -231,8 +232,17 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference,focus,highlight
         data:data.map(d=>({...d,y:d.y/3}))}]
     })
     const axis=scales(t,title(x),title(y))
+    if(x==='concurrency'){
+      const values=runs.map(r=>r.concurrency)
+      const {min,max}=concurrencyAxis(values,ref.current.clientWidth)
+      // Preserve the relative spacing of tested loads, including non-uniform sweeps.
+      Object.assign(axis.x,{min,max,beginAtZero:false,afterBuildTicks(scale){
+        scale.ticks=concurrencyAxis(values,scale.width).ticks.map(value=>({value}))
+      }})
+      axis.x.ticks={...axis.x.ticks,autoSkip:false}
+    }
     const chart=new Chart(ref.current,{
-      type:'line',data:{datasets},plugins:[focusPoint(active.id,preview),curveLabels(dark,highlight,multi)],
+      type:'line',data:{datasets},plugins:[focusPoint(active?.id,preview),curveLabels(dark,highlight,multi)],
       options:{
         responsive:true,maintainAspectRatio:false,animation:false,clip:false,
         layout:{padding:{top:12,right:18,bottom:0}},scales:axis,
@@ -261,7 +271,7 @@ export function SweepPlot({runs,active,x,y,onPick,dark,reference,focus,highlight
   if(reference) curves.push('1/3 B300 · vLLM')
   return <div className={'sweep-plot'+(curves.length>4?' many-curves':'')} onPointerLeave={e=>{if(e.pointerType==='mouse')preview(null)}}>
     <canvas ref={ref} role="img" aria-label={title(y)+'与'+title(x)+'对比，'+curves.join('、')+'。切换表格可逐行查看与选择运行'} />
-    {point&&runs.includes(point.run)&&(!point.reference||reference)&&<RunTip point={point} x={x} y={y} selected={point.run.id===active.id}/>}
+    {point&&runs.includes(point.run)&&(!point.reference||reference)&&<RunTip point={point} x={x} y={y} selected={point.run.id===active?.id}/>}
   </div>
 }
 

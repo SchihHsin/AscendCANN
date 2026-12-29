@@ -14,7 +14,7 @@ export function throughputSplit({rate,inputRate}) {
   return {input:tenths/10,output:(1000-tenths)/10}
 }
 
-export const base={...quickBase,model:models[0],version:versions[0],x:'speed',y:'rate',precision:precisions,hide:[],platform:'全部',soc:socVersions[0],best:false,view:'chart',run:'asc-128',mode:'dispersed',ref:false,sort:'rate',order:'desc'}
+export const base={...quickBase,model:models[0],version:versions[0],x:'speed',y:'rate',precision:precisions,hide:[],platform:'全部',soc:socVersions[0],best:false,view:'chart',run:'',mode:'dispersed',ref:false,sort:'rate',order:'desc'}
 export function fromHash(hash){
   if(!isServing(hash)) return {...base}
   const q=new URLSearchParams(hash.slice(1)), state={...base}

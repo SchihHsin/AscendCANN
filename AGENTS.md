@@ -12175,3 +12175,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户选定的左侧纵向时间轴改写 `cann-design-collaboration.html` 与 `cann-design-collaboration.pptx` 首张。移除传统交付行，分别展示 Docs 基于现有 VitePress 工程改造、Learning Hub 从课程梳理到 Pixso 稿与无字切图落地、Ascend C 从既有视觉提炼并直接调用 Skill 生成两版。每行提供指令示例，保留业务团队接手环节、第二页对照和 API / Host / Application 分层。
 - H 级日期取项目首次提交，Docs 为 05.27（ascend-doc c9b7ded）、Learning Hub 为 11.23（37aedecd）、Ascend C 为 12.23（3238942e）。学习页高保真落地在 12.18（99de7bb9），12.22 校准，12.23 记录规则（4c2f6e06）。用户确认 Ascend C 从先前视觉直接复用，无需重新绘制全套高保真稿。日期仅表示先后。
 - 运行 node --check、git diff --check、九种浏览器窗口、触屏模拟和五处示例的切换检查，修正竖屏页码浮层遮挡。LibreOffice 渲染两页，第二页与上版渲染一致。仅提交汇报和本条记录，origin/main 推送及 Pages 核对结果见本次交付消息。
+
+### 2026-12-29 · Serving Bench 全宽性能对比与按需测点摘要
+
+- 更新 `cannbench-serving/src/` 中的 App、Plots、QuickFilters、样式、选择状态与并发刻度，补充测试、原型约定、design-qa.md 并重建 Pages 资源。用户选定图下测点摘要，并要求综合考虑右栏在筛选前拥挤、筛选后留空的问题。图表和表格使用全宽，筛选集中在顶部，X、Y 轴靠近标题，图例横排并支持独立显隐。手机图例置于图和摘要之后。
+- H 级依据为用户两次截图和原型浏览器检查。NVIDIA 的 64、128 并发按实际线性间距展开，图表、表格与单次分析联动。未选时不显示摘要，所选点被过滤后清除选择。保留排行榜二级标签、旧链接和 API / Host / Application 分层。使用示例数据，真实指标接入仍待核对。
+- 运行 npm run pages、npm test（45 项）、npm run test:sites、node --check 与 git diff --check。桌面和手机复核 4、24、56 次运行及隐藏恢复。仅提交本轮原型和此条记录，推送 origin/main 后核对远端及 GitHub Pages，结果见本轮交付消息。

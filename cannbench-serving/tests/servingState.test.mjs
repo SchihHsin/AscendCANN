@@ -46,3 +46,9 @@ test('throughput split uses per-card counts, excludes missing and zero totals',(
   assert.deepEqual(throughputSplit({inputRate:0,rate:12}),{input:0,output:100})
   for(const rate of [undefined,null,0,-1,NaN]) assert.equal(throughputSplit({inputRate:0,rate}),null)
 })
+
+test('an explicit click on the example run can be shared separately from an untouched graph',()=>{
+  assert.equal(fromHash('#serving').run,'')
+  assert.equal(hash({...base,run:'asc-128'}),'#serving&run=asc-128')
+  assert.equal(fromHash('#serving&run=asc-128').run,'asc-128')
+})

@@ -1,22 +1,23 @@
 import React, {useState, useCallback, useMemo, useEffect, useRef} from 'react'
 import {
   IconArrowDown, IconArrowUp, IconArrowUpRight, IconArrowsSort, IconCheck,
-  IconChevronDown, IconChevronRight, IconCircleCheckFilled, IconDownload, IconHelpCircle, IconLink, IconChartLine,
-  IconMoon, IconRefresh, IconSun, IconTable, IconX, IconCircleDashed, IconArrowBarToUp
+  IconChevronDown, IconChevronRight, IconDownload, IconHelpCircle, IconLink, IconChartLine,
+  IconMoon, IconRefresh, IconSun, IconTable, IconX, IconEyeOff, IconArrowBarToUp
 } from '@tabler/icons-react'
 import {SweepPlot, TimelinePlot, timeOptions} from './Plots.jsx'
 import {marks} from './brandIcons.js'
 import {OperatorBoard,OperatorHeading,RankTabs} from './OperatorBoard.jsx'
 import {operatorBase,operatorFromHash,operatorHash} from './operatorFilters.js'
 import {QuickFilters} from './QuickFilters.jsx'
-import {isServing,base,fromHash,hash,platforms,socs,hasEnvironment,matchesQuick,quickBase} from './servingState.js'
+import {hasHidden,summaryKeys,selectedRun} from './legend.js'
+import {isServing,base,fromHash,hash,platforms,socs,hasEnvironment,matchesQuick} from './servingState.js'
 import {variantId, isHidden, stroke, models, series, versions, allSoc, precisions, makeRuns, axes, xKeys, yKeys, title, fmt, val, scheme, runLabel, frontier, csv} from './metrics.js'
 
 const product='https://cannbench.com'
 function Select({label,value,items,set,disabled,inline=false,format,locked=false,hint}) {
   const brand=item=>items===models?(item.startsWith('Kimi')?'kimi':'deepseek'):undefined
   return <label className={inline?'select inline':'select'}>
-    <span>{label}{hint&&<small className="field-hint">{hint}</small>}</span>
+    <span>{format===title?label.slice(0,3):label}{hint&&<small className="field-hint">{hint}</small>}</span>
     <span className="select-box" data-brand={brand(value)}><select aria-label={label} disabled={locked} value={value} onChange={e=>set(e.target.value)}>
       {items.map(item=><option key={item} data-brand={brand(item)} value={item} disabled={disabled===item}>{format ? format(item) : item}</option>)}
     </select><IconChevronDown size={15}/>
@@ -50,10 +51,6 @@ function Filters({s,set}) {
           {picked?<IconCheck size={14}/>:null}{p}</button>
       })}</div></div>
     </div>
-    <div className="filter-set axis-fields" role="group" aria-label="图表配置">
-      <Select label="X 轴指标" items={xKeys} format={title} disabled={s.y} value={s.x} set={x=>set({x})}/>
-      <Select label="Y 轴指标" items={yKeys} format={title} disabled={s.x} value={s.y} set={y=>set({y})}/>
-    </div>
     <div className="filter-set environment" role="group" aria-label="运行环境">
       <Select label="型号" items={platforms} value={s.platform} set={platform=>set({platform,hide:[]})}/>
       <Select label="发布版本" items={versions} value={s.version} set={version=>set({version})}/>
@@ -63,10 +60,8 @@ function Filters({s,set}) {
         platform:base.platform,soc:base.soc,version:base.version
       })}>重置环境</button>}
     </div>
+    <QuickFilters s={s} set={set}/>
   </div>
-}
-function Specs({run,keys}){
-  return <dl>{keys.map(k=><div key={k}><dt>{axes[k].label}</dt><dd>{val(run,k)} {axes[k].unit&&<small>{axes[k].unit}</small>}</dd></div>)}</dl>
 }
 function ConfigLabel({config,version=false}) {
   const [vendor,framework]=marks(config)
@@ -78,33 +73,44 @@ function ConfigLabel({config,version=false}) {
     {version&&config.key==='asc'&&<span className="version-code">{config.soc.split(' ').at(-1)}</span>}
   </span>
 }
-function Sidebar({s,set,visible,run,detail,allowRef,runs,dark,focus,highlight}) {
+function LegendSample({config,compact=false}) {
+  const radius=compact?3.5:4
+  const half=compact?6:16
+  return <svg className="legend-sample" width={2*half} height="14" viewBox={[-half,-7,2*half,14].join(' ')} aria-hidden="true">
+    {!compact&&<path d="M-16 0H16" stroke="currentColor" strokeWidth="2.3" strokeDasharray={config.dash?.join(' ')}/>}
+    <g fill="currentColor">
+      {config.symbol==='circle'?<circle r={radius}/>:
+        config.symbol==='triangle'?<path d="M0 -5L5 4H-5Z"/>:
+        config.symbol==='star'?<path d="M0 -5V5M-5 0H5M-3.5 -3.5L3.5 3.5M-3.5 3.5L3.5 -3.5" stroke="currentColor" strokeWidth="1.4"/>:
+        <rect x={-radius} y={-radius} width={radius*2} height={radius*2} rx={config.symbol==='rectRounded'?2:0}
+          transform={config.symbol==='rectRot'?'rotate(45)':undefined}/>}
+    </g>
+  </svg>
+}
+function ChartLegend({s,set,eligible,allowRef,runs,dark,focus,highlight,children}) {
+  const refDisabled=s.hide.includes('nv')
   const preview=key=>({
     onPointerEnter:e=>{if(e.pointerType==='mouse') highlight(key)},
     onPointerLeave:()=>highlight(null),
     onFocus:e=>{if(e.target.matches(':focus-visible')) highlight(key)},
     onBlur:()=>highlight(null),
   })
-  const counts=visible.map(a=>a.key)
-  const unique=[...new Set(counts)]
-  const keys=[...new Set([s.y,s.x,'concurrency','ttft','success','latency'])].slice(0,5)
-  return <aside>
-    <div className="sidebar-top"><h3>芯片配置</h3>
-      <QuickFilters s={s} set={set}/>
-      <button className="text" onClick={()=>set({...quickBase,hide:[],precision:precisions,platform:base.platform})}>全部显示</button>
-    </div>
+  return <div className="chart-legend" role="group" aria-label="芯片配置">
     <div className="chips">{series.map(c=>{
-      const versions=[...new Map(visible.filter(r=>r.key===c.key).map(r=>[variantId(r),r])).values()]
-      const eligible=counts.includes(c.key), shown=versions.some(r=>!isHidden(r,s.hide,s.soc))
+      const versions=[...new Map(eligible.filter(r=>r.key===c.key).map(r=>[variantId(r),r])).values()]
+      if(!versions.length) return null
+      const shown=versions.some(r=>!isHidden(r,s.hide,s.soc))
       const withoutGroup=s.hide.filter(k=>k!==c.key&&!k.startsWith(c.key+'-'))
       const focused=focus===c.key||versions.some(r=>variantId(r)===focus)
-      return <div key={c.key} className="chip-group" style={{'--series':stroke(c,dark)}}>
-        <button className={'chip'+(focused?' focused':'')} disabled={!eligible} aria-pressed={shown}
-          aria-label={scheme(c)} title={!eligible?'当前筛选下无此配置':shown?'隐藏此配置':'显示此配置'}
+      const sample=versions.length===1?versions[0]:c
+      return <div key={c.key} className="chip-group" style={{'--series':stroke(sample,dark)}}>
+        <button className={'chip'+(focused?' focused':'')} aria-pressed={shown}
+          aria-label={scheme(c)} title={shown?'隐藏此配置':'显示此配置'}
           {...preview(shown?c.key:null)}
           onClick={()=>set({hide:shown?[...withoutGroup,c.key]:withoutGroup})}>
-          {shown?<IconCircleCheckFilled size={17}/>:<IconCircleDashed size={17}/>}
-          <ConfigLabel config={c}/><small>{s.best&&shown?runs.filter(r=>r.key===c.key).length+' 点':c.precision}</small>
+          <LegendSample config={sample}/>
+          <ConfigLabel config={c}/>
+          {shown?<small>{s.best?runs.filter(r=>r.key===c.key).length+' 点':c.precision}</small>:<IconEyeOff aria-hidden="true"/>}
         </button>
         {versions.length>1&&<div className="version-list" role="group" aria-label={c.chip+' 版本'}>
           {versions.map(r=>{
@@ -114,20 +120,28 @@ function Sidebar({s,set,visible,run,detail,allowRef,runs,dark,focus,highlight}) 
               title={(on?'隐藏 ':'显示 ')+r.soc} className={focus===key?'focused':''}
               style={{'--series':stroke(r,dark)}} {...preview(on?key:null)}
               onClick={()=>set({hide:on?[...hidden,key]:hidden.filter(k=>k!==key)})}>
-              <span aria-hidden="true">{{circle:'●',rectRot:'◆',triangle:'▲',rect:'■',star:'✳'}[r.symbol]}</span>
-              {r.soc.split(' ').at(-1)}
+              <LegendSample config={r} compact/>{r.soc.split(' ').at(-1)}
             </button>
           })}
         </div>}
       </div>
-    })}</div>
-    {allowRef&&<label className="refcheck"><input type="checkbox" checked={s.ref} onChange={e=>set({ref:e.target.checked})}/>1/3 B300 · vLLM 辅助线</label>}
-    {run?<div className="pick">
-      <div className="pick-head"><ConfigLabel config={run} version/><small>{run.precision}</small></div>
-      <Specs run={run} keys={keys}/>
-      <button className="primary" onClick={detail}>查看单次运行<IconChevronRight/></button>
-    </div>:<p className="muted">{unique.length?'请至少显示一项配置。':'当前条件没有匹配的配置。'}</p>}
-  </aside>
+    })}
+    </div>
+    {allowRef&&<label className="refcheck" title={refDisabled?'显示 B300 · vLLM 后可开启辅助线':undefined}>
+      <input type="checkbox" disabled={refDisabled} checked={s.ref&&!refDisabled} onChange={e=>set({ref:e.target.checked})}/>1/3 B300 · vLLM 辅助线
+    </label>}
+    {children}
+  </div>
+}
+function RunSummary({run,x,y,detail}) {
+  return <div className="run-summary" aria-label="选中测点" role="group" aria-live="polite">
+    <strong>{runLabel(run)}</strong>
+    <dl>{summaryKeys(x,y).map(k=><div key={k}>
+      <dt>{axes[k].label}</dt>
+      <dd>{val(run,k)}{axes[k].unit&&<small> {axes[k].unit}</small>}</dd>
+    </div>)}</dl>
+    <button className="text" onClick={detail}>查看单次运行<IconChevronRight/></button>
+  </div>
 }
 function Table({runs,active,select,detail,sort,onSort,x,y}){
   const list=useRef(null)
@@ -186,7 +200,7 @@ function Help({dialog,serving}){
       <p>页面使用模拟数据展示推理服务的多轮对比与单次运行。芯片名称用于区分示例配置，数值不代表硬件实测性能。</p>
       <h3>P90 交互性</h3><p>用每个请求生成一个 Token 的耗时估算单用户生成速度。示例取 1,000 除以 P90 TPOT（毫秒/Token）。数值越大，生成越快。首 Token 等待时间单独统计。</p>
       <h3>每卡吞吐</h3><p>输入、输出吞吐分别除以参与推理的物理卡数，两项相加为总吞吐/卡。辅助线只将 B300 · vLLM 的输出吞吐/卡缩至三分之一，不参与选优和导出。</p>
-      <h3>测点与快捷筛选</h3><p>悬停查看当次运行的两轴读数。构成条表示输入和输出分别占每卡总吞吐的比例。示例的输入与输出长度固定，所以不同点的占比接近。点击测点可选中该次运行。快捷筛选可同时指定厂商、框架和多个并发档位，表格与 CSV 跟随筛选结果。</p>
+      <h3>测点与快捷筛选</h3><p>悬停查看当次运行的两轴读数。构成条表示输入和输出分别占每卡总吞吐的比例。示例的输入与输出长度固定，所以不同点的占比接近。点击测点或表格行后，在对比区下方查看摘要和单次运行入口。顶部快捷筛选可同时指定厂商、框架和多个并发档位。点击图例切换配置显隐，表格与 CSV 跟随筛选结果。并发数横轴按实际档位使用线性间距，筛选后会调整显示范围。</p>
       <h3>时延与分位数</h3><p>TTFT 是首 Token 等待时间，TPOT 是首 Token 之后每个输出 Token 的平均生成耗时，E2E 是从发起请求到完成的总时长。中位数表示一半请求的耗时不超过该值，P99 对应 99%。对比图以秒为单位，单次运行中的 TPOT 以毫秒/Token 展示。</p>
       <h3>仅看最优</h3><p>如果另一组运行在两个指标上都不差，且至少一项更好，就隐藏当前点。时延与 TPOT 越低越好，吞吐、交互性与成功率越高越好。横轴为并发数时，在每档并发下分别选优。</p>
       <h3>单次运行</h3><p>每个点对应一个并发档位下的一次模拟运行。时序用合成请求组演示两种统计方法。分散吞吐按生成区间分摊，60 秒吞吐按完成时间归桶。两者均为整组吞吐。</p>
@@ -235,14 +249,14 @@ export function App(){
     if(a[s.sort]==null || b[s.sort]==null) return Number(a[s.sort]==null)-Number(b[s.sort]==null)
     return (a[s.sort]-b[s.sort])*(s.order==='asc'?1:-1)
   }),[runs,s.sort,s.order])
-  const [seriesKey,load]=s.run.split('-')
-  const active=runs.find(r=>r.id===s.run)||runs.find(r=>r.key===seriesKey&&r.concurrency===Number(load))
-    ||runs.find(r=>r.concurrency===128)||runs[0]
-  // Keep the selected concurrency when changing versions, then retain that run in “全部类型”.
+  // The analysis section has an initial example, but a point summary needs an explicit selection.
+  const selected=selectedRun(runs,s)
+  const active=selected||runs.find(r=>r.concurrency===128)||runs[0]
   useEffect(()=>{
-    if(active && active.id!==s.run) select(active.id)
-  },[active,s.run,select])
-  const allowRef=s.y==='rate'&&!s.best&&runs.some(r=>r.key==='nv')&&s.view==='chart'
+    if(serving&&s.run&&selected?.id!==s.run) select(selected?.id||'')
+  },[serving,selected,s.run,select])
+  const allowRef=s.y==='rate'&&!s.best&&eligible.some(r=>r.key==='nv')&&s.view==='chart'
+  const restoreLines=hasHidden(eligible,s)&&<button className="text show-all" onClick={()=>set({hide:[]})}>全部显示</button>
   const scrollTo=ref=>ref.current?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   const detail=()=>requestAnimationFrame(()=>scrollTo(section))
   useEffect(()=>{
@@ -298,7 +312,12 @@ export function App(){
       <section className="panel comparison">
         <div className="row compare-head">
           <div className="flex"><h2>性能对比</h2><span className="muted">{runs.length} 次运行</span></div>
+          <div className="axis-fields" role="group" aria-label="图表配置">
+            <Select label="X 轴指标" items={xKeys} format={title} disabled={s.y} value={s.x} set={x=>set({x})}/>
+            <Select label="Y 轴指标" items={yKeys} format={title} disabled={s.x} value={s.y} set={y=>set({y})}/>
+          </div>
           <div className="tools">
+            {restoreLines}
             <Toggle checked={s.best} change={best=>set({best})}>仅看最优</Toggle>
             <div className="segmented">{[['chart',IconChartLine,'图表'],['table',IconTable,'表格']].map(([view,Icon,text])=>
               <button key={view} aria-pressed={s.view===view} onClick={()=>set({view})}><Icon/>{text}</button>)}</div>
@@ -306,14 +325,15 @@ export function App(){
               onClick={()=>{save('ServingBench-'+s.model+'-示例.csv',csv(ordered));notify('已导出 '+ordered.length+' 条示例数据')}}><IconDownload/></button>
           </div>
         </div>
-        <div className="columns">
-          <div className="plot-content">
-            {!active?<div className="empty"><IconChartLine size={38}/><strong>没有可对比的运行</strong><button className="outline" onClick={reset}>重置筛选</button></div>
-              :s.view==='table'?<Table runs={ordered} active={active} select={select} detail={detail} sort={sort} onSort={onSort} x={s.x} y={s.y}/>
-              :<SweepPlot multi={s.soc===allSoc} focus={focus} highlight={highlight} runs={runs} active={active} x={s.x} y={s.y} onPick={select} dark={dark} reference={allowRef&&s.ref}/>}
-          </div>
-          <Sidebar dark={dark} focus={focus} highlight={highlight} s={s} set={set} visible={eligible} runs={runs} run={active} detail={detail} allowRef={allowRef}/>
+        <ChartLegend dark={dark} focus={focus} highlight={highlight} s={s} set={set} eligible={eligible} runs={runs} allowRef={allowRef}>
+          {restoreLines}
+        </ChartLegend>
+        <div className="plot-content">
+          {!active?<div className="empty"><IconChartLine size={38}/><strong>没有可对比的运行</strong><button className="outline" onClick={reset}>重置筛选</button></div>
+            :s.view==='table'?<Table runs={ordered} active={selected} select={select} detail={detail} sort={sort} onSort={onSort} x={s.x} y={s.y}/>
+            :<SweepPlot multi={s.soc===allSoc} focus={focus} highlight={highlight} runs={runs} active={selected} x={s.x} y={s.y} onPick={select} dark={dark} reference={allowRef&&s.ref&&!s.hide.includes('nv')}/>}
         </div>
+        {selected&&<RunSummary run={selected} x={s.x} y={s.y} detail={detail}/>}
       </section>
       {active&&<RunView run={active} runs={runs} dark={dark} s={s} set={set} select={select} back={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} section={section}/>}
       </>}

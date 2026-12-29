@@ -71,12 +71,13 @@ main {position:relative}
 .rank-pages button {width:33px}
 .rank-pages button:disabled {opacity:.4}
 .board-mobile-sort {display:none}
-.sidebar-top {display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;position:relative}
-.quick {display:contents}
-.quick-trigger {height:27px;gap:4px;color:var(--text);font-size:13px}
-.quick-trigger b {font-size:11px;background:var(--wash);color:var(--accent);padding:0 4px;border-radius:4px}
-.quick-trigger:hover,.quick-trigger[aria-expanded=true] {color:var(--accent)}
-.quick-options {position:absolute;right:0;top:33px;width:min(294px,calc(100vw - 56px));z-index:5;padding:16px;border:1px solid var(--stroke);border-radius:12px;background:var(--paper);box-shadow:0 10px 36px #13274b26;display:grid;gap:14px;max-height:80vh;overflow:auto}
+.quick {position:relative}
+.quick-trigger {height:38px;gap:7px;border:1px solid var(--stroke);background:var(--paper);color:var(--text);font-size:13px;justify-content:flex-start;padding:0 11px;min-width:0}
+.quick-trigger>span {min-width:0;overflow:hidden;text-overflow:ellipsis}
+.quick-trigger>svg:last-child {margin-left:auto;color:var(--muted);width:15px}
+.quick-trigger:hover,.quick-trigger[aria-expanded=true] {border-color:var(--accent)}
+.quick-trigger[data-active=true] {color:var(--accent);background:var(--wash);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.quick-options {color:var(--ink);font-size:14px;position:absolute;right:0;top:33px;width:min(294px,calc(100vw - 56px));z-index:5;padding:16px;border:1px solid var(--stroke);border-radius:12px;background:var(--paper);box-shadow:0 10px 36px #13274b26;display:grid;gap:14px;max-height:80vh;overflow:auto}
 .quick-choices,.quick-badges {display:flex;flex-wrap:wrap;gap:6px}
 .quick-choices {margin-top:6px}
 .quick-choices button {border-radius:6px;border:1px solid var(--line);flex:auto;padding:0 7px;height:31px;font-size:12px}
@@ -87,7 +88,7 @@ main {position:relative}
 .quick-choices.loads {display:grid;grid-template-columns:repeat(5,1fr)}
 .quick-choices.loads button:first-child {grid-row:span 2;height:auto}
 .quick-options .primary {height:33px;font-size:13px}
-.quick-badges {grid-column:1/-1;grid-row:2;gap:4px}
+.quick-badges {gap:4px}
 .quick-badges button {padding:3px 6px;border-radius:5px;gap:3px;font-size:12px;white-space:normal}
 @media(min-width:961px) and (max-height:820px) {
   .rank-heading {padding:17px 0 14px;gap:5px}
@@ -96,11 +97,6 @@ main {position:relative}
   .rank-background {background-size:1600px 267px;background-position:calc(50% - 15px) top}
   .ratings {margin-bottom:17px}
   .rating {min-height:103px}
-  .comparison .pick {margin-top:8px;padding-top:8px}
-  .comparison .pick dl {gap:4px}
-  .comparison .pick .primary {height:32px}
-  .comparison .chips {margin-block:5px}
-  .comparison .plot-content {max-height:calc(100vh - 337px);min-height:330px}
 }
 @media(max-width:1170px) {
   .header-in,main {width:96%}
@@ -108,7 +104,7 @@ main {position:relative}
   .rating img {width:40px}
   .rating span {font-size:12px}
   .rating strong {font-size:26px}
-  .sidebar-top {gap:6px}
+  .quick-trigger {font-size:12px;gap:5px;padding-inline:8px}
 }
 @media(max-width:960px) {
   .rank-heading {padding:20px 0 16px;gap:9px}

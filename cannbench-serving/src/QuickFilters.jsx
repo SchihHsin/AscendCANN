@@ -1,5 +1,5 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
-import {IconAdjustmentsHorizontal,IconX} from '@tabler/icons-react'
+import {IconAdjustmentsHorizontal,IconChevronDown,IconX} from '@tabler/icons-react'
 import {loads,series} from './metrics.js'
 import {engines,vendors,quickBase,hasEnvironment} from './servingState.js'
 import {vendorMarks} from './brandIcons.js'
@@ -9,6 +9,8 @@ export function QuickFilters({s,set}) {
   const root=useRef(null),trigger=useRef(null),menu=useRef(null)
   const available=series.filter(r=>hasEnvironment(r,s))
   const badges=[['vendor',vendors[s.vendor]],['engine',s.engine],['loads',s.loads.length?'并发 '+s.loads.join('、'):'']].filter(([,v])=>v)
+  const current=badges.map(([,value])=>value).join(' · ')
+  const compact=badges.map(([key,value])=>key==='loads'&&s.loads.length>2?s.loads.length+' 档并发':value).join(' · ')
   useLayoutEffect(()=>{
     if(!open) return
     function position(){
@@ -16,14 +18,14 @@ export function QuickFilters({s,set}) {
       const height=menu.current.scrollHeight+2
       const up=button.bottom+height+12>window.innerHeight&&button.top>window.innerHeight-button.bottom
       const room=up?button.top-12:window.innerHeight-button.bottom-12
-      menu.current.style.top=up?'auto':'33px'
-      menu.current.style.bottom=up?'calc(100% + 6px)':'auto'
+      menu.current.style.top=up?'auto':'calc(100% + 6px)'
+      menu.current.style.bottom=up?(button.height+6)+'px':'auto'
       menu.current.style.maxHeight=Math.max(154,room)+'px'
     }
     position()
     window.addEventListener('resize',position)
     return ()=>window.removeEventListener('resize',position)
-  },[open])
+  },[open,current])
   useEffect(()=>{
     if(!open) return
     const outside=e=>{if(!root.current?.contains(e.target)) show(false)}
@@ -42,8 +44,11 @@ export function QuickFilters({s,set}) {
     set({loads:selected.length===loads.length?[]:selected})
   }
   return <div ref={root} className="quick">
-    <button ref={trigger} className="quick-trigger" aria-label="快捷筛选" aria-expanded={open} aria-controls="quick-options" onClick={()=>show(!open)}>
-      <IconAdjustmentsHorizontal/>快捷筛选{badges.length>0&&<b>{badges.length}</b>}
+    <span>快捷筛选</span>
+    <button ref={trigger} className="quick-trigger" aria-label="快捷筛选" aria-describedby="quick-value"
+      title={current||'按厂商、框架和并发数筛选'} data-active={!!current} aria-expanded={open}
+      aria-controls={open?'quick-options':undefined} onClick={()=>show(!open)}>
+      <IconAdjustmentsHorizontal/><span id="quick-value">{compact||'厂商、框架、并发'}</span><IconChevronDown/>
     </button>
     {open&&<div ref={menu} id="quick-options" role="group" aria-label="快捷筛选条件" className="quick-options">
       <div className="row"><strong>快捷筛选</strong><button className="text" onClick={()=>set(quickBase)}>重置筛选</button></div>
@@ -66,9 +71,9 @@ export function QuickFilters({s,set}) {
           <button aria-pressed={!s.loads.length} onClick={()=>set({loads:[]})}>全部</button>
           {loads.map(n=><button key={n} aria-pressed={s.loads.includes(n)} onClick={()=>toggleLoad(n)}>{n}</button>)}
         </div></div>
+      {badges.length>0&&<div className="quick-badges">{badges.map(([key,v])=>
+        <button key={key} aria-label={'移除筛选 '+v} onClick={()=>set({[key]:quickBase[key]})}>{v}<IconX size={14}/></button>)}</div>}
       <button className="primary" onClick={()=>{show(false);trigger.current?.focus()}}>完成</button>
     </div>}
-    {badges.length>0&&<div className="quick-badges">{badges.map(([key,v])=>
-      <button key={key} aria-label={'移除筛选 '+v} onClick={()=>set({[key]:quickBase[key]})}>{v}<IconX size={14}/></button>)}</div>}
   </div>
 }
