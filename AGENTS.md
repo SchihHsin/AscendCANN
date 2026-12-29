@@ -12217,3 +12217,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第二页的 Ascend C 对照。Before 使用旧首页首屏，After 使用已确认的业务集成版。网页放大后可以切换原版首页、原版文档区、设计交付版和业务集成版。PowerPoint 第二页的备注页另附原版文档区和设计交付版原图。保留两页结构、第一页蓝绿区流程及原有交付版详情，未修改站点或 API / Host / Application 分层。
 - H 级来源为用户本轮明确标注的两张 asc.gitcode.com 改版前原图。第二张是同一旧首页的开发者文档区，不能当作新版。原版网页与第一张流程图中业务方的低保真示意分别保留。
 - 通过 node --check、git diff --check、九组窗口、键盘和触屏切图、PPTX 结构及 LibreOffice 幻灯片和备注页渲染检查。逐字节核对两份交付物中的用户原图，第一页主内容和渲染图与上版相同。仅提交本轮两份汇报和此记录，推送 origin/main，远端及 Pages 核验结果见交付消息。
+
+### 2026-12-29 · 用视觉改版前的真实页面展示低保真阶段
+
+- 更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页第二列。按已选五列流程，将三张线框示意替换为视觉改版前的首页。网页节点可切换到旧版 SIMD API 目录、旧版学习路径和原版开发者文档区。PowerPoint 内嵌三张独立原图，备注记录来源。保留两页顺序和第二页的原站对照，不修改实际站点或 API / Host / Application 分层。
+- H 级来源为可复现的历史页面和用户明确提供的原站截图。Docs 按 ascend-doc 的 `0fa6428` 运行，为 12 月 10 日首页重做前一版。Learning Hub 按 12 月 3 日的 `0eaa6789` 运行，首页与 `index-legacy.html` 的 Git 对象一致。Ascend C 使用用户提供的改版前首页。只确认页面版本，不将截图认定为当时蓝区交接的原始文件。
+- 已在历史页面实际打开 SIMD API 目录并从「浏览全部路径」找到第一课。通过 node --check、git diff --check、九种窗口和 15 个节点的桌面及触屏检查、PPTX 原图逐字节比对与 LibreOffice 渲染检查，第二页 HTML 和渲染图均同上版。仅提交两份汇报与本条记录，推送 origin/main，远端及 GitHub Pages 的核验结果见交付说明。
