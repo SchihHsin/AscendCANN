@@ -12211,3 +12211,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 依用户截图修改 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 的第一页。仅在 CANN Docs 与 Learning Hub 的「AI 生成页面」至「验证与交付」箭头上方标记「外发」。移除 Ascend C 输入配图，从项目名直接连到低保真示意，保留箭头上的「业务方提供低保真稿」和网页点击详情。PowerPoint 的文字和箭头可编辑。
 - H 级依据为用户对现有流程图的红框标注。仍保留三站五列、前两站的高保真稿、Skill 汇合线和第二页业务集成对照。低保真图继续注明为示意。未变更实际站点及 API / Host / Application 分层。
 - 已用浏览器验证九种窗口的文字与连线位置、15 个详情入口、触屏及翻页。node --check、git diff --check、PPTX 结构与 LibreOffice 渲染核对通过，第二页网页内容和渲染图均同上版。仅提交本次两份汇报及此条，推送 origin/main，远端与 Pages 校验结果见交付消息。
+
+### 2026-12-29 · 补齐 Ascend C 改版前的真实首页
+
+- 更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第二页的 Ascend C 对照。Before 使用旧首页首屏，After 使用已确认的业务集成版。网页放大后可以切换原版首页、原版文档区、设计交付版和业务集成版。PowerPoint 第二页的备注页另附原版文档区和设计交付版原图。保留两页结构、第一页蓝绿区流程及原有交付版详情，未修改站点或 API / Host / Application 分层。
+- H 级来源为用户本轮明确标注的两张 asc.gitcode.com 改版前原图。第二张是同一旧首页的开发者文档区，不能当作新版。原版网页与第一张流程图中业务方的低保真示意分别保留。
+- 通过 node --check、git diff --check、九组窗口、键盘和触屏切图、PPTX 结构及 LibreOffice 幻灯片和备注页渲染检查。逐字节核对两份交付物中的用户原图，第一页主内容和渲染图与上版相同。仅提交本轮两份汇报和此记录，推送 origin/main，远端及 Pages 核验结果见交付消息。
