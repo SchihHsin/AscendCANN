@@ -12169,3 +12169,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 1 页。沿用两页结构和传统交付对照，按工作过程说明先看 Pixso 稿、何时补无字切图、截图反馈、由定稿提炼 Skill、在 Ascend C 调用和业务团队接手。网页版四张图可点开，PowerPoint 补充演讲者备注。第 2 页原有三站对照不变，不改站点、个人 Skill 或 API、Host、Application 分层。
 - H 级依据为 Learning Hub 的 README 与 `css/hub.css`、无字底图、个人 cann-gitcode-skill 文件结构、Ascend C 的 `home.css` 及用户确认的集成截图。两站浏览器视口从 1919 切到 1920 CSS px 时均实测主标题从 18 切换至 24 px。指令按操作整理为示例，业务侧展示集成步骤，不推断内部操作日志。
 - 使用 node --check、git diff --check、浏览器九种窗口、触屏模拟、四个实例及六张首页对照检查，LibreOffice 渲染两页并比对第 2 页图像一致。只提交汇报与此条记录，推送 origin/main 后核对远端和 Pages，结果见本轮交付消息。
+
+### 2026-12-29 · 三站各自的设计交付流程
+
+- 按用户选定的左侧纵向时间轴改写 `cann-design-collaboration.html` 与 `cann-design-collaboration.pptx` 首张。移除传统交付行，分别展示 Docs 基于现有 VitePress 工程改造、Learning Hub 从课程梳理到 Pixso 稿与无字切图落地、Ascend C 从既有视觉提炼并直接调用 Skill 生成两版。每行提供指令示例，保留业务团队接手环节、第二页对照和 API / Host / Application 分层。
+- H 级日期取项目首次提交，Docs 为 05.27（ascend-doc c9b7ded）、Learning Hub 为 11.23（37aedecd）、Ascend C 为 12.23（3238942e）。学习页高保真落地在 12.18（99de7bb9），12.22 校准，12.23 记录规则（4c2f6e06）。用户确认 Ascend C 从先前视觉直接复用，无需重新绘制全套高保真稿。日期仅表示先后。
+- 运行 node --check、git diff --check、九种浏览器窗口、触屏模拟和五处示例的切换检查，修正竖屏页码浮层遮挡。LibreOffice 渲染两页，第二页与上版渲染一致。仅提交汇报和本条记录，origin/main 推送及 Pages 核对结果见本次交付消息。
