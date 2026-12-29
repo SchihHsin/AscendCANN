@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {hasHidden,summaryKeys,selectedRun} from '../src/legend.js'
-import {allSoc,socVersions,variantId} from '../src/metrics.js'
+import {allSoc,socVersions,variantId,xKeys,yKeys} from '../src/metrics.js'
 
 const asc9591={key:'asc',soc:socVersions[0]}
 const asc9582={key:'asc',soc:socVersions[1]}
@@ -27,10 +27,18 @@ test('returns false when no eligible run is hidden',()=>{
   assert.equal(hasHidden([asc9591,nv],{hide:[variantId(asc9582)],soc:allSoc}),false)
 })
 
-test('summary keys preserve order and remove duplicates',()=>{
-  assert.deepEqual(summaryKeys('speed','rate'),['concurrency','speed','rate'])
-  assert.deepEqual(summaryKeys('concurrency','rate'),['concurrency','rate'])
-  assert.deepEqual(summaryKeys('rate','rate'),['concurrency','rate'])
+test('all legal axis pairs show five distinct readings, with concurrency in the header or on the axis',()=>{
+  for(const x of xKeys) for(const y of yKeys) if(x!==y){
+    const result=summaryKeys(x,y)
+    assert.deepEqual(result.primary,[y,x])
+    assert.deepEqual(result.secondary,x==='concurrency'?['ttft','success','latency']:['ttft','success'])
+    assert.equal(result.showConcurrency,x!=='concurrency')
+
+    const displayed=[...result.primary,...result.secondary,...(result.showConcurrency?['concurrency']:[])]
+    assert.equal(displayed.length,5,`${x} / ${y} should display five metrics`)
+    assert.equal(new Set(displayed).size,5,`${x} / ${y} should not duplicate metrics`)
+    assert.ok(displayed.includes('concurrency'),`${x} / ${y} should include concurrency`)
+  }
 })
 
 test('summary requires a selection and does not silently move to a different visible line',()=>{

@@ -17,7 +17,7 @@ const product='https://cannbench.com'
 function Select({label,value,items,set,disabled,inline=false,format,locked=false,hint}) {
   const brand=item=>items===models?(item.startsWith('Kimi')?'kimi':'deepseek'):undefined
   return <label className={inline?'select inline':'select'}>
-    <span>{format===title?label.slice(0,3):label}{hint&&<small className="field-hint">{hint}</small>}</span>
+    <span>{label}{hint&&<small className="field-hint">{hint}</small>}</span>
     <span className="select-box" data-brand={brand(value)}><select aria-label={label} disabled={locked} value={value} onChange={e=>set(e.target.value)}>
       {items.map(item=><option key={item} data-brand={brand(item)} value={item} disabled={disabled===item}>{format ? format(item) : item}</option>)}
     </select><IconChevronDown size={15}/>
@@ -51,6 +51,10 @@ function Filters({s,set}) {
           {picked?<IconCheck size={14}/>:null}{p}</button>
       })}</div></div>
     </div>
+    <div className="filter-set axis-fields" role="group" aria-label="图表配置">
+      <Select label="X 轴指标" items={xKeys} format={title} disabled={s.y} value={s.x} set={x=>set({x})}/>
+      <Select label="Y 轴指标" items={yKeys} format={title} disabled={s.x} value={s.y} set={y=>set({y})}/>
+    </div>
     <div className="filter-set environment" role="group" aria-label="运行环境">
       <Select label="型号" items={platforms} value={s.platform} set={platform=>set({platform,hide:[]})}/>
       <Select label="发布版本" items={versions} value={s.version} set={version=>set({version})}/>
@@ -60,7 +64,6 @@ function Filters({s,set}) {
         platform:base.platform,soc:base.soc,version:base.version
       })}>重置环境</button>}
     </div>
-    <QuickFilters s={s} set={set}/>
   </div>
 }
 function ConfigLabel({config,version=false}) {
@@ -87,7 +90,7 @@ function LegendSample({config,compact=false}) {
     </g>
   </svg>
 }
-function ChartLegend({s,set,eligible,allowRef,runs,dark,focus,highlight,children}) {
+function ChartLegend({s,set,eligible,allowRef,runs,dark,focus,highlight}) {
   const refDisabled=s.hide.includes('nv')
   const preview=key=>({
     onPointerEnter:e=>{if(e.pointerType==='mouse') highlight(key)},
@@ -96,6 +99,11 @@ function ChartLegend({s,set,eligible,allowRef,runs,dark,focus,highlight,children
     onBlur:()=>highlight(null),
   })
   return <div className="chart-legend" role="group" aria-label="芯片配置">
+    <div className="legend-head">
+      <h3>芯片配置</h3>
+      <QuickFilters s={s} set={set}/>
+      {hasHidden(eligible,s)&&<button className="text show-all" onClick={()=>set({hide:[]})}>全部显示</button>}
+    </div>
     <div className="chips">{series.map(c=>{
       const versions=[...new Map(eligible.filter(r=>r.key===c.key).map(r=>[variantId(r),r])).values()]
       if(!versions.length) return null
@@ -130,17 +138,24 @@ function ChartLegend({s,set,eligible,allowRef,runs,dark,focus,highlight,children
     {allowRef&&<label className="refcheck" title={refDisabled?'显示 B300 · vLLM 后可开启辅助线':undefined}>
       <input type="checkbox" disabled={refDisabled} checked={s.ref&&!refDisabled} onChange={e=>set({ref:e.target.checked})}/>1/3 B300 · vLLM 辅助线
     </label>}
-    {children}
   </div>
 }
 function RunSummary({run,x,y,detail}) {
+  const {primary,secondary,showConcurrency}=summaryKeys(x,y)
   return <div className="run-summary" aria-label="选中测点" role="group" aria-live="polite">
-    <strong>{runLabel(run)}</strong>
-    <dl>{summaryKeys(x,y).map(k=><div key={k}>
+    <div className="row summary-head">
+      <strong><ConfigLabel config={run} version/></strong>
+      {showConcurrency&&<span className="summary-load">{val(run,'concurrency')} 并发</span>}
+    </div>
+    <dl className="summary-axes">{primary.map(k=><div key={k}>
       <dt>{axes[k].label}</dt>
-      <dd>{val(run,k)}{axes[k].unit&&<small> {axes[k].unit}</small>}</dd>
+      <dd>{val(run,k)}{axes[k].unit&&<small>{axes[k].unit}</small>}</dd>
     </div>)}</dl>
-    <button className="text" onClick={detail}>查看单次运行<IconChevronRight/></button>
+    <dl className="summary-extra">{secondary.map(k=><div key={k}>
+      <dt>{axes[k].label}</dt>
+      <dd>{val(run,k)}<small>{axes[k].unit}</small></dd>
+    </div>)}</dl>
+    <button className="primary" onClick={detail}>查看单次运行<IconChevronRight/></button>
   </div>
 }
 function Table({runs,active,select,detail,sort,onSort,x,y}){
@@ -200,7 +215,7 @@ function Help({dialog,serving}){
       <p>页面使用模拟数据展示推理服务的多轮对比与单次运行。芯片名称用于区分示例配置，数值不代表硬件实测性能。</p>
       <h3>P90 交互性</h3><p>用每个请求生成一个 Token 的耗时估算单用户生成速度。示例取 1,000 除以 P90 TPOT（毫秒/Token）。数值越大，生成越快。首 Token 等待时间单独统计。</p>
       <h3>每卡吞吐</h3><p>输入、输出吞吐分别除以参与推理的物理卡数，两项相加为总吞吐/卡。辅助线只将 B300 · vLLM 的输出吞吐/卡缩至三分之一，不参与选优和导出。</p>
-      <h3>测点与快捷筛选</h3><p>悬停查看当次运行的两轴读数。构成条表示输入和输出分别占每卡总吞吐的比例。示例的输入与输出长度固定，所以不同点的占比接近。点击测点或表格行后，在对比区下方查看摘要和单次运行入口。顶部快捷筛选可同时指定厂商、框架和多个并发档位。点击图例切换配置显隐，表格与 CSV 跟随筛选结果。并发数横轴按实际档位使用线性间距，筛选后会调整显示范围。</p>
+      <h3>测点与快捷筛选</h3><p>悬停查看当次运行的两轴读数。构成条表示输入和输出分别占每卡总吞吐的比例。示例的输入与输出长度固定，所以不同点的占比接近。点击测点或表格行后，在芯片配置旁查看读数和单次运行入口。快捷筛选可同时指定厂商、框架和多个并发档位。点击图例切换配置显隐，表格与 CSV 跟随筛选结果。并发数横轴按实际档位使用线性间距，筛选后会调整显示范围。</p>
       <h3>时延与分位数</h3><p>TTFT 是首 Token 等待时间，TPOT 是首 Token 之后每个输出 Token 的平均生成耗时，E2E 是从发起请求到完成的总时长。中位数表示一半请求的耗时不超过该值，P99 对应 99%。对比图以秒为单位，单次运行中的 TPOT 以毫秒/Token 展示。</p>
       <h3>仅看最优</h3><p>如果另一组运行在两个指标上都不差，且至少一项更好，就隐藏当前点。时延与 TPOT 越低越好，吞吐、交互性与成功率越高越好。横轴为并发数时，在每档并发下分别选优。</p>
       <h3>单次运行</h3><p>每个点对应一个并发档位下的一次模拟运行。时序用合成请求组演示两种统计方法。分散吞吐按生成区间分摊，60 秒吞吐按完成时间归桶。两者均为整组吞吐。</p>
@@ -256,7 +271,6 @@ export function App(){
     if(serving&&s.run&&selected?.id!==s.run) select(selected?.id||'')
   },[serving,selected,s.run,select])
   const allowRef=s.y==='rate'&&!s.best&&eligible.some(r=>r.key==='nv')&&s.view==='chart'
-  const restoreLines=hasHidden(eligible,s)&&<button className="text show-all" onClick={()=>set({hide:[]})}>全部显示</button>
   const scrollTo=ref=>ref.current?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   const detail=()=>requestAnimationFrame(()=>scrollTo(section))
   useEffect(()=>{
@@ -312,12 +326,7 @@ export function App(){
       <section className="panel comparison">
         <div className="row compare-head">
           <div className="flex"><h2>性能对比</h2><span className="muted">{runs.length} 次运行</span></div>
-          <div className="axis-fields" role="group" aria-label="图表配置">
-            <Select label="X 轴指标" items={xKeys} format={title} disabled={s.y} value={s.x} set={x=>set({x})}/>
-            <Select label="Y 轴指标" items={yKeys} format={title} disabled={s.x} value={s.y} set={y=>set({y})}/>
-          </div>
           <div className="tools">
-            {restoreLines}
             <Toggle checked={s.best} change={best=>set({best})}>仅看最优</Toggle>
             <div className="segmented">{[['chart',IconChartLine,'图表'],['table',IconTable,'表格']].map(([view,Icon,text])=>
               <button key={view} aria-pressed={s.view===view} onClick={()=>set({view})}><Icon/>{text}</button>)}</div>
@@ -325,15 +334,19 @@ export function App(){
               onClick={()=>{save('ServingBench-'+s.model+'-示例.csv',csv(ordered));notify('已导出 '+ordered.length+' 条示例数据')}}><IconDownload/></button>
           </div>
         </div>
-        <ChartLegend dark={dark} focus={focus} highlight={highlight} s={s} set={set} eligible={eligible} runs={runs} allowRef={allowRef}>
-          {restoreLines}
-        </ChartLegend>
-        <div className="plot-content">
-          {!active?<div className="empty"><IconChartLine size={38}/><strong>没有可对比的运行</strong><button className="outline" onClick={reset}>重置筛选</button></div>
-            :s.view==='table'?<Table runs={ordered} active={selected} select={select} detail={detail} sort={sort} onSort={onSort} x={s.x} y={s.y}/>
-            :<SweepPlot multi={s.soc===allSoc} focus={focus} highlight={highlight} runs={runs} active={selected} x={s.x} y={s.y} onPick={select} dark={dark} reference={allowRef&&s.ref&&!s.hide.includes('nv')}/>}
+        <div className="columns compare-body">
+          <div className="plot-content">
+            {!active?<div className="empty"><IconChartLine size={38}/><strong>{eligible.length?'所有曲线已隐藏':'没有可对比的运行'}</strong>
+              {eligible.length?<button className="outline" onClick={()=>set({hide:[]})}>恢复曲线</button>:<button className="outline" onClick={reset}>重置筛选</button>}</div>
+              :s.view==='table'?<Table runs={ordered} active={selected} select={select} detail={detail} sort={sort} onSort={onSort} x={s.x} y={s.y}/>
+              :<SweepPlot multi={s.soc===allSoc} focus={focus} highlight={highlight} runs={runs} active={selected} x={s.x} y={s.y} onPick={select} dark={dark} reference={allowRef&&s.ref&&!s.hide.includes('nv')}/>}
+          </div>
+          <aside className="comparison-side" aria-label="对比配置与读数">
+            <ChartLegend dark={dark} focus={focus} highlight={highlight} s={s} set={set} eligible={eligible} runs={runs} allowRef={allowRef}/>
+            {selected?<RunSummary run={selected} x={s.x} y={s.y} detail={detail}/>
+              :active&&<p className="pick-note">{s.view==='table'?'选择表格行':'点击图中测点'}查看运行指标</p>}
+          </aside>
         </div>
-        {selected&&<RunSummary run={selected} x={s.x} y={s.y} detail={detail}/>}
       </section>
       {active&&<RunView run={active} runs={runs} dark={dark} s={s} set={set} select={select} back={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})} section={section}/>}
       </>}

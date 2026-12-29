@@ -12193,3 +12193,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 更新 `cann-design-collaboration.html` 与 `cann-design-collaboration.pptx` 第一页。保留左侧时间轴和每站四个配图节点，按项目输入、视觉设计、AI 生成页面、验证与交付逐列对齐。紫色连线从两份高保真稿汇入 Ascend C 的 Skill。网页可从 Skill 回看原稿、样式和特例，PPTX 用独立可编辑的阶段标题和组合连线。第二页、页面总数及 API / Host / Application 边界保持原状。
 - H 级依据为用户确认的设计过程、开源文档1210 的 CANN 开源文档稿、Learning Hub 的 Pixso 总览稿、cann-gitcode-skill 样式、Ascend C 两版页面和已确认的业务集成截图。左侧日期沿用项目首次提交时间。网址输入和规则文件为示意，操作指令为整理的示例。
 - 通过九组视口对齐与箭头检查、12 个节点及移动端操作、node --check、LibreOffice 两页渲染、PPTX 结构与 git diff --check。第二页 HTML 及渲染图均与上版一致。仅提交汇报与本条记录至 origin/main，远端及 GitHub Pages 核验结果见交付消息。
+
+### 2026-12-29 · Serving Bench 右栏双核心指标
+
+- 用户反馈横排后配置和读数分散，看过右栏精简与完整两版后确认方案 C。更新 `cannbench-serving/src/App.jsx`、`QuickFilters.jsx`、`legend.js`、样式及 `tests/legend.test.mjs`，同步子项目约定、验收记录与 Pages 资源。桌面恢复左图右栏，芯片配置旁显示并发，双列突出 Y、X 读数，保留首 Token 延迟、成功率与单次运行入口。并发已在横轴时去重并列出端到端延迟。移除本地方案切换器，手机读数跟随图表。
+- H 级依据为用户给出的五项读数截图、确认的布局与浏览器核验。保留排行榜二级标签、测点链接与 API / Host / Application 边界。数据均为示例，未接入生产官网。未决事项仍为真实评测口径和数据接入。
+- 验证 npm run pages、npm test（45 项）、npm run test:sites、node --check、git diff --check，检查 1280 × 720 多版本、并发双档、1024 宽深色及手机布局。仅提交本轮正式改动和本条，保留本地对照稿，推送 origin/main 及 Pages 核验结果随本轮交付说明。

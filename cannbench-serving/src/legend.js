@@ -5,7 +5,12 @@ export function hasHidden(eligible,s) {
 }
 
 export function summaryKeys(x,y) {
-  return [...new Set(['concurrency',x,y])]
+  const showConcurrency=x!=='concurrency'
+  return {
+    primary:[y,x],
+    secondary:showConcurrency?['ttft','success']:['ttft','success','latency'],
+    showConcurrency,
+  }
 }
 
 // Only map a previous SoC to a new one when there is one unambiguous version.
