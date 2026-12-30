@@ -12268,3 +12268,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 根据用户纠正，更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 2 页。Before 采用 GitCode 项目页向下滚动后实际渲染的 README.md 课表，对照新版首页的第一课入口。同步更新图注、讲者备注和第 1 页项目输入弹窗的「README 原文」。两页顺序、其他站点和 API / Host / Application 分层不变。
 - H 级依据为本次从 https://gitcode.com/cann/cann-learning-hub 截取的「CANN 基础（第一课）」及改版前存档 `cann-learning-hub/reference/gitcode-production-2026-11-26/README.repo.md`。已对照五节课的名称与顺序。通过 node --check、git diff --check、九种视口、放大与键盘触屏操作、PPTX 原图及 LibreOffice 渲染检查。两版第 1 页渲染均未变，第 2 页画面差异仅限 Learning Hub 的 Before。仅提交两份汇报和本条记录，推送 origin/main，远端与 GitHub Pages 核验结果见交付消息。
+
+### 2026-12-30 · 三站体验重构与设计落地
+
+- 按用户选定的 A 版更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 2 页。Learning Hub 讲引导式学习，Docs 讲查找和阅读文档的连续性，Ascend C 讲如何用图示解释技术能力。同步调整标题、副标题、页脚与文字断行。三站的具体搜索示例保留在讲者备注中。
+- H 级依据为用户确认的 A 版文案、原有八张对照截图及设计交付版的交互示例。说明设计意图，不推断量化效果。第一页、两页顺序、截图素材与 API / Host / Application 分层不变。
+- 通过 node --check、git diff --check、14 种视口的 Playwright 检查、放大与翻页交互、PPTX 结构和 LibreOffice 幻灯片及备注渲染检查。仅提交两份汇报及本条记录，推送 origin/main，远端与 GitHub Pages 核验结果见交付消息。
