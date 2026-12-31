@@ -12315,3 +12315,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户确认的交互和标题颜色调整 `cann-learning-hub/js/hub.js`、`css/hub.css`、`index.html` 和 `README.md`。单课为黑色标题，整格可点。多课主题为不可点的灰色标题，课名全部直接可见，单独链接到原文，悬浮或聚焦才变蓝并显示下划线。移除主题下拉、弹层及相关事件。仅修改 GitHub Pages 版本。
 - H 级依据为用户反馈和现有 knowledgeMap 数据。以 node --check、git diff --check 和 Chromium Playwright 核对 17 个单课入口、12 个主题下 33 个课程链接、320 至 2560px 布局、键盘与触屏操作、横滑固定列，并回归三级表头及宽屏背景。页签顺序和 API / Host / Application 分层不变。仅提交上述四份文件和本条记录，推送与 Pages 核验结果见交付说明。
+
+### 2026-12-31 · 知识地图小课名与单课标题同色
+
+- 按用户明确的字色要求，在 `cann-learning-hub/css/hub.css` 将可点击的小课名与说明文字分开设色，课名统一为 #191919，保留分类和说明各自的灰色、原有字重及悬浮与聚焦反馈。`cann-learning-hub/index.html` 同步更新样式版本。
+- H 级依据为用户反馈和实际渲染。通过 git diff --check、node --check 及 Chromium Playwright 检查 320 至 2560px 的课名字色、50 个链接映射、布局、键盘和触屏操作。页序及 API / Host / Application 分层不变。仅提交上述两份文件及本条记录，推送与 GitHub Pages 验证结果见交付说明。

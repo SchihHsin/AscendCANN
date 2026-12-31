@@ -429,8 +429,9 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .km-link { gap: 2px; color: var(--text); transition: color .16s ease, background .16s ease; }
 .km-link:hover, .km-link:focus-visible { color: var(--link-color); background: #f6faff; }
 .km-name { max-width: 100%; font-weight: 600; color: #707070; }
-.km-link small, .km-courses { max-width: 100%; font: var(--label); color: var(--text-2); }
-.km-courses { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 2px; }
+.km-link small, .km-courses { max-width: 100%; font: var(--label); }
+.km-link small { color: var(--text-2); }
+.km-courses { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 2px; color: var(--text); }
 .km-courses a {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 30px; max-width: 100%; min-height: 24px; padding: 2px 4px;
