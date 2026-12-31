@@ -12274,3 +12274,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户选定的 A 版更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 2 页。Learning Hub 讲引导式学习，Docs 讲查找和阅读文档的连续性，Ascend C 讲如何用图示解释技术能力。同步调整标题、副标题、页脚与文字断行。三站的具体搜索示例保留在讲者备注中。
 - H 级依据为用户确认的 A 版文案、原有八张对照截图及设计交付版的交互示例。说明设计意图，不推断量化效果。第一页、两页顺序、截图素材与 API / Host / Application 分层不变。
 - 通过 node --check、git diff --check、14 种视口的 Playwright 检查、放大与翻页交互、PPTX 结构和 LibreOffice 幻灯片及备注渲染检查。仅提交两份汇报及本条记录，推送 origin/main，远端与 GitHub Pages 核验结果见交付消息。
+
+### 2026-12-31 · 清理两页汇报底部说明
+
+- 根据用户标注，更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx`，移除两页左下角署名、说明、操作提示和分隔线，保留右下角页码。网页的交互入口和 PPT 的讲者备注继续保留。
+- 用户截图为 H 级依据。不改变页面顺序、素材、流程含义或 API / Host / Application 层边界。已检查网页的桌面、小屏、放大和翻页操作，并渲染两页 PPT 检查布局。仅提交本轮两份文件与本条记录，远端和 GitHub Pages 核验结果见交付说明。
