@@ -12304,3 +12304,9 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 根据用户反馈，将 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 1 页的「查看上线版」改为可直接点击的域名及完整路径。网页详情同步显示网址，PPT 取消配图跳转，改用网址文本超链接。三个 HTTPS 目标及第 2 页均未变。
 - H 级依据为用户指定的交付方式和前条已核验的三个站点。Playwright 检查九种视口下的单行显示、弹窗、翻页及新标签页，python-pptx、LibreOffice 和 pdfinfo 检查第 1 页仅保留三个网址外链。页序及 API / Host / Application 分层不变。仅提交两份汇报与本条记录，推送及 Pages 核验结果见交付说明。
+
+### 2026-12-31 · Learning Hub 知识地图与宽屏背景
+
+- 按用户认可的主题方案 A 补充可见课名。`cann-learning-hub/js/hub.js` 读取同步数据的原始主题，单课直达，多课在格内预览，点击主题就地选课。保留原始数据中的 50 个入口，移除旧圆点、前三条限制与「查看全部」按钮。窄屏可横滑对比不同级别，分类保持可见。
+- `cann-learning-hub/css/hub.css` 按用户指定值绘制三组不透明度 5% 的横向表头渐变。教学专区、资料案例保留原图中央 1440px 和网格，左右渐变遮住超宽屏暴露的异常色条。同步更新入口 `index.html` 资源版本与 `README.md`。只更新 GitHub Pages 版本，不改 AtomGit。
+- H 级依据为用户给出的色值与交互反馈、本地 Pixso 总览 12-859.png、现有 site.json 的 knowledgeMap.rows，以及 Chromium 的宽屏复现。已用 node --check、git diff --check、Playwright 检查 320 至 3840px、三级渐变、50 项原链接映射、弹层与键盘触屏交互、窄屏横滑和大屏两侧像素。页签顺序及 API / Host / Application 分层不变。仅提交上述四份文件及本条记录，推送与 Pages 验证结果见交付说明。

@@ -159,7 +159,13 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   --hero-top: -450px;
 }
 .view-teach, .view-materials {
-  --hero-art: url("../assets/hub/hero-grid.webp");
+  /* Keep the original grid in the central 1440px. Fade out the export's
+     distorted edges before they enter view on wide displays. */
+  --hero-art:
+    linear-gradient(90deg, #f5f7ff, #e9f1ff calc(50% - 940px),
+      rgb(233 241 255 / 0%) calc(50% - 720px), rgb(255 241 228 / 0%) calc(50% + 720px),
+      #fff1e4 calc(50% + 940px), #fff9f5),
+    url("../assets/hub/hero-grid.webp");
   --hero-top: -520px;
 }
 /* At 2× the first grid row starts 10px above the hero. Continue its
@@ -378,52 +384,83 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 .knowledge-wrap {
   position: relative;
   overflow: hidden;
-  padding: 24px 26px 24px;
+  padding: 18px 23px 22px;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius);
   background: #f9faff url("../assets/hub/knowledge-bg.webp?v=3") center / cover no-repeat;
   box-shadow: var(--shadow-sm);
 }
-.km-grid { display: grid; grid-template-columns: 142px repeat(3, minmax(0, 1fr)); gap: 10px 14px; align-items: stretch; }
-.km-head { display: flex; align-items: center; justify-content: center; padding: 2px 4px 4px; color: var(--text); font: var(--card-title); }
-.km-head:first-child { justify-content: flex-start; padding-left: 8px; }
-.km-lane {
-  display: flex; align-items: center;
-  min-height: 70px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: rgba(233, 240, 252, 0.68);
-  color: var(--text);
-  font: var(--item-title);
+.km-grid {
+  display: grid;
+  grid-template-columns: 166px repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
+.km-head, .km-lane, .km-link, .km-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.km-head { color: var(--text); font: var(--card-title); }
+.km-head:nth-child(2) { background: linear-gradient(90deg, rgb(46 83 250 / 5%), rgb(123 37 244 / 5%)); }
+.km-head:nth-child(3) { background: linear-gradient(90deg, rgb(250 84 46 / 5%), rgb(247 155 41 / 5%), rgb(244 216 37 / 5%)); }
+.km-head:nth-child(4) { background: linear-gradient(90deg, rgb(250 46 71 / 5%), rgb(192 41 247 / 5%), rgb(244 37 171 / 5%)); }
+.km-lane { background: #eaf0fe; font: var(--item-title); }
 .km-cell {
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px;
-  min-width: 0; min-height: 70px;
-  padding: 10px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.63);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  transition: background 0.18s ease, border-color 0.18s ease;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  text-align: center;
+  gap: 8px;
 }
-.km-cell:hover { background: rgba(255, 255, 255, 0.86); border-color: rgba(255, 255, 255, 0.98); }
-.km-link {
-  display: flex; align-items: center; gap: 4px;
-  max-width: 100%;
-  overflow: hidden;
-  color: #262626;
-  font: var(--body-copy);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  transition: color 0.16s ease;
+.km-cell:not(.km-wide-first) > :last-child:nth-child(odd),
+.km-wide-first > :first-child, .km-stack > * { grid-column: 1 / -1; }
+.km-topic { display: grid; min-width: 0; }
+.km-link, .km-empty {
+  flex-direction: column;
+  min-width: 0;
+  border: 0;
+  background: var(--surface);
+  font: 400 var(--card-size)/24px var(--font);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
-.km-link:hover { color: var(--link-color); }
-.km-link::before { content: ""; flex: 0 0 auto; width: 3px; height: 3px; border-radius: 50%; background: #a4a7b5; }
-.km-more { height: 19px; padding: 0; border: 0; background: transparent; color: var(--link-color); font: var(--label); text-align: left; }
-.km-more:hover { text-decoration: underline; text-underline-offset: 2px; }
-.km-empty { color: #a1a1a7; font: var(--caption); }
-.km-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 18px; color: var(--text-2); font: var(--caption); }
+.km-link { gap: 2px; transition: color .16s ease, background .16s ease; }
+.km-name { max-width: 100%; display: inline-flex; align-items: center; gap: 4px; }
+.km-name .icon { color: #858c9c; transform: rotate(90deg); }
+.km-link small {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0 10px;
+  max-width: 100%; font: var(--label); color: var(--text-2);
+}
+.km-link:hover, .km-link:focus-visible, .km-courses a:hover, .km-courses a:focus-visible {
+  color: var(--link-color); background: #f6faff;
+}
+.km-empty { color: var(--muted); background: rgb(255 255 255 / 55%); }
+.km-topic:has(:popover-open) .km-link { color: var(--link-color); background: #f6faff; }
+.km-topic:has(:popover-open) .km-name .icon { transform: rotate(-90deg); }
+.km-menu {
+  position: fixed; inset: auto; margin: 0; text-align: left;
+  border: 1px solid var(--line); border-radius: 14px;
+  padding: 8px; color: var(--text); background: var(--surface);
+  box-shadow: 0 12px 40px #1f283f20, 0 2px 8px #1f283f0a;
+  overflow: auto; overscroll-behavior: contain;
+}
+@supports not selector(:popover-open) { .km-menu { display: none; } }
+.km-menu-title {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line-soft);
+  font: var(--card-title);
+}
+.km-menu-title button {
+  display: grid; place-items: center;
+  width: 26px; height: 26px;
+  background: transparent; border: 0; border-radius: 6px; color: var(--text-2);
+}
+.km-menu-title button:hover { background: var(--bg); }
+.km-courses a { display: block; padding: 9px 10px; border-radius: 7px; font: var(--subtitle); overflow-wrap: anywhere; }
+.km-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 24px; color: var(--text-2); font: var(--body-copy); }
 .km-legend b { font-weight: 500; color: #333; }
 
 .resource-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -478,13 +515,6 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   max-height: 100%;
   background: linear-gradient(#fff, transparent 30% 65%, #fff);
 }
-
-.km-lane { justify-content: center; text-align: center; }
-.km-head { padding: 7px 10px; border-radius: 7px; }
-.km-head:nth-child(2) { background: linear-gradient(180deg, rgba(240, 245, 255, 0) 0%, #e6edff 100%); }
-.km-head:nth-child(3) { background: linear-gradient(180deg, rgba(255, 250, 242, 0) 0%, #fff1df 100%); }
-.km-head:nth-child(4) { background: linear-gradient(180deg, rgba(255, 247, 251, 0) 0%, #ffe9f2 100%); }
-.knowledge-wrap .km-legend { margin-top: 15px; }
 
 /* ------------------------------------------------------------------ */
 /* Learn view                                                          */
@@ -907,10 +937,10 @@ a.modal-course-title:hover, a.modal-course-run { color: var(--link-color); }
   .teach-tabs button { flex: 0 0 auto; padding-inline: 18px; }
   .community-top { padding: 28px 32px; }
   .contribute-resource-grid { grid-template-columns: 1fr; }
-  .knowledge-wrap { padding: 18px; }
-  .km-grid { grid-template-columns: 112px repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .knowledge-wrap { padding: 18px; overflow-x: auto; }
+  .km-grid { grid-template-columns: 112px repeat(3, minmax(0, 1fr)); min-width: 800px; }
   .km-lane { padding: 6px 9px; }
-  .km-cell { padding: 8px 9px; }
+  .km-link, .km-empty { padding-inline: 6px; }
 }
 /* Use the compact banner on narrow cards so artwork cannot cross the copy. */
 @media (min-width: 861px) and (max-width: 1100px), (max-width: 640px) {
@@ -931,8 +961,6 @@ a.modal-course-title:hover, a.modal-course-run { color: var(--link-color); }
   .collab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .container { width: calc(100% - 32px); }
   .footer-shell { width: calc(100% - 32px); }
-  .knowledge-wrap { overflow-x: auto; }
-  .km-grid { min-width: 800px; }
   .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .course-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .community-top {
@@ -988,7 +1016,17 @@ a.modal-course-title:hover, a.modal-course-run { color: var(--link-color); }
   .scenario-card:nth-child(5) { grid-column: span 2; min-height: 105px; }
   .scenario-card::after { top: 14px; right: 13px; }
   .teaching-grid { grid-template-columns: 1fr; }
-  .knowledge-wrap { padding: 13px; }
+  .knowledge-wrap { padding: 13px; scroll-padding-left: 101px; scroll-snap-type: x proximity; }
+  /* Fit one difficulty next to the pinned lane on phones. */
+  .km-grid { grid-template-columns: 80px repeat(3, minmax(0, 1fr)); min-width: clamp(620px, 300% - 160px, 960px); }
+  .km-head { scroll-snap-align: start; }
+  .km-grid > :first-child, .km-lane, .km-legend { position: sticky; left: 0; z-index: 1; }
+  .km-grid > :first-child, .km-lane {
+    padding-inline: 4px;
+    box-shadow: -14px 0 0 4px #f6f8fc, 0 0 0 4px #f6f8fc;
+  }
+  .km-grid > :first-child { background: #f6f8fc; }
+  .km-legend { gap: 6px 12px; }
   .learning-card { min-height: 106px; }
   .related-card { min-height: 152px; }
   .related-card p { max-width: 73%; }

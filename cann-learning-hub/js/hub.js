@@ -204,6 +204,95 @@
   /* Overview                                                            */
   /* ------------------------------------------------------------------ */
 
+  const KM_LEVELS = ["初级", "中级", "高级"];
+
+  function kmCourse(course) {
+    const parts = course.title.match(/^(.+?)[（(]([^（）()]+)[)）]$/);
+    const label = parts ? esc(parts[1]) + '<small>' + esc(parts[2]) + '</small>' : esc(course.title);
+    return linkHtml(course.path, label, "km-link");
+  }
+
+  function kmTopic(row, courses, level, id) {
+    const name = row.name.replace(/^算子开发\s*·\s*/, "");
+    const preview = courses.map(function (course) {
+      // Keep the distinct part of series names in the preview. The menu has full titles.
+      let label = course.title;
+      if (label === name + level) label = level + "课程";
+      else if (label.startsWith(name) && /^[A-Za-z0-9 ]+$/.test(name)) {
+        const detail = label.slice(name.length).trim();
+        label = detail.replace(/^算子开发系列[（(](.+)[)）]$/, "$1") || label;
+      }
+      return "<span>" + esc(label) + "</span>";
+    }).join("");
+    const title = esc(name) + " · " + level;
+    return '<div class="km-topic">' +
+      '<button class="km-link" type="button" data-action="km-topic" popovertarget="' + id + '">' +
+      '<span class="km-name">' + esc(name) + icon("chevron", 14) + '</span>' +
+      '<small>' + preview + '</small></button>' +
+      '<div class="km-menu" popover="auto" id="' + id + '" role="group" aria-label="' + title + '">' +
+      '<div class="km-menu-title">' + title + '<button type="button" popovertarget="' + id +
+      '" popovertargetaction="hide" aria-label="关闭课程列表">' + icon("close", 16) + '</button></div>' +
+      '<div class="km-courses">' + courses.map(function (c) { return linkHtml(c.path, esc(c.title)); }).join("") +
+      '</div></div></div>';
+  }
+
+  function kmLane(lane, laneIndex) {
+    const rows = lane.rows && lane.rows.length ? lane.rows : [lane];
+    const columns = KM_LEVELS.map(function (level, levelIndex) {
+      const entries = [];
+      let wideFirst = false;
+      rows.forEach(function (row, rowIndex) {
+        const courses = (row.levels || [])[levelIndex] || [];
+        if (courses.length < 2 || rows.length === 1) {
+          courses.forEach(function (course) { entries.push(kmCourse(course)); });
+        } else {
+          if (!entries.length && courses.length > 3) wideFirst = true;
+          const id = "km-" + laneIndex + "-" + levelIndex + "-" + rowIndex;
+          entries.push(kmTopic(row, courses, level, id));
+        }
+      });
+      return { entries, wideFirst };
+    });
+    const multiRow = columns.some(function (col) { return col.entries.length > 2; });
+    return '<div class="km-lane">' + esc(lane.name) + '</div>' + columns.map(function (col) {
+      const entries = col.entries;
+      let layout = "";
+      if (multiRow && entries.length === 2) layout = " km-stack";
+      if (col.wideFirst && entries.length % 2) layout = " km-wide-first";
+      return '<div class="km-cell' + layout + '">' +
+        (entries.join("") || '<span class="km-empty" aria-label="暂无课程">—</span>') + '</div>';
+    }).join("");
+  }
+
+  // The native popover escapes the scrolling map and handles light dismissal and Esc.
+  function placeKMMenu(button) {
+    const menu = button.nextElementSibling;
+    if (!menu.showPopover) {
+      openModal(modalShell("KNOWLEDGE MAP", menu.getAttribute("aria-label"),
+        menu.querySelector(".km-courses").outerHTML, ""), button);
+      return;
+    }
+    const rect = button.getBoundingClientRect();
+    const nav = header.getBoundingClientRect().bottom;
+    const below = innerHeight - rect.bottom;
+    const above = rect.top - nav;
+    const up = above > below && below < menu.querySelectorAll("a").length * 42 + 80;
+    const width = Math.min(330, innerWidth - 24);
+    menu.style.width = width + "px";
+    menu.style.left = Math.max(12, Math.min(innerWidth - width - 12, rect.left + (rect.width - width) / 2)) + "px";
+    menu.style.top = up ? "auto" : rect.bottom + 6 + "px";
+    menu.style.bottom = up ? innerHeight - rect.top + 6 + "px" : "auto";
+    menu.style.maxHeight = Math.max(100, (up ? above : below) - 18) + "px";
+  }
+
+  function closeKMMenu(event) {
+    if (event.type === "scroll" && event.target !== document &&
+        !event.target.classList?.contains("knowledge-wrap")) return;
+    if (state.view !== "overview") return;
+    const menu = main.querySelector(".km-menu:popover-open");
+    if (menu) menu.hidePopover();
+  }
+
   function renderOverview() {
     const first = D.firstCourse || {};
     const news = (D.news || []).slice(0, 3);
@@ -281,24 +370,7 @@
       );
     }).join("");
 
-    const kmRows = (D.knowledgeMap || []).map(function (lane, laneIndex) {
-      return (
-        '<div class="km-lane">' + esc(lane.name) + "</div>" +
-        (lane.levels || [[], [], []]).map(function (links, levelIndex) {
-          const visible = (links || []).slice(0, 3);
-          let inner = visible.length
-            ? visible.map(function (l) {
-                return '<a class="km-link" href="' + esc(safeUrl(l.path)) + '"' + extAttrs(l.path) + ">" + esc(l.title) + "</a>";
-              }).join("")
-            : '<span class="km-empty">正在补充</span>';
-          if ((links || []).length > 3) {
-            inner += '<button class="km-more" type="button" data-action="open-km" data-lane="' + laneIndex +
-              '" data-level="' + levelIndex + '">查看全部 ' + links.length + " 门 →</button>";
-          }
-          return '<div class="km-cell">' + inner + "</div>";
-        }).join("")
-      );
-    }).join("");
+    const kmRows = (D.knowledgeMap || []).map(kmLane).join("");
 
     const ecosystem = D.ecosystem || [];
     const practice = ecosystem.filter(function (x) { return /CANNJudge|CANNLab|大赛/.test(x.title || ""); }).slice(0, 3);
@@ -357,9 +429,11 @@
       '<div class="teaching-grid">' + tileHtml + "</div>" +
       '<div class="section-foot-link"><a href="#teach">前往教学专区 ' + icon("chevron", 14) + "</a></div></section>" +
       '<section class="ov-section" id="overviewMapSection" aria-labelledby="mapTitle">' +
-      sectionHead("mapTitle", "基于 CANN 组织的可教学知识地图", "三级难度梯度，从入门到精通：初级 → 中级 → 高级") +
+      sectionHead("mapTitle", "基于 CANN 组织的可教学知识地图", "按方向比较不同难度的学习内容，点击主题选择课程。") +
       '<div class="knowledge-wrap"><div class="km-grid">' +
-      '<div class="km-head"></div><div class="km-head">初级</div><div class="km-head">中级</div><div class="km-head">高级</div>' +
+      '<div aria-hidden="true"></div>' + KM_LEVELS.map(function (level) {
+        return '<div class="km-head">' + level + '</div>';
+      }).join("") +
       kmRows + "</div>" +
       '<div class="km-legend"><span><b>初级</b> · 认知入门</span><span><b>中级</b> · 系统实践</span><span><b>高级</b> · 深度优化</span></div>' +
       "</div>" +
@@ -1010,17 +1084,6 @@
       '<span class="source-time">合计 ' + (a.total || 135) + ' 门原子课程</span><a class="footer-action" href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">查看原子课程总纲 ' + icon("arrow-up-right", 13) + "</a>"), trigger);
   }
 
-  function openKMLinksModal(laneIndex, levelIndex, trigger) {
-    const lane = (D.knowledgeMap || [])[Number(laneIndex)];
-    if (!lane) return;
-    const links = (lane.levels || [])[Number(levelIndex)] || [];
-    const names = ["初级", "中级", "高级"];
-    const body = '<ul class="km-modal-list">' + links.map(function (l) {
-      return '<li><a class="km-modal-link" href="' + esc(safeUrl(l.path)) + '"' + extAttrs(l.path) + "><span>" + esc(l.title) + '</span><small>' + esc(lane.name) + " · " + names[levelIndex] + " ↗</small></a></li>";
-    }).join("") + "</ul>";
-    openModal(modalShell("KNOWLEDGE MAP", lane.name + " · " + names[levelIndex], body, ""), trigger);
-  }
-
   function openSupportModal(trigger) {
     const links = [
       ["GitCode 源仓库", "查看完整课程、更新与版本记录", D.meta.source.url],
@@ -1302,8 +1365,8 @@
       case "open-atomic":
         openAtomicModal(el);
         break;
-      case "open-km":
-        openKMLinksModal(el.getAttribute("data-lane"), el.getAttribute("data-level"), el);
+      case "km-topic":
+        placeKMMenu(el);
         break;
       case "set-material-tab":
         activateMaterialTab(el.getAttribute("data-tab"), true);
@@ -1335,7 +1398,7 @@
         if (action === "close-modal" || action === "open-search" ||
             action === "open-support" || action === "open-prereqs" ||
             action === "open-news" || action === "open-news-all" || action === "open-stage" ||
-            action === "open-atomic" || action === "open-km" ||
+            action === "open-atomic" ||
             action === "toggle-mobile-nav" || action === "scroll-map" ||
             action === "load-blogs" || action === "set-blog-cat") {
           event.preventDefault();
@@ -1408,6 +1471,10 @@
     window.scrollTo(0, 0);
     syncHeader();
     window.addEventListener("scroll", syncHeader, { passive: true });
+    if ("showPopover" in HTMLElement.prototype) {
+      window.addEventListener("scroll", closeKMMenu, { capture: true, passive: true });
+      window.addEventListener("resize", closeKMMenu);
+    }
     window.matchMedia("(max-width: 900px)").addEventListener("change", closeMobileNav);
     injectStaticIcons();
     updateChrome();
