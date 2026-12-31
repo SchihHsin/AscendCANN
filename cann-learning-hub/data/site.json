@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-29T08:23:54+00:00",
+    "generatedAt": "2026-12-31T07:59:47+00:00",
     "source": {
       "name": "cann/cann-learning-hub",
       "url": "https://gitcode.com/cann/cann-learning-hub",
       "branch": "master",
-      "commit": "3c4c163a74ea",
-      "commitTitle": "feat: 更新北林数据结构课程 9 个实验的讲解、实操及在线体验目录",
-      "commitDate": "2026-12-28T19:08:32+08:00",
+      "commit": "fcb64da01253",
+      "commitTitle": "docs(ai_computing_embedded_system): 修正 lab8.3 robot_localization 链接并固定 commit（关联 #1264）",
+      "commitDate": "2026-12-31T15:29:02+08:00",
       "display": "cann/cann-learning-hub",
       "readme": "https://gitcode.com/cann/cann-learning-hub/blob/master/README.md"
     },
