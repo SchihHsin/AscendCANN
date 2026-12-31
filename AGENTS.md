@@ -12279,3 +12279,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 根据用户标注，更新 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx`，移除两页左下角署名、说明、操作提示和分隔线，保留右下角页码。网页的交互入口和 PPT 的讲者备注继续保留。
 - 用户截图为 H 级依据。不改变页面顺序、素材、流程含义或 API / Host / Application 层边界。已检查网页的桌面、小屏、放大和翻页操作，并渲染两页 PPT 检查布局。仅提交本轮两份文件与本条记录，远端和 GitHub Pages 核验结果见交付说明。
+
+### 2026-12-31 · 明确业务团队的 AI 集成方式
+
+- 按用户要求，将 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页 Ascend C 最终节点的文案改为「业务团队AI集成选定方案」。保留节点交互、页面顺序与其余内容。
+- 用户指令为 H 级依据，不改变 API / Host / Application 分层。网页已检查五种视口及节点交互，PPT 已渲染确认单行显示。仅提交两份汇报和本条记录，推送与线上核验结果见交付说明。
