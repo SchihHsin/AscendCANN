@@ -12294,3 +12294,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户选择，将 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 2 页 Docs 的 After 图注改为「建立内容驱动的卡片编排规则，适应文档扩展」。
 - H 级依据为用户确认的文案及 `ascend-doc/public/docs-layout-spec.html` 所载的配置驱动排版规则。未改变页面顺序、截图、底部设计点文案或 API / Host / Application 分层。已检查五种视口、图片放大交互及 PPT 幻灯片渲染。仅提交两份汇报和本条记录，推送与线上核验结果见交付说明。
+
+### 2026-12-31 · 从验证与交付直接访问三站上线版
+
+- 在 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 1 页「验证与交付」列补充「查看上线版」链接。网页保留卡片详情并在弹窗同步提供入口，PPT 放映时可点文字或配图。第 2 页预览链接、两页顺序与 API / Host / Application 分层均未改变。
+- H 级依据为用户指定的 AtomGit Docs、Learning Hub 地址及汇报中已有的 Ascend C 官网。三个目标页面均返回 HTTP 200。已用 Playwright 检查九种视口、链接、弹窗及翻页，用 LibreOffice 和 pdfinfo 核验 PPT 渲染和跳转。仅提交两份汇报与本条记录，推送及 Pages 核验结果见交付说明。
