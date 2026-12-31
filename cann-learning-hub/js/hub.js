@@ -107,10 +107,11 @@
     return /^https?:\/\//i.test(String(url || "")) ? ' target="_blank" rel="noopener noreferrer"' : "";
   }
 
-  function linkHtml(url, label, className) {
+  function linkHtml(url, label, className, accessibleName) {
     const u = safeUrl(url);
     const cls = className ? ' class="' + className + '"' : "";
-    return '<a' + cls + ' href="' + esc(u) + '"' + extAttrs(u) + ">" + label + "</a>";
+    const name = accessibleName ? ' aria-label="' + esc(accessibleName) + '"' : "";
+    return '<a' + cls + name + ' href="' + esc(u) + '"' + extAttrs(u) + ">" + label + "</a>";
   }
 
   function formatDuration(value) {
@@ -212,43 +213,35 @@
     return linkHtml(course.path, label, "km-link");
   }
 
-  function kmTopic(row, courses, level, id) {
+  function kmTopic(row, courses, level) {
     const name = row.name.replace(/^算子开发\s*·\s*/, "");
-    const preview = courses.map(function (course) {
-      // Keep the distinct part of series names in the preview. The menu has full titles.
+    const links = courses.map(function (course) {
+      // Keep series names in the group heading and full names on abbreviated links.
       let label = course.title;
       if (label === name + level) label = level + "课程";
       else if (label.startsWith(name) && /^[A-Za-z0-9 ]+$/.test(name)) {
         const detail = label.slice(name.length).trim();
         label = detail.replace(/^算子开发系列[（(](.+)[)）]$/, "$1") || label;
       }
-      return "<span>" + esc(label) + "</span>";
+      return linkHtml(course.path, esc(label), "", label === course.title ? "" : course.title);
     }).join("");
-    const title = esc(name) + " · " + level;
-    return '<div class="km-topic">' +
-      '<button class="km-link" type="button" data-action="km-topic" popovertarget="' + id + '">' +
-      '<span class="km-name">' + esc(name) + icon("chevron", 14) + '</span>' +
-      '<small>' + preview + '</small></button>' +
-      '<div class="km-menu" popover="auto" id="' + id + '" role="group" aria-label="' + title + '">' +
-      '<div class="km-menu-title">' + title + '<button type="button" popovertarget="' + id +
-      '" popovertargetaction="hide" aria-label="关闭课程列表">' + icon("close", 16) + '</button></div>' +
-      '<div class="km-courses">' + courses.map(function (c) { return linkHtml(c.path, esc(c.title)); }).join("") +
-      '</div></div></div>';
+    return '<div class="km-topic" role="group" aria-label="' + esc(name) + ' · ' + level + '">' +
+      '<span class="km-name">' + esc(name) + '</span>' +
+      '<small class="km-courses">' + links + '</small></div>';
   }
 
-  function kmLane(lane, laneIndex) {
+  function kmLane(lane) {
     const rows = lane.rows && lane.rows.length ? lane.rows : [lane];
     const columns = KM_LEVELS.map(function (level, levelIndex) {
       const entries = [];
       let wideFirst = false;
-      rows.forEach(function (row, rowIndex) {
+      rows.forEach(function (row) {
         const courses = (row.levels || [])[levelIndex] || [];
         if (courses.length < 2 || rows.length === 1) {
           courses.forEach(function (course) { entries.push(kmCourse(course)); });
         } else {
           if (!entries.length && courses.length > 3) wideFirst = true;
-          const id = "km-" + laneIndex + "-" + levelIndex + "-" + rowIndex;
-          entries.push(kmTopic(row, courses, level, id));
+          entries.push(kmTopic(row, courses, level));
         }
       });
       return { entries, wideFirst };
@@ -262,35 +255,6 @@
       return '<div class="km-cell' + layout + '">' +
         (entries.join("") || '<span class="km-empty" aria-label="暂无课程">—</span>') + '</div>';
     }).join("");
-  }
-
-  // The native popover escapes the scrolling map and handles light dismissal and Esc.
-  function placeKMMenu(button) {
-    const menu = button.nextElementSibling;
-    if (!menu.showPopover) {
-      openModal(modalShell("KNOWLEDGE MAP", menu.getAttribute("aria-label"),
-        menu.querySelector(".km-courses").outerHTML, ""), button);
-      return;
-    }
-    const rect = button.getBoundingClientRect();
-    const nav = header.getBoundingClientRect().bottom;
-    const below = innerHeight - rect.bottom;
-    const above = rect.top - nav;
-    const up = above > below && below < menu.querySelectorAll("a").length * 42 + 80;
-    const width = Math.min(330, innerWidth - 24);
-    menu.style.width = width + "px";
-    menu.style.left = Math.max(12, Math.min(innerWidth - width - 12, rect.left + (rect.width - width) / 2)) + "px";
-    menu.style.top = up ? "auto" : rect.bottom + 6 + "px";
-    menu.style.bottom = up ? innerHeight - rect.top + 6 + "px" : "auto";
-    menu.style.maxHeight = Math.max(100, (up ? above : below) - 18) + "px";
-  }
-
-  function closeKMMenu(event) {
-    if (event.type === "scroll" && event.target !== document &&
-        !event.target.classList?.contains("knowledge-wrap")) return;
-    if (state.view !== "overview") return;
-    const menu = main.querySelector(".km-menu:popover-open");
-    if (menu) menu.hidePopover();
   }
 
   function renderOverview() {
@@ -429,7 +393,7 @@
       '<div class="teaching-grid">' + tileHtml + "</div>" +
       '<div class="section-foot-link"><a href="#teach">前往教学专区 ' + icon("chevron", 14) + "</a></div></section>" +
       '<section class="ov-section" id="overviewMapSection" aria-labelledby="mapTitle">' +
-      sectionHead("mapTitle", "基于 CANN 组织的可教学知识地图", "按方向比较不同难度的学习内容，点击主题选择课程。") +
+      sectionHead("mapTitle", "基于 CANN 组织的可教学知识地图", "按方向和难度浏览课程，点击课名直达学习资料。") +
       '<div class="knowledge-wrap"><div class="km-grid">' +
       '<div aria-hidden="true"></div>' + KM_LEVELS.map(function (level) {
         return '<div class="km-head">' + level + '</div>';
@@ -1365,9 +1329,6 @@
       case "open-atomic":
         openAtomicModal(el);
         break;
-      case "km-topic":
-        placeKMMenu(el);
-        break;
       case "set-material-tab":
         activateMaterialTab(el.getAttribute("data-tab"), true);
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -1471,10 +1432,6 @@
     window.scrollTo(0, 0);
     syncHeader();
     window.addEventListener("scroll", syncHeader, { passive: true });
-    if ("showPopover" in HTMLElement.prototype) {
-      window.addEventListener("scroll", closeKMMenu, { capture: true, passive: true });
-      window.addEventListener("resize", closeKMMenu);
-    }
     window.matchMedia("(max-width: 900px)").addEventListener("change", closeMobileNav);
     injectStaticIcons();
     updateChrome();

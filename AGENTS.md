@@ -12310,3 +12310,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 - 按用户认可的主题方案 A 补充可见课名。`cann-learning-hub/js/hub.js` 读取同步数据的原始主题，单课直达，多课在格内预览，点击主题就地选课。保留原始数据中的 50 个入口，移除旧圆点、前三条限制与「查看全部」按钮。窄屏可横滑对比不同级别，分类保持可见。
 - `cann-learning-hub/css/hub.css` 按用户指定值绘制三组不透明度 5% 的横向表头渐变。教学专区、资料案例保留原图中央 1440px 和网格，左右渐变遮住超宽屏暴露的异常色条。同步更新入口 `index.html` 资源版本与 `README.md`。只更新 GitHub Pages 版本，不改 AtomGit。
 - H 级依据为用户给出的色值与交互反馈、本地 Pixso 总览 12-859.png、现有 site.json 的 knowledgeMap.rows，以及 Chromium 的宽屏复现。已用 node --check、git diff --check、Playwright 检查 320 至 3840px、三级渐变、50 项原链接映射、弹层与键盘触屏交互、窄屏横滑和大屏两侧像素。页签顺序及 API / Host / Application 分层不变。仅提交上述四份文件及本条记录，推送与 Pages 验证结果见交付说明。
+
+### 2026-12-31 · Learning Hub 知识地图按课名直达
+
+- 按用户确认的交互和标题颜色调整 `cann-learning-hub/js/hub.js`、`css/hub.css`、`index.html` 和 `README.md`。单课为黑色标题，整格可点。多课主题为不可点的灰色标题，课名全部直接可见，单独链接到原文，悬浮或聚焦才变蓝并显示下划线。移除主题下拉、弹层及相关事件。仅修改 GitHub Pages 版本。
+- H 级依据为用户反馈和现有 knowledgeMap 数据。以 node --check、git diff --check 和 Chromium Playwright 核对 17 个单课入口、12 个主题下 33 个课程链接、320 至 2560px 布局、键盘与触屏操作、横滑固定列，并回归三级表头及宽屏背景。页签顺序和 API / Host / Application 分层不变。仅提交上述四份文件和本条记录，推送与 Pages 核验结果见交付说明。

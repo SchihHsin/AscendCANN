@@ -395,7 +395,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   grid-template-columns: 166px repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.km-head, .km-lane, .km-link, .km-empty {
+.km-head, .km-lane, .km-topic, .km-link, .km-empty {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -417,8 +417,7 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
 }
 .km-cell:not(.km-wide-first) > :last-child:nth-child(odd),
 .km-wide-first > :first-child, .km-stack > * { grid-column: 1 / -1; }
-.km-topic { display: grid; min-width: 0; }
-.km-link, .km-empty {
+.km-topic, .km-link, .km-empty {
   flex-direction: column;
   min-width: 0;
   border: 0;
@@ -427,39 +426,24 @@ mark { padding: 0 1px; border-radius: 2px; background: #ffe4a3; color: inherit; 
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.km-link { gap: 2px; transition: color .16s ease, background .16s ease; }
-.km-name { max-width: 100%; display: inline-flex; align-items: center; gap: 4px; }
-.km-name .icon { color: #858c9c; transform: rotate(90deg); }
-.km-link small {
-  display: flex; justify-content: center; flex-wrap: wrap; gap: 0 10px;
-  max-width: 100%; font: var(--label); color: var(--text-2);
+.km-link { gap: 2px; color: var(--text); transition: color .16s ease, background .16s ease; }
+.km-link:hover, .km-link:focus-visible { color: var(--link-color); background: #f6faff; }
+.km-name { max-width: 100%; font-weight: 600; color: #707070; }
+.km-link small, .km-courses { max-width: 100%; font: var(--label); color: var(--text-2); }
+.km-courses { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 2px; }
+.km-courses a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; max-width: 100%; min-height: 24px; padding: 2px 4px;
+  text-underline-offset: 3px;
 }
-.km-link:hover, .km-link:focus-visible, .km-courses a:hover, .km-courses a:focus-visible {
-  color: var(--link-color); background: #f6faff;
+.km-courses a:hover, .km-courses a:focus-visible {
+  color: var(--link-color); text-decoration: underline;
+}
+.km-courses a:focus-visible { outline-offset: -1px; }
+@media (pointer: coarse), (max-width: 640px) {
+  .km-courses a { min-width: 40px; min-height: 40px; }
 }
 .km-empty { color: var(--muted); background: rgb(255 255 255 / 55%); }
-.km-topic:has(:popover-open) .km-link { color: var(--link-color); background: #f6faff; }
-.km-topic:has(:popover-open) .km-name .icon { transform: rotate(-90deg); }
-.km-menu {
-  position: fixed; inset: auto; margin: 0; text-align: left;
-  border: 1px solid var(--line); border-radius: 14px;
-  padding: 8px; color: var(--text); background: var(--surface);
-  box-shadow: 0 12px 40px #1f283f20, 0 2px 8px #1f283f0a;
-  overflow: auto; overscroll-behavior: contain;
-}
-@supports not selector(:popover-open) { .km-menu { display: none; } }
-.km-menu-title {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 5px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line-soft);
-  font: var(--card-title);
-}
-.km-menu-title button {
-  display: grid; place-items: center;
-  width: 26px; height: 26px;
-  background: transparent; border: 0; border-radius: 6px; color: var(--text-2);
-}
-.km-menu-title button:hover { background: var(--bg); }
-.km-courses a { display: block; padding: 9px 10px; border-radius: 7px; font: var(--subtitle); overflow-wrap: anywhere; }
 .km-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 24px; color: var(--text-2); font: var(--body-copy); }
 .km-legend b { font-weight: 500; color: #333; }
 
@@ -940,7 +924,7 @@ a.modal-course-title:hover, a.modal-course-run { color: var(--link-color); }
   .knowledge-wrap { padding: 18px; overflow-x: auto; }
   .km-grid { grid-template-columns: 112px repeat(3, minmax(0, 1fr)); min-width: 800px; }
   .km-lane { padding: 6px 9px; }
-  .km-link, .km-empty { padding-inline: 6px; }
+  .km-topic, .km-link, .km-empty { padding-inline: 6px; }
 }
 /* Use the compact banner on narrow cards so artwork cannot cross the copy. */
 @media (min-width: 861px) and (max-width: 1100px), (max-width: 640px) {
