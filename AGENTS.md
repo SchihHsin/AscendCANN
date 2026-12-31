@@ -12299,3 +12299,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 在 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 1 页「验证与交付」列补充「查看上线版」链接。网页保留卡片详情并在弹窗同步提供入口，PPT 放映时可点文字或配图。第 2 页预览链接、两页顺序与 API / Host / Application 分层均未改变。
 - H 级依据为用户指定的 AtomGit Docs、Learning Hub 地址及汇报中已有的 Ascend C 官网。三个目标页面均返回 HTTP 200。已用 Playwright 检查九种视口、链接、弹窗及翻页，用 LibreOffice 和 pdfinfo 核验 PPT 渲染和跳转。仅提交两份汇报与本条记录，推送及 Pages 核验结果见交付说明。
+
+### 2026-12-31 · 交付说明下直接展示上线网址
+
+- 根据用户反馈，将 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 1 页的「查看上线版」改为可直接点击的域名及完整路径。网页详情同步显示网址，PPT 取消配图跳转，改用网址文本超链接。三个 HTTPS 目标及第 2 页均未变。
+- H 级依据为用户指定的交付方式和前条已核验的三个站点。Playwright 检查九种视口下的单行显示、弹窗、翻页及新标签页，python-pptx、LibreOffice 和 pdfinfo 检查第 1 页仅保留三个网址外链。页序及 API / Host / Application 分层不变。仅提交两份汇报与本条记录，推送及 Pages 核验结果见交付说明。
