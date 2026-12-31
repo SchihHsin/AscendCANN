@@ -12284,3 +12284,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 按用户要求，将 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页 Ascend C 最终节点的文案改为「业务团队AI集成选定方案」。保留节点交互、页面顺序与其余内容。
 - 用户指令为 H 级依据，不改变 API / Host / Application 分层。网页已检查五种视口及节点交互，PPT 已渲染确认单行显示。仅提交两份汇报和本条记录，推送与线上核验结果见交付说明。
+
+### 2026-12-31 · 调整 Ascend C 项目输入名称
+
+- 根据用户要求，将 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页的「业务方提供低保真稿」改为「业务方提供低保真demo」，同步更新 PPT 讲者备注。
+- 用户指令为 H 级依据。不改变流程顺序或 API / Host / Application 分层。网页已检查五种视口和节点交互，PPT 已渲染确认单行显示。仅提交两份汇报与本条记录，推送和线上核验结果见交付说明。
