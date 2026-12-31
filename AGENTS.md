@@ -12289,3 +12289,8 @@ node node_modules/vitepress/bin/vitepress.js dev --port 5300
 
 - 根据用户要求，将 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第一页的「业务方提供低保真稿」改为「业务方提供低保真demo」，同步更新 PPT 讲者备注。
 - 用户指令为 H 级依据。不改变流程顺序或 API / Host / Application 分层。网页已检查五种视口和节点交互，PPT 已渲染确认单行显示。仅提交两份汇报与本条记录，推送和线上核验结果见交付说明。
+
+### 2026-12-31 · 突出 Docs 首页的内容驱动编排
+
+- 按用户选择，将 `cann-design-collaboration.html` 和 `cann-design-collaboration.pptx` 第 2 页 Docs 的 After 图注改为「建立内容驱动的卡片编排规则，适应文档扩展」。
+- H 级依据为用户确认的文案及 `ascend-doc/public/docs-layout-spec.html` 所载的配置驱动排版规则。未改变页面顺序、截图、底部设计点文案或 API / Host / Application 分层。已检查五种视口、图片放大交互及 PPT 幻灯片渲染。仅提交两份汇报和本条记录，推送与线上核验结果见交付说明。
